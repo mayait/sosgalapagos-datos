@@ -420,7 +420,7 @@ details.um summary{padding:11px 0;box-sizing:border-box}
   <section id="zcard" class="zcard" aria-live="polite"><p>Cargando el nivel de tu zona…</p></section>
 
   <section class="card" id="cViene">
-    <div class="hd"><h2>¿Cómo viene?</h2><span class="sub">Arriba, lo que ya llovió. Abajo, a qué horas puede llover en los próximos tres días.</span></div>
+    <div class="hd"><h2>¿Cómo viene la lluvia?</h2><span class="sub">Arriba, lo que ya llovió. Abajo, a qué horas puede llover en los próximos tres días.</span></div>
     <div id="fViene"></div>
   </section>
 
@@ -428,7 +428,7 @@ details.um summary{padding:11px 0;box-sizing:border-box}
        teselas externas). Un botón cambia al mapa completo de 5 días con lluvia y viento (LluviaMapa.montar).
        Se monta solo cuando la tarjeta se acerca a la vista. La portada y /riesgos/mapa-del-tiempo/ enlazan a #cLluviaMapa. -->
   <section class="card" id="cLluviaMapa">
-    <div class="hd"><h2>Lluvia de las próximas 24 horas</h2><span class="sub">Sirve para ver cuándo llueve. En las islas los modelos se quedan cortos en cuánto.</span></div>
+    <div class="hd"><h2>Lluvia de las próximas 24 horas</h2><span class="sub">Mira a qué hora puede llover. La cantidad no es de fiar: en las islas los modelos suelen quedarse cortos.</span></div>
     <div id="lluviaMapa" class="lm-espera" data-estado="espera"><p class="lm-cargando">Cargando el mapa de lluvia…</p></div>
     <p class="note" id="lluviaFallo" hidden>No pudimos cargar la animación de la lluvia. Arriba tienes lo que ya llovió y a qué horas puede llover.</p>
     <button type="button" class="btn-grande" id="verMapaCompleto">Ver el mapa completo de 5 días (lluvia y viento)</button>
@@ -449,7 +449,7 @@ details.um summary{padding:11px 0;box-sizing:border-box}
 
   <!-- El Niño, corto: titular, cifras y qué significa. Índices, boyas y mapa en Ciencia. Código y datos en la plataforma. -->
   <section class="card" id="cNino">
-    <div class="hd"><h2>El Niño</h2><span class="sub">el mar alrededor de Galápagos</span></div>
+    <div class="hd"><h2>El Niño</h2><span class="sub">Cómo está el mar alrededor de Galápagos.</span></div>
     <div id="nino" style="min-height:150px"></div>
     <a href="?vista=ciencia#oceano" class="ver-mas" id="verNino">Ver índices, boyas y mapa (Ciencia) →</a>
   </section>
@@ -457,7 +457,7 @@ details.um summary{padding:11px 0;box-sizing:border-box}
   <!-- Boletines oficiales vigentes (INAMHI, INOCAR, Comité ERFEN). Los sirve la plataforma (Django): /riesgos/api/clima/oficial -->
   <section class="card" id="boletines" hidden>
     <div class="hd"><h2>Boletines oficiales</h2></div>
-    <p class="bol-intro">Los resumimos de forma automática. Si hay duda, vale el documento.</p>
+    <p class="bol-intro">Son resúmenes automáticos de cada boletín. Si algo no cuadra, vale el documento oficial.</p>
     <div id="cAvisos" class="avisos-of" aria-label="Boletines oficiales vigentes"></div>
   </section>
 
@@ -606,7 +606,7 @@ details.um summary{padding:11px 0;box-sizing:border-box}
         </div>
         <div id="satZonas"></div>
       </div>
-      <div class="nota-gris"><b>Qué es esto.</b> Lo que ve el satélite GOES-19 de la NOAA sobre Galápagos: la temperatura del tope de las nubes (una nube muy fría, por debajo de −50 °C, es una tormenta de gran desarrollo), los rayos detectados desde el espacio y una tasa de lluvia que el satélite <b>estima</b>. De fondo, la imagen GeoColor del satélite (en color de día, infrarrojo de noche), cada 10 minutos, con unos 60 minutos de retraso: dele a ▶ para ver cómo se movieron las nubes. No es lluvia medida. Las imágenes de nubes y la lluvia estimada llegan al panel entre 15 y 25 minutos después de tomadas: unos 10 minutos hasta que la NOAA las publica, más hasta 10 de nuestra actualización. Los rayos se cuentan en intervalos de 10 minutos y llegan con 10 a 20 minutos de retraso. La garúa y la lluvia de nubes bajas casi no se ven desde el satélite.</div>
+      <div class="nota-gris"><b>Qué es esto.</b> Lo que ve el satélite GOES-19 de la NOAA sobre Galápagos: la temperatura del tope de las nubes (una nube muy fría, por debajo de −50 °C, es una tormenta de gran desarrollo), los rayos detectados desde el espacio y una tasa de lluvia que el satélite <b>estima</b>. De fondo, la imagen GeoColor del satélite (en color de día, infrarrojo de noche), cada 10 minutos, con unos 60 minutos de retraso: toca ▶ para ver cómo se movieron las nubes. No es lluvia medida. Las imágenes de nubes y la lluvia estimada llegan al panel entre 15 y 25 minutos después de tomadas: unos 10 minutos hasta que la NOAA las publica, más hasta 10 de nuestra actualización. Los rayos se cuentan en intervalos de 10 minutos y llegan con 10 a 20 minutos de retraso. La garúa y la lluvia de nubes bajas casi no se ven desde el satélite.</div>
       <details class="um"><summary>¿Cómo se calcula la «señal satelital»?</summary><div id="satMetodo"></div></details>
     </div>
   </section>
@@ -689,7 +689,7 @@ details.um summary{padding:11px 0;box-sizing:border-box}
 
 
 <footer class="pie">
-  <div class="aviso"><b>Modelos preliminares.</b> El nivel de lluvia peligrosa, el pronóstico de lluvia fuerte y la señal satelital son modelos preliminares de SOS Galápagos, todavía en evaluación: no son datos ni alertas oficiales y pueden fallar. El nivel se calibró con dos eventos (30-oct y 21-nov de 2026) y el pronóstico sale de modelos globales ajustados con la lluvia medida. Las alertas las emiten la SNGR, el COE y el ECU 911, y el pronóstico oficial es del INAMHI. Horas de Galápagos (UTC−6).</div>
+  <div class="aviso"><b>Modelos preliminares.</b> El nivel de lluvia peligrosa, el pronóstico de lluvia fuerte y la señal satelital son modelos de SOS Galápagos que todavía estamos evaluando, y pueden fallar. El nivel se calibró con dos eventos (30-oct y 21-nov de 2026) y el pronóstico sale de modelos globales ajustados con la lluvia medida. Las alertas las emiten la SNGR, el COE y el ECU 911, y el pronóstico oficial es del INAMHI. Horas de Galápagos (UTC−6).</div>
   <p class="repo">Código (Apache 2.0), métodos y datos (CC BY 4.0) abiertos en GitHub: <a href="https://github.com/mayait/sosgalapagos-datos" target="_blank" rel="noopener">github.com/mayait/sosgalapagos-datos</a>. Los datos de cada fuente conservan su licencia.</p>
   <div class="cierre" style="display:block">
     <div class="firma-lema" lang="en">More humans,<b>More dragons.</b></div>
@@ -796,7 +796,7 @@ function dibujar(root = document) {
   root.querySelectorAll("[data-fig]").forEach(el => {
     const f = FIG[el.dataset.fig];
     if (!f || el.closest("[hidden]") || !el.clientWidth) return;
-    try { f.draw(el, {W: el.clientWidth, big: false}); } catch (e) { console.error("figura", el.dataset.fig, e); el.innerHTML = `<p class="empty">No se pudo dibujar este gráfico.</p>`; }
+    try { f.draw(el, {W: el.clientWidth, big: false}); } catch (e) { console.error("figura", el.dataset.fig, e); el.innerHTML = `<p class="empty">No pudimos dibujar este gráfico.</p>`; }
   });
 }
 document.addEventListener("click", ev => {
@@ -933,7 +933,8 @@ async function cargar() {
     if (E) {   // con datos (los de antes o los guardados), se sigue mostrando la página
       sinConexion = true; pintar();
     } else {
-      $("upd").innerHTML = `<span class="crit">No se pudieron cargar los datos.</span> Se reintenta en 1 minuto.`;
+      $("upd").innerHTML = `<span class="crit">No pudimos cargar los datos.</span> Volvemos a intentar en 1 minuto.`;
+      $("zcard").innerHTML = `<p>No pudimos cargar el nivel de tu zona. Puede ser la señal: volvemos a intentar en 1 minuto. Mientras tanto, guíate por lo que ves y por los avisos del COE.</p>`;
     }
     setTimeout(() => { if (!document.hidden) cargar(); }, 60000);   // oculta: reintenta al volver (visibilitychange)
   }
@@ -1018,7 +1019,7 @@ function pintar() {
   for (const k in REF30) delete REF30[k];
   const fr = frescura(), caidas = Object.entries(E.fuentes || {}).filter(([, c]) => !c.ok || minDesde(c.ts) > 20).map(([f]) => f);
   $("upd").innerHTML = (sinConexion ? `<span class="warn">Sin conexión · datos de las ${hm(Date.parse(E.generado))}</span> (${hace(E.generado)})` : `Actualizado <b>${hm(Date.parse(E.generado))}</b> (${hace(E.generado)}) · hora de Galápagos`) +
-    (fr === "vieja" ? ` · <span class="crit">▲ datos viejos: el nivel no es fiable</span>` : fr === "tarde" ? ` · <span class="warn">▲ actualización atrasada</span>` : "") +
+    (fr === "vieja" ? ` · <span class="crit">▲ datos de hace más de una hora: no te fíes del nivel</span>` : fr === "tarde" ? ` · <span class="warn">▲ los datos llegan con retraso</span>` : "") +
     (caidas.length && S.vista === "ciencia" ? ` · <span class="warn" title="${esc(caidas.join(", "))}">▲ ${caidas.length} fuente${caidas.length > 1 ? "s" : ""} sin respuesta</span>` : "");
   zsel();
   $("vCom").hidden = S.vista !== "comunidad"; $("vSci").hidden = S.vista !== "ciencia";
@@ -1032,7 +1033,7 @@ function zsel() {
   $("zsel").innerHTML = `<span class="lab">Mi zona</span>` + zs.map(x => {
     const n = niv(nivelMostrado(x));
     return `<button class="zbtn${x.id === z?.id ? " on" : ""}" data-z="${esc(x.id)}" aria-pressed="${x.id === z?.id}"><span class="sw${n.sd ? " sd" : ""}" style="background:${n.bg};color:${n.fg}" aria-hidden="true">${n.sh}</span>${esc(zinfo(x).corto)}</button>`;
-  }).join("") + `<span class="hint">se recuerda en este teléfono</span>`;
+  }).join("") + `<span class="hint">queda guardada en este teléfono</span>`;
   $("zsel").querySelectorAll("[data-z]").forEach(b => b.onclick = () => { S.zona = b.dataset.z; store.set("clima-zona", S.zona); pintar(); });
 }
 // El nivel que se muestra: si los datos están viejos, «sin datos»
@@ -1041,14 +1042,14 @@ function nivelMostrado(z) { return frescura() === "vieja" ? "sin datos" : z.nive
 // ═════════════ COMUNIDAD ═════════════
 function comunidad() {
   const z = zonaActual();
-  if (!z) { $("zcard").innerHTML = `<p>El nivel no está disponible ahora.</p>`; return; }
+  if (!z) { $("zcard").innerHTML = `<p>Ahora no podemos mostrar el nivel. Guíate por lo que ves y por los avisos del COE.</p>`; return; }
   tarjetaZona(z); viene(z); marCom(z); llueve(z);
   dibujar($("vCom"));
 }
 const FRAC = f => f < .12 ? "una pequeña parte" : f < .3 ? "cerca de un cuarto" : f < .42 ? "cerca de un tercio" : f < .6 ? "cerca de la mitad" : f < .85 ? "unas tres cuartas partes" : f < 1.05 ? "casi lo mismo" : "más";
 const QUE_HACER = {
-  "bajo": {t: "Nada especial por ahora", l: ["Vuelve a mirar si empieza a llover fuerte o si cambia el nivel.", "Mantén limpias las rejillas y cunetas de tu cuadra."]},
-  "medio": {t: "Mantente atento y prepárate", l: ["Limpia rejillas y cunetas antes de la noche.", "Ten a mano linterna, documentos y el teléfono cargado.", "Si vives junto a la quebrada o en zona baja, piensa desde ya a dónde irías: donde familia en terreno alto o al refugio."]},
+  "bajo": {t: "Por ahora, nada especial", l: ["Vuelve a mirar si empieza a llover fuerte o si cambia el nivel.", "Mantén limpias las rejillas y cunetas de tu cuadra."]},
+  "medio": {t: "Mantente atento y prepárate", l: ["Limpia rejillas y cunetas antes de la noche.", "Ten a mano linterna, documentos y el teléfono cargado.", "Si vives junto a la quebrada o en zona baja, piensa desde ya a dónde irías: a casa de familia o amigos en terreno alto, o al refugio."]},
   "alto": {t: "Prepárate para salir", l: ["Sube del suelo lo que no quieras que se moje y saca el carro de la zona baja.", "No cruces quebradas ni calles con agua corriendo.", "Si el agua empieza a subir, sal hacia terreno alto o al refugio que indique el COE."]},
   "muy alto": {t: "Sal de las zonas bajas", l: ["Si estás junto a la quebrada o en una zona que ya se inundó, ve ahora a terreno alto o al refugio.", "No cruces corrientes de agua, ni a pie ni en carro.", "Si hay personas en peligro, llama al 911."]},
   "sin datos": {t: "No sabemos qué pasa en tu zona", l: ["Guíate por lo que ves y por los avisos del COE.", "Si llueve fuerte más de una hora seguida, aléjate de los lugares que ya se han inundado antes."]},
@@ -1070,12 +1071,12 @@ function desde(z) {
 function frases(z, nivel) {
   const nom = zinfo(z).corto, ests = (z.estaciones || []);
   if (!ests.length) return [`En ${nom} no hay estaciones que midan la lluvia.`, "Mira el pronóstico y la marea, y sigue los avisos del INAMHI y del COE de la isla."];
-  if (z.silencio) return ["Las estaciones dejaron de transmitir en plena lluvia fuerte. Actúa como si fuera muy peligroso.", `Último nivel con datos: ${z.ultimo_nivel || "alto o más"}.`];
-  if (nivel === "sin datos") return [frescura() === "vieja" ? "Los datos tienen más de una hora: no sabemos qué pasa ahora." : "No sabemos: las estaciones de la zona no responden ahora.", z.ultimo_nivel ? `Último nivel conocido: ${z.ultimo_nivel}. Guíate por lo que ves y por los avisos del COE.` : "Guíate por lo que ves y por los avisos del COE."];
+  if (z.silencio) return ["Las estaciones dejaron de transmitir en plena lluvia fuerte. Por precaución, actúa como si el nivel fuera muy alto.", `Último nivel con datos: ${z.ultimo_nivel || "alto o más"}.`];
+  if (nivel === "sin datos") return [frescura() === "vieja" ? "Los datos tienen más de una hora: no sabemos qué pasa ahora." : "Las estaciones de la zona no responden: no sabemos qué pasa ahora.", z.ultimo_nivel ? `Último nivel conocido: ${z.ultimo_nivel}. Guíate por lo que ves y por los avisos del COE.` : "Guíate por lo que ves y por los avisos del COE."];
   const R = z.R || {}, r24 = R.R24h ?? 0, ref = ref30(z);
   const minimo = ests.filter(d => d.usada).some(d => { const e = estPorNombre(d.estacion); return e && cobertura(clave(e), 24) < .99; });
   let f1 = {
-    "bajo": r24 < 1 ? "Sin lluvia importante en las últimas 24 horas." : "Llovió, pero por ahora no es lluvia como para inundar.",
+    "bajo": r24 < 1 ? "Sin lluvia importante en las últimas 24 horas." : "Llovió, pero por ahora no alcanza para inundar.",
     "medio": "Llueve fuerte. Mantente atento y prepárate.",
     "alto": `${nom} puede inundarse. Prepárate para salir.`,
     "muy alto": "Lluvia muy peligrosa, cerca de la que inundó La Cascada el 30 de octubre. Sal de las zonas bajas.",
@@ -1087,9 +1088,9 @@ function frases(z, nivel) {
   if (z.nivel_instantaneo && z.nivel_instantaneo !== z.nivel && !z.silencio) f2 += ` El nivel se mantiene unas horas después de la lluvia porque el agua tarda en bajar; la lluvia de ahora indica «${z.nivel_instantaneo}».`;
   const r72 = z.R?.R72h, u72 = umbralesZona(z).find(u => u.nivel === "medio")?.R72h;
   if (r72 != null && u72 && r72 >= u72) f2 += ` En 72 h cayeron ${mmTxt(r72)}: el suelo está saturado y puede haber inundaciones aunque ahora llueva poco.`;
-  if (z.manual) f2 += ` Nivel elevado por reportes de campo: ${z.manual.motivo}`;
+  if (z.manual) f2 += ` Subimos el nivel por reportes de campo: ${z.manual.motivo}`;
   else if (z.reporte) f2 += ` ${z.reporte.motivo}`;
-  if (!z.calibrada) f2 += " Zona sin calibrar: los umbrales vienen de La Cascada.";
+  if (!z.calibrada) f2 += " Esta zona aún no está calibrada: usamos los umbrales de La Cascada.";
   return [f1, f2];
 }
 // La ventana (1, 3, 24 o 72 h) que más se acerca a su umbral «alto», con las marcas de cada nivel.
@@ -1120,7 +1121,7 @@ function tarjetaZona(z) {
   const conf = !ests.length || !usadas ? "baja" : z.calibrada && usadas >= 2 ? "media" : "baja";
   const qh = QUE_HACER[z.silencio ? "muy alto" : nivel] || QUE_HACER["sin datos"];
   const satZ = SAT?.zonas?.[z.id], satV = satZ && satEstado(satZ) === "vigilancia";
-  const msg = `${zinfo(z).corto}: nivel de lluvia peligrosa «${z.silencio ? "sin datos en plena lluvia fuerte" : nivel}» a las ${hm(Date.parse(E.generado))} (estimación de SOS Galápagos, no oficial). ${f1} Alertas oficiales: COE, SNGR, ECU 911. https://sosgalapagos.org/clima/?zona=${z.id}`;
+  const msg = `${zinfo(z).corto}: nivel de lluvia peligrosa «${z.silencio ? "sin datos en plena lluvia fuerte" : nivel}» a las ${hm(Date.parse(E.generado))} (estimación de SOS Galápagos, no oficial). ${f1} Las alertas oficiales las dan el COE, la SNGR y el ECU 911. https://sosgalapagos.org/clima/?zona=${z.id}`;
   const el = $("zcard");
   el.className = "zcard" + (n.sd ? " sd" : "");
   el.style.background = n.sd ? "" : n.bg; el.style.color = n.sd ? "" : n.fg;
@@ -1128,14 +1129,14 @@ function tarjetaZona(z) {
       <div class="lvl"><span class="word"><span class="sh" aria-hidden="true">${z.silencio ? "▦" : n.sh}</span>${z.silencio ? "sin datos en lluvia fuerte" : esc(nivel)}</span>
       ${tr.t && nivel !== "sin datos" ? `<span class="trend">${tr.a} ${tr.t}</span>` : ""}${dsd && nivel !== "sin datos" ? `<span class="since">${dsd}</span>` : ""}</div></div></div>
     <p class="f1">${esc(f1)}</p><p class="f2">${esc(f2)}</p>
-    ${satV ? `<div class="satline">🛰 Convección profunda cerca (estimación satelital): vigila la lluvia medida. No cambia el nivel.</div>` : ""}
-    <div class="meta"><span>${ests.length ? `${usadas} de ${ests.length} estaciones válidas` : "sin estaciones"}</span><span style="opacity:.85">dato ${hace(E.generado)}</span><span style="opacity:.85">confianza ${conf}</span><a href="?vista=ciencia#regla" id="aRegla" style="color:inherit;opacity:.85">cómo se calcula</a></div>
+    ${satV ? `<div class="satline">🛰 El satélite ve nubes de tormenta cerca. Mira si empieza a llover fuerte. Esto no cambia el nivel.</div>` : ""}
+    <div class="meta"><span>${ests.length ? `usamos ${usadas} de ${ests.length} estaciones` : "sin estaciones"}</span><span style="opacity:.85">dato ${hace(E.generado)}</span><span style="opacity:.85">confianza ${conf}</span><a href="?vista=ciencia#regla" id="aRegla" style="color:inherit;opacity:.85">cómo se calcula</a></div>
     <div class="acts">
       <button id="bQue" aria-expanded="false" style="background:${n.sd || n.fg !== "#FFFFFF" ? "#141414" : "#fff"};color:${n.sd || n.fg !== "#FFFFFF" ? "#fff" : "#141414"};border:0">Qué hacer</button>
       <button id="bShare" style="background:transparent;color:inherit;border:2px solid currentColor">Compartir por WhatsApp</button>
     </div>
     <div class="help" id="qh" hidden><b>${qh.t}</b><ul>${qh.l.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      <div class="pie">Texto provisional, pendiente de revisión con el COE. Sigue siempre sus indicaciones. Refugios oficiales: <a href="/riesgos/?capa=puntos_criticos">mapa de riesgos (capa de refugios)</a> · Emergencias: <a href="tel:911"><b>llama al 911</b></a></div></div>
+      <div class="pie">Texto provisional, pendiente de revisión con el COE. Sigue siempre sus indicaciones. Refugios oficiales: <a href="/riesgos/?capa=puntos_criticos">míralos en el mapa de riesgos</a> · Emergencias: <a href="tel:911"><b>llama al 911</b></a></div></div>
     <div class="acts zlinks">
       <a href="/riesgos/">Ver qué reportan los vecinos en el mapa →</a>
       <a href="/riesgos/reportar/">Reportar lo que veo →</a>
@@ -1191,7 +1192,7 @@ function viene(z) {
       const ww = x(Math.min(b, r.t1)) - x(r.t0) - 6, et = (r.n === 2 ? ["más lluvia", "más"] : ["algo de lluvia", "algo"]).find(t => anchoTx(t) + 8 <= ww);
       if (et) g += `<text x="${((x(r.t0) + x(Math.min(b, r.t1))) / 2).toFixed(1)}" y="${(y2 + (y3 - y2) / 2 + 2).toFixed(1)}" text-anchor="middle" class="tx-b" style="fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round">${et}</text>`;
     });
-    if (!bl.length) g += `<text x="${(x(ahora) + W - m.r) / 2}" y="${y2 + 22}" text-anchor="middle">sin pronóstico por bloques ahora</text>`;
+    if (!bl.length) g += `<text x="${(x(ahora) + W - m.r) / 2}" y="${y2 + 22}" text-anchor="middle">ahora no hay pronóstico por horas</text>`;
     g += `<text x="${x(ahora) + 6}" y="${y2 - 6}" style="fill:var(--rain);font-weight:700">${W < 560 ? "modelos →" : "cuándo esperan lluvia los modelos →"}</text>`;
     g += ejeX(a, b, x, m.t, y3 - m.t, true);
     g += `<line x1="${x(ahora)}" x2="${x(ahora)}" y1="${m.t - 14}" y2="${y3}" stroke="var(--ink)" stroke-width="2"/><text x="${x(ahora) - 6}" y="${m.t - 8}" text-anchor="end" class="tx-ink tx-b">← medido</text><text x="${x(ahora) + 6}" y="${m.t - 8}" class="tx-ink tx-b">ahora</text>`;
@@ -1209,7 +1210,7 @@ function viene(z) {
       const w = SENAL6(q)[0];
       return {x: x(Math.max(ahora, q.t0)), html: `<b>${fDiaU.format(new Date(q.inicio.slice(0, 10) + "T12:00Z"))}, ${q.inicio.slice(11, 13)}–${String(+q.inicio.slice(11, 13) + 6).padStart(2, "0")} h</b><br>${w ? `${w} según ${q.n_conjuntos} conjuntos de modelos` : "los modelos casi no ven lluvia"}<br><span style="color:var(--mut)">mediana ${num(q.mediana)} mm · escenario lluvioso ${num(q.p90)} mm de modelo</span>`};
     });
-  }, {pie: `<span><i style="background:var(--rain)"></i>lluvia medida (mm por hora, ${(z.estaciones || []).length ? "máximo ponderado de las estaciones de la zona" : "sin estaciones"})</span><span><i class="vh"></i>cuándo esperan lluvia los modelos${pt ? ` (${esc(pt.nombre)})` : ""}: más rayado = más lluvia de modelo</span><span><i class="hx"></i>sin datos (no es cero)</span><span><i style="background:var(--night);border:1px solid var(--line)"></i>noche 18:00–06:00</span>`,
+  }, {pie: `<span><i style="background:var(--rain)"></i>${(z.estaciones || []).length ? "lluvia medida en la zona (mm por hora)" : "lluvia medida: aquí no hay estaciones"}</span><span><i class="vh"></i>cuándo esperan lluvia los modelos${pt ? ` (${esc(pt.nombre)})` : ""}: más rayado = más lluvia de modelo</span><span><i class="hx"></i>sin datos (no es cero)</span><span><i style="background:var(--night);border:1px solid var(--line)"></i>noche 18:00–06:00</span>`,
     nota: "Lluvia medida: máximo ponderado de las estaciones de la zona, por hora. Abajo, bloques de 6 h de los conjuntos de modelos: rayado fuerte si la mediana llega a 3 mm o el escenario lluvioso (p90) a 8 mm; rayado suave si llegan a 1 y 3 mm. Son milímetros de modelo, sin calibrar."});
 }
 
@@ -1269,7 +1270,7 @@ function diasDetalle(z) {
 const PALABRA = {alta: "probable", moderada: "posible", sin_senal: "poco probable", no_evaluable: "sin dato"};
 function llueve(z) {
   const cont = $("llueve");
-  if (!P) { cont.innerHTML = `<p class="empty">El pronóstico no está disponible ahora.</p>`; return; }
+  if (!P) { cont.innerHTML = `<p class="empty">Ahora no tenemos el pronóstico. Vuelve a mirar en un rato.</p>`; return; }
   const R = P.reglas, nv = Object.fromEntries(R.niveles.map(x => [x.id, x])), d0 = Date.parse(P.hoy_local + "T12:00Z");
   const fechas = [0, 1, 2].map(i => new Date(d0 + i * DIA).toISOString().slice(0, 10)), etq = ["Hoy", "Mañana", "Pasado"];
   const filas = zonas().filter(x => P.zonas[x.id]).map(x => {
@@ -1298,13 +1299,13 @@ function marCom(z) {
     const e = M.estaciones[zi.mar.id]; if (!e) { card.hidden = true; return; }
     const ples = e.proximos.filter(p => p.tipo === "pleamar").slice(0, 2);
     $("marSub").textContent = `Mareógrafo de ${e.nombre}. Aquí la altura se mide desde el nivel medio del mar y en «Hoy en cada isla», desde la bajamar: por eso las cifras no coinciden. Para navegar, consulta a la Capitanía de Puerto.`;
-    $("marCont").innerHTML = `<div class="pleas">${ples.map((p, i) => `<div class="plea"><div class="k">${i ? "SIGUIENTE PLEAMAR" : "PRÓXIMA PLEAMAR"}</div><div class="v">${hm(Date.parse(p.t))} · ${sgn(p.esperado_cm)} cm</div><div class="a">${sgn(p.esperado_cm - p.pred_cm)} cm sobre la marea normal</div><div class="nm" style="font-size:12px;color:var(--mut)">${fH.format(new Date(p.t))}</div></div>`).join("")}
-      <div class="plea gris"><div class="k">POR QUÉ ESTÁ MÁS ALTO</div><div style="font-size:14px;margin-top:4px">El mar está ${sgn(e.anomalia_cm)} cm por encima de lo normal, sobre todo por El Niño. Con lluvia fuerte, la zona baja de la costa drena peor en la pleamar.</div></div></div>` +
+    $("marCont").innerHTML = `<div class="pleas">${ples.map((p, i) => `<div class="plea"><div class="k">${i ? "LA SIGUIENTE MAREA ALTA" : "PRÓXIMA MAREA ALTA (PLEAMAR)"}</div><div class="v">${hm(Date.parse(p.t))} · ${sgn(p.esperado_cm)} cm</div><div class="a">${sgn(p.esperado_cm - p.pred_cm)} cm sobre la marea normal</div><div class="nm" style="font-size:12px;color:var(--mut)">${fH.format(new Date(p.t))}</div></div>`).join("")}
+      <div class="plea gris"><div class="k">POR QUÉ ESTÁ MÁS ALTO</div><div style="font-size:14px;margin-top:4px">El mar está ${sgn(e.anomalia_cm)} cm por encima de lo normal, sobre todo por El Niño. Si llueve fuerte con la marea alta (pleamar), el agua tarda más en salir de la zona baja de la costa.</div></div></div>` +
       fig("marCom", "", (el, o) => curvaMar(el, o, e, true), {pie: `<span><i class="ln" style="border-color:var(--ink)"></i>nivel observado</span><span><i class="dsh" style="border-color:var(--ink)"></i>esperado (marea + anomalía)</span><span><i class="dsh" style="border-color:var(--hatch)"></i>marea astronómica</span><span><i style="background:var(--sand)"></i>anomalía (${sgn(e.anomalia_cm)} cm)</span>`, nota: "Alturas en cm respecto del nivel medio 2017–2024 del mareógrafo; no son cotas del terreno."});
   } else {
     const mo = M.modelo?.[zi.mar.id]; if (!mo) { card.hidden = true; return; }
     $("marSub").textContent = `${mo.nombre}: no hay mareógrafo. Pleamares: ${mo.pleamares_fuente || "modelo"}, como en «Hoy en cada isla»${mo.ola_max_m != null ? ` · olas hasta ${num(mo.ola_max_m)} m en 72 h (${mo.ola_fuente || "modelo"})` : ""}. Para navegar, consulta a la Capitanía de Puerto.`;
-    $("marCont").innerHTML = `<div class="pleas">${mo.pleamares.slice(0, 2).map((p, i) => `<div class="plea"><div class="k">${i ? "SIGUIENTE PLEAMAR" : "PRÓXIMA PLEAMAR"}</div><div class="v">${hm(Date.parse(p.t))}${p.nivel_m != null ? ` · ${num(p.nivel_m, 2)} m` : ""}</div><div class="nm" style="font-size:12px;color:var(--mut)">${fH.format(new Date(p.t))}</div></div>`).join("")}
+    $("marCont").innerHTML = `<div class="pleas">${mo.pleamares.slice(0, 2).map((p, i) => `<div class="plea"><div class="k">${i ? "LA SIGUIENTE MAREA ALTA" : "PRÓXIMA MAREA ALTA (PLEAMAR)"}</div><div class="v">${hm(Date.parse(p.t))}${p.nivel_m != null ? ` · ${num(p.nivel_m, 2)} m` : ""}</div><div class="nm" style="font-size:12px;color:var(--mut)">${fH.format(new Date(p.t))}</div></div>`).join("")}
       ${anom != null ? `<div class="plea gris"><div class="k">MÁS ALTO QUE LO NORMAL</div><div style="font-size:14px;margin-top:4px">En Puerto Ayora el mar está ${sgn(anom)} cm por encima de lo normal por El Niño. Aquí se espera algo parecido: la pleamar ocurre a la misma hora (±15 min) y con una altura similar.</div></div>` : ""}</div>`;
   }
 }
@@ -1469,7 +1470,7 @@ function obtenerLeaflet() { // no llamarla «leaflet»: Leaflet 1.9 crea window.
     throw new Error("No se pudo cargar Leaflet");
   })();
 }
-const sinMapa = id => { $(id).innerHTML = `<p class="empty">No se pudo cargar el mapa (conexión lenta o bloqueada). <button type="button" class="chip" onclick="pintar()">Reintentar</button></p>`; };
+const sinMapa = id => { $(id).innerHTML = `<p class="empty">No pudimos cargar el mapa: la conexión está lenta o bloqueada. <button type="button" class="chip" onclick="pintar()">Volver a intentar</button></p>`; };
 let MAPR, CAPAR;
 async function mapaRed(vs) {
   if (!vs.length) return;
@@ -2031,7 +2032,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && Da
         <div class="cab"><span class="inst">${x(institucion(b))}</span><span class="tipo">${x(TIPO[b.tipo] || b.tipo)}${b.numero ? " · n.º " + x(String(b.numero).replace(/^N[°º.]*\s*/i, "")) : ""}</span>${b.nivel ? `<span class="niv">${x(b.nivel)}</span>` : ""}</div>
         ${cifras.length ? `<div class="cifras">${cifras.map(([v, t]) => `<div class="cif"><b>${x(v)}</b><span>${x(t)}</span></div>`).join("")}</div>` : ""}
         <p>${x(b.resumen)}</p>${vig}
-        ${b.enlace ? `<div class="pie"><span></span><a href="${x(b.enlace)}" target="_blank" rel="noopener">Documento oficial →</a></div>` : ""}</article>`;
+        ${b.enlace ? `<div class="pie"><span></span><a href="${x(b.enlace)}" target="_blank" rel="noopener">Ver el documento oficial →</a></div>` : ""}</article>`;
     }).join("");
     document.getElementById("boletines").hidden = false;
   }
@@ -2151,7 +2152,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && Da
     }
     if (puerto && puerto.mareas.extremos.length) {
       const sigue = puerto.mareas.extremos.find(e => new Date(e.ts).getTime() > ahora);
-      h += `<div><div class="sec">Marea <span>${sigue ? `próxima ${x(sigue.tipo)}: ${x(hhmm(sigue.ts))}` : ""}</span></div>${curva(puerto.mareas.extremos)}</div>`;
+      h += `<div><div class="sec">Marea <span>${sigue ? `${sigue.tipo === "pleamar" ? "sube hasta las" : sigue.tipo === "bajamar" ? "baja hasta las" : "próxima " + x(sigue.tipo) + ":"} ${x(hhmm(sigue.ts))}` : ""}</span></div>${curva(puerto.mareas.extremos)}</div>`;
     }
     const mm = puerto && puerto.mar_72h;
     if (mm) {
