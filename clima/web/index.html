@@ -9,6 +9,16 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Clima · SOS Galápagos</title>
 <meta name="description" content="Nivel de lluvia peligrosa por zona, lluvia medida cada 5 minutos, pronóstico de lluvia fuerte y mareas en Santa Cruz, San Cristóbal e Isabela. Información de apoyo de SOS Galápagos (USFQ), no oficial.">
+<!-- Para compartir por WhatsApp y redes: título, resumen e icono (el que ya sirve la plataforma). -->
+<meta property="og:site_name" content="SOS Galápagos">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sosgalapagos.org/clima/">
+<meta property="og:title" content="Clima en Galápagos: cómo está la lluvia en tu zona · SOS Galápagos">
+<meta property="og:description" content="Lluvia medida ahora, cómo viene en las próximas horas, mareas y boletines del INAMHI y el INOCAR">
+<meta property="og:image" content="https://sosgalapagos.org/riesgos/estaticos/app/icono-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:locale" content="es_EC">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <!-- Clima es parte de la misma app que la portada y el mapa de riesgos: mismo manifiesto. -->
@@ -343,17 +353,46 @@ footer.pie [data-sos-app]{margin-top:14px}
 .umb-zona{margin-top:14px;padding-top:12px;border-top:1px solid var(--line2)}
 .umb-zona:first-of-type{border-top:0;padding-top:0}
 .umb-zona h3{margin:0;font-size:14px}
+/* ═══ UX de /clima (1-dic-2026): la lluvia de 24 h, de /clima a la acción, táctil y legible ═══ */
+/* Lluvia de las próximas 24 horas: la caja reserva el alto del reel (mapa cuadrado + la tira de ~182 px) para que la página no salte */
+#cLluviaMapa{scroll-margin-top:calc(var(--sos-barra-alto) + 12px)}
+#lluviaMapa{margin-top:12px}
+#lluviaMapa.lr,#lluviaMapa.lm-espera{max-width:720px}   /* en el escritorio, el reel no ocupa todo el ancho */
+.lm-espera{display:grid;place-items:center;aspect-ratio:1/1;margin-bottom:182px;border:1.5px solid var(--ink);border-radius:14px;background:#e3ecf1;text-align:center;font-size:14px;color:#333}
+@media (min-width:520px){.lm-espera{aspect-ratio:5/4}}
+.lm-espera.lr{display:block;aspect-ratio:auto;margin-bottom:0;border:0;border-radius:0;background:none;text-align:left;color:inherit}
+#lluviaMapa[data-estado=fallo]{display:none}
+.btn-grande{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:10px 16px;border:2px solid var(--ink);border-radius:999px;background:var(--panel);color:var(--ink);font-weight:700;font-size:14px;text-align:left}
+.btn-grande:hover{background:var(--ink);color:#fff}
+/* Enlaces de la tarjeta de zona: el color lo pone el nivel (texto heredado y borde del mismo color) */
+.zcard .zlinks{margin-top:10px}
+.zcard .zlinks a{color:inherit;border:2px solid currentColor;font-size:14px;font-weight:700}
+/* Táctil: 44 px en todo lo que se toca */
+.btn,.vista button,.seg button,.chip,.amp,select,input[type=date],details.um summary{min-height:44px}
+.vista button{padding:6px 16px}
+details.um summary{padding:11px 0;box-sizing:border-box}
+/* Comunidad: el texto que informa, 13 px como mínimo */
+#vCom .zcard .kick{font-size:13px}
+#vCom .fig figcaption span,#vCom .legend{font-size:13px}
+#vCom .llueve .notas p{font-size:14px}
+#vCom .llueve .dd span{font-size:13px}
+#vCom .llueve .fz.cab{font-size:12px}
+@media (max-width:420px){#vCom .llueve .dd span{font-size:12.5px}#vCom .llueve .zn{font-size:13px}}
+#vCom .av .cif span,#vCom .av .vig small,#vCom .av .pie{font-size:13px}
+#vCom .isla .sec span,#vCom .isla .mar{font-size:13px}
+#vCom .isla .tramo span{font-size:12.5px}
+#vCom .plea .k{font-size:12.5px}
 </style>
-<link rel="stylesheet" href="/riesgos/estaticos/mapa/lluvia-mapa.css?v=5">
+<link rel="stylesheet" href="/riesgos/estaticos/mapa/lluvia-mapa.css?v=1795591805">
 <link rel="stylesheet" href="/riesgos/estaticos/mapa/nino.css?v=2">
 </head>
 <body>
 <!-- Menú del sitio: enlaces de respaldo. /riesgos/app.js (al final) los reemplaza por la barra, el aviso y el panel.
-     Es copia de la lista de la plataforma (reportes/menu.py en sosgalapagos-plataforma): si cambia allí, cámbiela aquí. -->
+     Es copia de la lista de la plataforma (reportes/menu.py en sosgalapagos-plataforma, menú por tareas del 1-dic-2026): si cambia allí, cámbiala aquí. -->
 <nav data-sos-menu class="sos-menu" aria-label="SOS Galápagos">
   <div class="sos-menu-barra">
     <a class="sos-menu-marca" href="/">SOS Galápagos</a>
-    <ul class="sos-menu-enlaces"><li><a href="/">Inicio</a></li><li><a href="/riesgos/">Mapa de riesgos</a></li><li><a href="/riesgos/informe/">Línea del tiempo</a></li><li><a href="/clima/" aria-current="page">Clima</a></li><li><a href="/riesgos/mapa-del-tiempo/">Lluvia y viento</a></li><li><a href="/riesgos/descargas/">Descargar capas</a></li><li><a href="/riesgos/puntos/">Top contributors</a></li><li><a href="/riesgos/admin/">Admin</a></li><li><a href="/privacidad">Privacidad</a></li></ul>
+    <ul class="sos-menu-enlaces"><li><a href="/">Inicio</a></li><li><a href="/riesgos/">Mapa de riesgos</a></li><li><a href="/clima/" aria-current="page">Clima</a></li><li><a href="/riesgos/informe/">Qué ha pasado</a></li><li><a href="/riesgos/reportar/">Reportar</a></li><li><a href="/#ayuda">Necesito ayuda</a></li><li><a href="/#quieres-ayudar">Quiero ayudar</a></li><li><a href="/riesgos/ubicar/">Ayúdanos a ubicar</a></li><li><a href="/riesgos/puntos/">Vecinos que más avisan</a></li><li><a href="/riesgos/descargas/">Descargar datos</a></li><li><a href="/privacidad">Privacidad</a></li></ul>
     <a class="sos-menu-911" href="tel:911" aria-label="Emergencias: llamar al 911">911</a>
   </div>
   <p class="sos-menu-aviso" role="note"><span class="sos-aviso-corto"><b>Información de apoyo de SOS Galápagos (USFQ), no oficial.</b><span class="sos-aviso-tel"> Emergencias: <a class="sos-aviso-911" href="tel:911">911</a></span></span><span class="sos-aviso-largo"><b>Información de apoyo de SOS Galápagos (USFQ), no oficial.</b> Las alertas las da el COE y el pronóstico oficial es del INAMHI.<span class="sos-aviso-tel"> Emergencias: <a class="sos-aviso-911" href="tel:911">911</a></span></span></p>
@@ -368,8 +407,8 @@ footer.pie [data-sos-app]{margin-top:14px}
   <div style="display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap">
     <span class="upd" id="upd">Cargando…</span>
     <div class="vista" role="tablist" aria-label="Vista">
-      <button id="bCom" role="tab" class="on">Comunidad</button>
-      <button id="bSci" role="tab">Ciencia</button>
+      <button id="bCom" role="tab" class="on" aria-controls="vCom" aria-selected="true">Comunidad</button>
+      <button id="bSci" role="tab" aria-controls="vSci" aria-selected="false">Ciencia</button>
     </div>
   </div>
 </header>
@@ -377,28 +416,34 @@ footer.pie [data-sos-app]{margin-top:14px}
 <div class="zsel" id="zsel" role="group" aria-label="Mi zona"></div>
 
 <!-- ═══════════ COMUNIDAD ═══════════ -->
-<main id="vCom">
-  <section id="zcard" class="zcard" aria-live="polite"><p>Cargando el nivel de su zona…</p></section>
+<main id="vCom" role="tabpanel" aria-labelledby="bCom">
+  <section id="zcard" class="zcard" aria-live="polite"><p>Cargando el nivel de tu zona…</p></section>
 
   <section class="card" id="cViene">
-    <div class="hd"><h2>¿Cómo viene?</h2><span class="sub">Arriba, lluvia medida por hora en las últimas 48 h. Abajo, cuándo esperan lluvia los modelos en las próximas 72 h: sirve para ver cuándo, no cuánto.</span></div>
+    <div class="hd"><h2>¿Cómo viene?</h2><span class="sub">Arriba, lo que ya llovió. Abajo, a qué horas puede llover en los próximos tres días.</span></div>
     <div id="fViene"></div>
   </section>
 
-  <!-- Mapa de lluvia y viento de los modelos (tipo Windy). Se monta solo cuando se acerca a la vista. -->
+  <!-- Lluvia de las próximas 24 horas: la animación que antes estaba en la portada (LluviaMapa.reel, liviana y sin
+       teselas externas). Un botón cambia al mapa completo de 5 días con lluvia y viento (LluviaMapa.montar).
+       Se monta solo cuando la tarjeta se acerca a la vista. La portada y /riesgos/mapa-del-tiempo/ enlazan a #cLluviaMapa. -->
   <section class="card" id="cLluviaMapa">
-    <div class="hd"><h2>Mapa de lluvia y viento</h2><span class="sub">lluvia y viento de modelos globales, próximos 5 días</span></div>
-    <div id="lluviaMapa" style="min-height:420px"></div>
+    <div class="hd"><h2>Lluvia de las próximas 24 horas</h2><span class="sub">Sirve para ver cuándo llueve. En las islas los modelos se quedan cortos en cuánto.</span></div>
+    <div id="lluviaMapa" class="lm-espera" data-estado="espera"><p class="lm-cargando">Cargando el mapa de lluvia…</p></div>
+    <p class="note" id="lluviaFallo" hidden>No pudimos cargar la animación de la lluvia. Arriba tienes lo que ya llovió y a qué horas puede llover.</p>
+    <button type="button" class="btn-grande" id="verMapaCompleto">Ver el mapa completo de 5 días (lluvia y viento)</button>
   </section>
 
   <section class="card" id="cIslas" hidden>
-    <div class="hd"><h2>Hoy en cada isla</h2><span class="sub">pronóstico oficial del INAMHI · mareas de la tabla oficial del INOCAR</span></div>
+    <div class="hd"><h2>Hoy en cada isla</h2><span class="sub">Pronóstico del INAMHI y mareas de la tabla del INOCAR.</span></div>
     <div class="islas" id="islasB"></div>
-    <p class="note">La curva de marea se dibuja entre las pleamares y bajamares de la tabla del INOCAR; las alturas son metros sobre la bajamar de sicigia. Con El Niño el mar está más alto que la tabla.</p>
+    <p class="note">Con El Niño el mar está más alto de lo que dice la tabla.</p>
+    <details class="um"><summary>Cómo se dibuja la marea</summary><p>La curva une las pleamares y bajamares de la tabla del INOCAR. Las alturas son metros sobre la bajamar de sicigia (la más baja del mes), no sobre el nivel medio del mar.</p></details>
   </section>
 
   <section class="card" id="cMar">
-    <div class="hd"><h2>Marea</h2><span class="sub" id="marSub"></span></div>
+    <div class="hd"><h2>Marea</h2><span class="sub">A qué hora sube y baja el mar hoy.</span></div>
+    <p class="note" id="marSub"></p>
     <div id="marCont"></div>
   </section>
 
@@ -412,18 +457,19 @@ footer.pie [data-sos-app]{margin-top:14px}
   <!-- Boletines oficiales vigentes (INAMHI, INOCAR, Comité ERFEN). Los sirve la plataforma (Django): /riesgos/api/clima/oficial -->
   <section class="card" id="boletines" hidden>
     <div class="hd"><h2>Boletines oficiales</h2></div>
-    <p class="bol-intro">Resúmenes automáticos de documentos oficiales; manda el documento.</p>
+    <p class="bol-intro">Los resumimos de forma automática. Si hay duda, vale el documento.</p>
     <div id="cAvisos" class="avisos-of" aria-label="Boletines oficiales vigentes"></div>
   </section>
 
   <section class="card" id="cDias">
-    <div class="hd"><h2>¿Lloverá fuerte estos días?</h2><span class="sub">Probabilidad de 20 mm o más en el día, en alguna parte de la zona</span></div>
+    <div class="hd"><h2>¿Lloverá fuerte estos días?</h2><span class="sub">Qué tan posible es un aguacero grande cada día. También puede no llover.</span></div>
     <div id="llueve"></div>
+    <details class="um"><summary>Qué mide la cifra</summary><p>Es la probabilidad de que caigan 20 mm o más en el día, en alguna parte de la zona. Por zona se toma el punto con la cifra más alta (cada zona tiene uno en la parte alta y otro en la costa).</p></details>
   </section>
 </main>
 
 <!-- ═══════════ CIENCIA ═══════════ -->
-<main id="vSci" hidden>
+<main id="vSci" role="tabpanel" aria-labelledby="bSci" hidden>
   <nav class="sci-nav" id="sciNav" aria-label="Secciones de Ciencia">
     <a href="#red" data-s="red">Red y calidad</a>
     <a href="#explorador" data-s="explorador">Explorador</a>
@@ -465,7 +511,7 @@ footer.pie [data-sos-app]{margin-top:14px}
         <div class="ctl">Comparar con <select id="comparar">
           <option value="">nada</option><option value="evento">la inundación del 30–31 oct</option><option value="anterior">el período anterior</option><option value="anio">el mismo período hace un año</option></select></div>
       </div>
-      <div class="controls"><div class="ctl">Estaciones (toque para ocultar o mostrar)</div><div class="chips" id="exEst"></div></div>
+      <div class="controls"><div class="ctl">Estaciones (toca para ocultar o mostrar)</div><div class="chips" id="exEst"></div></div>
       <div class="legend" id="leyenda" style="margin-top:12px"></div>
       <div class="sm" id="lluvias" style="margin-top:6px"></div>
       <h3>Intensidad en el período elegido</h3>
@@ -523,7 +569,7 @@ footer.pie [data-sos-app]{margin-top:14px}
       <p class="note">Probabilidad de que alguna estación de la zona mida 20 mm o más ese día (en pasos de 5 %), con 10 y 50 mm al lado. «Normal» = frecuencia de días con 20 mm o más en esta época. Los días más allá de pasado mañana son menos fiables. La probabilidad de 50 mm tiene poca habilidad.</p>
     </div>
     <div class="card">
-      <div class="hd"><h2 id="diasT">Día a día, por punto</h2><span class="sub">lluvia fuerte = 20 mm o más en el día · toque un día para ver el detalle</span></div>
+      <div class="hd"><h2 id="diasT">Día a día, por punto</h2><span class="sub">lluvia fuerte = 20 mm o más en el día · toca un día para ver el detalle</span></div>
       <div id="diasCont"></div>
     </div>
     <div class="grid2" style="margin-top:14px">
@@ -606,18 +652,18 @@ footer.pie [data-sos-app]{margin-top:14px}
       <div id="fuentesL" class="lst"></div>
       <p class="note">Datos de terceros, tal como llegan. La regla de nivel filtra estaciones (cobertura y ceros sospechosos), pero las series no se corrigen. La estacionalidad usa además series diarias de la Fundación Charles Darwin (Puerto Ayora desde 1965, Bellavista 1987–2019).</p>
       <h3>Licencia de cada fuente</h3>
-      <p class="note">Cada fuente es de su operador y conserva su licencia. SOS Galápagos publica sus datos con permiso de cada una. Si reutiliza algo, la licencia de la fuente manda.</p>
+      <p class="note">Cada fuente es de su operador y conserva su licencia. SOS Galápagos publica sus datos con permiso de cada una. Si reutilizas algo, la licencia de la fuente manda.</p>
       <div class="tblwrap"><table style="min-width:520px">
         <thead><tr><th class="l">Fuente</th><th class="l">Licencia o condición</th></tr></thead>
         <tbody>
           <tr><td class="l" style="white-space:normal"><b>IERSE-WSN</b> · Universidad del Azuay (Santa Cruz)</td><td class="l" style="white-space:normal">CC BY-NC-ND 4.0: con atribución, sin uso comercial y sin obras derivadas</td></tr>
-          <tr><td class="l" style="white-space:normal"><b>GSC-USFQ</b> · Galapagos Science Center (San Cristóbal)</td><td class="l" style="white-space:normal">Publicado con su permiso. No declara una licencia abierta: para reutilizarlos, pídale permiso</td></tr>
+          <tr><td class="l" style="white-space:normal"><b>GSC-USFQ</b> · Galapagos Science Center (San Cristóbal)</td><td class="l" style="white-space:normal">Publicado con su permiso. No declara una licencia abierta: para reutilizarlos, pídele permiso</td></tr>
           <tr><td class="l" style="white-space:normal"><b>Fundación Charles Darwin</b> · series diarias históricas</td><td class="l" style="white-space:normal">CC BY-NC-SA: con atribución, sin uso comercial y compartiendo igual</td></tr>
-          <tr><td class="l" style="white-space:normal"><b>INAMHI</b> · estaciones, pronóstico y advertencias</td><td class="l" style="white-space:normal">Publicado con su permiso. Cite al INAMHI; el documento oficial manda</td></tr>
+          <tr><td class="l" style="white-space:normal"><b>INAMHI</b> · estaciones, pronóstico y advertencias</td><td class="l" style="white-space:normal">Publicado con su permiso. Cita al INAMHI; el documento oficial manda</td></tr>
           <tr><td class="l" style="white-space:normal"><b>INOCAR</b> · tabla de mareas y boletines</td><td class="l" style="white-space:normal">Información pública de la institución; el documento oficial manda</td></tr>
-          <tr><td class="l" style="white-space:normal">Mareógrafos <b>IOC</b>, <b>METAR</b> de los aeropuertos, satélite <b>GOES-19</b> (NOAA)</td><td class="l" style="white-space:normal">Datos públicos; cite al operador</td></tr>
+          <tr><td class="l" style="white-space:normal">Mareógrafos <b>IOC</b>, <b>METAR</b> de los aeropuertos, satélite <b>GOES-19</b> (NOAA)</td><td class="l" style="white-space:normal">Datos públicos; cita al operador</td></tr>
           <tr><td class="l" style="white-space:normal">Estaciones particulares (WeatherLink, Tempest, Ambient Weather, Weather Underground)</td><td class="l" style="white-space:normal">De sus dueños, publicadas con su permiso</td></tr>
-          <tr><td class="l" style="white-space:normal"><b>Open-Meteo</b> · modelos de pronóstico y del mar</td><td class="l" style="white-space:normal">CC BY 4.0; cite a Open-Meteo y al centro de cada modelo</td></tr>
+          <tr><td class="l" style="white-space:normal"><b>Open-Meteo</b> · modelos de pronóstico y del mar</td><td class="l" style="white-space:normal">CC BY 4.0; cita a Open-Meteo y al centro de cada modelo</td></tr>
           <tr><td class="l" style="white-space:normal"><b>Stormglass</b> · oleaje y mareas</td><td class="l" style="white-space:normal">Según sus condiciones de servicio; se muestra con atribución</td></tr>
           <tr><td class="l" style="white-space:normal"><b>SOS Galápagos</b> · nivel de lluvia, pronóstico, estacionalidad y este panel</td><td class="l" style="white-space:normal">© 2026 Universidad San Francisco de Quito (USFQ) · SOS Galápagos · autor: Julián Maya. CC BY 4.0: se puede copiar, adaptar y usar dando crédito. Son estimaciones propias, no datos oficiales. El código del panel es Apache 2.0</td></tr>
         </tbody>
@@ -635,7 +681,7 @@ footer.pie [data-sos-app]{margin-top:14px}
       <p class="note" style="color:var(--ink2)"><b>Mareas.</b> Caldwell, P. C., M. A. Merrifield, P. R. Thompson (2015). Sea level measured by tide gauges from global oceans — the Joint Archive for Sea Level holdings (NCEI Accession 0019568). NOAA NCEI.</p>
       <p class="note" style="color:var(--ink2)"><b>Productos de SOS Galápagos.</b> Maya, J. (2026). SOS Galápagos · Universidad San Francisco de Quito (USFQ). Nivel de lluvia peligrosa (regla <span id="citaV"></span>) y pronóstico experimental de lluvia fuerte. Estimaciones no oficiales. https://sosgalapagos.org/clima/</p>
       <h3>Descargar los datos crudos</h3>
-      <p class="note">Todas las mediciones de las estaciones, tal como llegan. Un archivo ZIP por mes, con un CSV dentro. Lea el <a href="datos/descargas/LEEME.txt">LEEME</a> antes de usarlos y cite a cada fuente como se indica arriba.</p>
+      <p class="note">Todas las mediciones de las estaciones, tal como llegan. Un archivo ZIP por mes, con un CSV dentro. Lee el <a href="datos/descargas/LEEME.txt">LEEME</a> antes de usarlos y cita a cada fuente como se indica arriba.</p>
       <div id="descargas" class="note">Cargando…</div>
     </div>
   </section>
@@ -853,18 +899,43 @@ function pedirDiario() {
     .then(d => { D = d; pidiendoDiario = null; if (S.vista === "ciencia") pintar(); })
     .catch(err => { console.error(err); pidiendoDiario = null; });
 }
+// Con mala señal: la última carga buena (estado y horario, ~1,1 MB) se guarda en este teléfono. Si la descarga
+// falla, se pinta lo guardado con «Sin conexión · datos de las HH:MM». pintar() sigue aplicando frescura():
+// con datos de más de una hora, el nivel pasa a «sin datos» y el aviso de datos viejos se mantiene.
+const GUARDA = {estado: "clima-ultimo-estado", horario: "clima-ultimo-horario"};
+function guardarUltimo(e, h) {
+  try { localStorage.setItem(GUARDA.horario, JSON.stringify(h)); localStorage.setItem(GUARDA.estado, JSON.stringify(e)); }
+  catch (x) { try { localStorage.removeItem(GUARDA.horario); localStorage.removeItem(GUARDA.estado); } catch (y) {} }   // sin espacio: no se deja a medias
+}
+function leerUltimo() {
+  try {
+    const e = JSON.parse(localStorage.getItem(GUARDA.estado) || "null"), h = JSON.parse(localStorage.getItem(GUARDA.horario) || "null");
+    return e && h && e.generado && h.inicio ? [e, h] : null;
+  } catch (x) { return null; }
+}
+function usarDatos(e, h, d) {
+  E = e; H = h; if (d) D = d; H.t0 = Date.parse(H.inicio);
+  P = E.pronostico && E.pronostico.zonas ? E.pronostico : null;
+  SAT = E.satelite && E.satelite.zonas ? E.satelite : null;
+}
+let ultimaCarga = 0, sinConexion = false;
 async function cargar() {
   try {
     const q = "?t=" + Math.floor(Date.now() / 60000), conDiario = S.vista === "ciencia" || D;
     const [e, h, d] = await Promise.all(["estado", "horario", ...(conDiario ? ["diario"] : [])].map(n => leerDatos(n, q)));
-    E = e; H = h; if (d) D = d; H.t0 = Date.parse(H.inicio);
-    P = E.pronostico && E.pronostico.zonas ? E.pronostico : null;
-    SAT = E.satelite && E.satelite.zonas ? E.satelite : null;
+    usarDatos(e, h, d); ultimaCarga = Date.now(); sinConexion = false;
     pintar();
+    guardarUltimo(e, h);
   } catch (err) {
     console.error(err);
-    $("upd").innerHTML = `<span class="crit">No se pudieron cargar los datos.</span> Se reintenta en 1 minuto.`;
-    setTimeout(cargar, 60000);
+    const g = !E && leerUltimo();
+    if (g) { usarDatos(g[0], g[1]); }
+    if (E) {   // con datos (los de antes o los guardados), se sigue mostrando la página
+      sinConexion = true; pintar();
+    } else {
+      $("upd").innerHTML = `<span class="crit">No se pudieron cargar los datos.</span> Se reintenta en 1 minuto.`;
+    }
+    setTimeout(() => { if (!document.hidden) cargar(); }, 60000);   // oculta: reintenta al volver (visibilitychange)
   }
 }
 
@@ -946,7 +1017,7 @@ function frescura() {
 function pintar() {
   for (const k in REF30) delete REF30[k];
   const fr = frescura(), caidas = Object.entries(E.fuentes || {}).filter(([, c]) => !c.ok || minDesde(c.ts) > 20).map(([f]) => f);
-  $("upd").innerHTML = `Actualizado <b>${hm(Date.parse(E.generado))}</b> (${hace(E.generado)}) · hora de Galápagos` +
+  $("upd").innerHTML = (sinConexion ? `<span class="warn">Sin conexión · datos de las ${hm(Date.parse(E.generado))}</span> (${hace(E.generado)})` : `Actualizado <b>${hm(Date.parse(E.generado))}</b> (${hace(E.generado)}) · hora de Galápagos`) +
     (fr === "vieja" ? ` · <span class="crit">▲ datos viejos: el nivel no es fiable</span>` : fr === "tarde" ? ` · <span class="warn">▲ actualización atrasada</span>` : "") +
     (caidas.length && S.vista === "ciencia" ? ` · <span class="warn" title="${esc(caidas.join(", "))}">▲ ${caidas.length} fuente${caidas.length > 1 ? "s" : ""} sin respuesta</span>` : "");
   zsel();
@@ -976,11 +1047,11 @@ function comunidad() {
 }
 const FRAC = f => f < .12 ? "una pequeña parte" : f < .3 ? "cerca de un cuarto" : f < .42 ? "cerca de un tercio" : f < .6 ? "cerca de la mitad" : f < .85 ? "unas tres cuartas partes" : f < 1.05 ? "casi lo mismo" : "más";
 const QUE_HACER = {
-  "bajo": {t: "Nada especial por ahora", l: ["Vuelva a mirar si empieza a llover fuerte o si cambia el nivel.", "Mantenga limpias las rejillas y cunetas de su cuadra."]},
-  "medio": {t: "Esté atento y prepárese", l: ["Limpie rejillas y cunetas antes de la noche.", "Tenga a mano linterna, documentos y el teléfono cargado.", "Si vive junto a la quebrada o en zona baja, piense desde ya a dónde iría: donde familia en terreno alto o al refugio."]},
-  "alto": {t: "Prepárese para salir", l: ["Suba del suelo lo que no quiera que se moje y saque el carro de la zona baja.", "No cruce quebradas ni calles con agua corriendo.", "Si el agua empieza a subir, salga hacia terreno alto o al refugio que indique el COE."]},
-  "muy alto": {t: "Salga de las zonas bajas", l: ["Si está junto a la quebrada o en una zona que ya se inundó, vaya ahora a terreno alto o al refugio.", "No cruce corrientes de agua, ni a pie ni en carro.", "Si hay personas en peligro, llame al 911."]},
-  "sin datos": {t: "No sabemos qué pasa en su zona", l: ["Fíese de lo que ve y de los avisos del COE.", "Si llueve fuerte más de una hora seguida, aléjese de las zonas que ya se han anegado antes."]},
+  "bajo": {t: "Nada especial por ahora", l: ["Vuelve a mirar si empieza a llover fuerte o si cambia el nivel.", "Mantén limpias las rejillas y cunetas de tu cuadra."]},
+  "medio": {t: "Mantente atento y prepárate", l: ["Limpia rejillas y cunetas antes de la noche.", "Ten a mano linterna, documentos y el teléfono cargado.", "Si vives junto a la quebrada o en zona baja, piensa desde ya a dónde irías: donde familia en terreno alto o al refugio."]},
+  "alto": {t: "Prepárate para salir", l: ["Sube del suelo lo que no quieras que se moje y saca el carro de la zona baja.", "No cruces quebradas ni calles con agua corriendo.", "Si el agua empieza a subir, sal hacia terreno alto o al refugio que indique el COE."]},
+  "muy alto": {t: "Sal de las zonas bajas", l: ["Si estás junto a la quebrada o en una zona que ya se inundó, ve ahora a terreno alto o al refugio.", "No cruces corrientes de agua, ni a pie ni en carro.", "Si hay personas en peligro, llama al 911."]},
+  "sin datos": {t: "No sabemos qué pasa en tu zona", l: ["Guíate por lo que ves y por los avisos del COE.", "Si llueve fuerte más de una hora seguida, aléjate de los lugares que ya se han inundado antes."]},
 };
 function tendencia(z) {
   const h = z.historial_72h || [], r = x => niv(x).i, ult = h.at(-1), prev = h.at(-4);
@@ -998,18 +1069,18 @@ function desde(z) {
 }
 function frases(z, nivel) {
   const nom = zinfo(z).corto, ests = (z.estaciones || []);
-  if (!ests.length) return [`No tenemos estaciones en ${nom}: no podemos medir la lluvia ni estimar el nivel.`, "El pronóstico de abajo es solo orientativo. Siga al INAMHI y al COE de la isla."];
-  if (z.silencio) return ["Las estaciones dejaron de transmitir en plena lluvia fuerte: actúe como si fuera muy peligroso.", `Último nivel con datos: ${z.ultimo_nivel || "alto o más"}.`];
-  if (nivel === "sin datos") return [frescura() === "vieja" ? "Los datos tienen más de una hora: no sabemos qué pasa ahora." : "No sabemos: las estaciones de la zona no responden ahora.", z.ultimo_nivel ? `Último nivel conocido: ${z.ultimo_nivel}.` : "Fíese de lo que ve y de los avisos del COE."];
+  if (!ests.length) return [`En ${nom} no hay estaciones que midan la lluvia.`, "Mira el pronóstico y la marea, y sigue los avisos del INAMHI y del COE de la isla."];
+  if (z.silencio) return ["Las estaciones dejaron de transmitir en plena lluvia fuerte. Actúa como si fuera muy peligroso.", `Último nivel con datos: ${z.ultimo_nivel || "alto o más"}.`];
+  if (nivel === "sin datos") return [frescura() === "vieja" ? "Los datos tienen más de una hora: no sabemos qué pasa ahora." : "No sabemos: las estaciones de la zona no responden ahora.", z.ultimo_nivel ? `Último nivel conocido: ${z.ultimo_nivel}. Guíate por lo que ves y por los avisos del COE.` : "Guíate por lo que ves y por los avisos del COE."];
   const R = z.R || {}, r24 = R.R24h ?? 0, ref = ref30(z);
   const minimo = ests.filter(d => d.usada).some(d => { const e = estPorNombre(d.estacion); return e && cobertura(clave(e), 24) < .99; });
   let f1 = {
     "bajo": r24 < 1 ? "Sin lluvia importante en las últimas 24 horas." : "Llovió, pero por ahora no es lluvia como para inundar.",
-    "medio": "Llueve fuerte. Esté atento y prepárese.",
-    "alto": `${nom} puede inundarse. Prepárese para salir.`,
-    "muy alto": "Lluvia muy peligrosa, cerca de la que inundó La Cascada el 30 de octubre. Salga de las zonas bajas.",
+    "medio": "Llueve fuerte. Mantente atento y prepárate.",
+    "alto": `${nom} puede inundarse. Prepárate para salir.`,
+    "muy alto": "Lluvia muy peligrosa, cerca de la que inundó La Cascada el 30 de octubre. Sal de las zonas bajas.",
   }[nivel] || "";
-  if (z.reporte) f1 = `Se reportan inundaciones en ${nom}. Salga de las zonas bajas y aléjese de quebradas y ríos crecidos.`;
+  if (z.reporte) f1 = `Hay reportes de inundación en ${nom}. Sal de las zonas bajas y aléjate de quebradas y ríos crecidos.`;
   let f2 = r24 < .1 ? "No ha llovido en las últimas 24 horas." : `En 24 h cayeron ${mmTxt(r24, minimo)}`;
   if (r24 >= .1 && ref && ref.R24h > 0 && r24 / ref.R24h >= .08) f2 += `: ${FRAC(r24 / ref.R24h)}${r24 / ref.R24h >= 1.05 ? " que" : " de lo que cayó"} el 30 de octubre.`;
   else if (r24 >= .1) f2 += ".";
@@ -1053,18 +1124,22 @@ function tarjetaZona(z) {
   const el = $("zcard");
   el.className = "zcard" + (n.sd ? " sd" : "");
   el.style.background = n.sd ? "" : n.bg; el.style.color = n.sd ? "" : n.fg;
-  el.innerHTML = `<div class="top"><div><div class="kick">Lluvia caída en su zona · ${esc(z.zona)}</div>
+  el.innerHTML = `<div class="top"><div><div class="kick">Lluvia caída en tu zona · ${esc(z.zona)}</div>
       <div class="lvl"><span class="word"><span class="sh" aria-hidden="true">${z.silencio ? "▦" : n.sh}</span>${z.silencio ? "sin datos en lluvia fuerte" : esc(nivel)}</span>
       ${tr.t && nivel !== "sin datos" ? `<span class="trend">${tr.a} ${tr.t}</span>` : ""}${dsd && nivel !== "sin datos" ? `<span class="since">${dsd}</span>` : ""}</div></div></div>
     <p class="f1">${esc(f1)}</p><p class="f2">${esc(f2)}</p>
-    ${satV ? `<div class="satline">🛰 Convección profunda cerca (estimación satelital): vigile la lluvia medida. No cambia el nivel.</div>` : ""}
+    ${satV ? `<div class="satline">🛰 Convección profunda cerca (estimación satelital): vigila la lluvia medida. No cambia el nivel.</div>` : ""}
     <div class="meta"><span>${ests.length ? `${usadas} de ${ests.length} estaciones válidas` : "sin estaciones"}</span><span style="opacity:.85">dato ${hace(E.generado)}</span><span style="opacity:.85">confianza ${conf}</span><a href="?vista=ciencia#regla" id="aRegla" style="color:inherit;opacity:.85">cómo se calcula</a></div>
     <div class="acts">
       <button id="bQue" aria-expanded="false" style="background:${n.sd || n.fg !== "#FFFFFF" ? "#141414" : "#fff"};color:${n.sd || n.fg !== "#FFFFFF" ? "#fff" : "#141414"};border:0">Qué hacer</button>
       <button id="bShare" style="background:transparent;color:inherit;border:2px solid currentColor">Compartir por WhatsApp</button>
     </div>
     <div class="help" id="qh" hidden><b>${qh.t}</b><ul>${qh.l.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      <div class="pie">Texto provisional, pendiente de revisión con el COE. Siga siempre sus indicaciones. Refugios oficiales: <a href="/riesgos/">mapa de riesgos (capa de refugios)</a> · Emergencias: <a href="tel:911"><b>llame al 911</b></a></div></div>`;
+      <div class="pie">Texto provisional, pendiente de revisión con el COE. Sigue siempre sus indicaciones. Refugios oficiales: <a href="/riesgos/?capa=puntos_criticos">mapa de riesgos (capa de refugios)</a> · Emergencias: <a href="tel:911"><b>llama al 911</b></a></div></div>
+    <div class="acts zlinks">
+      <a href="/riesgos/">Ver qué reportan los vecinos en el mapa →</a>
+      <a href="/riesgos/reportar/">Reportar lo que veo →</a>
+    </div>`;
   $("aRegla").onclick = ev => { ev.preventDefault(); irCiencia("regla"); };
   $("bQue").onclick = () => { const h = $("qh"); h.hidden = !h.hidden; $("bQue").setAttribute("aria-expanded", !h.hidden); };
   $("bShare").onclick = async () => {
@@ -1160,7 +1235,7 @@ function diasDetalle(z) {
       const costaSin = p.tipo === "costa" && p.dias.some(d => d.nivel === "sin_senal");
       const cab = `<h3>${esc(p.nombre)} <span style="font-weight:400;color:var(--mut);font-size:13px">· ${p.tipo === "alta" ? "parte alta" : "costa"}</span></h3>
         <p class="note" style="margin:0">${d0.calibrado ? `Probabilidad de 20 mm o más en el día ${esc(g.donde || "")}.` : `Sin estaciones aquí: se usa la calibración ${esc(g.de || "")}. Solo orientativo.`}${g.provisional ? ` <b>Calibración provisional:</b> ${esc(g.provisional)}` : ""}</p>` +
-        (costaSin ? `<div class="nota-gris">«Sin señal» en la costa no es garantía: de 8 días con 50 mm o más en Puerto Ayora, 6 no tuvieron señal. Mire la lluvia medida.</div>` : "");
+        (costaSin ? `<div class="nota-gris">«Sin señal» en la costa no es garantía: de 8 días con 50 mm o más en Puerto Ayora, 6 no tuvieron señal. Mira la lluvia medida.</div>` : "");
       if (!p.dias.length) return cab + `<p class="empty">Sin pronóstico vigente para este punto.</p>`;
       return cab + `<div class="dias">${p.dias.map(d => {
         const n = nv[d.nivel] || nv.no_evaluable, lejos = (Date.parse(d.fecha) - Date.parse(P.hoy_local)) / DIA > R.dias_fiables;
@@ -1176,7 +1251,7 @@ function diasDetalle(z) {
       }).join("")}</div><div class="nota-gris" id="pzDet-${esc(p.id)}" hidden></div>`;
     }).join("") +
     `<div class="legend" style="margin-top:12px">${R.niveles.map(x => `<span><i style="background:${esc(x.color)}"></i>${esc(x.texto)}${x.desde ? ` (≥ ${Math.round(x.desde * 100)} %)` : ""}</span>`).join("")}</div>
-    <p class="note">«Lo normal»: cuántos días de cada 100 tienen 20 mm o más en esta época. Los días atenuados son menos fiables. <b>Toque un día para ver el detalle.</b> Después de las 18:00 la guía es la lluvia medida.</p>`;
+    <p class="note">«Lo normal»: cuántos días de cada 100 tienen 20 mm o más en esta época. Los días atenuados son menos fiables. <b>Toca un día para ver el detalle.</b> Después de las 18:00 la guía es la lluvia medida.</p>`;
   cont.querySelectorAll(".dia[data-k]").forEach(el => el.onclick = el.onkeydown = ev => {
     if (ev.type === "keydown" && ev.key !== "Enter" && ev.key !== " ") return;
     if (ev.type === "keydown") ev.preventDefault();
@@ -1208,7 +1283,7 @@ function llueve(z) {
   }).join("");
   const falla = (R.aviso || "").match(/Puede fallar[^.]*\./)?.[0] || "Puede fallar en los dos sentidos.";
   cont.innerHTML = `<div class="llueve"><div class="fz cab"><span></span>${etq.map(t => `<span>${t}</span>`).join("")}</div>${filas}
-    <div class="notas"><p>${esc(falla)}</p><p>«Sin señal» en la costa no es garantía: de 8 días con 50 mm o más en Puerto Ayora, 6 no tuvieron señal. Mire la lluvia medida.</p></div></div>
+    <div class="notas"><p>${esc(falla)}</p><p>«Poco probable» en la costa no es garantía: de 8 días con 50 mm o más en Puerto Ayora, 6 no se vieron venir. Mira la lluvia medida.</p></div></div>
     <a href="?vista=ciencia#pronostico" class="ver-mas" id="verPz">Ver el detalle (Ciencia) →</a>`;
   $("verPz").onclick = ev => { ev.preventDefault(); irCiencia("pronostico"); };
 }
@@ -1222,13 +1297,13 @@ function marCom(z) {
   if (zi.mar.tipo === "obs") {
     const e = M.estaciones[zi.mar.id]; if (!e) { card.hidden = true; return; }
     const ples = e.proximos.filter(p => p.tipo === "pleamar").slice(0, 2);
-    $("marSub").textContent = `Mareógrafo de ${e.nombre}. Aquí la altura va sobre el nivel medio del mar; en «Hoy en cada isla», sobre la bajamar (tabla del INOCAR): por eso las cifras no coinciden. Para navegar, consulte a la Capitanía de Puerto.`;
+    $("marSub").textContent = `Mareógrafo de ${e.nombre}. Aquí la altura se mide desde el nivel medio del mar y en «Hoy en cada isla», desde la bajamar: por eso las cifras no coinciden. Para navegar, consulta a la Capitanía de Puerto.`;
     $("marCont").innerHTML = `<div class="pleas">${ples.map((p, i) => `<div class="plea"><div class="k">${i ? "SIGUIENTE PLEAMAR" : "PRÓXIMA PLEAMAR"}</div><div class="v">${hm(Date.parse(p.t))} · ${sgn(p.esperado_cm)} cm</div><div class="a">${sgn(p.esperado_cm - p.pred_cm)} cm sobre la marea normal</div><div class="nm" style="font-size:12px;color:var(--mut)">${fH.format(new Date(p.t))}</div></div>`).join("")}
       <div class="plea gris"><div class="k">POR QUÉ ESTÁ MÁS ALTO</div><div style="font-size:14px;margin-top:4px">El mar está ${sgn(e.anomalia_cm)} cm por encima de lo normal, sobre todo por El Niño. Con lluvia fuerte, la zona baja de la costa drena peor en la pleamar.</div></div></div>` +
       fig("marCom", "", (el, o) => curvaMar(el, o, e, true), {pie: `<span><i class="ln" style="border-color:var(--ink)"></i>nivel observado</span><span><i class="dsh" style="border-color:var(--ink)"></i>esperado (marea + anomalía)</span><span><i class="dsh" style="border-color:var(--hatch)"></i>marea astronómica</span><span><i style="background:var(--sand)"></i>anomalía (${sgn(e.anomalia_cm)} cm)</span>`, nota: "Alturas en cm respecto del nivel medio 2017–2024 del mareógrafo; no son cotas del terreno."});
   } else {
     const mo = M.modelo?.[zi.mar.id]; if (!mo) { card.hidden = true; return; }
-    $("marSub").textContent = `${mo.nombre}: no hay mareógrafo. Pleamares: ${mo.pleamares_fuente || "modelo"}, como en «Hoy en cada isla»${mo.ola_max_m != null ? ` · olas hasta ${num(mo.ola_max_m)} m en 72 h (${mo.ola_fuente || "modelo"})` : ""}. Para navegar, consulte a la Capitanía de Puerto.`;
+    $("marSub").textContent = `${mo.nombre}: no hay mareógrafo. Pleamares: ${mo.pleamares_fuente || "modelo"}, como en «Hoy en cada isla»${mo.ola_max_m != null ? ` · olas hasta ${num(mo.ola_max_m)} m en 72 h (${mo.ola_fuente || "modelo"})` : ""}. Para navegar, consulta a la Capitanía de Puerto.`;
     $("marCont").innerHTML = `<div class="pleas">${mo.pleamares.slice(0, 2).map((p, i) => `<div class="plea"><div class="k">${i ? "SIGUIENTE PLEAMAR" : "PRÓXIMA PLEAMAR"}</div><div class="v">${hm(Date.parse(p.t))}${p.nivel_m != null ? ` · ${num(p.nivel_m, 2)} m` : ""}</div><div class="nm" style="font-size:12px;color:var(--mut)">${fH.format(new Date(p.t))}</div></div>`).join("")}
       ${anom != null ? `<div class="plea gris"><div class="k">MÁS ALTO QUE LO NORMAL</div><div style="font-size:14px;margin-top:4px">En Puerto Ayora el mar está ${sgn(anom)} cm por encima de lo normal por El Niño. Aquí se espera algo parecido: la pleamar ocurre a la misma hora (±15 min) y con una altura similar.</div></div>` : ""}</div>`;
   }
@@ -1368,9 +1443,11 @@ function red() {
 }
 // Leaflet solo se carga si hace falta un mapa (Ciencia)
 let leafletP; const TACTIL = matchMedia("(pointer: coarse)").matches;
-// Leaflet desde tres CDN, con límite de tiempo. Si todos fallan (conexión lenta), no se guarda el
-// error: el siguiente repintado o el botón «Reintentar» lo vuelven a intentar.
+// Leaflet 1.9.4: primero la copia que sirve la plataforma en el mismo sitio (una dependencia externa menos
+// con mala señal) y, detrás, tres CDN, con límite de tiempo. Si todos fallan (conexión lenta), no se guarda
+// el error: el siguiente repintado o el botón «Reintentar» lo vuelven a intentar.
 const LEAFLET_CDN = [
+  ["/riesgos/estaticos/terceros/leaflet/leaflet.js", "/riesgos/estaticos/terceros/leaflet/leaflet.css"],
   ["https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js", "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"],
   ["https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js", "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"],
   ["https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"]];
@@ -1911,12 +1988,15 @@ $("comparar").onchange = ev => { S.cmp = ev.target.value; explorador(); dibujar(
 $("irEvento").onclick = () => { S.desde = "2026-10-29"; S.hasta = "2026-11-01"; S.g = 1; S.cmp = ""; explorador(); dibujar($("explorador")); escribirURL(); };
 $("copiarVista").onclick = async () => {
   escribirURL(); const url = location.origin + location.pathname + location.search + "#explorador";
-  try { await navigator.clipboard.writeText(url); aviso("Enlace copiado"); } catch (e) { prompt("Copie este enlace:", url); }
+  try { await navigator.clipboard.writeText(url); aviso("Enlace copiado"); } catch (e) { prompt("Copia este enlace:", url); }
 };
 document.querySelectorAll(".hoy").forEach(x => x.textContent = new Intl.DateTimeFormat("es-EC", {timeZone: TZ, day: "numeric", month: "long", year: "numeric"}).format(new Date()));
 leerURL();
 cargar().then(() => { if (S.vista === "ciencia" && location.hash) setTimeout(() => irSec(location.hash.slice(1), false), 60); });
-setInterval(cargar, 5 * 60 * 1000);
+// Cada 5 minutos, pero no con la pestaña en segundo plano (ahorra cerca de 1 MB por hora de datos del teléfono).
+// Al volver a la pestaña, se recarga si la última carga buena tiene más de 5 minutos.
+setInterval(() => { if (!document.hidden) cargar(); }, 5 * 60 * 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - ultimaCarga > 5 * 60 * 1000) cargar(); });
 </script>
 <script>
 // Boletines oficiales, la línea de la advertencia del INAMHI y «Hoy en cada isla» (pronóstico del INAMHI, mareas del INOCAR, oleaje).
@@ -2089,7 +2169,7 @@ setInterval(cargar, 5 * 60 * 1000);
   if (tarjetas) { document.getElementById("islasB").innerHTML = tarjetas; document.getElementById("cIslas").hidden = false; }
 })().catch(() => {});
 </script>
-<script src="/riesgos/estaticos/mapa/lluvia-mapa.js?v=5" defer></script>
+<script src="/riesgos/estaticos/mapa/lluvia-mapa.js?v=1795591805" defer></script>
 <script src="/riesgos/estaticos/mapa/nino.js?v=2" defer></script>
 <script>
 // El Niño en Comunidad: la tarjeta corta (sin mapa ni Leaflet), cuando se acerca a la pantalla.
@@ -2104,13 +2184,38 @@ addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <script>
-// El mapa de lluvia (lluvia-mapa.js) pesa: se monta cuando su tarjeta se acerca a la pantalla.
+// Lluvia de las próximas 24 horas (lluvia-mapa.js de la plataforma). Se monta cuando la tarjeta se acerca a la pantalla.
+// Primero el reel: unos 40 kB de datos, sin teselas externas, con pausa y respeto de «menos movimiento».
+// El botón cambia al mapa completo de 5 días con lluvia y viento (LluviaMapa.montar), que pesa más.
 addEventListener("DOMContentLoaded", () => {
-  const caja = document.getElementById("lluviaMapa");
-  if (!caja || !window.LluviaMapa) return;
-  const montar = () => LluviaMapa.montar(caja, {datos: "/riesgos/api/clima/lluvia-mapa.json", leaflet: obtenerLeaflet});
-  if (!("IntersectionObserver" in window)) return montar();
-  const ob = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { ob.disconnect(); montar(); } }, {rootMargin: "300px"});
+  const caja = document.getElementById("lluviaMapa"), boton = document.getElementById("verMapaCompleto"), fallo = document.getElementById("lluviaFallo");
+  if (!caja) return;
+  const DATOS = "/riesgos/api/clima/lluvia-mapa.json", ISLAS = "/riesgos/estaticos/portada/islas.json";
+  const sinReel = () => { caja.dataset.estado = "fallo"; caja.innerHTML = ""; fallo.hidden = false; };
+  let completo = false;
+  async function reel() {
+    // Si el navegador aún guarda una versión del motor sin reel, se monta el mapa completo.
+    if (typeof LluviaMapa.reel !== "function") return mapaCompleto();
+    try {
+      const r = await LluviaMapa.reel(caja, {datos: DATOS + "?horas=24", islas: ISLAS, leaflet: obtenerLeaflet});
+      if (completo) { r && r.destruir(); return; }   // la persona ya pidió el mapa completo mientras cargaba
+      if (!r) return sinReel();
+      caja.dataset.estado = "listo"; caja.classList.remove("lm-espera");
+    } catch (e) { if (!completo) sinReel(); }
+  }
+  function mapaCompleto() {
+    completo = true;
+    if (caja._lmReel) caja._lmReel.destruir();   // para la animación y su renovación cada media hora
+    caja.classList.remove("lr", "lm-espera");
+    caja.innerHTML = ""; caja.dataset.estado = "completo"; caja.style.minHeight = "420px";
+    fallo.hidden = true; boton.hidden = true;
+    document.querySelector("#cLluviaMapa h2").textContent = "Lluvia y viento de los próximos 5 días";
+    LluviaMapa.montar(caja, {datos: DATOS, leaflet: obtenerLeaflet});
+  }
+  if (!window.LluviaMapa) { sinReel(); boton.hidden = true; fallo.textContent = "No pudimos cargar el mapa de lluvia. Arriba tienes lo que ya llovió y a qué horas puede llover."; return; }
+  boton.onclick = mapaCompleto;
+  if (!("IntersectionObserver" in window)) return void reel();
+  const ob = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { ob.disconnect(); reel(); } }, {rootMargin: "300px"});
   ob.observe(caja);
 });
 </script>
