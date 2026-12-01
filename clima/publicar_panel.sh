@@ -6,7 +6,7 @@
 # Lo llama servidores/publicar.sh clima.
 set -eu
 AQUI="$(cd "$(dirname "$0")" && pwd)"
-SERVIDOR=${SERVIDOR:-root@152.44.45.89}
+SERVIDOR=${SERVIDOR:-vps}
 scp -q "$AQUI/web/index.html" "$SERVIDOR":/tmp/clima-index.nuevo.html
 ssh "$SERVIDOR" 'mkdir -p /root/respaldo-clima-panel && cp /srv/sosgalapagos-clima/index.html "/root/respaldo-clima-panel/index-$(date -u +%Y%m%dT%H%M%SZ).html" && install -m 644 /tmp/clima-index.nuevo.html /srv/sosgalapagos-clima/index.html && rm -f /tmp/clima-index.nuevo.html'
 echo "Panel de /clima/ publicado."

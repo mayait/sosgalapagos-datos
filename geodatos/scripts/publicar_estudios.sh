@@ -12,7 +12,7 @@ set -eu
 echo "Obsoleto: usa servidores/publicar.sh estudios (informes/publicar.sh)." >&2
 exit 1
 cd "$(dirname "$0")/.."
-SERVIDOR=${SERVIDOR:-root@152.44.45.89}
+SERVIDOR=${SERVIDOR:-vps}
 .venv/bin/python -I scripts/22_pendientes.py
 .venv/bin/python -I scripts/19_estudios_web.py
 if ! .venv/bin/python -I scripts/revisar_publicacion.py; then

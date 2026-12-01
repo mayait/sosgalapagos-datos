@@ -120,7 +120,7 @@ Si `git status` muestra cambios, los recortes locales son más nuevos que los ve
   `rsync -azn --delete --itemize-changes --exclude /index.html geodatos/publicar/mapas/ "$SERVIDOR":/srv/sosgalapagos-mapas/`
 - Si cambió una capa en `capas/`, corre `08_exportar.py` **y** `08_exportar.py --completo` y haz commit de los dos exports antes de publicar. Si no, se publica el export viejo.
 - Si regeneras teselas o recortes, haz commit de ellos: son binarios y cada versión queda entera en el historial, así que regenera solo cuando cambie el dato.
-- La Mac nueva necesita su propia llave SSH autorizada en el servidor. `SERVIDOR` acepta un alias de `~/.ssh/config` (`SERVIDOR=sosgalapagos servidores/publicar.sh mapas`).
+- La Mac nueva necesita su propia llave SSH autorizada en el servidor. `SERVIDOR` acepta un alias de `~/.ssh/config`; por defecto es `vps`, el servidor estándar (`SERVIDOR=vps servidores/publicar.sh mapas`).
 
 ## Límites y advertencias
 

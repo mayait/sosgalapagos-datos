@@ -17,7 +17,7 @@
 # Variables: ORIGEN (carpeta local), SERVIDOR.
 set -eu
 ORIGEN=${ORIGEN:-$HOME/dev/sosgalapagos-informes/publicar}
-SERVIDOR=${SERVIDOR:-root@152.44.45.89}
+SERVIDOR=${SERVIDOR:-vps}
 DESTINO=/srv/sosgalapagos-descargas
 
 [ -f "$ORIGEN/indice.json" ] || { echo "No existe $ORIGEN/indice.json" >&2; exit 1; }

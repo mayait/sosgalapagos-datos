@@ -5,10 +5,10 @@
 #   servidores/publicar.sh mapas      → datos de /mapas/, que muestra /riesgos/ (geodatos/scripts/publicar_mapas.sh)
 #   servidores/publicar.sh clima      → la página de /clima/ (clima/publicar_panel.sh). Los datos los genera la plataforma
 #   servidores/publicar.sh descargas  → /descargas/ y la sección «Informes» de la portada (servidores/publicar_descargas.sh)
-# Variables: SERVIDOR (por defecto root@152.44.45.89), PERMITIR_RAMA=1 para probar desde otra rama.
+# Variables: SERVIDOR (por defecto «vps», alias de ~/.ssh/config del servidor estándar), PERMITIR_RAMA=1 para probar desde otra rama.
 set -eu
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
-SERVIDOR=${SERVIDOR:-root@152.44.45.89}
+SERVIDOR=${SERVIDOR:-vps}
 export SERVIDOR
 servicio=${1:-}
 [ $# -gt 0 ] && shift

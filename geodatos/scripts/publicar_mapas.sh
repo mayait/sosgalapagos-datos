@@ -8,7 +8,7 @@
 # Caddy sirve /srv/sosgalapagos-mapas tal cual (ver app/deploy/sosgalapagos/Caddyfile); no hace falta redeploy.
 set -eu
 cd "$(dirname "$0")/.."
-SERVIDOR=${SERVIDOR:-root@152.44.45.89}
+SERVIDOR=${SERVIDOR:-vps}
 .venv/bin/python -I scripts/10_publicar_web.py
 .venv/bin/python -I scripts/revisar_creditos.py      # créditos, consentimiento y regla 3; si falla, no se publica
 ssh "$SERVIDOR" 'mkdir -p /srv/sosgalapagos-mapas'
