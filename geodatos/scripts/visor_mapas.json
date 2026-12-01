@@ -147,9 +147,9 @@
   "sx_canadas": {"visible": true},
   "cuencas_localidad": {"visible": false},
   "drenaje": {"visible": false},
-  "gad_canadas": {"visible": true, "corto": "Cañada (GAD)"},
+  "gad_canadas": {"visible": false, "corto": "Cañada (GAD)"},
   "gad_vias_cauce": {"visible": true, "corto": "Calle con cañada"},
-  "usfq_drenaje": {"visible": false, "visible_movil": false, "corto": "Cauce (10 m)", "clasificar": {"propiedad": "jerarquia", "valores": {
+  "usfq_drenaje": {"visible": true, "corto": "Cauce (10 m)", "clasificar": {"propiedad": "jerarquia", "valores": {
    "Orden 4 (cauce principal)": {"etiqueta": "Orden 4 (cauce principal)", "color": "#0c4a6e", "weight": 3.2},
    "Orden 3": {"etiqueta": "Orden 3", "color": "#0369a1", "weight": 2.3},
    "Orden 2": {"etiqueta": "Orden 2", "color": "#0284c7", "weight": 1.5},
