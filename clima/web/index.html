@@ -354,11 +354,11 @@ footer.pie [data-sos-app]{margin-top:14px}
 .umb-zona:first-of-type{border-top:0;padding-top:0}
 .umb-zona h3{margin:0;font-size:14px}
 /* ═══ UX de /clima (1-dic-2026): la lluvia de 24 h, de /clima a la acción, táctil y legible ═══ */
-/* Lluvia de las próximas 24 horas: la caja reserva el alto del reel (mapa cuadrado + la tira de ~182 px) para que la página no salte */
+/* Lluvia de las próximas 24 horas: la caja reserva el alto del reel (mapa cuadrado, la barra del tiempo y la tira: ~234 px) para que la página no salte */
 #cLluviaMapa{scroll-margin-top:calc(var(--sos-barra-alto) + 12px)}
 #lluviaMapa{margin-top:12px}
 #lluviaMapa.lr,#lluviaMapa.lm-espera{max-width:720px}   /* en el escritorio, el reel no ocupa todo el ancho */
-.lm-espera{display:grid;place-items:center;aspect-ratio:1/1;margin-bottom:182px;border:1.5px solid var(--ink);border-radius:14px;background:#e3ecf1;text-align:center;font-size:14px;color:#333}
+.lm-espera{display:grid;place-items:center;aspect-ratio:1/1;margin-bottom:234px;border:1.5px solid var(--ink);border-radius:14px;background:#e3ecf1;text-align:center;font-size:14px;color:#333}
 @media (min-width:520px){.lm-espera{aspect-ratio:5/4}}
 .lm-espera.lr{display:block;aspect-ratio:auto;margin-bottom:0;border:0;border-radius:0;background:none;text-align:left;color:inherit}
 #lluviaMapa[data-estado=fallo]{display:none}
@@ -383,7 +383,7 @@ details.um summary{padding:11px 0;box-sizing:border-box}
 #vCom .isla .tramo span{font-size:12.5px}
 #vCom .plea .k{font-size:12.5px}
 </style>
-<link rel="stylesheet" href="/riesgos/estaticos/mapa/lluvia-mapa.css?v=1795591805">
+<link rel="stylesheet" href="/riesgos/estaticos/mapa/lluvia-mapa.css?v=1796131246">
 <link rel="stylesheet" href="/riesgos/estaticos/mapa/nino.css?v=2">
 </head>
 <body>
@@ -2170,7 +2170,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && Da
   if (tarjetas) { document.getElementById("islasB").innerHTML = tarjetas; document.getElementById("cIslas").hidden = false; }
 })().catch(() => {});
 </script>
-<script src="/riesgos/estaticos/mapa/lluvia-mapa.js?v=1795591805" defer></script>
+<script src="/riesgos/estaticos/mapa/lluvia-mapa.js?v=1796131246" defer></script>
 <script src="/riesgos/estaticos/mapa/nino.js?v=2" defer></script>
 <script>
 // El Niño en Comunidad: la tarjeta corta (sin mapa ni Leaflet), cuando se acerca a la pantalla.
