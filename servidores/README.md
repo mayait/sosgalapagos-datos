@@ -6,6 +6,8 @@ Esta carpeta es el **índice de la parte de servidor**. El código de cada servi
 
 ## Mapa
 
+> **Servidor estándar (diciembre de 2026).** La plataforma se mudó del servidor 152.44.45.89 al servidor estándar compartido, que se alcanza con el alias `vps` de `~/.ssh/config`. Todos los guiones de publicación usan ese alias por defecto (variable `SERVIDOR`). Las carpetas `/srv/sosgalapagos-*` conservan sus nombres; el Caddy y los servicios se describen en `DEPLOY.md` de `sosgalapagos-plataforma`. El esquema de abajo es el del servidor anterior.
+
 ```
                        Cloudflare (DNS + proxy)
                                 │
@@ -50,7 +52,8 @@ Esta carpeta es el **índice de la parte de servidor**. El código de cada servi
 La configuración de Caddy (`Caddyfile`, `docker-compose.yml` del frente) está desde el 24-nov-2026 en `mayait/sosgalapagos-plataforma`, carpeta `despliegue/sitio/`. Para añadir una ruta nueva hay que cambiarla allí y desplegar el frente (nunca con `--remove-orphans`: los contenedores de ResponseGrid quedan detenidos, no borrados):
 
 ```bash
-ssh root@152.44.45.89 /opt/sosgalapagos-plataforma/despliegue/sitio/desplegar.sh
+# Servidor estándar: el sitio de Caddy vive en el repo infra (edge/sites/sosgalapagos.caddy) y se aplica
+# con «ssh vps infra-actualizar»; la plataforma, con «ssh vps deploy sosgalapagos» (ver DEPLOY.md de la plataforma).
 ```
 
 ## Reglas
@@ -58,7 +61,7 @@ ssh root@152.44.45.89 /opt/sosgalapagos-plataforma/despliegue/sitio/desplegar.sh
 1. **Solo se publica desde `main`** y con el árbol limpio. `publicar.sh` lo comprueba y deja `version.txt` (commit y fecha) en la carpeta del servicio en el servidor.
 2. `/clima/` **no tiene descargas ni enlaces a las fuentes**, y la página no se indexa (`noindex`). Caddy solo deja pasar `index.html`, `estado.json`, `horario.json` y `diario.json`.
 3. Los endpoints de las fuentes de clima están en `clima/privado/` (en la Mac) y en el servidor (`EnvironmentFile` de systemd). **Nunca en git.**
-4. Acceso: `root@152.44.45.89` solo con llave. El `.env` de producción vive solo en el servidor.
+4. Acceso: alias `vps` de `~/.ssh/config`, solo con llave y por Tailscale. El `.env` de producción vive solo en el servidor.
 
 ## Uso de recursos y eficiencia
 
@@ -104,7 +107,8 @@ curl -sI https://sosgalapagos.org/mapas/capas.json | head -1   # los datos que l
 curl -sI https://sosgalapagos.org/mapas/ | head -1             # 302 a /riesgos/
 curl -sI https://sosgalapagos.org/estudios/ | head -1
 curl -s https://sosgalapagos.org/clima/datos/estado.json | head -c 300
-ssh root@152.44.45.89 'systemctl list-timers "sosgalapagos-clima*" --no-pager; cat /srv/sosgalapagos-*/version.txt /opt/sosgalapagos-clima/version.txt 2>/dev/null'
+curl -s https://sosgalapagos.org/salud/                         # la plataforma y su base
+ssh vps 'cat /srv/sosgalapagos-*/version.txt 2>/dev/null'
 launchctl list | grep sosgalapagos      # puente IERSE en la Mac
 ```
 
