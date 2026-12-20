@@ -236,4 +236,4 @@ def dibuja(c):
 
 
 entrega(H, dibuja, "v2-corte-en-tinta_1100x733mm", "Cuadro físico de la isla Santa Cruz, corte en tinta", FINAL, "v2",
-        ((lad(300, False), Y(300)), (XC + 70, Y(760)), (x_sur - 125, YB - 62)))
+        ((XC + 2, YB - 81), (XC + 70, Y(760)), (x_sur - 125, YB - 62)))
