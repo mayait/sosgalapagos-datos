@@ -18,13 +18,13 @@ from comprobar import comprueba  # noqa: E402
 TRABAJO = os.environ.get("TRABAJO", os.path.join(A.RAIZ, "geodatos", "descargas", "relieve-stl"))
 
 
-def pieza(z, tam, inf, carpeta, nombre, borde_max=None):
+def pieza(z, tam, inf, carpeta, nombre, borde_max=None, fuera=None):
     os.makedirs(carpeta, exist_ok=True)
     g = np.hypot(*np.gradient(z, tam[1] / (z.shape[0] - 1), tam[0] / (z.shape[1] - 1)))
     inf = {**inf, "cara_mm": [round(v, 1) for v in tam], "relieve_mm": round(float(z.max()), 2),
            "pendiente_max": round(float(np.degrees(np.arctan(g.max()))), 1), "archivos": {}}
     for tipo, tol, tope in (("positivo", .01, 2_000_000), ("ligero", .05, 200_000), ("molde", .01, 2_000_000)):
-        sup, tol = M.solido(z, tam, tol, tope, borde_max)
+        sup, tol = M.solido(z, tam, tol, tope, borde_max, fuera)
         V, F = M.molde(sup) if tipo == "molde" else M.positivo(sup)
         ruta = os.path.join(carpeta, f"{nombre}_{tipo}.stl")
         M.escribe_stl(ruta, V, F, f"{nombre} {tipo} mm. Copernicus DEM GLO-30. SOS Galapagos USFQ")
@@ -70,10 +70,10 @@ def main():
                     np.save(os.path.join(TRABAJO, n + ".npy"), g)
                     res[n] = pieza(g, tam, inf, os.path.join(sal, "2-las-doce-en-una-plancha"), n)
                     del g
-                for k, (c, (h, tam, _, inf)) in enumerate(hs.items(), 1):
+                for k, (c, (h, tam, fuera, inf)) in enumerate(hs.items(), 1):
                     n = f"caldera-{k:02d}-{c}_{lado}mm"
                     np.save(os.path.join(TRABAJO, n + ".npy"), h)
-                    res[n] = pieza(h, tam, inf, os.path.join(sal, f"1-calderas_{lado}mm"), n, float(tope))
+                    res[n] = pieza(h, tam, inf, os.path.join(sal, f"1-calderas_{lado}mm"), n, float(tope) + .5, fuera)
         else:
             o = list(A.PIEZAS["islas"]["sitios"]).index(q) + 3
             for lado in A.PIEZAS["islas"]["tamanos_mm"]:

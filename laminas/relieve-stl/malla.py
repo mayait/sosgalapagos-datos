@@ -9,6 +9,7 @@
 """
 import numpy as np
 from numba import njit
+from scipy import ndimage as ndi
 
 
 def errores(z):
@@ -100,8 +101,11 @@ def relieve(z, tol, tope):
 RADIO, DESMOLDEO, PARED, FONDO, PLACA = 1.5, 2.0, 4.0, 3.0, 4.0
 
 
-def solido(z, tam, tol=.01, tope=3_000_000, borde_max=None):
-    """Pieza cerrada: dorso en z = 0, mar en z = PLACA. `borde_max`: altura de borde común a una serie."""
+def solido(z, tam, tol=.01, tope=3_000_000, borde_max=None, fuera=None):
+    """Pieza cerrada: dorso en z = 0, mar en z = PLACA. `borde_max`: altura de borde común a una serie.
+
+    `fuera`: las mismas alturas con margen alrededor; con ellas el relieve sigue hasta la arista.
+    """
     H, W = z.shape
     i, j, F, tol = relieve(z, tol, tope)
     V = np.column_stack([j * (tam[0] / (W - 1)), tam[1] - i * (tam[1] / (H - 1)), z[i, j] + PLACA]).astype(np.float64)
@@ -122,6 +126,13 @@ def solido(z, tam, tol=.01, tope=3_000_000, borde_max=None):
     tope_b = hb.max() if borde_max is None else PLACA + borde_max
     td = np.tan(np.radians(DESMOLDEO))
     e0 = .2 + (tope_b - hb) * td                                    # así la pared es un plano y el dorso, un rectángulo
+    if fuera is not None:
+        k, celda = (fuera.shape[0] - H) // 2, tam[0] / (W - 1)
+        for _ in range(4):
+            q = base + nor_ * e0[:, None]
+            hb = PLACA + ndi.map_coordinates(fuera, [(tam[1] - q[:, 1]) / celda + k, q[:, 0] / celda + k], order=1, mode="nearest")
+            hb = np.minimum(hb, tope_b)
+            e0 = .2 + (tope_b - hb) * td
     anillos = [(e0, hb)]
     fin = np.radians(90 - DESMOLDEO)
     for a in np.linspace(0, fin, 9)[1:]:

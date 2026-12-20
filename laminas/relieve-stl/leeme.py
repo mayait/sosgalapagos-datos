@@ -85,13 +85,14 @@ Las doce suman {c(suma['150mm'])} litros de yeso.
 
 - **Exageración:** la del póster, 3,2 veces la forma del volcán y 2,1 el detalle. Igual en las doce.
 - **Las placas no tienen el mismo grosor.** Con la misma escala para todas, Genovesa levanta {c(d['caldera-10-genovesa_100mm']['relieve_mm'])} mm y Cerro Azul {c(d['caldera-08-cerro-azul_100mm']['relieve_mm'])} mm en la de 100. Cada placa empieza en el punto más bajo de su cuadro, no en el nivel del mar: así Sierra Negra se ahorra 14 mm de yeso macizo.
-- **El dorso es algo mayor que la cara** (105,5 mm en la de 100 y 156,5 en la de 150) por la arista redondeada de 1,5 mm y los 2° de desmoldeo. Todas las placas de una serie tienen el mismo dorso.
+- **El dorso es algo mayor que la cara** ({c(d['caldera-05-wolf_100mm']['archivos']['positivo']['mm'][0])} mm en la de 100 y {c(d['caldera-05-wolf_150mm']['archivos']['positivo']['mm'][0])} en la de 150) por la arista redondeada de 1,5 mm y los 2° de desmoldeo. Todas las placas de una serie tienen el mismo dorso.
 
 **Qué se suavizó para que salga del molde:**
 
 - El detalle más fino queda en 0,8 mm.
-- La pendiente máxima queda en unos 80°. Solo toca el 0,3 % del cuadro o menos. Donde más se nota es en los acantilados de Cerro Azul y Ecuador, con recortes de hasta {c(corte('caldera-08-cerro-azul_100mm'))} mm en la de 100 y {c(max(corte('caldera-08-cerro-azul_150mm'), corte('caldera-07-ecuador_150mm')))} en la de 150; luego Pinta ({c(corte('caldera-11-pinta_100mm'))} y {c(corte('caldera-11-pinta_150mm'))}) y Wolf ({c(corte('caldera-05-wolf_100mm'))} y {c(corte('caldera-05-wolf_150mm'))}).
+- La pendiente máxima queda en unos 80°. Solo toca el 0,3 % del cuadro o menos. Donde más se nota es en los acantilados; recorte máximo en la placa de 100 y en la de 150: Ecuador, {c(corte('caldera-07-ecuador_100mm'))} y {c(corte('caldera-07-ecuador_150mm'))} mm; Pinta, {c(corte('caldera-11-pinta_100mm'))} y {c(corte('caldera-11-pinta_150mm'))} mm; Cerro Azul, {c(corte('caldera-08-cerro-azul_100mm'))} y {c(corte('caldera-08-cerro-azul_150mm'))} mm.
 - La costa lleva un escalón añadido de 0,5 mm. Sin él, las orillas bajas se confundirían con el mar.
+- Se rellenó la esquina de mar que se ve arriba a la derecha de Wolf en el póster, y dos astillas en Cerro Azul y Santiago: en el molde serían púas que se rompen.
 - Se quitaron los islotes de menos de 0,5 mm² en la pieza.
 
 ## Cambiar el tamaño o partir el molde

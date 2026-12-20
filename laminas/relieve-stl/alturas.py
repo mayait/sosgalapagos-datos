@@ -107,15 +107,36 @@ def caldera(clave, lado):
     mar = componentes(z < .6, lambda a: a * px * px > 3e5)
     mm = lado * 1000.0 / P["lado_m"] / 1000.0                       # mm de pieza por metro real
     c = lado / n
+    # Una esquina de mar de menos de 3 mm de ancho (en la placa de 100) sería una púa en el molde: se rellena con el relieve vecino.
+    ancho = ndi.distance_transform_edt(np.pad(mar, 1, mode="edge"))[1:-1, 1:-1] * c
+    dentro = np.zeros_like(mar)
+    dentro[k:-k, k:-k] = True
+    e, _ = ndi.label(mar & dentro)
+    m = ndi.maximum(ancho, e, np.arange(e.max() + 1)) if e.max() else np.zeros(1)
+    area = np.bincount(e.ravel()) * c * c
+    u = lado / 100                                                  # el mismo criterio en los dos tamaños
+    pua = ((np.asarray(m) < 1.5 * u) | (area < 15 * u * u))[e] & (e > 0)
+    if pua.any():
+        v = ~ndi.binary_dilation(mar, iterations=int(.8 * u / c))
+        z = np.where(ndi.binary_dilation(pua, iterations=int(1.2 * u / c)), z[tuple(ndi.distance_transform_edt(~v, return_distances=False, return_indices=True))], z)
+        mar = mar & ~ndi.binary_dilation(pua, iterations=int(3 * u / c))
+    # Mar que solo está fuera del cuadro: el canto sigue la tierra de la orilla del cuadro, sin mellas.
+    q = np.clip(np.arange(len(z)), k, n + k)
+    solo_fuera = mar & ~mar[np.ix_(q, q)]
+    z = np.where(solo_fuera, z[np.ix_(q, q)], z)
+    mar &= ~solo_fuera
     tierra = componentes(~mar, lambda a: a * c * c > .5)
     fina = ndi.gaussian_filter(z, 20 / px)
     gen = ndi.gaussian_filter(z, SIGMA_GEN / px, truncate=3, mode="nearest")
     r = (gen + P["detalle"] * (fina - gen)) * P["exag"]
     inf = {"nombre": nombre, "exageracion": P["exag"], "escala": round(1000 / mm), "tierra_min_m": None}
-    h = para_yeso(r * mm, tierra, c, c, inf)[k:-k, k:-k]
+    g = para_yeso(r * mm, tierra, c, c, inf)
+    h = g[k:-k, k:-k]
     inf["cota_de_la_base_mm"] = round(float(h.min()), 2)            # se apoya en su punto más bajo
     inf.pop("tierra_min_m")
-    return (h - h.min()).astype(np.float32), (lado, lado), (1, 1), inf
+    inf["mar_rellenado_mm2"] = round(float(area[np.unique(e[pua])].sum()) if pua.any() else 0.0, 1)
+    b = h.min()
+    return (h - b).astype(np.float32), (lado, lado), np.maximum(g - b, 0).astype(np.float32), inf
 
 
 def isla(clave, lado, exag=None):
