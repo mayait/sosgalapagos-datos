@@ -1,0 +1,6 @@
+*.jpg
+*.png
+*.tif
+*.npy
+*.json
+!ficha.json
