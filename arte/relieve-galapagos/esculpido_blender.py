@@ -187,4 +187,9 @@ except Exception as e:
     print("sin GPU:", e)
 r.filepath = p["salida"]
 bpy.ops.render.render(write_still=True)
+if p.get("tif16"):          # el mismo render, sin pérdida y a 16 bits por canal (máster contra las bandas)
+    r.image_settings.file_format = "TIFF"
+    r.image_settings.color_depth = "16"
+    r.image_settings.tiff_codec = "DEFLATE"
+    bpy.data.images["Render Result"].save_render(p["tif16"], scene=esc)
 print("LISTO")

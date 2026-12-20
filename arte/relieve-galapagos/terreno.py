@@ -42,7 +42,7 @@ COP = [(la, lo) for la in (-2, -1, 0, 1) for lo in (-93, -92, -91, -90)]
 
 
 def blender(guion, parametros):
-    """Corre Blender sin ventana, de uno en uno: hace cola en un candado común a todos los mapas
+    """Corre Blender sin ventana, de uno en uno y con todos los hilos: hace cola en un candado común a todos los mapas
     de arte para no saturar la máquina. Con ARTE_CANDADO=1 se asume que quien llama ya lo tiene."""
     import json
     import shutil
@@ -50,10 +50,24 @@ def blender(guion, parametros):
     exe = "/Applications/Blender.app/Contents/MacOS/Blender"
     if not pathlib.Path(exe).exists():
         exe = shutil.which("blender") or "blender"
-    orden = [exe, "-b", "--factory-startup", "-t", "4", "-P", str(guion), "--", json.dumps(parametros)]
+    orden = [exe, "-b", "--factory-startup", "-t", "0", "-P", str(guion), "--", json.dumps(parametros)]
     if not os.environ.get("ARTE_CANDADO") and pathlib.Path("/usr/bin/lockf").exists():
         orden = ["/usr/bin/lockf", "-k", "/tmp/art-galapagos-blender.lock"] + orden
     subprocess.run(orden, check=True, stdout=subprocess.DEVNULL)
+
+
+def guardar_master(im, base, ppp):
+    """Máster de imprenta junto al PNG: TIFF sin pérdida (LZW) y JPEG de calidad 97 sin submuestreo,
+    los dos con el perfil sRGB incrustado y la resolución escrita. El JPEG va sobre blanco si hay alfa."""
+    from PIL import Image, ImageCms
+    icc = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
+    im.save(f"{base}.tif", compression="tiff_lzw", dpi=(ppp, ppp), icc_profile=icc)
+    if im.mode == "RGBA":
+        blanco = Image.new("RGB", im.size, (255, 255, 255))
+        blanco.paste(im, mask=im.getchannel("A"))
+        im = blanco
+    im.convert("RGB").save(f"{base}.jpg", quality=97, subsampling=0, progressive=False, dpi=(ppp, ppp),
+                           icc_profile=icc)
 
 
 # ───────────────────────── descargas ─────────────────────────

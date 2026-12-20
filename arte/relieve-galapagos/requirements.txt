@@ -5,4 +5,4 @@ pillow
 reportlab
 pymupdf
 shapely
-svglib
+tifffile

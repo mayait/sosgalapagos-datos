@@ -10,7 +10,8 @@ no sirve para navegar ni es un dato oficial.
 Uso (desde esta carpeta):
     .venv/bin/python -I terreno.py descargar
     .venv/bin/python -I batimetrico.py --ppp 100            # borrador
-    .venv/bin/python -I batimetrico.py --ppp 300 --final    # PDF + PNG + vista previa + recortes
+    .venv/bin/python -I batimetrico.py --ppp 300 --final    # 600 × 800 mm: PDF, TIFF, JPEG, 16 bits
+    .venv/bin/python -I batimetrico.py --ppp 300 --final --pagina A   # lo mismo en A1 y en A0
 """
 import argparse
 import json
@@ -55,6 +56,17 @@ LUZ = (252, 246, 226)           # hacia dónde se van las luces
 
 # Cartela: caja en mm de página (x, y desde arriba, ancho, alto)
 CARTELA = (52.0, 540.0, 146.0, 208.0)
+PAGINA = "600x800mm"
+
+
+def pagina_a1():
+    """Pasa la página a A1 (594 × 841 mm) sin tocar la ventana del mapa ni la escala: solo cambian
+    los márgenes de papel. De esta página sale también el A0, ampliándola."""
+    global PAG_W, PAG_H, VX0, VY0, CARTELA, PAGINA
+    dx, dy = (594.0 - VW) / 2 - VX0, 50.0 - VY0
+    PAG_W, PAG_H, VX0, VY0 = 594.0, 841.0, VX0 + dx, VY0 + dy
+    CARTELA = (CARTELA[0] + dx, CARTELA[1] + dy, CARTELA[2], CARTELA[3])
+    PAGINA = "A1"
 
 # ───────────────────────── toponimia ─────────────────────────
 # (texto, lon, lat, estilo, opciones). Estilos: isla1, isla2, isla3, volcan, mar, oceano, fondo, puerto.
@@ -216,12 +228,12 @@ def papel(ny, nx, ppp, semilla=7):
         return r * fuerza
 
     t = np.ones((ny, nx), np.float32)
-    t += ruido(900 * e, 0.018) + ruido(220 * e, 0.012) + ruido(40 * e, 0.007)
+    t += ruido(900 * e, 0.018) + ruido(220 * e, 0.012) + ruido(40 * e, 0.012)
     grano = g.standard_normal((ny, nx)).astype(np.float32)
-    t += ndi.gaussian_filter(grano, 0.8 * e + 0.3) * 0.022
+    t += ndi.gaussian_filter(grano, 0.8 * e + 0.3) * 0.045
     # fibras: ruido estirado en horizontal
     fib = ndi.gaussian_filter(g.standard_normal((ny, nx)).astype(np.float32), (0.6 * e + 0.2, 7 * e))
-    t += fib * 0.03
+    t += fib * 0.055
     # el borde de la hoja, algo más tostado
     yy = np.linspace(-1, 1, ny, dtype=np.float32)[:, None]
     xx = np.linspace(-1, 1, nx, dtype=np.float32)[None, :]
@@ -230,7 +242,7 @@ def papel(ny, nx, ppp, semilla=7):
     return t
 
 
-def componer(ppp, muestras, malla_max, etiqueta):
+def componer(ppp, muestras, malla_max, etiqueta, ruta16=None):
     """Devuelve la página en sRGB uint8 (papel + mapa + muestras de la leyenda)."""
     marco = marco_de(ppp)
     z, tierra = terreno.rejilla(marco, cache=TRAB / f"bati_terreno_{etiqueta}.npz")
@@ -260,7 +272,10 @@ def componer(ppp, muestras, malla_max, etiqueta):
         pag[..., k] *= t * (1 + moteado * (0.6 + 0.2 * k))
     # amarilleo general suave
     pag *= a_lineal((255, 250, 238))
-    return (a_srgb(pag) * 255 + 0.5).astype(np.uint8), marco, z
+    pag = a_srgb(pag)
+    if ruta16:                       # la página en 16 bits, para el máster sin bandas
+        np.save(ruta16, (np.clip(pag, 0, 1) * 65535 + 0.5).astype(np.uint16))
+    return (pag * 255 + 0.5).astype(np.uint8), marco, z
 
 
 # ───────────────────────── leyenda ─────────────────────────
@@ -280,7 +295,10 @@ def muestras_leyenda():
 
 
 # ───────────────────────── capa vectorial (PDF) ─────────────────────────
-def hacer_pdf(ruta_pdf, ruta_fondo, marco, emblema=None):
+def hacer_pdf(ruta_pdf, ruta_fondo, marco, emblema=None, cumbres=None, factor=1.0):
+    """La lámina en PDF: la imagen de fondo y encima todo lo vectorial. Sin fondo, solo la capa
+    vectorial sobre transparente. «factor» es la ampliación con la que se imprimirá (A0 desde A1):
+    solo cambia la escala numérica que se rotula; la escala gráfica vale a cualquier tamaño."""
     from reportlab.lib.utils import ImageReader
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
@@ -293,7 +311,8 @@ def hacer_pdf(ruta_pdf, ruta_fondo, marco, emblema=None):
     c = canvas.Canvas(str(ruta_pdf), pagesize=(PAG_W * MM, PAG_H * MM), pageCompression=1)
     c.setTitle("Carta altimétrica y batimétrica del archipiélago de Galápagos")
     c.setAuthor("Art Galápagos")
-    c.drawImage(ImageReader(str(ruta_fondo)), 0, 0, PAG_W * MM, PAG_H * MM)
+    if ruta_fondo:
+        c.drawImage(ImageReader(str(ruta_fondo)), 0, 0, PAG_W * MM, PAG_H * MM)
     tinta = tuple(v / 255 for v in TINTA)
     papel_c = tuple(v / 255 for v in PAPEL)
 
@@ -445,6 +464,8 @@ def hacer_pdf(ruta_pdf, ruta_fondo, marco, emblema=None):
         "fondo": dict(fuente="OSI", tam=10.5, cs=3.2, halo=0.0, alfa=0.78),
     }
     for s, lon, lat, estilo, op in NOMBRES:
+        if estilo == "volcan" and cumbres and s in cumbres:
+            lon, lat = cumbres[s][:2]              # el triángulo va en el punto más alto del modelo
         x, y = geo(lon, lat)
         e = dict(est[estilo])
         fuente, tam = e.pop("fuente"), e.pop("tam")
@@ -500,7 +521,7 @@ def hacer_pdf(ruta_pdf, ruta_fondo, marco, emblema=None):
     texto("con tintas de altitud y de profundidad", xm, cy + 77.0, "OSI", 9.4)
 
     # escala gráfica (km y millas náuticas)
-    texto(f"ESCALA  1 : {ESCALA:,}".replace(",", " "), xm, cy + 88.5, "OS", 10.5, cs=1.6)
+    texto(f"ESCALA  1 : {round(ESCALA / factor, -3):,.0f}".replace(",", " "), xm, cy + 88.5, "OS", 10.5, cs=1.6)
     km_mm = 1e6 / ESCALA                   # mm de papel por km
     xb0 = cx + 13.0
     yb = cy + 94.0
@@ -571,10 +592,10 @@ def hacer_pdf(ruta_pdf, ruta_fondo, marco, emblema=None):
     texto("Cotas en metros sobre el nivel del mar.", xm, yq + 3.6, "OSI", 7.2)
 
     # ── pie editorial ──
-    yp = VY0 + VH + 22.0
+    yp = VY0 + VH + 25.5
     if emblema:
         try:
-            dibujar_emblema(c, emblema, PAG_W / 2, yp - 9.0, 9.0, MM)
+            dibujar_emblema(c, emblema, PAG_W / 2, yp - 9.6, 10.5, MM)
         except Exception as e:
             print("emblema no dibujado:", e)
     texto("ART GALÁPAGOS", PAG_W / 2, yp, "OS", 9.5, cs=4.2)
@@ -587,13 +608,65 @@ def hacer_pdf(ruta_pdf, ruta_fondo, marco, emblema=None):
 
 
 def dibujar_emblema(c, ruta_svg, x, y, alto_mm, MM):
-    """Dibuja el emblema (SVG) centrado en (x, y) mm. Necesita svglib; si no está, se omite."""
-    from reportlab.graphics import renderPDF
-    from svglib.svglib import svg2rlg
-    d = svg2rlg(str(ruta_svg))
-    f = alto_mm * MM / d.height
-    d.scale(f, f)
-    renderPDF.draw(d, c, x * MM - d.width * f / 2, (PAG_H - y) * MM - alto_mm * MM / 2)
+    """Dibuja el emblema centrado en (x, y) mm, a una tinta. Lee un SVG de un solo trazado con
+    órdenes M, L y Z (relleno par-impar), que es como lo deja el guion de la carta náutica."""
+    import re
+    from reportlab.pdfgen.pathobject import PDFPathObject  # noqa: F401
+    s = pathlib.Path(ruta_svg).read_text()
+    caja = [float(v) for v in re.search(r'viewBox="([^"]+)"', s).group(1).split()]
+    f = alto_mm * MM / caja[3]
+    x0, y0 = x * MM - caja[2] * f / 2, (PAG_H - y) * MM + caja[3] * f / 2
+    pth = c.beginPath()
+    for d in re.findall(r'\sd="([^"]*)"', s):
+        for orden, args in re.findall(r"([MLZ])([^MLZ]*)", d):
+            if orden == "Z":
+                pth.close()
+                continue
+            px, py = (float(v) for v in args.strip().split(","))
+            (pth.moveTo if orden == "M" else pth.lineTo)(x0 + (px - caja[0]) * f, y0 - (py - caja[1]) * f)
+    c.setFillColorRGB(*(v / 255 for v in TINTA))
+    c.drawPath(pth, stroke=0, fill=1, fillMode=0)          # 0 = par-impar
+
+
+# ───────────────────────── formatos de imprenta ─────────────────────────
+def rasterizar(pdf, ppp, alfa=False):
+    """La página del PDF como imagen de Pillow."""
+    import pymupdf
+    pm = pymupdf.open(pdf)[0].get_pixmap(dpi=ppp, alpha=alfa)
+    if alfa:                          # el PNG deja el alfa sin premultiplicar
+        import io
+        return Image.open(io.BytesIO(pm.tobytes("png"))).convert("RGBA")
+    return Image.frombytes("RGB", (pm.width, pm.height), pm.samples)
+
+
+def ampliar(pdf, destino, ancho_mm, alto_mm):
+    """Lleva la página a otro tamaño, hasta cubrirlo (lo que sobra, menos de 1 mm, es margen de papel).
+    Los textos y las líneas siguen en vectores."""
+    import pymupdf
+    MM = 72.0 / 25.4
+    src = pymupdf.open(pdf)
+    r = src[0].rect
+    f = max(ancho_mm * MM / r.width, alto_mm * MM / r.height)
+    doc = pymupdf.open()
+    pag = doc.new_page(width=ancho_mm * MM, height=alto_mm * MM)
+    x0, y0 = (ancho_mm * MM - r.width * f) / 2, (alto_mm * MM - r.height * f) / 2
+    pag.show_pdf_page(pymupdf.Rect(x0, y0, x0 + r.width * f, y0 + r.height * f), src, 0)
+    doc.set_metadata(src.metadata)
+    doc.save(destino, deflate=True, garbage=3)
+
+
+def master16(ruta_npy, capa, destino, ppp):
+    """Máster de 16 bits por canal: la página de 16 bits con la capa vectorial encima."""
+    import tifffile
+    from PIL import ImageCms
+    pag = np.load(ruta_npy)
+    capa = capa.resize((pag.shape[1], pag.shape[0]), Image.LANCZOS) if capa.size != pag.shape[1::-1] else capa
+    v = np.asarray(capa)
+    a = v[..., 3:4].astype(np.float32) / 255
+    pag = (pag * (1 - a) + v[..., :3].astype(np.float32) * 257 * a + 0.5).astype(np.uint16)
+    icc = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
+    tifffile.imwrite(destino, pag, photometric="rgb", compression="zlib", predictor=True,
+                     resolution=(ppp, ppp), resolutionunit="INCH", iccprofile=icc)
 
 
 # ───────────────────────── principal ─────────────────────────
@@ -603,35 +676,79 @@ def main():
     ap.add_argument("--muestras", type=int, default=64)
     ap.add_argument("--malla", type=int, default=3800, help="columnas máximas de la malla en Blender")
     ap.add_argument("--final", action="store_true")
+    ap.add_argument("--pagina", default="600x800", choices=("600x800", "A"),
+                    help="600x800: la lámina original. A: la misma carta en A1 (escala exacta) y en A0 (ampliada)")
     ap.add_argument("--emblema", default=None)
     ap.add_argument("--salida", default=str(SALIDA))
     a = ap.parse_args()
     sal = pathlib.Path(a.salida)
     sal.mkdir(parents=True, exist_ok=True)
+    if a.pagina == "A":
+        pagina_a1()
     etiqueta = f"{a.ppp}"
-    pag, marco, _ = componer(a.ppp, a.muestras, a.malla, etiqueta)
-    fondo = TRAB / f"bati_fondo_{etiqueta}.jpg"
-    Image.fromarray(pag).save(fondo, quality=95, subsampling=0, dpi=(a.ppp, a.ppp))
-    del pag
-    nombre = "carta-batimetrica-galapagos" + ("" if a.final else f"-borrador{a.ppp}")
-    pdf = sal / f"{nombre}.pdf"
-    hacer_pdf(pdf, fondo, marco, a.emblema)
-    import pymupdf
-    doc = pymupdf.open(pdf)
-    pm = doc[0].get_pixmap(dpi=a.ppp, alpha=False)
-    png = sal / f"{nombre}.png"
-    pm.save(png)
-    im = Image.open(png)
-    im.save(png, dpi=(a.ppp, a.ppp), optimize=False)
-    vista = im.resize((round(2400 * im.width / im.height), 2400), Image.LANCZOS)
-    vista.save(sal / f"{nombre}-vista.png")
-    if a.final:
-        f = a.ppp / 25.4
-        for nom, (xmm, ymm) in {"recorte-1-isabela": (150, 400), "recorte-2-cartela": (125, 640),
-                                "recorte-3-santa-cruz": (330, 440)}.items():
+    ruta16 = TRAB / f"bati_pagina16_{PAGINA}_{etiqueta}.npy" if a.final else None
+    pag, marco, z = componer(a.ppp, a.muestras, a.malla, etiqueta, ruta16)
+    cumbres = {}
+    lons, lats = marco.lonlat_px()
+    for s, lon, lat, estilo, op in NOMBRES:
+        if estilo == "volcan":                     # punto más alto a menos de ≈ 6 km del sitio anotado
+            i0, i1 = np.searchsorted(-lats, [-(lat + 0.055), -(lat - 0.055)])
+            j0, j1 = np.searchsorted(lons, [lon - 0.055, lon + 0.055])
+            v = z[i0:i1, j0:j1]
+            i, j = np.unravel_index(np.argmax(v), v.shape)
+            cumbres[s] = (float(lons[j0 + j]), float(lats[i0 + i]), float(v[i, j]))
+            print(f"   {s}: cota impresa {op['cota']} m; máximo del modelo {v[i, j]:.0f} m")
+    del z
+    fondo = TRAB / f"bati_fondo_{PAGINA}_{etiqueta}.jpg"
+    Image.fromarray(pag).save(fondo, quality=96, subsampling=0, dpi=(a.ppp, a.ppp))
+    base = "carta-batimetrica-galapagos"
+    if not a.final:
+        pdf = sal / f"{base}-borrador{a.ppp}.pdf"
+        hacer_pdf(pdf, fondo, marco, a.emblema, cumbres)
+        im = rasterizar(pdf, a.ppp)
+        im.resize((round(2400 * im.width / im.height), 2400), Image.LANCZOS).save(sal / f"{base}-borrador{a.ppp}-vista.png")
+        print("LISTO", pdf)
+        return
+
+    (sal / "vistas").mkdir(exist_ok=True)
+    (sal / "recortes").mkdir(exist_ok=True)
+    f = a.ppp / 25.4
+
+    def entregar(pdf, tam, recortes):
+        """TIFF y JPEG del PDF de un tamaño, su vista de 2400 px y sus recortes al 100 %."""
+        im = rasterizar(pdf, a.ppp)
+        terreno.guardar_master(im, sal / f"{base}_{tam}_{a.ppp}ppp", a.ppp)
+        if tam == "600x800mm":            # el PNG que pedía el encargo
+            im.save(sal / f"{base}_{tam}_{a.ppp}ppp.png", dpi=(a.ppp, a.ppp))
+        im.resize((round(2400 * im.width / im.height), 2400), Image.LANCZOS).save(sal / "vistas" / f"{base}_{tam}-vista.png")
+        for nom, (xmm, ymm) in recortes.items():
             x, y = int(xmm * f), int(ymm * f)
-            im.crop((x - 1000, y - 700, x + 1000, y + 700)).save(sal / f"{nom}.png")
-    print("LISTO", pdf, png)
+            im.crop((x - 1000, y - 700, x + 1000, y + 700)).save(sal / "recortes" / f"{base}_{tam}_{nom}.png")
+        print("   ", tam, im.size)
+
+    dx, dy = VX0 - 40.0, VY0 - 40.0
+    recortes = {"recorte-1-isabela": (235 + dx, 470 + dy), "recorte-2-cartela": (125 + dx, 640 + dy),
+                "recorte-3-dorsal": (300 + dx, 200 + dy)}
+    pdf = sal / f"{base}_{PAGINA}.pdf"
+    hacer_pdf(pdf, fondo, marco, a.emblema, cumbres)
+    entregar(pdf, PAGINA, recortes)
+    # máster de 16 bits del tamaño en que cada píxel es dato (sin ampliar)
+    capa = TRAB / "bati_capa.pdf"
+    hacer_pdf(capa, None, marco, a.emblema, cumbres)
+    master16(ruta16, rasterizar(capa, a.ppp, alfa=True), sal / f"{base}_{PAGINA}_{a.ppp}ppp_16bits.tif", a.ppp)
+    if a.pagina == "A":
+        # A0: el fondo se amplía con Lanczos a 300 ppp del A0 (no lo interpola la imprenta) y lo vectorial se redibuja
+        k = 841.0 / PAG_W
+        grande = TRAB / f"bati_fondo_A0_{etiqueta}.jpg"
+        fo = Image.fromarray(pag)
+        fo.resize((round(fo.width * k), round(fo.height * k)), Image.LANCZOS).save(
+            grande, quality=96, subsampling=0, dpi=(a.ppp, a.ppp))
+        del fo
+        tmp = TRAB / "bati_a0_previo.pdf"
+        hacer_pdf(tmp, grande, marco, a.emblema, cumbres, factor=k)
+        ampliar(tmp, sal / f"{base}_A0.pdf", 841.0, 1189.0)
+        entregar(sal / f"{base}_A0.pdf", "A0", {n: (x * k, (y - (PAG_H * k - 1189.0) / 2 / k) * k) for n, (x, y) in recortes.items()})
+    print("LISTO", sal)
 
 
 if __name__ == "__main__":

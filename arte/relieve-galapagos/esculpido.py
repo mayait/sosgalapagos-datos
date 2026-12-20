@@ -259,7 +259,7 @@ def esculpir(n, etiqueta, partes=False):
     return dict(base=base, ancho_km=marco.ancho_km, nx=nx, ny=ny, marco=marco)
 
 
-def renderizar(info, etiqueta, px, muestras, malla_max, vista, salida):
+def renderizar(info, etiqueta, px, muestras, malla_max, vista, salida, tif16=None):
     h = np.load(TRAB / f"esc_{etiqueta}_h.npy")
     alfa = np.asarray(Image.open(TRAB / f"esc_{etiqueta}_alfa.png"), np.float32) / 255
     f = max(1.0, h.shape[1] / malla_max)
@@ -273,6 +273,8 @@ def renderizar(info, etiqueta, px, muestras, malla_max, vista, salida):
                fino=str(TRAB / f"esc_{etiqueta}_fino.png"), alfa=str(TRAB / f"esc_{etiqueta}_alfa.png"),
                ancho_km=info["ancho_km"], base=info["base"], lienzo=LIENZO_MM / PLACA_MM, px=px,
                muestras=muestras, vista=vista, salida=str(salida))
+    if tif16:
+        par["tif16"] = str(tif16)
     terreno.blender(AQUI / "esculpido_blender.py", par)
 
 
@@ -283,7 +285,7 @@ def pdf_con_transparencia(png, pdf, lado_mm):
     im = Image.open(png).convert("RGBA")
     rgb, a = io.BytesIO(), io.BytesIO()
     im.convert("RGB").save(rgb, "JPEG", quality=96, subsampling=0)
-    im.getchannel("A").save(a, "PNG")
+    Image.frombytes("L", im.size, im.getchannel("A").tobytes()).save(a, "PNG")    # sin perfil: es una máscara
     lado = lado_mm * 72 / 25.4
     doc = pymupdf.open()
     pag = doc.new_page(width=lado, height=lado)
@@ -292,35 +294,85 @@ def pdf_con_transparencia(png, pdf, lado_mm):
     doc.save(pdf, deflate=True)
 
 
+SERIE_A = {"A0": (841, 1189), "A1": (594, 841), "A2": (420, 594), "A3": (297, 420)}
+
+
+def formatos(png, sal, base, tif16=None):
+    """De la cenital terminada salen los archivos de imprenta: el lienzo cuadrado con transparencia
+    (PNG, TIFF, JPEG sobre blanco, PDF) y la serie A en vertical, con la placa centrada sobre blanco
+    (TIFF, JPEG y un PDF que envuelve el JPEG sin recomprimirlo). El A0 se amplía; los demás se reducen."""
+    import pymupdf
+    im = Image.open(png).convert("RGBA")
+    ppp = round(im.width / LIENZO_MM * 25.4)
+    tam = f"{LIENZO_MM:g}x{LIENZO_MM:g}mm"
+    nat = sal / f"{base}_{tam}_{ppp}ppp"
+    im.save(f"{nat}.png", dpi=(ppp, ppp))
+    terreno.guardar_master(im, nat, ppp)
+    pdf_con_transparencia(f"{nat}.png", sal / f"{base}_{tam}.pdf", LIENZO_MM)
+    if tif16 and pathlib.Path(tif16).exists():        # el de Blender, con su resolución y su perfil escritos
+        import tifffile
+        from PIL import ImageCms
+        with tifffile.TiffFile(tif16) as t:
+            a, extra = t.asarray(), t.pages[0].extrasamples
+        tifffile.imwrite(f"{nat}_16bits.tif", a, photometric="rgb", compression="zlib", predictor=True,
+                         extrasamples=extra, resolution=(ppp, ppp), resolutionunit="INCH",
+                         iccprofile=ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes())
+        del a
+    blanco = Image.new("RGB", im.size, (255, 255, 255))
+    blanco.paste(im, mask=im.getchannel("A"))
+    del im
+    MM = 72 / 25.4
+    for nombre, (w, h) in SERIE_A.items():
+        lado, alto = round(w / 25.4 * 300), round(h / 25.4 * 300)
+        pag = Image.new("RGB", (lado, alto), (255, 255, 255))
+        pag.paste(blanco.resize((lado, lado), Image.LANCZOS), (0, (alto - lado) // 2))
+        terreno.guardar_master(pag, sal / f"{base}_{nombre}_300ppp", 300)
+        del pag
+        doc = pymupdf.open()
+        hoja = doc.new_page(width=w * MM, height=h * MM)
+        hoja.insert_image(hoja.rect, filename=str(sal / f"{base}_{nombre}_300ppp.jpg"))
+        doc.set_metadata({"title": "Galápagos · relieve esculpido", "author": "Art Galápagos"})
+        doc.save(sal / f"{base}_{nombre}.pdf")
+        print("   ", nombre, lado, alto, f"{ppp * LIENZO_MM / w:.0f} ppp de render")
+    (sal / "vistas").mkdir(exist_ok=True)
+    (sal / "recortes").mkdir(exist_ok=True)
+    blanco.resize((2400, 2400), Image.LANCZOS).save(sal / "vistas" / f"{base}-vista.png")
+    for nom, (fx, fy) in {"recorte-1-isabela": (0.27, 0.50), "recorte-2-santa-cruz": (0.60, 0.56),
+                          "recorte-3-sello": (0.20, 0.72)}.items():
+        x, y = int(fx * blanco.width), int(fy * blanco.height)
+        blanco.crop((x - 1000, y - 700, x + 1000, y + 700)).save(sal / "recortes" / f"{base}_{tam}_{nom}.png")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--px", type=int, default=1600, help="lado de la imagen cenital")
     ap.add_argument("--muestras", type=int, default=96)
     ap.add_argument("--malla", type=int, default=3000)
     ap.add_argument("--final", action="store_true")
-    ap.add_argument("--solo", default=None, help="cenital | trescuartos")
+    ap.add_argument("--solo", default=None, help="cenital | trescuartos | formatos (solo rehace los archivos de imprenta)")
     ap.add_argument("--salida", default=str(SALIDA))
     a = ap.parse_args()
     sal = pathlib.Path(a.salida)
     sal.mkdir(parents=True, exist_ok=True)
+    nombre = "galapagos-relieve-esculpido" + ("" if a.final else f"-borrador{a.px}")
+    crudo = TRAB / f"esc_{a.px}_cenital.png" if a.final else sal / f"{nombre}.png"
+    crudo16 = str(crudo).replace(".png", "_16bits.tif")
+    if a.solo == "formatos":
+        formatos(crudo, sal, nombre, crudo16)
+        print("LISTO", sal)
+        return
     n = int(round(a.px * PLACA_MM / LIENZO_MM))            # la textura, al tamaño al que se verá
     etiqueta = str(a.px)
     info = esculpir(n, etiqueta)
-    nombre = "galapagos-relieve-esculpido" + ("" if a.final else f"-borrador{a.px}")
     if a.solo in (None, "cenital"):
-        png = sal / f"{nombre}.png"
-        renderizar(info, etiqueta, a.px, a.muestras, a.malla, "cenital", png)
-        im = Image.open(png)
-        im.save(png, dpi=(a.px / LIENZO_MM * 25.4,) * 2)
-        blanco = Image.new("RGB", im.size, (255, 255, 255))
-        blanco.paste(im, mask=im.getchannel("A"))
-        blanco.resize((2400, 2400), Image.LANCZOS).save(sal / f"{nombre}-vista.png")
+        renderizar(info, etiqueta, a.px, a.muestras, a.malla, "cenital", crudo, crudo16 if a.final else None)
         if a.final:
-            pdf_con_transparencia(png, sal / f"{nombre}.pdf", LIENZO_MM)
-            for nom, (fx, fy) in {"recorte-1-isabela": (0.40, 0.56), "recorte-2-santa-cruz": (0.56, 0.60),
-                                  "recorte-3-sello": (0.80, 0.86)}.items():
-                x, y = int(fx * im.width), int(fy * im.height)
-                blanco.crop((x - 1000, y - 700, x + 1000, y + 700)).save(sal / f"{nom}.png")
+            formatos(crudo, sal, nombre, crudo16)
+        else:
+            im = Image.open(crudo)
+            blanco = Image.new("RGB", im.size, (255, 255, 255))
+            blanco.paste(im, mask=im.getchannel("A"))
+            blanco.resize((2400, 2400), Image.LANCZOS).save(sal / f"{nombre}-vista.png")
     if a.solo in (None, "trescuartos"):
         renderizar(info, etiqueta, max(1200, a.px // 2), a.muestras, a.malla, "trescuartos",
                    sal / f"{nombre}-tres-cuartos.png")
