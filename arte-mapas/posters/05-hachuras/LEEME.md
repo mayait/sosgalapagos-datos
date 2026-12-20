@@ -20,6 +20,7 @@ mkdir -p datos/fuentes salida
 for t in N01_00_W092 N01_00_W093; do n=Copernicus_DSM_COG_10_${t}_00_DEM
   curl -fo datos/$t.tif https://copernicus-dem-30m.s3.amazonaws.com/$n/$n.tif; done   # Darwin y Wolf
 # costas de OpenStreetMap (vías natural=coastline, con su geometría)
+# (consulta sin probar: el 20-dic-2026 Overpass no respondía; las láminas usan una descarga del 19-dic-2026)
 curl -fo datos/osm_costa.json https://overpass-api.de/api/interpreter --data-urlencode \
   'data=[out:json][timeout:180];way["natural"="coastline"](-1.8,-92.4,2.0,-88.9);out geom;'
 # datos/fuentes: OldStandard-Regular.ttf, OldStandard-Italic.ttf y LibreCaslonDisplay-Regular.ttf (Google Fonts, SIL OFL)
