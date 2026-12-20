@@ -82,4 +82,4 @@ python -I 05_entrega.py <carpeta>  # JPEG, vistas, recortes y hoja de contacto
 Las texturas de fibra y el grano se generan por código con semilla fija. No se usó ningún generador de imágenes.
 
 ---
-Código: Apache 2.0 · SOS Galápagos · Universidad San Francisco de Quito (USFQ) · Julián Maya.
+SOS Galápagos · Universidad San Francisco de Quito (USFQ) · Julián Maya <jamaya@usfq.edu.ec>. Código: Apache 2.0. Textos y composición propios: CC BY 4.0. La carta y el Copernicus conservan su licencia.
