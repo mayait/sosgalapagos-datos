@@ -8,32 +8,45 @@ Lámina de Art Galápagos. Una carta francesa grabada en cobre, con las islas le
 
 ## Estado y formatos
 
-- **faltan formatos**. Las tres van a imprenta; faltan PDF y tamaños menores.
+- **Terminada.** Las tres versiones van a imprenta (decisión de Julián, 20-dic-2026). Cada tamaño se entrega en TIFF, JPEG y PDF a página exacta. El tamaño mayor de cada versión tiene además su máster de 16 bits.
 
-Los archivos no van a git: están en la carpeta de entregas, en `disenos/otra-carta-antigua-con-relieve/`. Esta tabla sale del inventario del 20-dic-2026 (`arte-mapas/inventario/`): versiones, tamaños y formatos que existen de verdad, con los píxeles y los ppp medidos en cada TIFF o JPEG. Si cambian los archivos, se vuelve a correr el inventario y se copia de su «Detalle por versión».
+Los archivos no van a git. Están en la carpeta de entregas, en `disenos/otra-carta-antigua-con-relieve/master/`.
 
-| Versión | Tamaño | Formatos | Píxeles y ppp reales |
-|---|---|---|---|
-| `v1-hoja-entera` | A0 | JPEG, TIFF | 9933 × 14043 px, 300 ppp |
-| `v2-islas-y-perfiles` | A1 | JPEG, TIFF | 7016 × 9933 px, 300 ppp |
-| `v3-azul-luz-de-tarde` | A2 | JPEG, TIFF | 7016 × 4961 px, 300 ppp |
+| Versión | Tamaño | Píxeles (300 ppp) | ppp reales del escaneo | TIFF | JPEG | PDF | Máster de 16 bits | Recomendado |
+|---|---|---|---|---|---|---|---|---|
+| `v1-hoja-entera` | A0 vertical | 9933 × 14 043 | 250 | ✓ | ✓ | ✓ | ✓ | **A0**: es el tamaño de la hoja original |
+| `v1-hoja-entera` | A1 vertical | 7016 × 9933 | 354: detalle pleno | ✓ | ✓ | ✓ | — | |
+| `v1-hoja-entera` | A2 vertical | 4961 × 7016 | 501: detalle pleno | ✓ | ✓ | ✓ | — | Solo como lámina pequeña (ver abajo) |
+| `v2-islas-y-perfiles` | A1 vertical | 7016 × 9933 | 282 | ✓ | ✓ | ✓ | ✓ | **A1** |
+| `v2-islas-y-perfiles` | A2 vertical | 4961 × 7016 | 399: detalle pleno | ✓ | ✓ | ✓ | — | |
+| `v3-azul-luz-de-tarde` | A2 horizontal | 7016 × 4961 | 299 | ✓ | ✓ | ✓ | ✓ | **A2** |
+
+Nombres: `<versión>_<tamaño>_300ppp.tif` y `.jpg`, `<versión>_<tamaño>.pdf` y `<versión>_<tamaño>_300ppp_16bits.tif`.
+
+- **«ppp reales»** son los píxeles del escaneo por pulgada impresa. Por debajo de 300 (v1 en A0, v2 en A1) el escaneo se amplía un poco. Por encima, se reduce, y el archivo a 300 ppp ya lleva todo el detalle que cabe.
+- **No se entregan.** v2 en A0 (199 ppp reales) y v3 en A1 (211): no llegan a 250. Tampoco hay A3: no se pidió.
+- **Letra más pequeña.** La del pie mide 13 pt en v1 A0, 6,6 pt en v1 A2 y 7,6 pt en v2 A2. Lo más pequeño del grabado son las cifras de sonda («325»): en v1 A2 tienen 1,3 mm de alto, unos 5 pt. Se leen en el archivo al 100 %, pero en papel quedan justas. Por eso, para leer la carta, v1 va mejor en A1 o en A0.
+- **TIFF:** RGB, compresión Deflate, sRGB incrustado y 300 ppp escritos. **JPEG:** calidad 96, 4:4:4, línea base, sacado del TIFF del mismo tamaño. **PDF:** página A exacta que envuelve ese JPEG sin recomprimirlo, en RGB con perfil sRGB (la imprenta convierte a CMYK). **16 bits:** el mismo cálculo guardado sin redondear a 8 bits; difiere del TIFF de 8 bits en un escalón como mucho.
+- Los tamaños menores no son una reducción del máster. Cada uno se calcula de nuevo desde el escaneo a su ancho, con la misma composición: todas las medidas de `PAG` escalan juntas y la fibra del papel conserva su tamaño real.
+- Revisado el 20-dic-2026 al 100 % y al 300 % en cada tamaño (tinta fina, relieve y texto pequeño), comparando también el JPEG con el TIFF y abriendo el PDF.
 
 ## Dónde se cambia lo habitual
 
-Sacado del código; no se ha vuelto a correr para comprobarlo.
 
 | Qué | Dónde |
 |---|---|
-| Luz de cada versión (mañana, etc.) | `04_componer.py`: `LUZ` |
-| Color del papel | `02_luz.py`: `PAPEL` |
-| Tamaño y resolución | `04_componer.py --ancho --ppp` |
+| Encuadre y lo que entra en cada versión | `04_componer.py`: `PAG` (piezas del escaneo, marco, emblema, pie) |
+| Color del papel y de la tinta | `04_componer.py`: `PAG[…]["papel"]` y `["tinta"]` |
+| Texto del pie | `04_componer.py`: `CREDITO` |
+| Luz en la composición (sol, cielo, brillo de las laderas) | `04_componer.py`: `LUZ` |
+| Dirección del sol y exageración del relieve | `02_luz.py`: `L` (y se vuelve a correr) |
+| Color del rebote en la sombra | `02_luz.py`: `PAPEL` |
+| Tamaño y resolución | `04_componer.py --ancho --ppp --bits`. Los altos exactos de A0, A1 y A2 están en la tabla de `H` |
 
-## Lo que falta para cumplir las normas
+## Decisiones de Julián
 
-Visto al ordenar la colección (20-dic-2026):
-
-- «Cómo se rehace» no dice cuánto tarda cada paso ni cuánta memoria usa: no se ha medido.
-- no hay sección «Decisiones de Julián» con fecha; lo que se sabe está en la nota de la ficha.
+- **20-dic-2026, 10:35.** Las tres versiones van a imprenta: v1 en A0, v2 en A1 y v3 en A2, más los tamaños menores que el escaneo sostenga (v1 en A1 y A2, v2 en A2).
+- **19 y 20-dic-2026**, para toda la colección: se vende como arte. Cada tamaño se entrega en TIFF, JPEG y PDF, y siempre queda un máster de alta calidad (`entregas/FORMATOS.md`).
 
 ## Las tres versiones
 
@@ -84,16 +97,6 @@ Las atribuciones de la carta y de Copernicus ya van en el pie de cada lámina.
 - Método: pull requests [#158](https://github.com/mayait/sosgalapagos-datos/pull/158), [#162](https://github.com/mayait/sosgalapagos-datos/pull/162) y [#165](https://github.com/mayait/sosgalapagos-datos/pull/165).
 - La escena de luz (papel mate, sol ancho, cielo de estudio) y la idea de la fibra parten de `carta-1953-relieve/luz-fisica`, de otra sesión de Art Galápagos. Aquí la luz no se calcula con Blender sino con numpy (`02_luz.py`). La comparé con un render de Blender del grupo central, con los mismos parámetros: correlación de 0,98 en el sol y 0,89 en el cielo.
 
-## Tamaños
-
-| Versión | Tamaño del máster | Píxeles | ppp reales del escaneo | Archivo (`.tif` y `.jpg`) |
-|---|---|---|---|---|
-| v1 | A0 vertical, 300 ppp | 9933 × 14 043 | **250** (A1: 354; A2: 500) | `master/v1-hoja-entera_A0_300ppp` |
-| v2 | A1 vertical, 300 ppp | 7016 × 9933 | **282** (A2: 399; A0: 199, no recomendado) | `master/v2-islas-y-perfiles_A1_300ppp` |
-| v3 | A2 horizontal, 300 ppp | 7016 × 4961 | **299** (A1: 211, no recomendado) | `master/v3-azul-luz-de-tarde_A2_300ppp` |
-
-Los másteres están a 300 ppp, pero el detalle de la carta es el de la columna «ppp reales»: en v1 y v2 el escaneo se amplió un poco. **Solo v1 llega al objetivo de A0.**
-
 ## Cómo se rehace
 
 ```sh
@@ -104,9 +107,16 @@ export DATOS=<carpeta de trabajo>  DEM_DIR=<teselas Copernicus de Galápagos>
 python -I 01_ajuste.py             # relieve dentro de la costa grabada (costas.json)
 python -I 02_luz.py manana; python -I 02_luz.py tarde   # sol, cielo y sombras
 python -I 03_tinta.py              # separa tinta y papel
-python -I 04_componer.py v1 v1.tif --ancho 9933     # A0 (v2: 7016, A1; v3: 7016, A2)
-python -I 05_entrega.py <carpeta>  # JPEG, vistas, recortes y hoja de contacto
+M=<carpeta de entrega>/master
+L="/usr/bin/lockf -k /tmp/art-galapagos-memoria.lock nice -n 10"
+$L python -I 04_componer.py v1 $M/v1-hoja-entera_A0_300ppp.tif --ancho 9933        # anchos: A0 9933, A1 7016, A2 4961
+$L python -I 04_componer.py v1 $M/v1-hoja-entera_A0_300ppp_16bits.tif --ancho 9933 --bits 16
+#   y lo mismo con v1 A1 y A2, v2 A1 y A2, v3 A2 (v3 es apaisada: su A2 tiene 7016 de ancho)
+python -I 05_entrega.py <carpeta de entrega>   # vistas de 2000 px, recortes y hoja de contacto
+python -I 06_imprenta.py $M/*_300ppp.tif       # JPEG y PDF de cada TIFF de 8 bits
 ```
+
+**Tiempos en el Mac (M-series, 20-dic-2026).** `04_componer.py` tarda 42 s en un A0 y llega a 4,8 GB de memoria; por eso va detrás del candado de memoria. Un A1 o un A2 tarda de 10 a 25 s. Los seis JPEG y PDF de `06_imprenta.py` salen en unos 10 s. Los pasos 1 a 3 no los he vuelto a medir: el más largo es `02_luz.py`, con unos minutos por luz. No descargan nada: el escaneo y las teselas tienen que estar ya en `$DATOS`.
 
 Las texturas de fibra y el grano se generan por código con semilla fija. No se usó ningún generador de imágenes.
 
