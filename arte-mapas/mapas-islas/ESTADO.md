@@ -3,7 +3,7 @@
 **Hecho**
 - `arte-mapas/mapas-islas/laminas.py` (datos, veriles vectoriales, composición, título, pie) y `arte-mapas/mapas-islas/relieve_blender.py` (relieve 3D con Cycles: pases «sol» y «cielo»).
 - Datos en `geodatos/descargas/laminas/` (fuera de git): costa OSM, Copernicus GLO-30, GMRT de Santa Cruz (61 m) y de todo el archipiélago (122 m, respaldo), fuentes Cormorant Garamond y Jost.
-- Siete islas y siete paletas definidas. Borrador 01 de Santa Cruz en `~/.orca/bots/sosgalapagos/entregas/mapas-islas/avances/`.
+- Siete islas y siete paletas definidas. Borrador 01 de Santa Cruz en `$ENTREGAS/mapas-islas/avances/`.
 - Blender se lanza con `lockf -k /tmp/art-galapagos-blender.lock` y `-t 4`; la vista previa es de 1500 × 2000 px.
 
 **Borrador 02 de Santa Cruz entregado el 19-dic (forma ×6,5, detalle ×6, sol a 32°); espero respuesta del coordinador.**
@@ -12,7 +12,7 @@
 - Borrador 02 de Santa Cruz (render sin terminar): exageración a dos escalas (forma ×11, detalle ×6), sol a 27°, veriles más gruesos, más cortes en el fondo del noreste, encuadre más cerrado y créditos más grandes.
 - Luego: las otras seis islas en borrador, las paletas, el render a 300 ppp (solo con visto bueno), hojas de contacto, recortes al 100 %, LEEME, `.gitignore` de `arte-mapas/mapas-islas/salida/` y el PR.
 
-**Cómo se retoma** (desde la raíz del worktree; falta el enlace `geodatos/.venv` → `~/dev/sosgalapagos-datos/geodatos/.venv`, ya creado aquí)
+**Cómo se retoma** (desde la raíz del worktree; falta el enlace `geodatos/.venv` → la `geodatos/.venv` de la copia principal, ya creado aquí)
 
     geodatos/.venv/bin/python -I arte-mapas/mapas-islas/laminas.py santa-cruz clasica --rehacer-relieve
 

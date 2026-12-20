@@ -4,7 +4,7 @@
 W=${GEODATOS_DESCARGAS:-geodatos/descargas}/mapa-madera
 OUT=${OUT:-${ENTREGAS:-entregas}/versiones-modernas/hipsometrico-vibrante/prueba}
 cd "$(dirname "$0")"
-nice -n 10 ~/dev/sosgalapagos-datos/geodatos/.venv/bin/python -I hipso.py --version "$1" \
+nice -n 10 ${PY:-geodatos/.venv/bin/python} -I hipso.py --version "$1" \
   --cop $W/dem --gmrt $W/bati/gmrt_high.tif --fuentes $W/fuentes \
   --emblema ${ENTREGAS:-entregas}/carta-galapagos/emblema-art-galapagos.svg \
   --salida "$OUT" --nombre "${2:-$1.png}"
