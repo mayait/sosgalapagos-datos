@@ -267,12 +267,13 @@ def curvas_grabado(c, v, lado, H, noms, n, paso=20):
                 c.drawPath(t, stroke=0, fill=1, fillMode=1 if not cerrada else 0)
         # el agua de los lagos, a la manera del grabado: rayado horizontal fino
         if ag.max() > .5:
-            g = .07 * MM                # rectángulos rellenos: los visores engordan los trazos muy finos
+            g = .07 * MM; agua = c.beginPath()      # un solo trazado relleno: los visores engordan las líneas sueltas
             for yy in np.arange(.3, w, .42 * f):
                 fila = ag[min(int(yy / mmpx), n - 1)] > .5
                 cor = np.flatnonzero(np.diff(np.r_[0, fila.astype(int), 0]))
                 for a, b in zip(cor[::2], cor[1::2]):
-                    c.rect(ox + a * e, oy - yy * MM - g / 2, (b - a) * e, g, stroke=0, fill=1)
+                    agua.rect(ox + a * e, oy - yy * MM - g / 2, (b - a) * e, g)
+            c.drawPath(agua, stroke=0, fill=1)
         c.restoreState()
 
 
