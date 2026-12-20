@@ -178,11 +178,11 @@ def dibuja(c):
             x = xb + r.uniform(.8, 4) * (1 + 2 * d)
     for xa, xb in ((X0 - 10, x_norte + 1), (x_sur - 1, X1 + 10)):
         linea(c, trazo_vivo([(xa, YB), (xb, YB)], r, .03), .28)
-    q = np.arange(x_norte, x_sur, .4)
-    linea(c, trazo_vivo(np.c_[q, ypx(q)], r, .05), .42)
     linea(c, trazo_vivo([(x_norte, YB), (x_sur, YB)], r, .05), .26)
     plantas_perfil(c, r, x_norte + 1, XC, altura, ypx, ZONAS_NORTE, 1.15, orilla_i=x_norte + 32)
     plantas_perfil(c, r, XC, x_sur - .6, altura, ypx, ZONAS_SUR, 1.15, orilla_d=x_sur - 36)
+    q = np.arange(x_norte, x_sur, .4)           # el perfil va encima: así ninguna mata lo interrumpe
+    linea(c, trazo_vivo(np.c_[q, ypx(q)], r, .05), .42)
     dentro = lambda a, b: b > ypx(a) + .6
     for e in (40, 180, 280, 420, 580):
         puntos_limite(c, r, Y(e), XC, lad(e), dentro)

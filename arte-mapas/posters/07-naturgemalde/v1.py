@@ -104,7 +104,7 @@ tierra = (prof >= 0) & (EV > .6)
 borde = xs[None] < XT + 1.8 + 1.2 * np.sin(ys[:, None] * .21)
 tierra &= borde
 # junto al corte, los cerros de atrás bajan hasta el perfil: si no, el borde los deja como una astilla en el cielo
-tierra &= (xs[None] < XT - 8) | (ys[:, None] > ypx(xs)[None] - np.clip(XT - 1 - xs, 0, 99)[None] * 1.5)
+tierra &= (xs[None] < XT - 30) | (ys[:, None] > ypx(xs)[None] - np.clip(XT - .5 - xs, 0, 99)[None] * 3.2)
 lado = suave(.05, .95, tierra.astype(np.float32))
 nz = ruido(len(ys), len(xs), 7 * H.k, 42, 4)
 ng = ruido(len(ys), len(xs), 28 * H.k, 43, 3)
