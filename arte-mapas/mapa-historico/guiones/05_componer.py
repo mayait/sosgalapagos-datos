@@ -2,9 +2,10 @@
 # Autoría: Julián Maya · Apache 2.0 (ver LEEME.md)
 """Funde la pasada de luz de Blender con la carta antigua y añade el pie de Art Galápagos.
 
-La luz se normaliza con el valor del mar plano (= 1). Donde es menor que 1 (laderas en sombra,
-sombras proyectadas) la carta se oscurece por multiplicación; donde es mayor (laderas al sol) se
-aclara hacia el papel. El marco y los márgenes no tienen relieve, así que quedan intactos.
+Receta del banco de relieve de Art Galápagos: mezcla de los pases de sol y cielo, curva de tono
+por percentiles de la tierra y sombra sepia rojiza que multiplica la carta; lo que pasa de 1 aclara
+hacia el papel. En el mar (plano) solo cuentan las sombras arrojadas. Marco y márgenes quedan
+intactos.
 
 Uso: python -I 05_componer.py <carta.png> <prefijo_luz> <salida.png> z=<z.npy> [opciones clave=valor]
   (lee <prefijo_luz>_sol.png y <prefijo_luz>_cielo.png de 04_relieve_blender.py)

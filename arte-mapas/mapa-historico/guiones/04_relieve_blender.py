@@ -1,14 +1,15 @@
 # Art Galápagos · mapas históricos con relieve
 # Autoría: Julián Maya · Apache 2.0 (ver LEEME.md)
 """Pasada de sombreado en Blender (Cycles): un plano blanco desplazado por el relieve, cámara
-ortográfica cenital y sol bajo. Solo se renderiza la luz (blanco = luz plena); la carta se
+ortográfica cenital y sol bajo. Solo se renderiza la luz, en dos pases (sol y cielo); la carta se
 multiplica después en 05_componer.py, así los rótulos quedan nítidos y la sombra se ajusta sin
 volver a renderizar.
 
 Uso (siempre en cola con las demás sesiones):
   /usr/bin/lockf -k /tmp/art-galapagos-blender.lock /Applications/Blender.app/Contents/MacOS/Blender \
      -b -t 4 -P 04_relieve_blender.py -- <z.npy> <salida.png> <m_por_px> <exageracion> \
-     [azimut=315] [elevacion=25] [muestras=48] [diametro_sol=3] [cielo=0.35]
+     [azimut=315] [elevacion=25] [muestras=48] [diametro_sol=3] [cielo=sin uso] [bumping=0.5]
+Escribe <salida>_sol.png y <salida>_cielo.png (gris lineal de 16 bits).
 """
 import sys, math
 import numpy as np
