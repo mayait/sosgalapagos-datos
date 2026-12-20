@@ -56,7 +56,7 @@ class Lamina:
         tw, th = max(round(w), 8), max(round(h), 8)
         red = lambda v: cv2.resize(np.ascontiguousarray(v), (tw, th), interpolation=cv2.INTER_AREA if tw < v.shape[1] else cv2.INTER_CUBIC)
         ti, fo = red(ti), red(fo)
-        capas = [red(((zo[..., 0] == k) * zo[..., 1].astype(np.float32) / 200)) for k in range(6)]
+        capas = [red(cv2.GaussianBlur((zo[..., 0] == k) * (zo[..., 1].astype(np.float32) / 200), (0, 0), 1.3)) for k in range(6)]      # sin escalones
         # giro
         rad = np.radians(giro)
         c, d = abs(np.cos(rad)), abs(np.sin(rad))
@@ -145,7 +145,10 @@ class Lamina:
             d.text((40, 40), t, font=fu, fill=255)
         bx, by = {"c": tot / 2, "i": 0, "d": tot}[al] + 40, as_ + 40
         if giro:
-            im = im.rotate(giro, expand=False, center=(bx, by), resample=Image.BICUBIC)
+            r = im.width                                     # lienzo holgado: si no, el giro corta las puntas
+            g = Image.new("L", (im.width + 2 * r, im.height + 2 * r)); g.paste(im, (r, r))
+            bx, by = bx + r, by + r
+            im = g.rotate(giro, expand=False, center=(bx, by), resample=Image.BICUBIC)
         # caja múltiplo de 4
         px, py = x * s.e * 4 - bx, y * s.e * 4 - by
         ox, oy = int(np.floor(px / 4)), int(np.floor(py / 4))
