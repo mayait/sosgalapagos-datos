@@ -41,6 +41,9 @@ LOSA_KM = 1.4                         # escalón de la costa: la tierra es una l
 PASO_TERRAZA = 200.0                  # m de profundidad entre terrazas talladas
 
 
+REF = None      # (filas, columnas) de la versión aprobada: con ella, otro tamaño sale con las mismas manchas
+
+
 def suave(a, s):
     return ndi.gaussian_filter(a, s) if s > 0.05 else a
 
@@ -53,12 +56,23 @@ def ruido(g, shape, escala, octavas=1):
     for o in range(octavas):
         e = max(1.5, escala / 2 ** o)
         h, w = int(ny / e) + 3, int(nx / e) + 3
+        if REF:
+            er = max(1.5, escala * REF[1] / nx / 2 ** o)
+            h, w = int(REF[0] / er) + 3, int(REF[1] / er) + 3
         r = g.standard_normal((h, w)).astype(np.float32)
         r = ndi.zoom(r, (ny / (h - 2), nx / (w - 2)), order=3)[:ny, :nx]
         tot += amp * r
         norm += amp * amp
         amp *= 0.55
     return tot / np.sqrt(norm)
+
+
+def grano(g, shape):
+    """Ruido blanco. Con REF gasta los mismos números que la versión aprobada, para que lo demás coincida."""
+    if REF and tuple(shape) != tuple(REF):
+        semilla = int(abs(g.standard_normal(REF)[0, 0]) * 1e9)
+        g = np.random.default_rng(semilla)
+    return g.standard_normal(shape).astype(np.float32)
 
 
 def pinceladas(g, shape, largo, ancho, curva):
@@ -72,7 +86,7 @@ def pinceladas(g, shape, largo, ancho, curva):
     pesos = [np.clip(0.5 + zona * 1.5, 0, 1), None]
     pesos[1] = 1 - pesos[0]
     for k, sig in enumerate(((ancho, largo), (largo, ancho))):
-        r = ndi.gaussian_filter(g.standard_normal(shape).astype(np.float32), sig)
+        r = ndi.gaussian_filter(grano(g, shape), sig)
         r /= r.std() + 1e-9
         r = ndi.map_coordinates(r, [yy + dy * (1 if k else -1), xx + dx], order=1, mode="reflect")
         res += r * pesos[k]
@@ -115,8 +129,12 @@ def sello(shape, px_mm, g):
     return lleno, (x0, y0, w, h)
 
 
-def esculpir(n, etiqueta):
-    """Prepara alturas, color, brillo y máscara. Devuelve los parámetros para Blender."""
+def esculpir(n, etiqueta, partes=False):
+    """Prepara alturas, color, brillo y máscara. Devuelve los parámetros para Blender.
+
+    Con `partes` guarda además la forma por separado (relieve, pinceladas, borde) y no pinta: es lo que
+    usa `esculpido_stl.py` para sacar la pieza en yeso.
+    """
     TRAB.mkdir(parents=True, exist_ok=True)
     g = np.random.default_rng(11)
     marco = terreno.Marco(LON_C, LAT_C, ANCHO_GRADOS, PROP, n)
@@ -159,6 +177,8 @@ def esculpir(n, etiqueta):
     # huella de la herramienta: grumos de la pasta y surcos del pincel (pequeños frente al relieve)
     grumos = ruido(g, z.shape, 46 * e, 3)
     trazos = pinceladas(g, z.shape, 34 * e, 2.2 * e, 26 * e)
+    if partes:
+        relieve = h + 0.10 * grumos
     h += 0.10 * grumos + 0.045 * trazos * np.where(es_tierra, 1.25, 1.0)
 
     # sello hundido
@@ -172,6 +192,11 @@ def esculpir(n, etiqueta):
     canto = np.sqrt(1 - (1 - t) ** 2)
     h = base + (h - base) * canto
     h = h.astype(np.float32)
+    if partes:
+        np.savez(TRAB / f"esc_{etiqueta}_partes.npz", h=h, relieve=relieve, dentro_km=dentro_km, tierra=tierra, z=z,
+                 trazos=0.045 * trazos * np.where(es_tierra, 1.25, 1.0), base=base, ancho_km=marco.ancho_km,
+                 caja=np.array(caja))
+        return
 
     # ── pintura ──
     hs = suave(h, 2.5 * e)

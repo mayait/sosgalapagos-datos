@@ -27,6 +27,36 @@ y ≈ 450 m donde solo hay la rejilla de fondo, para que no se vean píxeles ni 
 detalle que el dato no tenga. En la pieza esculpida las terrazas, los grumos y las pinceladas son
 la huella de la herramienta, a propósito: no son batimetría.
 
+## La pieza como objeto: STL para yeso
+
+`esculpido_stl.py` saca del relieve esculpido (ronda 3, aprobada) los STL de 200, 300 y 400 mm, este en cuatro losetas:
+positivo, molde y versión ligera, más la malla exacta del render y la guía de color. Estado: terminada.
+
+| Versión | Tamaño | STL | Yeso |
+|---|---|---|---|
+| Para impresora de 220 mm (recomendada para empezar) | 200 × 170 × 25 mm | positivo, molde, ligero | 351 ml |
+| Mediana | 300 × 256 × 38 mm | positivo, molde, ligero | 1,13 l |
+| Grande, en cuatro losetas | 400 × 341 × 49 mm | positivo y ligero enteros; positivo, molde y tabique de cada loseta | 2,59 l |
+| Malla exacta del render | 400 mm, ampliable | exacta | — |
+
+Las imágenes (`vista-yeso`, `vista-yeso_cenital`, `guia-de-color`) van en JPEG y TIFF, a más de 6000 px de ancho. Nada
+de esto se versiona: está en la carpeta de entregas `relieve-stl/7-archipielago-esculpido/`, con su LEEME para el taller.
+
+```sh
+uv pip install --python .venv/bin/python numba tifffile manifold3d contourpy scikit-image
+export RELIEVE_STL=…/relieve-stl      # solo si la carpeta no está en esta rama (pull request 181)
+.venv/bin/python -I esculpido_stl.py SALIDA exacta 200 300 400   # unos 3 min y 4 GB; relee y comprueba cada STL
+blender -b --factory-startup -P esculpido_yeso_blender.py -- '{"stl": "…_400mm_positivo.stl", "vista": "perspectiva", "px": 6400, "salida": "foto.npy"}'
+.venv/bin/python -I $RELIEVE_STL/revelar.py foto.npy SALIDA/vista-yeso          # TIFF de 16 bits y JPEG
+.venv/bin/python -I esculpido_stl.py SALIDA guia                 # la pieza pintada, desde arriba
+```
+
+Lo que se suele cambiar está al principio de `esculpido_stl.py`: `TAM` (tamaños, grosor mínimo y sello), `CORTE_*`
+(por dónde se parte la de 400 mm) y `LABIO`. La luz de las fotos está en `esculpido_yeso_blender.py` (`sol_altura`,
+`sol_tamano`). La exageración y las terrazas son las de `esculpido.py`; si cambian, deja de ser la ronda 3.
+
+Decisiones de Julián (20-dic-2026): quiere esta pieza en yeso, la misma del render, y le gustan también las calderas.
+
 ## Cómo se rehace
 
 ```sh
