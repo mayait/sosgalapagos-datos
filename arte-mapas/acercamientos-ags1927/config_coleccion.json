@@ -1,0 +1,338 @@
+{
+  "carta": "/Users/julian/Library/Application Support/orca/chat-scratch/abfacd7178623292d2597dc447e7c094/fuente/ags1927_full.jpg",
+  "z_gal": "/Users/julian/Library/Application Support/orca/chat-scratch/abfacd7178623292d2597dc447e7c094/trabajo/z_gal.npy",
+  "z_cont": "/Users/julian/Library/Application Support/orca/chat-scratch/abfacd7178623292d2597dc447e7c094/trabajo/z_cont.npy",
+  "emblema_svg": "/Users/julian/.orca/bots/sosgalapagos/entregas/carta-galapagos/emblema-art-galapagos.svg",
+  "salida_dir": "/Users/julian/.orca/bots/sosgalapagos/entregas/relieve-sobre-carta/acercamientos-ags1927/avances",
+  "cache_dir": "/Users/julian/Library/Application Support/orca/agy-sessions/abfacd7178623292d2597dc447e7c094/brain/68ccea1d-02f6-47f1-ba47-e705c1362898/scratch/cache",
+  "dpi": 300,
+  "pases": {
+    "gal": {
+      "tipo": "gal",
+      "sol": "/Users/julian/Library/Application Support/orca/agy-sessions/abfacd7178623292d2597dc447e7c094/brain/68ccea1d-02f6-47f1-ba47-e705c1362898/scratch/trabajo/relieve_gal_sub1_sol.png",
+      "cielo": "/Users/julian/Library/Application Support/orca/agy-sessions/abfacd7178623292d2597dc447e7c094/brain/68ccea1d-02f6-47f1-ba47-e705c1362898/scratch/trabajo/relieve_gal_sub1_cielo.png",
+      "caja_z": [380, 910, 2295, 2700],
+      "opciones_base": {
+        "cielo_peso": 0.44
+      }
+    },
+    "andes": {
+      "tipo": "cont",
+      "sol": "/Users/julian/Library/Application Support/orca/agy-sessions/abfacd7178623292d2597dc447e7c094/brain/68ccea1d-02f6-47f1-ba47-e705c1362898/scratch/trabajo/relieve_andes_sub1_sol.png",
+      "cielo": "/Users/julian/Library/Application Support/orca/agy-sessions/abfacd7178623292d2597dc447e7c094/brain/68ccea1d-02f6-47f1-ba47-e705c1362898/scratch/trabajo/relieve_andes_sub1_cielo.png",
+      "caja_z": [2520, 1700, 4210, 2890],
+      "opciones_base": {
+        "cielo_peso": 0.46
+      }
+    }
+  },
+  "laminas": [
+    {
+      "id": "cuadriptico",
+      "tipo": "cuadriptico",
+      "archivo": "01-coleccion-cuadriptico-a2.png",
+      "formato": "A2 horizontal",
+      "mm": [594.0, 420.0],
+      "barra_crop": [7815, 5945, 8360, 6975],
+      "indice_crop": [3110, 6590, 3948, 7252],
+      "paneles": [
+        {
+          "numeral": "I.",
+          "titulo": "Volcanes del Oeste",
+          "subtitulo": "Fernandina, Isabela, Santiago, Rábida y Pinzón",
+          "pase": "gal",
+          "crop_full": [860, 2860, 3040, 4760],
+          "opciones": {
+            "cielo_peso": 0.44,
+            "tono": [0.24, 0.80, 1.07],
+            "sombra_mar": 0.36,
+            "luz_calida": 0.28,
+            "tinte": [0.34, 0.19, 0.10],
+            "luz_color": [1.00, 0.91, 0.74]
+          }
+        },
+        {
+          "numeral": "II.",
+          "titulo": "Islas Centrales y Orientales",
+          "subtitulo": "Santiago, Santa Cruz, Santa Fe, Floreana, San Cristóbal y Española",
+          "pase": "gal",
+          "crop_full": [2160, 3320, 4554, 5260],
+          "opciones": {
+            "cielo_peso": 0.44,
+            "tono": [0.25, 0.81, 1.07],
+            "sombra_mar": 0.44,
+            "luz_calida": 0.27,
+            "tinte": [0.34, 0.19, 0.10],
+            "luz_color": [1.00, 0.91, 0.74]
+          }
+        },
+        {
+          "numeral": "III.",
+          "titulo": "Islas del Norte",
+          "subtitulo": "Pinta, Marchena y Genovesa",
+          "pase": "gal",
+          "crop_full": [2140, 2140, 3940, 3360],
+          "opciones": {
+            "cielo_peso": 0.42,
+            "tono": [0.25, 0.80, 1.07],
+            "sombra_mar": 0.24,
+            "luz_calida": 0.28,
+            "tinte": [0.34, 0.19, 0.10],
+            "luz_color": [1.00, 0.91, 0.74]
+          }
+        },
+        {
+          "numeral": "IV.",
+          "titulo": "Costa y Andes del Norte",
+          "subtitulo": "Esmeraldas, Cayapas, Lachas, Toisán, Piñán y Cotacachi",
+          "pase": "andes",
+          "crop_full": [5180, 3560, 8368, 5726],
+          "opciones": {
+            "cielo_peso": 0.46,
+            "tono": [0.23, 0.80, 1.06],
+            "sombra_mar": 0.40,
+            "luz_calida": 0.22,
+            "tinte": [0.34, 0.18, 0.10],
+            "luz_color": [1.00, 0.90, 0.72]
+          }
+        }
+      ]
+    },
+    {
+      "id": "oeste_clasico",
+      "tipo": "individual",
+      "estilo": "doble",
+      "archivo": "02-volcanes-del-oeste-clasico.png",
+      "formato": "A4 horizontal",
+      "mm": [297.0, 210.0],
+      "margen_lado_mm": 18.0,
+      "margen_top_mm": 25.0,
+      "margen_bot_mm": 25.0,
+      "pase": "gal",
+      "crop_full": [860, 2860, 3040, 4760],
+      "kicker": "ARCHIPIÉLAGO DE GALÁPAGOS  ·  N.A-17 (1927)",
+      "titulo": "Volcanes del Oeste",
+      "subtitulo": "Fernandina, Isabela, Estrecho de Bolívar, Santiago, Rábida y Pinzón",
+      "tit_pt": 13.5,
+      "tracking_mm": 0.85,
+      "escala_km": 40,
+      "escala_div": 4,
+      "pie_titulo": "ISLAS GALÁPAGOS · VOLCANES DEL OESTE (MARCO CLÁSICO LITOGRAFÍA)",
+      "nota_tam": "A4 horizontal (297 × 210 mm) · Vista previa de colección",
+      "opciones": {
+        "cielo_peso": 0.44,
+        "tono": [0.24, 0.80, 1.07],
+        "sombra_mar": 0.36,
+        "luz_calida": 0.28,
+        "tinte": [0.34, 0.19, 0.10],
+        "luz_color": [1.00, 0.91, 0.74]
+      }
+    },
+    {
+      "id": "isabela_vert",
+      "tipo": "individual",
+      "estilo": "doble",
+      "archivo": "03-isabela-y-fernandina-vertical.png",
+      "formato": "A4 vertical",
+      "mm": [210.0, 297.0],
+      "margen_lado_mm": 16.0,
+      "margen_top_mm": 26.0,
+      "margen_bot_mm": 26.0,
+      "pase": "gal",
+      "crop_full": [840, 2760, 2660, 4920],
+      "kicker": "ARCHIPIÉLAGO DE GALÁPAGOS  ·  N.A-17 (1927)",
+      "titulo": "Isabela y Fernandina",
+      "subtitulo": "De Roca Redonda y Punta Albemarle a Cabo Rosa e Isla Tortuga",
+      "tit_pt": 12.5,
+      "tracking_mm": 0.8,
+      "escala_km": 40,
+      "escala_div": 4,
+      "pie_titulo": "CADENA VOLCÁNICA OCCIDENTAL · FORMATO VERTICAL",
+      "nota_tam": "A4 vertical (210 × 297 mm) · Vista previa de colección",
+      "opciones": {
+        "cielo_peso": 0.44,
+        "tono": [0.24, 0.80, 1.07],
+        "sombra_mar": 0.44,
+        "luz_calida": 0.28,
+        "tinte": [0.34, 0.19, 0.10],
+        "luz_color": [1.00, 0.91, 0.74]
+      }
+    },
+    {
+      "id": "centrales_or",
+      "tipo": "individual",
+      "estilo": "doble",
+      "archivo": "04-islas-centrales-y-orientales.png",
+      "formato": "A3 horizontal",
+      "mm": [420.0, 297.0],
+      "margen_lado_mm": 22.0,
+      "margen_top_mm": 27.0,
+      "margen_bot_mm": 27.0,
+      "pase": "gal",
+      "crop_full": [2160, 3320, 4554, 5260],
+      "kicker": "ARCHIPIÉLAGO DE GALÁPAGOS  ·  N.A-17 (1927)",
+      "titulo": "Islas Centrales y Orientales",
+      "subtitulo": "Santiago, Santa Cruz, Santa Fe, Floreana, San Cristóbal y Española",
+      "tit_pt": 15.0,
+      "tracking_mm": 1.0,
+      "escala_km": 50,
+      "escala_div": 5,
+      "pie_titulo": "ISLAS GALÁPAGOS · PLATAFORMA CENTRAL Y ORIENTAL",
+      "nota_tam": "A3 horizontal (420 × 297 mm) · Vista previa de colección",
+      "opciones": {
+        "cielo_peso": 0.44,
+        "tono": [0.25, 0.81, 1.07],
+        "sombra_mar": 0.44,
+        "luz_calida": 0.27,
+        "tinte": [0.34, 0.19, 0.10],
+        "luz_color": [1.00, 0.91, 0.74]
+      }
+    },
+    {
+      "id": "norte",
+      "tipo": "individual",
+      "estilo": "doble",
+      "archivo": "05-islas-del-norte.png",
+      "formato": "A4 horizontal",
+      "mm": [297.0, 210.0],
+      "margen_lado_mm": 18.0,
+      "margen_top_mm": 26.0,
+      "margen_bot_mm": 27.0,
+      "pase": "gal",
+      "crop_full": [2140, 2140, 3940, 3360],
+      "kicker": "ARCHIPIÉLAGO DE GALÁPAGOS  ·  N.A-17 (1927)",
+      "titulo": "Islas del Norte",
+      "subtitulo": "Pinta, Marchena y Genovesa sobre batimetría de 100 a 2000 brazas",
+      "tit_pt": 13.5,
+      "tracking_mm": 0.95,
+      "escala_km": 40,
+      "escala_div": 4,
+      "pie_titulo": "ISLAS GALÁPAGOS · PINTA, MARCHENA Y GENOVESA",
+      "nota_tam": "A4 horizontal (297 × 210 mm) · Vista previa de colección",
+      "opciones": {
+        "cielo_peso": 0.42,
+        "tono": [0.25, 0.80, 1.07],
+        "sombra_mar": 0.24,
+        "luz_calida": 0.28,
+        "tinte": [0.34, 0.19, 0.10],
+        "luz_color": [1.00, 0.91, 0.74]
+      }
+    },
+    {
+      "id": "andes",
+      "tipo": "individual",
+      "estilo": "doble",
+      "archivo": "06-costa-y-andes-del-norte.png",
+      "formato": "A3 horizontal",
+      "mm": [420.0, 297.0],
+      "margen_lado_mm": 20.0,
+      "margen_top_mm": 27.0,
+      "margen_bot_mm": 26.0,
+      "pase": "andes",
+      "crop_full": [5180, 3560, 8368, 5726],
+      "kicker": "ECUADOR CONTINENTAL  ·  CARTA AGS N.A-17 (1927)",
+      "titulo": "Costa y Andes del Norte",
+      "subtitulo": "Esmeraldas, Ancón de Sardinas, Cayapas, Lachas, Toisán, Piñán y Cotacachi",
+      "tit_pt": 15.0,
+      "tracking_mm": 0.95,
+      "escala_km": 60,
+      "escala_div": 6,
+      "pie_titulo": "COSTA Y ANDES DEL NORTE · DEL PACÍFICO A 4966 m",
+      "nota_tam": "A3 horizontal (420 × 297 mm) · Vista previa de colección",
+      "opciones": {
+        "cielo_peso": 0.46,
+        "tono": [0.23, 0.80, 1.06],
+        "sombra_mar": 0.40,
+        "luz_calida": 0.22,
+        "tinte": [0.34, 0.18, 0.10],
+        "luz_color": [1.00, 0.90, 0.72]
+      }
+    },
+    {
+      "id": "oeste_museo",
+      "tipo": "individual",
+      "estilo": "museo",
+      "archivo": "07-volcanes-del-oeste-margen-museo.png",
+      "formato": "A4 horizontal",
+      "mm": [297.0, 210.0],
+      "margen_lado_mm": 26.0,
+      "margen_top_mm": 13.0,
+      "margen_bot_mm": 45.0,
+      "pase": "gal",
+      "crop_full": [860, 2860, 3040, 4760],
+      "titulo": "Volcanes del Oeste",
+      "subtitulo": "Isabela y Fernandina · Edición de museo",
+      "tit_pt": 12.0,
+      "escala_km": 40,
+      "escala_div": 4,
+      "pie_titulo": "VARIANTE DE MARGEN DE MUSEO CONTEMPORÁNEO (SIN DOBLE FILETE)",
+      "nota_tam": "A4 horizontal (297 × 210 mm) · Comparativa estética frente a lámina 02",
+      "opciones": {
+        "cielo_peso": 0.44,
+        "tono": [0.24, 0.80, 1.07],
+        "sombra_mar": 0.36,
+        "luz_calida": 0.28,
+        "tinte": [0.34, 0.19, 0.10],
+        "luz_color": [1.00, 0.91, 0.74]
+      }
+    },
+    {
+      "id": "panoramica_oeste_centro",
+      "tipo": "individual",
+      "estilo": "doble",
+      "archivo": "08-panoramica-pinta-a-santa-cruz.png",
+      "formato": "A3 horizontal",
+      "mm": [420.0, 297.0],
+      "margen_lado_mm": 20.0,
+      "margen_top_mm": 27.0,
+      "margen_bot_mm": 26.0,
+      "pase": "gal",
+      "crop_full": [860, 2140, 3940, 4740],
+      "kicker": "ARCHIPIÉLAGO DE GALÁPAGOS  ·  N.A-17 (1927)",
+      "titulo": "De Pinta a Santa Cruz",
+      "subtitulo": "Arco noroccidental y central: Pinta, Marchena, Genovesa, Fernandina, Isabela, Santiago, Santa Cruz y Santa Fe",
+      "tit_pt": 15.0,
+      "tracking_mm": 0.95,
+      "escala_km": 60,
+      "escala_div": 6,
+      "pie_titulo": "PANORÁMICA DEL ARCHIPIÉLAGO · PINTA, MARCHENA, GENOVESA A SANTA CRUZ",
+      "nota_tam": "A3 horizontal (420 × 297 mm) · Vista previa de colección",
+      "opciones": {
+        "cielo_peso": 0.44,
+        "tono": [0.24, 0.80, 1.07],
+        "sombra_mar": 0.30,
+        "luz_calida": 0.28,
+        "tinte": [0.34, 0.19, 0.10],
+        "luz_color": [1.00, 0.91, 0.74]
+      }
+    }
+  ],
+  "recortes_por_id": {
+    "oeste_clasico": [
+      {
+        "archivo": "recorte-100-tinta-y-relieve-fernandina.png",
+        "full_xy": [1620, 3720]
+      }
+    ],
+    "andes": [
+      {
+        "archivo": "recorte-100-relieve-andes-cotacachi.png",
+        "full_xy": [7750, 5050]
+      }
+    ],
+    "norte": [
+      {
+        "archivo": "recorte-100-islas-del-norte-marchena.png",
+        "full_xy": [2900, 2780]
+      }
+    ],
+    "cuadriptico": [
+      {
+        "archivo": "recorte-100-texto-pie-y-barra-hipso.png",
+        "modo": "abs_norm",
+        "nx": 0.85,
+        "ny": 0.72
+      }
+    ]
+  }
+}
