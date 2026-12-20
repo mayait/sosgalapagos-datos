@@ -7,6 +7,20 @@ Guía completa y guiones reproducibles para añadir relieve moderno (**Copernicu
 
 Esta carpeta alimenta también a [`arte-mapas/acercamientos-ags1927/`](../acercamientos-ags1927/), que reutiliza el escaneo, la retícula y el DEM ya alineados para componer el cuadríptico A2 y las láminas individuales de acercamiento.
 
+## Estado y formatos
+
+- **falta el final**. La receta está completa y documentada paso a paso (abajo), con la versión v2 recomendada; **el final de imprenta todavía no está hecho**: hay vista de 2000 px y recortes al 100 % en `avances/`, sin TIFF, JPEG ni PDF a tamaño de lámina. Lo que falta para la fase final está en el apartado 5.
+
+Los archivos no van a git: están en la carpeta de entregas, en `relieve-sobre-carta/litografia-a-color/`. Esta tabla sale del inventario del 20-dic-2026 (`arte-mapas/inventario/`): versiones, tamaños y formatos que existen de verdad, con los píxeles y los ppp medidos en cada TIFF o JPEG. Si cambian los archivos, se vuelve a correr el inventario y se copia de su «Detalle por versión».
+
+Todavía no hay archivos finales con nombre de tamaño (solo avances).
+
+## Lo que falta para cumplir las normas
+
+Visto al ordenar la colección (20-dic-2026):
+
+- no hay sección «Decisiones de Julián» con fecha; lo que se sabe está en la nota de la ficha.
+
 ## 1. Requisitos
 
 - Python con librerías geográficas: `geodatos/.venv/bin/python` (`numpy`, `pillow`, `scipy`, `rasterio`).
@@ -122,7 +136,7 @@ Ejemplo de `comp_v2.json`:
   "z_cont": "trabajo_ags1927/trabajo/z_cont.npy",
   "sol": "trabajo_ags1927/trabajo/luz_v2_sol.png",
   "cielo": "trabajo_ags1927/trabajo/luz_v2_cielo.png",
-  "emblema_svg": "/Users/julian/.orca/bots/sosgalapagos/entregas/carta-galapagos/emblema-art-galapagos.svg",
+  "emblema_svg": "<ENTREGAS>/carta-galapagos/emblema-art-galapagos.svg",
   "salida_dir": "trabajo_ags1927/avances",
   "nombre_vista": "02-ags1927-luz-rasante-14g.png",
   "dpi_recorte": 300,
