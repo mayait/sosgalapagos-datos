@@ -2,6 +2,35 @@
 
 Pieza de la colección «Art Galápagos». Sigue el género de los mapas geológicos antiguos con relieve 3D: tintas planas vivas sobre papel crema, relieve de Blender con sombras largas, leyenda con las muestras en resalte, título grabado, marco graduado y un corte al pie.
 
+## Estado y formatos
+
+- **falta el final**. A imprenta Lavas de Isabela.
+
+Los archivos no van a git: están en la carpeta de entregas, en `versiones-opus/tematico-geologico/`. Esta tabla sale del inventario del 20-dic-2026 (`arte-mapas/inventario/`): versiones, tamaños y formatos que existen de verdad, con los píxeles y los ppp medidos en cada TIFF o JPEG. Si cambian los archivos, se vuelve a correr el inventario y se copia de su «Detalle por versión».
+
+Todavía no hay archivos finales con nombre de tamaño (solo avances).
+
+## Dónde se cambia lo habitual
+
+Sacado del código; no se ha vuelto a correr para comprobarlo.
+
+| Qué | Dónde |
+|---|---|
+| Encuadres | `guiones/comun.py`: `ENCUADRES` |
+| Paletas | `guiones/comun.py`: `PALETAS` |
+| Leyenda de las clases | `guiones/comun.py`: `CLASES` |
+| Exageración y tamaño | `guiones/componer.py --exag-mapa --exag-perfil --lado` |
+| Luz del relieve | `guiones/relieve_blender.py --elev --exag --bumping` |
+| Datos | variables `TG_COPERNICUS`, `TG_GMRT`, `GEODATOS_DESCARGAS` |
+
+## Lo que falta para cumplir las normas
+
+Visto al ordenar la colección (20-dic-2026):
+
+- la tabla de fuentes no tiene la columna «¿Permite venta?» con la atribución exacta de cada una: falta revisarla.
+- «Cómo se rehace» no dice cuánto tarda cada paso ni cuánta memoria usa: no se ha medido.
+- no hay sección «Decisiones de Julián» con fecha; lo que se sabe está en la nota de la ficha.
+
 ## Lo primero: la fuente (por qué no es un mapa geológico)
 
 Busqué un mapa geológico de Galápagos que se pudiera usar: del IIGE (antes INIGEMM), del USGS, de la Fundación Charles Darwin o del Parque, artículos de acceso abierto sobre Fernandina, Isabela o Santiago, y el Global Volcanism Program (GVP). **No encontré ninguno con licencia abierta.**

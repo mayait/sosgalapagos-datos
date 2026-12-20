@@ -5,6 +5,31 @@ principios del siglo XX: tintas planas, tipografía grande de época y la isla p
 relieve 3D (Blender), saliendo del papel con su sombra. Las islas vecinas quedan planas. Formato
 vertical 50 × 70 cm; vistas previas de 1429 × 2000 px.
 
+## Estado y formatos
+
+- **falta el final**. A imprenta el de Isabela 1905.
+
+Los archivos no van a git: están en la carpeta de entregas, en `versiones-opus/cartel-turistico/`. Esta tabla sale del inventario del 20-dic-2026 (`arte-mapas/inventario/`): versiones, tamaños y formatos que existen de verdad, con los píxeles y los ppp medidos en cada TIFF o JPEG. Si cambian los archivos, se vuelve a correr el inventario y se copia de su «Detalle por versión».
+
+Todavía no hay archivos finales con nombre de tamaño (solo avances).
+
+## Dónde se cambia lo habitual
+
+Sacado del código; no se ha vuelto a correr para comprobarlo.
+
+| Qué | Dónde |
+|---|---|
+| Versiones | `cartel.py`: `VERSIONES` |
+| Datos | variables `DEM_DIR` y `COSTA_OSM` |
+
+## Lo que falta para cumplir las normas
+
+Visto al ordenar la colección (20-dic-2026):
+
+- la tabla de fuentes no tiene la columna «¿Permite venta?» con la atribución exacta de cada una: falta revisarla.
+- «Cómo se rehace» no dice cuánto tarda cada paso ni cuánta memoria usa: no se ha medido.
+- no hay sección «Decisiones de Julián» con fecha; lo que se sabe está en la nota de la ficha.
+
 ## Versiones
 
 | | Protagonista | Época y tipografía | Paleta |

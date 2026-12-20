@@ -4,6 +4,37 @@ Guiones reproducibles para la lámina vertical **«Los volcanes del oeste»** (I
 
 Los escaneos, las teselas DEM y los renders no se versionan (ver `.gitignore`).
 
+## Estado y formatos
+
+- **espera a Julián**. Falta decir qué versiones van a imprenta.
+
+Los archivos no van a git: están en la carpeta de entregas, en `relieve-sobre-carta/volcanes-del-oeste/`. Esta tabla sale del inventario del 20-dic-2026 (`arte-mapas/inventario/`): versiones, tamaños y formatos que existen de verdad, con los píxeles y los ppp medidos en cada TIFF o JPEG. Si cambian los archivos, se vuelve a correr el inventario y se copia de su «Detalle por versión».
+
+| Versión | Tamaño | Formatos | Píxeles y ppp reales |
+|---|---|---|---|
+| `volcanes-del-oeste-calderas-norte` | A4 | JPEG, PDF, TIFF, TIFF 16 bits | 2480 × 3508 px, 300 ppp |
+| `volcanes-del-oeste-calido` | A3 | JPEG, PDF, TIFF, TIFF 16 bits | 3508 × 4961 px, 300 ppp |
+| `volcanes-del-oeste-violaceo` | A3 | JPEG, PDF, TIFF, TIFF 16 bits | 3508 × 4961 px, 300 ppp |
+
+## Dónde se cambia lo habitual
+
+Sacado del código; no se ha vuelto a correr para comprobarlo.
+
+| Qué | Dónde |
+|---|---|
+| Luz (acimut, elevación, disco) y exageración | `02_render_blender.py --az --el --disco --exag` |
+| Tamaño de la vista | `02_render_blender.py --lado` |
+| Margen para sombras | `01_alinear_dem.py`: `MARGEN` |
+| Carpeta de salida y emblema | variables `ENTREGAS` y `EMBLEMA_SVG` |
+
+## Lo que falta para cumplir las normas
+
+Visto al ordenar la colección (20-dic-2026):
+
+- la tabla de fuentes no tiene la columna «¿Permite venta?» con la atribución exacta de cada una: falta revisarla.
+- «Cómo se rehace» no dice cuánto tarda cada paso ni cuánta memoria usa: no se ha medido.
+- no hay sección «Decisiones de Julián» con fecha; lo que se sabe está en la nota de la ficha.
+
 ## Flujo reproducible
 
 Requisitos: Python del proyecto (`geodatos/.venv/bin/python` con `numpy`, `scipy`, `rasterio`, `Pillow`, `tifffile`), `Blender` (`/Applications/Blender.app/Contents/MacOS/Blender`), `rsvg-convert` y las teselas Copernicus GLO-30 en `geodatos/descargas/dem/`.

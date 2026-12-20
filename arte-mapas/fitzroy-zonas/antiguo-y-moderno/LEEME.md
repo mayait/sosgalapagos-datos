@@ -10,6 +10,56 @@ El grabado de 1841 —tinta, achurado, sondas y rótulos— puesto a convivir co
 | `v4-islas-del-norte-anil` | Pinta, Marchena, Genovesa y la rosa del norte (horizontal) | El grabado entero en dorado pálido | Fondo añil de imprenta dentro de un margen de papel crema |
 | `v5-isabela-mostaza` | Isabela y Fernandina, recortadas | La isla en papel y tinta, con sus rótulos de orilla | Mostaza plana y el nombre enorme detrás: la isla se apoya encima y le echa sombra |
 
+## Estado y formatos
+
+- **FitzRoy por zonas: antiguo y moderno (5 pósters):** **terminada**. Los cinco van a imprenta.
+- **FitzRoy por zonas: antiguo y moderno con los nombres británicos (5 pósters):** **terminada**. Título con el nombre británico de la carta y el de hoy en pequeño; PDF con textos en vectorial; Julián la aprobó el 20 dic y se quedan también las de nombres actuales.
+
+Los archivos no van a git: están en la carpeta de entregas, en `fitzroy-zonas/antiguo-y-moderno/`, `fitzroy-zonas/nombres-britanicos/`. Esta tabla sale del inventario del 20-dic-2026 (`arte-mapas/inventario/`): versiones, tamaños y formatos que existen de verdad, con los píxeles y los ppp medidos en cada TIFF o JPEG. Si cambian los archivos, se vuelve a correr el inventario y se copia de su «Detalle por versión».
+
+| Versión | Tamaño | Formatos | Píxeles y ppp reales |
+|---|---|---|---|
+| `v1-isabela-y-fernandina-fondo-marino (FitzRoy por zonas: antiguo y moderno (5 pósters))` | A1 | JPEG, PDF, TIFF | 7016 × 9933 px, 300 ppp |
+| `v1-isabela-y-fernandina-fondo-marino (FitzRoy por zonas: antiguo y moderno (5 pósters))` | A2 | JPEG, PDF, TIFF | 4961 × 7016 px, 300 ppp |
+| `v2-san-cristobal-coral (FitzRoy por zonas: antiguo y moderno (5 pósters))` | A1 | JPEG, PDF, TIFF | 7016 × 9933 px, 300 ppp |
+| `v2-san-cristobal-coral (FitzRoy por zonas: antiguo y moderno (5 pósters))` | A2 | JPEG, PDF, TIFF | 4961 × 7016 px, 300 ppp |
+| `v3-santiago-y-santa-cruz-dos-tiempos (FitzRoy por zonas: antiguo y moderno (5 pósters))` | A1 | JPEG, PDF, TIFF | 7016 × 9933 px, 300 ppp |
+| `v3-santiago-y-santa-cruz-dos-tiempos (FitzRoy por zonas: antiguo y moderno (5 pósters))` | A2 | JPEG, PDF, TIFF | 4961 × 7016 px, 300 ppp |
+| `v4-islas-del-norte-anil (FitzRoy por zonas: antiguo y moderno (5 pósters))` | A1 | JPEG, PDF, TIFF | 9933 × 7016 px, 300 ppp |
+| `v4-islas-del-norte-anil (FitzRoy por zonas: antiguo y moderno (5 pósters))` | A2 | JPEG, PDF, TIFF | 7016 × 4961 px, 300 ppp |
+| `v5-isabela-mostaza (FitzRoy por zonas: antiguo y moderno (5 pósters))` | A1 | JPEG, PDF, TIFF | 7016 × 9933 px, 300 ppp |
+| `v5-isabela-mostaza (FitzRoy por zonas: antiguo y moderno (5 pósters))` | A2 | JPEG, PDF, TIFF | 4961 × 7016 px, 300 ppp |
+| `v1-albemarle-y-narborough-fondo-marino (FitzRoy por zonas: antiguo y moderno con los nombres británicos (5 pósters))` | A1 | JPEG, PDF, TIFF | 7016 × 9933 px, 300 ppp |
+| `v1-albemarle-y-narborough-fondo-marino (FitzRoy por zonas: antiguo y moderno con los nombres británicos (5 pósters))` | A2 | JPEG, PDF, TIFF | 4961 × 7016 px, 300 ppp |
+| `v2-chatham-coral (FitzRoy por zonas: antiguo y moderno con los nombres británicos (5 pósters))` | A1 | JPEG, PDF, TIFF | 7016 × 9933 px, 300 ppp |
+| `v2-chatham-coral (FitzRoy por zonas: antiguo y moderno con los nombres británicos (5 pósters))` | A2 | JPEG, PDF, TIFF | 4961 × 7016 px, 300 ppp |
+| `v3-james-e-indefatigable-dos-tiempos (FitzRoy por zonas: antiguo y moderno con los nombres británicos (5 pósters))` | A1 | JPEG, PDF, TIFF | 7016 × 9933 px, 300 ppp |
+| `v3-james-e-indefatigable-dos-tiempos (FitzRoy por zonas: antiguo y moderno con los nombres británicos (5 pósters))` | A2 | JPEG, PDF, TIFF | 4961 × 7016 px, 300 ppp |
+| `v4-abingdon-bindloe-y-tower-anil (FitzRoy por zonas: antiguo y moderno con los nombres británicos (5 pósters))` | A1 | JPEG, PDF, TIFF | 9933 × 7016 px, 300 ppp |
+| `v4-abingdon-bindloe-y-tower-anil (FitzRoy por zonas: antiguo y moderno con los nombres británicos (5 pósters))` | A2 | JPEG, PDF, TIFF | 7016 × 4961 px, 300 ppp |
+| `v5-albemarle-mostaza (FitzRoy por zonas: antiguo y moderno con los nombres británicos (5 pósters))` | A1 | JPEG, PDF, TIFF | 7016 × 9933 px, 300 ppp |
+| `v5-albemarle-mostaza (FitzRoy por zonas: antiguo y moderno con los nombres británicos (5 pósters))` | A2 | JPEG, PDF, TIFF | 4961 × 7016 px, 300 ppp |
+
+## Dónde se cambia lo habitual
+
+Sacado del código; no se ha vuelto a correr para comprobarlo.
+
+| Qué | Dónde |
+|---|---|
+| Zonas y encuadres | `zonas.json` |
+| Colores de papel y tinta | `posters.py`: `CREMA`, `SEPIA` |
+| Tintas de altitud y de mar | `posters.py`: `HIPSO`, `MAR` |
+| Nombres de islas (británicos y de hoy) | `posters.py`: `NOMBRES` |
+| Créditos | `posters.py`: `CRED`, `GMRT` |
+| Resolución | `posters.py`: `PPP` |
+| Recortes de control | `entrega.py`: `RECORTES` |
+
+## Lo que falta para cumplir las normas
+
+Visto al ordenar la colección (20-dic-2026):
+
+- no hay sección «Decisiones de Julián» con fecha; lo que se sabe está en la nota de la ficha.
+
 ## Tamaños
 
 El escaneo mide 5793 px de ancho, así que una zona da muchos menos píxeles reales que la hoja entera. La tinta se amplía sin dientes ni borrones (ver «La tinta»), pero **la ampliación no añade detalle**: en A1 se ve como un grabado ampliado, con el trazo más grueso que en la carta original.

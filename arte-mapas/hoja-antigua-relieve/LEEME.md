@@ -4,6 +4,39 @@ Una carta náutica antigua de Galápagos, de dominio público, con las islas lev
 
 La pieza principal es la **carta de FitzRoy (1841)**, en láminas A0, A1 y A2 y un máster de 1000 × 1333 mm, todas a 300 ppp y cada una en TIFF, JPEG y PDF. **El tamaño recomendado es el A1.** También queda el flujo de la edición de 1953, a 600 × 800 mm.
 
+## Estado y formatos
+
+- **terminada**. Aprobada por Julián; A1 principal.
+
+Los archivos no van a git: están en la carpeta de entregas, en `hoja-antigua-relieve/`. Esta tabla sale del inventario del 20-dic-2026 (`arte-mapas/inventario/`): versiones, tamaños y formatos que existen de verdad, con los píxeles y los ppp medidos en cada TIFF o JPEG. Si cambian los archivos, se vuelve a correr el inventario y se copia de su «Detalle por versión».
+
+| Versión | Tamaño | Formatos | Píxeles y ppp reales |
+|---|---|---|---|
+| `fitzroy-1841-relieve` | A0 | JPEG, PDF, TIFF | 1415 × 2000 px, 43 ppp; 9933 × 14043 px, 300 ppp |
+| `fitzroy-1841-relieve` | A1 | JPEG, PDF, TIFF | 1413 × 2000 px, 60 ppp; 7016 × 9933 px, 300 ppp |
+| `fitzroy-1841-relieve` | A2 | JPEG, PDF, TIFF | 1414 × 2000 px, 86 ppp; 4961 × 7016 px, 300 ppp |
+| `fitzroy-1841-relieve` | 1000x1333mm | JPEG, PDF, TIFF, TIFF 16 bits | 11811 × 15748 px, 300 ppp; 1500 × 2000 px, 38 ppp |
+
+## Dónde se cambia lo habitual
+
+Sacado del código; no se ha vuelto a correr para comprobarlo.
+
+| Qué | Dónde |
+|---|---|
+| Tinta de la carta (color y opacidad) | `00_reconstruir_tinta.py`: `TINTA`, `OPACIDAD` |
+| Escaneo de origen | variable `HOJA_ESCANEO` o `--escaneo` |
+| Ancho de la carta (tamaño de impresión) | `00_reconstruir_tinta.py --ancho` (9277 px = A0) |
+| Luz y exageración del relieve | parámetros JSON de `02_relieve_blender.py` (`exag`, `sol_altura`, `escala`, `paso`) |
+| Cajas de las zonas y títulos | `fitzroy_1841.json` |
+| Emblema | variable `EMBLEMA_SVG` |
+
+## Lo que falta para cumplir las normas
+
+Visto al ordenar la colección (20-dic-2026):
+
+- «Cómo se rehace» no dice cuánto tarda cada paso ni cuánta memoria usa: no se ha medido.
+- no hay sección «Decisiones de Julián» con fecha; lo que se sabe está en la nota de la ficha.
+
 ## Fuentes y licencias
 
 | Qué | Fuente | Licencia | ¿Permite venta? | Atribución |

@@ -6,6 +6,35 @@ Lámina de Art Galápagos. Una carta francesa grabada en cobre, con las islas le
 
 **Por qué funciona.** De Tessan solo achuró las islas que midió él. Albemarle (Isabela), Narborough (Fernandina), James (Santiago) e Indefatigable (Santa Cruz) las tomó de la carta de FitzRoy y las dejó como un contorno punteado, casi vacío. Ese hueco es el que llena el relieve.
 
+## Estado y formatos
+
+- **faltan formatos**. Las tres van a imprenta; faltan PDF y tamaños menores.
+
+Los archivos no van a git: están en la carpeta de entregas, en `disenos/otra-carta-antigua-con-relieve/`. Esta tabla sale del inventario del 20-dic-2026 (`arte-mapas/inventario/`): versiones, tamaños y formatos que existen de verdad, con los píxeles y los ppp medidos en cada TIFF o JPEG. Si cambian los archivos, se vuelve a correr el inventario y se copia de su «Detalle por versión».
+
+| Versión | Tamaño | Formatos | Píxeles y ppp reales |
+|---|---|---|---|
+| `v1-hoja-entera` | A0 | JPEG, TIFF | 9933 × 14043 px, 300 ppp |
+| `v2-islas-y-perfiles` | A1 | JPEG, TIFF | 7016 × 9933 px, 300 ppp |
+| `v3-azul-luz-de-tarde` | A2 | JPEG, TIFF | 7016 × 4961 px, 300 ppp |
+
+## Dónde se cambia lo habitual
+
+Sacado del código; no se ha vuelto a correr para comprobarlo.
+
+| Qué | Dónde |
+|---|---|
+| Luz de cada versión (mañana, etc.) | `04_componer.py`: `LUZ` |
+| Color del papel | `02_luz.py`: `PAPEL` |
+| Tamaño y resolución | `04_componer.py --ancho --ppp` |
+
+## Lo que falta para cumplir las normas
+
+Visto al ordenar la colección (20-dic-2026):
+
+- «Cómo se rehace» no dice cuánto tarda cada paso ni cuánta memoria usa: no se ha medido.
+- no hay sección «Decisiones de Julián» con fecha; lo que se sabe está en la nota de la ficha.
+
 ## Las tres versiones
 
 | | Qué es | Tinta y luz |

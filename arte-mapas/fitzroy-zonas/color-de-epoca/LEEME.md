@@ -2,6 +2,39 @@
 
 Cinco pósters A1 de zonas de la carta de FitzRoy (1841), iluminados como se coloreaban a mano los mapas del siglo XIX. Para «Art Galápagos». Parte de la pieza [`hoja-antigua-relieve`](../../hoja-antigua-relieve/LEEME.md): usa su tinta reconstruida, su ajuste del relieve a la costa dibujada y su luz de Blender.
 
+## Estado y formatos
+
+- **terminada**. Los cinco van a imprenta.
+
+Los archivos no van a git: están en la carpeta de entregas, en `fitzroy-zonas/color-de-epoca/`. Esta tabla sale del inventario del 20-dic-2026 (`arte-mapas/inventario/`): versiones, tamaños y formatos que existen de verdad, con los píxeles y los ppp medidos en cada TIFF o JPEG. Si cambian los archivos, se vuelve a correr el inventario y se copia de su «Detalle por versión».
+
+| Versión | Tamaño | Formatos | Píxeles y ppp reales |
+|---|---|---|---|
+| `v1-isabela-aguada-clasica` | A1 | JPEG, PDF, TIFF, TIFF 16 bits | 7016 × 9933 px, 300 ppp |
+| `v2-islas-del-norte-mar-de-prusia` | A1 | JPEG, PDF, TIFF, TIFF 16 bits | 9933 × 7016 px, 300 ppp |
+| `v3-san-cristobal-dos-tintas` | A1 | JPEG, PDF, TIFF, TIFF 16 bits | 7016 × 9933 px, 300 ppp |
+| `v4-santa-cruz-papel-azul` | A1 | JPEG, PDF, TIFF, TIFF 16 bits | 7016 × 9933 px, 300 ppp |
+| `v5-islas-de-poniente-iluminadas` | A1 | JPEG, PDF, TIFF, TIFF 16 bits | 9933 × 7016 px, 300 ppp |
+
+## Dónde se cambia lo habitual
+
+Sacado del código; no se ha vuelto a correr para comprobarlo.
+
+| Qué | Dónde |
+|---|---|
+| Crédito y textos | `lamina.py`: `CREDITO` |
+| Peso del cielo en la luz | `lamina.py`: `CIELO` |
+| Costa e islotes | `costa.py`: `ISLOTES`, `MAR_MANCHADO`, `NO_ES_TIERRA` |
+| Acuarela | `acuarela.py`, `recetas.py` |
+| Carpetas de luz y de trabajo | variables `LUZ_DIR`, `HOJA_DIR`, `ZONAS_DIR` |
+
+## Lo que falta para cumplir las normas
+
+Visto al ordenar la colección (20-dic-2026):
+
+- «Cómo se rehace» no dice cuánto tarda cada paso ni cuánta memoria usa: no se ha medido.
+- no hay sección «Decisiones de Julián» con fecha; lo que se sabe está en la nota de la ficha.
+
 ## Qué hace cada archivo
 
 | Archivo | Qué hace |

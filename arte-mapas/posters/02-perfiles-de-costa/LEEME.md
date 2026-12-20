@@ -2,6 +2,37 @@
 
 Perfiles de las islas vistos desde el mar, uno detrás de otro, grabados en línea como las vistas que el Almirantazgo británico ponía en el margen de sus cartas. Cada silueta sale del relieve real: se calcula qué terreno ve un ojo a 5 m sobre el mar, desde unos 8 km de la costa más cercana, con la curvatura de la Tierra. No hay ningún perfil inventado ni suavizado.
 
+## Estado y formatos
+
+- **terminada**.
+
+Los archivos no van a git: están en la carpeta de entregas, en `posters/02-perfiles-de-costa/`. Esta tabla sale del inventario del 20-dic-2026 (`arte-mapas/inventario/`): versiones, tamaños y formatos que existen de verdad, con los píxeles y los ppp medidos en cada TIFF o JPEG. Si cambian los archivos, se vuelve a correr el inventario y se copia de su «Detalle por versión».
+
+| Versión | Tamaño | Formatos | Píxeles y ppp reales |
+|---|---|---|---|
+| `v1-grabado-linea-negra` | 1000x250mm | JPEG, PDF, TIFF | 11812 × 2953 px, 300 ppp |
+| `v1-grabado-linea-negra` | 1500x375mm | JPEG, PDF, TIFF | 17717 × 4430 px, 300 ppp |
+| `v2-coloreada-a-mano` | 1000x250mm | JPEG, PDF, TIFF | 11812 × 2953 px, 300 ppp |
+| `v2-coloreada-a-mano` | 1500x375mm | JPEG, PDF, TIFF | 17717 × 4430 px, 300 ppp |
+| `v3-dos-filas` | 1189x396mm | JPEG, PDF, TIFF | 14044 × 4678 px, 300 ppp |
+
+## Dónde se cambia lo habitual
+
+Sacado del código; no se ha vuelto a correr para comprobarlo.
+
+| Qué | Dónde |
+|---|---|
+| Exageración vertical | `lamina.py`: `EXAG` |
+| Pie de la lámina | `lamina.py`: `PIE` |
+| Títulos de las versiones | `master.py`: `TITULOS` |
+| DEM y entregas | variables `GEODATOS_DESCARGAS` y `ENTREGAS` |
+
+## Lo que falta para cumplir las normas
+
+Visto al ordenar la colección (20-dic-2026):
+
+- «Cómo se rehace» no dice cuánto tarda cada paso ni cuánta memoria usa: no se ha medido.
+
 ## Las versiones
 
 | Versión | Qué es |

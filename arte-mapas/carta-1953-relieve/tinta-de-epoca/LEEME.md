@@ -2,6 +2,47 @@
 
 Carta n.º 1375 del Almirantazgo, «Archipiélago de Colón (Galapagos Islands)», 1953, con las islas achuradas como en un grabado y, en la versión principal, levantadas del papel. No usa Blender ni generadores de imagen: es un cálculo con numpy, scipy y numba.
 
+## Estado y formatos
+
+- **terminada**. Se ofrecen todos los tamaños.
+
+Los archivos no van a git: están en la carpeta de entregas, en `carta-1953-relieve/tinta-de-epoca/`. Esta tabla sale del inventario del 20-dic-2026 (`arte-mapas/inventario/`): versiones, tamaños y formatos que existen de verdad, con los píxeles y los ppp medidos en cada TIFF o JPEG. Si cambian los archivos, se vuelve a correr el inventario y se copia de su «Detalle por versión».
+
+| Versión | Tamaño | Formatos | Píxeles y ppp reales |
+|---|---|---|---|
+| `carta-1953-levantado-cercano` | A0 | JPEG, PDF, TIFF, TIFF 16 bits | 14043 × 9933 px, 300 ppp |
+| `carta-1953-levantado-cercano` | A1 | JPEG, PDF, TIFF | 9933 × 7016 px, 300 ppp |
+| `carta-1953-levantado-cercano` | A2 | JPEG, PDF, TIFF | 7016 × 4961 px, 300 ppp |
+| `carta-1953-levantado-cercano` | A3 | JPEG, PDF, TIFF | 4961 × 3508 px, 300 ppp |
+| `carta-1953-levantado-entera` | A0 | JPEG, PDF, TIFF, TIFF 16 bits | 9933 × 14043 px, 300 ppp |
+| `carta-1953-levantado-entera` | A1 | JPEG, PDF, TIFF | 7016 × 9933 px, 300 ppp |
+| `carta-1953-levantado-entera` | A2 | JPEG, PDF, TIFF | 4961 × 7016 px, 300 ppp |
+| `carta-1953-levantado-entera` | A3 | JPEG, PDF, TIFF | 3508 × 4961 px, 300 ppp |
+| `carta-1953-tinta-cercano` | A0 | JPEG, PDF, TIFF, TIFF 16 bits | 14043 × 9933 px, 300 ppp |
+| `carta-1953-tinta-cercano` | A1 | JPEG, PDF, TIFF | 9933 × 7016 px, 300 ppp |
+| `carta-1953-tinta-cercano` | A2 | JPEG, PDF, TIFF | 7016 × 4961 px, 300 ppp |
+| `carta-1953-tinta-cercano` | A3 | JPEG, PDF, TIFF | 4961 × 3508 px, 300 ppp |
+| `carta-1953-tinta-entera` | A0 | JPEG, PDF, TIFF, TIFF 16 bits | 9933 × 14043 px, 300 ppp |
+| `carta-1953-tinta-entera` | A1 | JPEG, PDF, TIFF | 7016 × 9933 px, 300 ppp |
+| `carta-1953-tinta-entera` | A2 | JPEG, PDF, TIFF | 4961 × 7016 px, 300 ppp |
+| `carta-1953-tinta-entera` | A3 | JPEG, PDF, TIFF | 3508 × 4961 px, 300 ppp |
+
+## Dónde se cambia lo habitual
+
+Sacado del código; no se ha vuelto a correr para comprobarlo.
+
+| Qué | Dónde |
+|---|---|
+| Zona sombreada y exageración | `01_sombreado.py`: `ZONA`, `EXAG_PAPEL` |
+| Colores de sombra, verde y papel | `02_tinta.py`: `SOMBRA`, `VERDE`, `PAPEL`, `SOMBRA_PAPEL`, `GRANO` |
+| Encuadre y escala de la lámina | `03_laminas.py`: `CARTA`, `ESC_ENTERA` |
+
+## Lo que falta para cumplir las normas
+
+Visto al ordenar la colección (20-dic-2026):
+
+- no hay sección «Decisiones de Julián» con fecha; lo que se sabe está en la nota de la ficha.
+
 ## Archivos de imprenta (carpeta `final/`)
 
 > **Antes de vender, confirmar los derechos de la hoja.** La edición es de 1953, pero este ejemplar se imprimió con correcciones hasta **1979**: lo dice su pie («Small corrections 1954 … 1979») y en el mapa hay notas como «Rep.ᵈ (1969)» y «(1977)». También lleva «Crown Copyright Reserved». Wikimedia Commons lo da por dominio público (PD-UKGov) con la fecha de 1953. Esa regla cuenta 50 años desde la publicación: la edición de 1953 la cumple, pero para lo añadido en 1979 el plazo llegaría a finales de 2029. Conviene consultarlo con la Oficina Hidrográfica del Reino Unido (UKHO) o buscar un ejemplar con correcciones anteriores a 1976. Los pies ya dicen «con correcciones hasta 1979».

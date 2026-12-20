@@ -2,6 +2,40 @@
 
 Collage de grabados y litografías de fauna, de 1791 a 1902, con la línea intacta y tintas planas debajo. Tres láminas: la isla hecha de animales (v1), los animales sobre la carta de 1908 (v2) y un friso de diez (v3). Los másteres no se versionan. Son láminas para mirar, no para navegar.
 
+## Estado y formatos
+
+- **terminada**.
+
+Los archivos no van a git: están en la carpeta de entregas, en `posters/03-gabinete-de-grabados/`. Esta tabla sale del inventario del 20-dic-2026 (`arte-mapas/inventario/`): versiones, tamaños y formatos que existen de verdad, con los píxeles y los ppp medidos en cada TIFF o JPEG. Si cambian los archivos, se vuelve a correr el inventario y se copia de su «Detalle por versión».
+
+| Versión | Tamaño | Formatos | Píxeles y ppp reales |
+|---|---|---|---|
+| `v1-isla-collage` | A0 | JPEG, PDF, TIFF | 9933 × 14043 px, 300 ppp |
+| `v1-isla-collage` | A1 | JPEG, PDF, TIFF | 7016 × 9933 px, 300 ppp |
+| `v1-isla-collage` | A2 | JPEG, PDF, TIFF | 4961 × 7016 px, 300 ppp |
+| `v2-carta-1908` | A0 | JPEG, PDF, TIFF | 9933 × 14043 px, 300 ppp |
+| `v2-carta-1908` | A1 | JPEG, PDF, TIFF | 7016 × 9933 px, 300 ppp |
+| `v2-carta-1908` | A2 | JPEG, PDF, TIFF | 4961 × 7016 px, 300 ppp |
+| `v3-friso` | A1 | JPEG, PDF, TIFF | 9933 × 7016 px, 300 ppp |
+| `v3-friso` | A2 | JPEG, PDF, TIFF | 7016 × 4961 px, 300 ppp |
+| `v3-friso` | A3 | JPEG, PDF, TIFF | 4961 × 3508 px, 300 ppp |
+
+## Dónde se cambia lo habitual
+
+Sacado del código; no se ha vuelto a correr para comprobarlo.
+
+| Qué | Dónde |
+|---|---|
+| Colores | `taller.py`: `COLOR`, `NOMBRES`, `TINTA` |
+| Resolución y recortes | `06_exporta.py`: `PPP`, `RECORTES` |
+
+## Lo que falta para cumplir las normas
+
+Visto al ordenar la colección (20-dic-2026):
+
+- «Cómo se rehace» no dice cuánto tarda cada paso ni cuánta memoria usa: no se ha medido.
+- no hay sección «Decisiones de Julián» con fecha; lo que se sabe está en la nota de la ficha.
+
 ## Cómo se rehace
 
 ```bash

@@ -2,6 +2,41 @@
 
 La carta n.º 1375 del Almirantazgo («Archipiélago de Colón», 1953) tratada como un objeto fotografiado: una hoja de papel con las islas gofradas, alumbrada por una ventana ancha al noroeste. Los archivos de imprenta están en `final/`, en los dos encuadres.
 
+## Estado y formatos
+
+- **terminada**. Se ofrecen todos los tamaños.
+
+Los archivos no van a git: están en la carpeta de entregas, en `carta-1953-relieve/luz-fisica/`. Esta tabla sale del inventario del 20-dic-2026 (`arte-mapas/inventario/`): versiones, tamaños y formatos que existen de verdad, con los píxeles y los ppp medidos en cada TIFF o JPEG. Si cambian los archivos, se vuelve a correr el inventario y se copia de su «Detalle por versión».
+
+| Versión | Tamaño | Formatos | Píxeles y ppp reales |
+|---|---|---|---|
+| `carta-1953-luz-fisica-encuadre` | A0 | JPEG, PDF, TIFF, TIFF 16 bits | 14043 × 9933 px, 300 ppp |
+| `carta-1953-luz-fisica-encuadre` | A1 | JPEG, PDF, TIFF | 9933 × 7016 px, 300 ppp |
+| `carta-1953-luz-fisica-encuadre` | A2 | JPEG, PDF, TIFF | 7016 × 4961 px, 300 ppp |
+| `carta-1953-luz-fisica-encuadre` | A3 | JPEG, PDF, TIFF | 4961 × 3508 px, 300 ppp |
+| `carta-1953-luz-fisica-lamina` | A0 | JPEG, PDF, TIFF, TIFF 16 bits | 9933 × 14043 px, 300 ppp |
+| `carta-1953-luz-fisica-lamina` | A1 | JPEG, PDF, TIFF | 7016 × 9933 px, 300 ppp |
+| `carta-1953-luz-fisica-lamina` | A2 | JPEG, PDF, TIFF | 4961 × 7016 px, 300 ppp |
+| `carta-1953-luz-fisica-lamina` | A3 | JPEG, PDF, TIFF | 3508 × 4961 px, 300 ppp |
+
+## Dónde se cambia lo habitual
+
+Sacado del código; no se ha vuelto a correr para comprobarlo.
+
+| Qué | Dónde |
+|---|---|
+| Luz (sol, exageración, muestras) | `02_luz.py`: `BASE` (`exag`, `sol_acimut`, `sol_altura`, `sol_disco`) |
+| Color del papel para los rebotes | `02_luz.py`: `PAPEL` |
+| Altura de la tierra dibujada | `01_alturas.py`: `PEDESTAL` |
+| Créditos y emblema | `03_componer.py`: `CREDITOS`; variable `EMBLEMA_SVG` |
+| Datos | variables `DATOS_1953` y `DEM_DIR` |
+
+## Lo que falta para cumplir las normas
+
+Visto al ordenar la colección (20-dic-2026):
+
+- no hay sección «Decisiones de Julián» con fecha; lo que se sabe está en la nota de la ficha.
+
 ## Qué cambió y por qué se ve más natural
 
 | Antes | Ahora |

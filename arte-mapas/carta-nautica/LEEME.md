@@ -2,6 +2,39 @@
 
 Pieza artística de la edición «Art Galápagos»: un mapa batimétrico del archipiélago con el oficio gráfico de una carta náutica, en PDF vectorial para imprimir en grande. **No es una carta oficial ni sirve para navegar**, y lo dice en la cartela, en las notas y al pie. Es un mapa nuevo hecho con datos abiertos que permiten venderlo: no copia ninguna carta publicada ni lleva sellos, nombres o numeración de instituciones.
 
+## Estado y formatos
+
+- **faltan formatos**. PDF vectorial terminado; faltan JPEG y TIFF menores.
+
+Los archivos no van a git: están en la carpeta de entregas, en `carta-galapagos/`. Esta tabla sale del inventario del 20-dic-2026 (`arte-mapas/inventario/`): versiones, tamaños y formatos que existen de verdad, con los píxeles y los ppp medidos en cada TIFF o JPEG. Si cambian los archivos, se vuelve a correr el inventario y se copia de su «Detalle por versión».
+
+| Versión | Tamaño | Formatos | Píxeles y ppp reales |
+|---|---|---|---|
+| `carta-galapagos` | B0 | PDF | — |
+| `carta-galapagos` | A0 | PDF, TIFF | 9934 × 14044 px, 300 ppp |
+| `carta-galapagos` | A1 | PDF | — |
+| `carta-galapagos` | A2 | PDF | — |
+| `carta-galapagos` | A3 | PDF | — |
+| `emblema-art-galapagos` | — | SVG | — |
+
+## Dónde se cambia lo habitual
+
+Sacado del código; no se ha vuelto a correr para comprobarlo.
+
+| Qué | Dónde |
+|---|---|
+| Colores de papel y tinta | `carta_nautica.py`: `PAPEL`, `TINTA` |
+| Tamaños | `FORMATOS` y `--formato` |
+| Encuadre | `MARGEN` y los límites del marco en `carta_nautica.py` |
+| Reservas marinas | `--sin-reservas` |
+| Emblema | `carta_nautica_emblema.svg` (se reemplaza el archivo) |
+
+## Lo que falta para cumplir las normas
+
+Visto al ordenar la colección (20-dic-2026):
+
+- no hay sección «Decisiones de Julián» con fecha; lo que se sabe está en la nota de la ficha.
+
 ## Cómo se genera
 
 Desde la raíz del repositorio:

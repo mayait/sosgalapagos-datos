@@ -12,6 +12,37 @@ Cuadro físico de la isla Santa Cruz, a la manera de la lámina de Humboldt y Bo
 | `especies.tsv` | Los 190 nombres: región en cada ladera, ladera donde va en la versión 2 y clase (p planta, a animal, m marino) |
 | `comprobar_especies.py` | Busca repetidos y contrasta cada nombre con GBIF |
 
+## Estado y formatos
+
+- **terminada**.
+
+Los archivos no van a git: están en la carpeta de entregas, en `posters/07-naturgemalde/`. Esta tabla sale del inventario del 20-dic-2026 (`arte-mapas/inventario/`): versiones, tamaños y formatos que existen de verdad, con los píxeles y los ppp medidos en cada TIFF o JPEG. Si cambian los archivos, se vuelve a correr el inventario y se copia de su «Detalle por versión».
+
+| Versión | Tamaño | Formatos | Píxeles y ppp reales |
+|---|---|---|---|
+| `v1-humboldt-coloreado` | 1100x733mm | JPEG, PDF, TIFF | 12992 × 8657 px, 300 ppp |
+| `v2-corte-en-tinta` | 1100x733mm | JPEG, PDF, TIFF | 12992 × 8657 px, 300 ppp |
+| `v3-ladera-del-sur` | A1 | JPEG, PDF, TIFF | 7016 × 9933 px, 300 ppp |
+
+## Dónde se cambia lo habitual
+
+Sacado del código; no se ha vuelto a correr para comprobarlo.
+
+| Qué | Dónde |
+|---|---|
+| Colores de papel, cielo y tinta | `base.py`: `PAPEL`, `CIELO`, `TINTA` |
+| Zonas de vegetación y alturas | `base.py`: `ZONAS_SUR`, `ZONAS_NORTE`; colores en `escena.py`: `COLOR_ZONA` |
+| Versión solo tinta | `plantas.py`: `SOLO_TINTA` |
+| Resolución | `v1.py PPP --final` |
+| DEM y salida | variables `NG07_DEM` y `NG07_SALIDA` |
+
+## Lo que falta para cumplir las normas
+
+Visto al ordenar la colección (20-dic-2026):
+
+- «Cómo se rehace» no dice cuánto tarda cada paso ni cuánta memoria usa: no se ha medido.
+- no hay sección «Decisiones de Julián» con fecha; lo que se sabe está en la nota de la ficha.
+
 ## Correr
 
 ```sh

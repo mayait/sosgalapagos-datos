@@ -10,6 +10,36 @@ Galápagos dibujada como la carta Dufour: solo trazos de tinta que bajan por la 
 | `hachuras.py` | Las tres versiones: escala, rótulos, cartela, recuadro, pie |
 | `imagen.py`, `exportar.py` | TIFF, JPEG, vistas, recortes y hoja de contacto |
 
+## Estado y formatos
+
+- **terminada**.
+
+Los archivos no van a git: están en la carpeta de entregas, en `posters/05-hachuras/`. Esta tabla sale del inventario del 20-dic-2026 (`arte-mapas/inventario/`): versiones, tamaños y formatos que existen de verdad, con los píxeles y los ppp medidos en cada TIFF o JPEG. Si cambian los archivos, se vuelve a correr el inventario y se copia de su «Detalle por versión».
+
+| Versión | Tamaño | Formatos | Píxeles y ppp reales |
+|---|---|---|---|
+| `hachuras-archipielago` | A0 | JPEG, PDF, TIFF | 14043 × 9933 px, 300 ppp |
+| `hachuras-dos-tintas` | A1 | JPEG, PDF, TIFF | 9933 × 7016 px, 300 ppp |
+| `hachuras-isabela-fernandina` | A1 | JPEG, PDF, TIFF | 7016 × 9933 px, 300 ppp |
+
+## Dónde se cambia lo habitual
+
+Sacado del código; no se ha vuelto a correr para comprobarlo.
+
+| Qué | Dónde |
+|---|---|
+| Versiones y encuadres | `hachuras.py`: `VERSIONES` |
+| Trazo de las hachuras | `hachuras.py`: `PLUMA` |
+| Nombres de las versiones | `exportar.py`: `NOMBRES` |
+| DEM | variable `HACHURAS_DEM` |
+
+## Lo que falta para cumplir las normas
+
+Visto al ordenar la colección (20-dic-2026):
+
+- la tabla de fuentes no tiene la columna «¿Permite venta?» con la atribución exacta de cada una: falta revisarla.
+- no hay sección «Decisiones de Julián» con fecha; lo que se sabe está en la nota de la ficha.
+
 ## Rehacerlo
 
 ```bash

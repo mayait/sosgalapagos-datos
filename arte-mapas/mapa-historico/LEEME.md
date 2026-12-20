@@ -4,6 +4,21 @@ Cartas antiguas reales de Galápagos con el relieve moderno debajo. Es el géner
 
 Todo lo de esta pieza vive en esta carpeta y no depende del resto del repositorio. Los escaneos, el relieve y los renders no se suben (ver `.gitignore`); los guiones los rehacen.
 
+## Estado y formatos
+
+- **falta el final**. A imprenta la de 1908.
+
+Los archivos no van a git: están en la carpeta de entregas, en `versiones-opus/mapa-historico/`. Esta tabla sale del inventario del 20-dic-2026 (`arte-mapas/inventario/`): versiones, tamaños y formatos que existen de verdad, con los píxeles y los ppp medidos en cada TIFF o JPEG. Si cambian los archivos, se vuelve a correr el inventario y se copia de su «Detalle por versión».
+
+Todavía no hay archivos finales con nombre de tamaño (solo avances).
+
+## Lo que falta para cumplir las normas
+
+Visto al ordenar la colección (20-dic-2026):
+
+- la tabla de fuentes no tiene la columna «¿Permite venta?» con la atribución exacta de cada una: falta revisarla.
+- no hay sección «Decisiones de Julián» con fecha; lo que se sabe está en la nota de la ficha.
+
 ## Versiones (vista previa, 2000 px como máximo)
 
 | | Carta | Cómo se monta el relieve |

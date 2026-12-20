@@ -2,6 +2,33 @@
 
 Banco de pruebas de la colección «Art Galápagos». Busca qué receta de relieve sombreado sirve para los volcanes de escudo, que son muy tendidos. No produce un mapa terminado: produce **la receta** que usan los demás mapas.
 
+## Estado y formatos
+
+- **referencia**.
+
+Los archivos no van a git: están en la carpeta de entregas, en `versiones-opus/banco-de-relieve/`. Esta tabla sale del inventario del 20-dic-2026 (`arte-mapas/inventario/`): versiones, tamaños y formatos que existen de verdad, con los píxeles y los ppp medidos en cada TIFF o JPEG. Si cambian los archivos, se vuelve a correr el inventario y se copia de su «Detalle por versión».
+
+Todavía no hay archivos finales con nombre de tamaño (solo avances).
+
+## Dónde se cambia lo habitual
+
+Sacado del código; no se ha vuelto a correr para comprobarlo.
+
+| Qué | Dónde |
+|---|---|
+| Exageraciones que se prueban | `banco.py`: `EXAGS` |
+| Papel y sombra | `banco.py`: `PAPEL`, `TINTA_SOMBRA` |
+| Zonas y tamaño | `banco.py --zonas --px` |
+| Peso del cielo | `componer.py --cielo-peso` |
+
+## Lo que falta para cumplir las normas
+
+Visto al ordenar la colección (20-dic-2026):
+
+- la tabla de fuentes no tiene la columna «¿Permite venta?» con la atribución exacta de cada una: falta revisarla.
+- «Cómo se rehace» no dice cuánto tarda cada paso ni cuánta memoria usa: no se ha medido.
+- no hay sección «Decisiones de Julián» con fecha; lo que se sabe está en la nota de la ficha.
+
 ## La receta (copiar esto)
 
 | | Una isla (≈ 40–80 km de ancho) | Archipiélago (≈ 300 km) |

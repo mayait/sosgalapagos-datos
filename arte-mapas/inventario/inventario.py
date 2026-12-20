@@ -128,7 +128,7 @@ def main():
         grupos[p["grupo"]].append((p, vs, medidas, total))
 
     with open(a.salida / "inventario.csv", "w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
+        w = csv.writer(fh, lineterminator="\n")
         w.writerow("pieza versión tamaño formato ppp_nombre ppp_real pixeles bytes archivo estado item pr carpeta".split())
         w.writerows(filas)
 
