@@ -243,6 +243,8 @@ def estampa(x0, y0, w, h, escala, levantado=True, margen=64):
             lin[ya - oy:yb - oy, xa - ox:xb - ox] = Z[ya:yb, xa:xb] / 255.0
         # Cerca de la letra la línea adelgaza; el diente del papel le come un poco el borde.
         lin = np.clip(lin * (1 + 0.16 * grano) - 0.50 * letra, 0, 1) * (1 - 0.40 * letra)
+        # La línea se detiene a un par de píxeles de cada letra; en curvas y costa, apenas.
+        lin *= 1 - suave(0.04, 0.30, G(negro, 1.5 * escala)) * (0.25 + 0.75 * suave(0.05, 0.15, dens))
         lin = G(lin, 0.35) * np.clip(0.88 + 0.05 * mancha, 0.6, 1) * m1
         # Aguada litográfica debajo: lleva el detalle fino del terreno, con el diente de la piedra.
         diente = 1 + 0.20 * grano + 0.05 * mancha

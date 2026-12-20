@@ -153,8 +153,10 @@ def main():
         pend += peso * (1 - norma)
     # Achurado: mismo criterio de luz, pero solo con las formas que un grabador resumiría.
     gx, gy = derivadas(z, 7, mpp)
-    dx, dy = -gx, -gy                                       # cuesta abajo
     fx, fy = derivadas(z, 14, mpp)
+    ax, ay = derivadas(z, 24, mpp)
+    firme = suave(0.025, 0.09, np.hypot(fx, fy))             # en lo casi llano manda la ladera grande
+    dx, dy = -(firme * gx + (1 - firme) * ax), -(firme * gy + (1 - firme) * ay)      # cuesta abajo
     tx, ty = 8 * (0.45 * gx + 0.55 * fx), 8 * (0.45 * gy + 0.55 * fy)
     norma = 1 / np.sqrt(1 + tx * tx + ty * ty)
     cara = (0.78 * (tx * lx + ty * ly) - 0.11 * tx - 0.11 * ty) * norma
@@ -172,6 +174,7 @@ def main():
     tono *= 0.55 + 0.45 * suave(0, 26, dist)
 
     trazo = np.clip(trazo * (0.80 + 0.30 * alto) - 0.03, 0, 0.74) * (0.45 + 0.55 * suave(0, 30, dist))
+    trazo *= suave(0.018, 0.050, np.hypot(ax, ay) * 0.5 + np.hypot(fx, fy) * 0.5)      # y lo llano queda en papel
     luz_papel = gofrado(z, tierra, mpp)
 
     # Franja húmeda: entre 250 y 900 m, más ancha en las laderas del sur y del este.

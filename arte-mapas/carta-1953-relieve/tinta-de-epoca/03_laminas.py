@@ -221,11 +221,13 @@ def comparaciones(dir_, lev, fitz=None):
         a = previa.resize((1500, 1000), Image.BICUBIC, box=caja)
         lv = Image.open(os.path.join(dir_, f"{20 + k}-recorte-100-{n}-levantado.png"))
         pl = Image.open(os.path.join(dir_, f"{30 + k}-recorte-100-{n}-plano.png"))
-        q = {"isabela-fernandina": "cumbre-santa-cruz", "santa-cruz": "ladera-santa-cruz", "san-cristobal": "chatham"}[n]
+        q, isla = {"isabela-fernandina": ("cumbre-santa-cruz", "cumbre de Santa Cruz"),
+                   "santa-cruz": ("ladera-santa-cruz", "ladera de Santa Cruz"),
+                   "san-cristobal": ("chatham", "San Cristóbal")}[n]
         c = Image.open(os.path.join(fitz, f"08-comparacion-{q}-100.png")).convert("RGB")
         c = c.crop((c.width - 1800, c.height - 1200, c.width, c.height)).crop((150, 100, 1650, 1100))
         hoja(f"{40 + k}-comparacion-{n}.png",
-             [(a, "Vista previa anterior"), (lv, "Tinta de época, papel levantado"), (c, "FitzRoy 1841")])
+             [(a, "Vista previa anterior"), (lv, "Tinta de época, papel levantado"), (c, f"FitzRoy 1841, {isla}")])
         hoja(f"{50 + k}-plano-y-levantado-{n}.png", [(pl, "Solo tinta"), (lv, "Papel levantado")])
     print("comparaciones", flush=True)
 
