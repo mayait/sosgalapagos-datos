@@ -91,6 +91,8 @@ class Poster:
         self.h, self.hl, self.poso = ac.grano_de_papel(tela=p.get("tela", 0.0))
         self._rotular()
         self.luz = Luz(self.cz)
+        if p.get("luz_suave"):                               # mm: funde los conos sueltos del relieve, que sobre papel liso parecen bolitas
+            self.luz.L = ndi.gaussian_filter(self.luz.L, p["luz_suave"] / self.mmpx * self.luz.e)
         print(f"{clave}: {self.W} × {self.H} px, zona de {x1 - x0} × {y1 - y0} px a ×{self.esc:.3f} "
               f"({300 * k / self.esc:.0f} ppp reales en la lámina); insumos en {time.time() - t0:.0f} s", flush=True)
 
@@ -257,6 +259,8 @@ class Poster:
         sua = suave(-mar, -0.25, 0.25)
         tono = sua * tt + (1 - sua) * tm
         tono = 1 + (tono - 1) * en
+        if p.get("sombra_lavada"):                           # la sombra, como una aguada más: con grano y orilla viva
+            tono = tono - p["sombra_lavada"] * np.clip(1 - tono, 0, 1) * np.clip(0.55 * self.poso[ij] + 0.5 * P.n(7.0, 95) + 0.4 * P.trazos(16.0, 1.3, 96), -2, 2)
         if "gouache" in p:
             col = p["gouache"](c, col, tono)
         # --- tinta ---
@@ -269,7 +273,7 @@ class Poster:
                 le = self.T.letra(ys[a - j0:b - j0], xs[e - i0:f - i0])
                 # solo donde el achurado es espeso: en el pálido la cota ya se lee sola y aclararlo dejaría un halo
                 espeso = suave(dens[a - j0:b - j0, e - i0:f - i0], 0.32, 0.46)
-                m = m * (1 - r_ * 0.78 * espeso * (1 - le))
+                m = m * (1 - r_ * p.get("aclarar", 0.78) * espeso * (1 - le))
             al[a - j0:b - j0, e - i0:f - i0] = m
             al *= en
         al = np.maximum(al, self.rotulo[j0:j1, i0:i1].astype(np.float32) / 255)

@@ -33,7 +33,7 @@ La primera prueba necesita alguna luz: sirve la de la hoja entera (`LUZ_DIR=…/
 
 ## El relieve repetido
 
-En `alturas.npz` y `alturas2.npz`, el parche de Isabela trae también media Fernandina y la punta oeste de Santiago, que tienen su propio parche. Blender levanta dos mallas casi iguales en el mismo sitio, se hacen sombra, y la luz sale con bandas negras y puntitos. Le pasa también a `teselas_c`, la luz de la hoja entera. `alturas_sin_doble.py` deja cada isla en un solo parche. El origen está en `01_ajuste_1841.py` y ahí no se ha tocado.
+En `alturas.npz` y `alturas2.npz`, el parche de Isabela trae también media Fernandina y la punta oeste de Santiago, que tienen su propio parche. Blender levanta dos mallas casi iguales en el mismo sitio, se hacen sombra, y la luz sale con bandas negras y puntitos. Le pasa también a `teselas_c`, la luz de la hoja entera; una vez compuesta, ahí solo se nota en que Fernandina queda más oscura y con menos volumen. `alturas_sin_doble.py` deja cada isla en un solo parche. El origen está en `01_ajuste_1841.py` y ahí no se ha tocado.
 
 ## Licencias
 

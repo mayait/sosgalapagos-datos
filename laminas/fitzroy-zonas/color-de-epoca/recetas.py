@@ -124,7 +124,7 @@ def por_islas(c):
 A1V, A1H = (594.0, 841.0), (841.0, 594.0)
 POSTERS = {
     "v1": dict(archivo="v1-isabela-aguada-clasica", tam="A1", hoja=A1V, caja=(160, 3078, 2400, 6200), ancho=466.0, arriba=58.0,
-               papel=(238, 229, 210), pintar=clasica, titulo="ISABELA Y FERNANDINA", huella=(13.0, 13.0, 66.0),
+               papel=(238, 229, 210), aclarar=0.45, pintar=clasica, titulo="ISABELA Y FERNANDINA", huella=(13.0, 13.0, 66.0),
                sub="Albemarle y Narborough en la carta del capitán FitzRoy, H.M.S. Beagle, 1836",
                recortes={"tinta-sobre-relieve": (1560, 5420), "color-y-sombra": (700, 5750), "rotulo-y-cotas": (560, 4860)}),
     "v2": dict(archivo="v2-islas-del-norte-mar-de-prusia", tam="A1", hoja=A1H, caja=(1180, 2060, 4300, 3600), ancho=735.0, arriba=76.0,
@@ -141,10 +141,11 @@ POSTERS = {
     "v4": dict(archivo="v4-santa-cruz-papel-azul", tam="A1", hoja=A1V, caja=(1800, 3440, 3612, 5800), ancho=474.0, arriba=58.0,
                papel=(158, 174, 180), pintar=papel_azul, gouache=realce_blanco, titulo="SANTIAGO Y SANTA CRUZ", huella=(13.0, 13.0, 66.0),
                tinta=(26, 29, 36), sombra=(0.16, 0.19, 0.26), tono_edad=[1.3, 1.1, 0.9], edad=0.5, tela=0.35,
+               luz_suave=1.3, sombra_lavada=0.30, aclarar=0.45,
                sub="James e Indefatigable en la carta del capitán FitzRoy, H.M.S. Beagle, 1836",
                recortes={"tinta-sobre-relieve": (3180, 5200), "realce-blanco": (3050, 5020), "rotulo-y-cotas": (2150, 4200)}),
     "v5": dict(archivo="v5-islas-de-poniente-iluminadas", tam="A1", hoja=A1H, caja=(160, 3078, 4050, 6200), ancho=588.0, arriba=38.0,
-               papel=(240, 232, 214), pintar=por_islas, titulo="ISLAS DE PONIENTE", titulo_mm=11.0, titulo_y=24.0, pie=19.0, huella=(11.0, 11.0, 42.0),
+               papel=(240, 232, 214), aclarar=0.45, luz_suave=0.7, sombra_lavada=0.20, pintar=por_islas, titulo="ISLAS DE PONIENTE", titulo_mm=11.0, titulo_y=24.0, pie=19.0, huella=(11.0, 11.0, 42.0),
                sub="Cada isla con su color, en la carta del capitán FitzRoy, H.M.S. Beagle, 1836",
                recortes={"tinta-sobre-relieve": (1300, 4560), "color-y-sombra": (3300, 5200), "rotulo-y-cotas": (2230, 4170)}),
 }
