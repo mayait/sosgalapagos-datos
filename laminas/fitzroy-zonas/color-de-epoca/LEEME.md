@@ -27,6 +27,8 @@ python alturas_sin_doble.py …/1841/alturas2.npz             # en una carpeta p
 python lamina.py v1 --salida DESTINO                        # LUZ_DIR cambia la carpeta de teselas
 ```
 
+**Ojo:** `02_relieve_blender.py` no mira `HOJA_DIR`. Lee `geodatos/descargas/hoja-antigua/1841/` de este mismo repositorio: ahí tienen que estar `ajuste.json`, `alturas.npz` y el `alturas2.npz` limpio. Si el limpio queda en otra carpeta, vuelve a salir el relieve doble.
+
 Los intermedios se guardan en `geodatos/descargas/fitzroy-color-de-epoca/`. Si cambias `tinta.py` o `costa.py`, borra los `zona_*.npz`; si cambias `costa.py`, también `tierra_oeste.npz`.
 
 La primera prueba necesita alguna luz: sirve la de la hoja entera (`LUZ_DIR=…/1841/teselas_c`).
