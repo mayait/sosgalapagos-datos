@@ -98,7 +98,7 @@ Las doce suman {c(suma['150mm'])} litros de yeso.
 ## Cambiar el tamaño o partir el molde
 
 - Escala los tres ejes por igual en el laminador. De 100 a 200 mm es el 200 %. El volumen crece con el cubo: 8 veces más yeso. Al reducir, el detalle baja de 0,8 mm y se puede perder.
-- **Para un molde más grande que la impresora**, córtalo en el laminador con planos verticales, en losetas de 200 mm o menos, con clavijas. En la plancha, corta por los huecos entre cuadros: la junta queda en el fondo liso y se lija en el yeso. Une con cianoacrilato, atornilla a un tablero plano y sella las juntas con cera.
+- **Para un molde más grande que la impresora**, córtalo en el laminador con planos verticales, en losetas de 200 mm o menos, con clavijas. En la plancha salen doce losetas, una por cuadro, de unos 120 a 135 mm: corta por el centro de los huecos; la junta queda en el fondo liso, donde se lija en el yeso. Une con cianoacrilato, atornilla a un tablero plano y sella las juntas con cera.
 
 ## Extras
 
