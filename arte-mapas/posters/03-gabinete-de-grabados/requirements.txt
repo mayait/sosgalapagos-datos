@@ -1,0 +1,11 @@
+numpy
+opencv-python-headless
+pillow
+scipy
+shapely
+tifffile
+imagecodecs
+img2pdf
+torch
+torchvision
+segment-anything @ git+https://github.com/facebookresearch/segment-anything.git
