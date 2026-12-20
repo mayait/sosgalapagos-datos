@@ -1,12 +1,12 @@
 # Art Galápagos · Los volcanes del oeste (`volcanes-del-oeste`)
 
-Guiones reproducibles para la lámina vertical **«Los volcanes del oeste»** (Isla Fernandina, Isla Isabela y Canal Bolívar), con relieve moderno de Copernicus DEM GLO-30 iluminado con luz rasante del noroeste sobre la carta n.º 1375 del Almirantazgo británico (1953, compilada de cartas del gobierno de EE. UU. hasta 1948).
+Guiones reproducibles para la lámina vertical **«Los volcanes del oeste»** (Isla Fernandina, Isla Isabela y Canal Bolívar), con relieve moderno de Copernicus DEM GLO-30 iluminado con luz natural rasante del noroeste sobre la carta n.º 1375 del Almirantazgo británico (1953, compilada de cartas del gobierno de EE. UU. hasta 1948).
 
 Los escaneos, las teselas DEM y los renders no se versionan (ver `.gitignore`).
 
 ## Flujo reproducible
 
-Requisitos: Python del proyecto (`geodatos/.venv/bin/python` con `numpy`, `scipy`, `rasterio`, `Pillow`), `Blender` (`/Applications/Blender.app/Contents/MacOS/Blender`), `rsvg-convert` y las teselas Copernicus GLO-30 en `geodatos/descargas/dem/`.
+Requisitos: Python del proyecto (`geodatos/.venv/bin/python` con `numpy`, `scipy`, `rasterio`, `Pillow`, `tifffile`), `Blender` (`/Applications/Blender.app/Contents/MacOS/Blender`), `rsvg-convert` y las teselas Copernicus GLO-30 en `geodatos/descargas/dem/`.
 
 1. Descargar la carta n.º 1375 (1953, Wikimedia Commons, dominio público, 16 342 × 11 237 px) en `arte-mapas/volcanes-del-oeste/descargas/carta1375_1953.jpg`, y las tipografías `Jost` y `Cormorant Garamond` (SIL OFL 1.1) en `arte-mapas/volcanes-del-oeste/descargas/fuentes/`.
 2. Alinear el DEM Copernicus al recorte vertical (`3100 × 4384 px`, proporción 1:√2):
@@ -15,25 +15,25 @@ Requisitos: Python del proyecto (`geodatos/.venv/bin/python` con `numpy`, `scipy
      /Users/julian/dev/sosgalapagos-datos/geodatos/.venv/bin/python -I \
      arte-mapas/volcanes-del-oeste/01_alinear_dem.py
    ```
-3. Renderizar los pases lineales de luz (sol rasante 310° / 18° y cielo difuso) en Blender Cycles detrás del candado común (4 hilos):
+3. **Vistas previas (2000 px):**
    ```sh
-   /usr/bin/lockf -k /tmp/art-galapagos-blender.lock nice -n 10 \
-     /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -t 4 \
+   /usr/bin/lockf -k /tmp/art-galapagos-blender.lock \
+     /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup \
      -P arte-mapas/volcanes-del-oeste/02_render_blender.py -- --modo vista --nombre vista --lado 2000
-   ```
-   Para los tres recortes al 100 % nativo (`1500 × 1000 px`, `paso=1`):
-   ```sh
-   for spec in "rec_tinta:730,1280,2230,2280" "rec_relieve:900,480,2400,1480" "rec_texto:1320,1980,2820,2980"; do
-     nom=${spec%%:*}; caja=${spec#*:}
-     /usr/bin/lockf -k /tmp/art-galapagos-blender.lock nice -n 10 \
-       /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -t 4 \
-       -P arte-mapas/volcanes-del-oeste/02_render_blender.py -- --modo recorte --nombre "$nom" --caja "$caja" --paso 1
-   done
-   ```
-4. Componer las vistas de 2000 px (tratamientos violáceo y cálido, más encuadre cerrado) y los recortes al 100 %:
-   ```sh
    nice -n 10 /Users/julian/dev/sosgalapagos-datos/geodatos/.venv/bin/python -I \
-     arte-mapas/volcanes-del-oeste/03_componer.py --modo todo
+     arte-mapas/volcanes-del-oeste/03_componer.py --modo vistas
+   ```
+4. **Másteres finales de impresión (1:1 por teselas, TIFF 16 b, TIFF 8 b, JPEG 97 4:4:4 y PDF en mm):**
+   ```sh
+   # Render 1:1 por teselas (1024×1024 + 64 px de solape, malla paso=1, disco 8°, 96 muestras)
+   /usr/bin/lockf -k /tmp/art-galapagos-blender.lock \
+     /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup \
+     -P arte-mapas/volcanes-del-oeste/02_render_teselas.py
+
+   # Exportación final (A3 300 ppp para violáceo y cálido; A4 300 ppp para encuadre cerrado) + recortes 100 % y 300 %
+   /usr/bin/lockf -k /tmp/art-galapagos-memoria.lock nice -n 10 \
+     /Users/julian/dev/sosgalapagos-datos/geodatos/.venv/bin/python -I \
+     arte-mapas/volcanes-del-oeste/04_final_impresion.py
    ```
 
 ## Licencias
