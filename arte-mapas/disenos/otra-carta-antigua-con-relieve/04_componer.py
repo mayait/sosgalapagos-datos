@@ -6,7 +6,7 @@
   tinta   la del grabado (paso 3), multiplicada: nunca pasa por el render;
   luz     los dos pases de Blender (paso 2). En la tierra no hay ningún color de relleno: solo papel.
 
-Uso: python -I 04_componer.py v1|v2|v3 salida.tif --ancho 9933 --ppp 300
+Uso: python -I 04_componer.py v1|v2|v3 salida.tif --ancho 9933 --ppp 300 [--bits 16]
 La fibra se dibuja a su tamaño real en la página que indican ancho y ppp.
 """
 import argparse, glob, io, os, subprocess
@@ -88,8 +88,9 @@ def pie(P, e, W, H):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("v"); ap.add_argument("salida"); ap.add_argument("--ancho", type=int, default=2000)
-    ap.add_argument("--ppp", type=int, default=300); a = ap.parse_args()
-    P = PAG[a.v]; W = a.ancho; e = W / P["w"]; H = {("v1", 9933): 14043, ("v2", 7016): 9933, ("v3", 7016): 4961}.get((a.v, W), round(P["h"] * e))   # A0, A1 y A2 exactos
+    ap.add_argument("--ppp", type=int, default=300); ap.add_argument("--bits", type=int, choices=(8, 16), default=8); a = ap.parse_args()
+    P = PAG[a.v]; W = a.ancho; e = W / P["w"]; H = {("v1", 9933): 14043, ("v1", 7016): 9933, ("v1", 4961): 7016, ("v2", 7016): 9933, ("v2", 4961): 7016,
+         ("v3", 7016): 4961}.get((a.v, W), round(P["h"] * e))   # A0, A1 y A2 exactos a 300 ppp
     Q = LUZ[P["luz"]]; R = np.load(f"{D}/tinta.npy", mmap_mode="r"); pap = np.load(f"{D}/papel8.npy").astype(np.float32); hoja = np.load(f"{D}/hoja8.npy")
     pap = np.stack([ndi.gaussian_filter(pap[..., c], 5) for c in range(3)], -1)
     viejo = lin(pap); viejo /= np.median(viejo[hoja], 0); viejo = viejo ** .7
@@ -107,7 +108,8 @@ def main():
     blanco, negro = lin(P["papel"]), lin(P["tinta"])
     pp = pie(P, e, W, H); m = P.get("marco"); rng = np.random.default_rng(7)
     icc = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
-    tmp = a.salida + ".dat"; out = np.memmap(tmp, np.uint8, "w+", shape=(H, W, 3)); B = 768
+    tmp = a.salida + ".dat"; dt, top = (np.uint16, 65535) if a.bits == 16 else (np.uint8, 255)
+    out = np.memmap(tmp, dt, "w+", shape=(H, W, 3)); B = 768
     for y in range(0, H, B):
         h = min(B, H - y)
         px = (np.arange(W) + .5) / e - .5; py = (np.arange(y, y+h) + .5) / e - .5
@@ -176,7 +178,7 @@ def main():
         L = np.where(L > 1, 1 + (L - 1) * Q["alza"], L)                 # la ladera al sol se aclara sin quemarse
         L = L ** Q["gama"] * T + L ** Q["mar"] * (1 - T); L = .10 + .90 * L ** np.array([1, 1.09, 1.24], np.float32)     # la sombra, parda: rebote del papel
         v = alb * L; v = np.where(v > .90, .90 + .075 * (1 - np.exp(-(v - .90) / .075)), v)
-        out[y:y+h] = np.clip(srgb(v) + rng.uniform(-.5, .5, v.shape) + .5, 0, 255).astype(np.uint8)
+        out[y:y+h] = np.clip(srgb(v) * (top / 255) + rng.uniform(-.5, .5, v.shape) + .5, 0, top).astype(dt)   # con ruido de medio escalón: sin bandas
     out.flush()
     if a.salida.endswith(".png"): Image.fromarray(np.asarray(out)).save(a.salida)
     else:
