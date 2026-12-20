@@ -19,7 +19,9 @@ export HACHURAS_EMBLEMA=/ruta/a/emblema-art-galapagos.svg
 mkdir -p datos/fuentes salida
 for t in N01_00_W092 N01_00_W093; do n=Copernicus_DSM_COG_10_${t}_00_DEM
   curl -fo datos/$t.tif https://copernicus-dem-30m.s3.amazonaws.com/$n/$n.tif; done   # Darwin y Wolf
-# datos/osm_costa.json: el que baja geodatos/scripts/42_carta_nautica.py (vías natural=coastline con geometría)
+# costas de OpenStreetMap (vías natural=coastline, con su geometría)
+curl -fo datos/osm_costa.json https://overpass-api.de/api/interpreter --data-urlencode \
+  'data=[out:json][timeout:180];way["natural"="coastline"](-1.8,-92.4,2.0,-88.9);out geom;'
 # datos/fuentes: OldStandard-Regular.ttf, OldStandard-Italic.ttf y LibreCaslonDisplay-Regular.ttf (Google Fonts, SIL OFL)
 for v in v1 v2 v3; do $PY hachuras.py $v salida/$v.pdf; done
 $PY exportar.py salida carpeta/de/entrega

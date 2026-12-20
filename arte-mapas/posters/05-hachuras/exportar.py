@@ -22,9 +22,9 @@ PIEZAS = {
 }
 # centro de cada recorte, en mm de página
 RECORTES = {
-    "v1": dict(linea=(240, 411), textura=(318, 355), texto=(985, 205)),
-    "v2": dict(linea=(131, 394), textura=(345, 415), texto=(425, 158)),
-    "v3": dict(linea=(290, 408), textura=(350, 300), texto=(146, 160)),
+    "v1": dict(linea=(240, 411), textura=(318, 355), texto=(140, 752)),
+    "v2": dict(linea=(131, 394), textura=(345, 415), texto=(117, 780)),
+    "v3": dict(linea=(290, 408), textura=(350, 300), texto=(146, 172)),
 }
 NOMBRES = {"v1": "v1 · Archipiélago · A0", "v2": "v2 · Isabela y Fernandina · A1", "v3": "v3 · Dos tintas · A1"}
 LETRA = os.path.join(os.environ.get("HACHURAS_FUENTES", "/tmp/hach/font"), "OldStandard-Regular.ttf")
@@ -50,7 +50,9 @@ def una(v, pdfs, sal):
         g = np.empty(a.shape[:2], np.uint8)
         for f in range(0, len(a), 1000):
             g[f:f + 1000] = np.clip((a[f:f + 1000, :, 1] - t) / (p - t) * 255 + .5, 0, 255)
-        Image.fromarray(g).save(base + "_tinta-sola-grises.tif", compression="tiff_adobe_deflate", dpi=(300, 300))
+        g = Image.fromarray(g)
+        g.save(base + "_tinta-sola-grises.tif", compression="tiff_adobe_deflate", dpi=(300, 300))
+        g.save(base + "_tinta-sola-grises.jpg", quality=96, progressive=False, dpi=(300, 300))
     r = 2000 / max(im.size)
     # Lanczos directo desde el TIFF: promedia los trazos y no deja muaré
     im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS).save(
