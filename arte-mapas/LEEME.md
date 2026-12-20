@@ -70,7 +70,7 @@ Estado al 20-dic-2026, tomado de cada ficha. El inventario lo vuelve a leer cada
 | Pieza | Carpeta | Estado | PR |
 |---|---|---|---|
 | Relieves en STL para yeso | [`relieve-stl/`](relieve-stl/) | terminada | 181 |
-| Mapa de madera por capas | [`mapa-madera/`](mapa-madera/) | en proceso (rama a medias) | 170 |
+| Mapa de madera por capas | [`mapa-madera/`](mapa-madera/) | falta el final: dos versiones completas, falta que Julián elija | 170 |
 
 ### Estudio (no se venden)
 
@@ -125,6 +125,6 @@ Las ramas que no entraron en `arte/ordenar` siguen con sus carpetas de antes. Cu
 |---|---|---|---|---|
 | 164 | `mayait/relieve-moderno-carta-antigua-2` | `arte-mapas/archipielago-con-fondo-marino/` | la misma | `git merge origin/main`: solo entra su `ficha.json`. Cambia sus rutas `/Users/…` por `ENTREGAS` y `GEODATOS_DESCARGAS`. |
 | 167 | `mayait/relieve-moderno-carta-antigua-4` | `arte-mapas/serie-de-islas-en-hojas/` | la misma | `git merge origin/main`. Los guiones que estaban sin subir en el espacio `batfish` están en la rama `arte/en-proceso`, carpeta `serie-de-islas-en-hojas/pendiente-sin-subir/`: muévelos a la carpeta de la pieza, aplica `02_piel_cuadrangulo.patch` y borra esa carpeta. |
-| 170 | `mayait/mapa-madera-galapagos` | `arte/mapa-madera/` | `arte-mapas/mapa-madera/` | Primero `git merge origin/main` (entra la ficha), luego `git mv arte/mapa-madera/* arte-mapas/mapa-madera/` (también `.gitignore`) y arregla las rutas relativas a la raíz (`parents[…]`). Lo que estaba sin subir en `weakfish` está en `arte/en-proceso`, carpeta `mapa-madera/pendiente-sin-subir/` (`07_comparar.py` y un parche con rutas `arte/mapa-madera/`: aplícalo antes de mover). |
+| 170 | `mayait/mapa-madera-galapagos` | `arte/mapa-madera/` | `arte-mapas/mapa-madera/` | **Hecho el 20-dic-2026.** Primero `git merge origin/main` (entra la ficha), luego `git mv arte/mapa-madera/* arte-mapas/mapa-madera/` (también `.gitignore`) y arregla las rutas relativas a la raíz (`parents[…]`). Lo que estaba sin subir en `weakfish` está en `arte/en-proceso`, carpeta `mapa-madera/pendiente-sin-subir/` (`07_comparar.py` y un parche con rutas `arte/mapa-madera/`: aplícalo antes de mover). |
 
 Las piezas que solo estaban en el Mac (pósters 04 y 15, composiciones de FitzRoy, islas en cuatro paletas, versiones modernas, colección Galápagos, arte con fotos, restauración AGS 1948 y su versión 3D, pósters modernos) están en la rama común `arte/en-proceso`, ya en sus carpetas nuevas. En `arte/ordenar` solo tienen la ficha y, salvo las tres que traen el LEEME de entregas (restauración AGS 1948, su versión 3D y pósters modernos), un LEEME corto que dice «en proceso».
