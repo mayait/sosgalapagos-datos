@@ -69,6 +69,8 @@ Sin generadores de imagen, sin servicios de pago y sin sellos de otras instituci
 
 **La tinta** (`tinta.py`) parte del paso 0 de la hoja entera, con dos cambios porque aquí se amplía el triple. Conserva cuánto oscurece cada trazo: en el escaneo una cota llega a negro y el achurado fino que tiene debajo se queda en gris; la primera versión llevaba los dos al mismo negro y las cotas 1650 y 1210 de San Cristóbal no se leían. Y alisa muy poco a lo largo del trazo, nunca bajo una cota; con más alisado las líneas salían onduladas. Se comparó al 100 % con un trazado vectorial (potrace): perdía el achurado claro y emplastaba el denso, así que se descartó. No se redibuja ninguna letra ni línea.
 
+**Las islas repetidas de `alturas2.npz`.** En los datos de la hoja entera, media Fernandina y el oeste de Santiago vienen en dos parches. En la luz de aquella hoja las dos mallas se hacen sombra y esas islas salen más oscuras. **A estos pósters no les afecta:** `preparar.py` funde los parches en una sola malla antes de pedir la luz, y las dos copias difieren como mucho en 4 m en Fernandina y 2 m en Santiago. Tampoco se usan las `teselas_c` de la hoja entera. De la corrección de `color-de-epoca/alturas_sin_doble.py` sí se tomó la otra mitad: el relieve de hoy se salía por el oeste de la costa dibujada de Fernandina y dejaba unos pliegues tenues en el mar de v1 y v5; ahora baja a cero hasta esa costa.
+
 **Qué se quitó de la carta:** motas de suciedad del papel, el marco graduado que cruza San Cristóbal y Fernandina, el recuadro de Gardner Bay que entraba en v2 y, en v5, las islas vecinas, los meridianos y las sondas lejanas. Las cajas están en `zonas.json`.
 
 ```sh

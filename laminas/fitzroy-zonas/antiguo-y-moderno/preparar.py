@@ -72,9 +72,15 @@ def mascara_tierra(nombre, caja, z):
     # Los arrecifes punteados de la orilla no son tierra: el papel que se alcanza desde el mar entre punto y
     # punto vuelve a ser mar. Solo cerca del borde, y sin colarse por huecos de menos de 5 celdas.
     cerca = ndi.distance_transform_edt(m) < 60
-    paso = ndi.binary_opening((a < 0.22) & (cerca | ~m), iterations=2)
-    fuera = ndi.binary_propagation(paso & (ndi.distance_transform_edt(~m) > 6), mask=paso)
-    m &= ~ndi.binary_dilation(fuera, iterations=4)
+    # Si por un hueco se vaciara un tramo entero de costa (más de 5000 celdas), ahí se exige un hueco mayor.
+    def arrecife(it):
+        paso = ndi.binary_opening((a < 0.22) & (cerca | ~m), iterations=it)
+        fuera = ndi.binary_propagation(paso & (ndi.distance_transform_edt(~m) > 6), mask=paso)
+        return m & ndi.binary_dilation(fuera, iterations=4)
+    q = arrecife(2)
+    g, _ = ndi.label(q)
+    fuga = (np.bincount(g.ravel()) > 5000)[g] & q
+    m &= ~np.where(fuga, arrecife(3), q)
     m = ndi.binary_fill_holes(ndi.binary_opening(m, iterations=3))
     for xa, ya, xb, yb in ZONAS["islotes"]:
         ja, jb, ia, ib = 2 * (ya - y0), 2 * (yb - y0), 2 * (xa - x0), 2 * (xb - x0)
@@ -84,6 +90,19 @@ def mascara_tierra(nombre, caja, z):
         c = ndi.binary_opening(c, iterations=5)
         m[ja:jb, ia:ib] |= c
     return ndi.gaussian_filter(m.astype(np.float32), 1.0)
+
+
+def recorta_fernandina(z, t, x0):
+    """En Fernandina el relieve de hoy se sale por el oeste de la costa que dibujó FitzRoy: baja a cero hasta ella.
+
+    Es la corrección de `color-de-epoca/alturas_sin_doble.py`. La otra mitad de aquel arreglo (islas repetidas en
+    dos parches) no hace falta: aquí los parches se funden en una sola malla y las copias difieren en 4 m o menos.
+    """
+    q = np.clip(ndi.distance_transform_edt(t[::2, ::2] > 0.5) / 22.0, 0, 1)
+    baja = np.pad(q * q * (3 - 2 * q), MARGEN)
+    oeste = np.clip((520 - (np.arange(z.shape[1]) + x0 - MARGEN)) / 80.0, 0, 1)
+    ys = slice(MARGEN + 4207 - ZONAS["oeste"]["caja"][1], MARGEN + 4827 - ZONAS["oeste"]["caja"][1])
+    z[ys] *= (1 - oeste * (1 - baja[ys])).astype(np.float32)
 
 
 def fondo_marino(aj, caja, z):
@@ -156,6 +175,8 @@ def main():
         z = alturas(aj, ancha)
         t = mascara_tierra(n, ZONAS[n]["caja"], z[MARGEN:-MARGEN, MARGEN:-MARGEN])
         np.save(os.path.join(TRABAJO, f"tierra_{n}.npy"), t.astype(np.float16))
+        if n == "oeste":
+            recorta_fernandina(z, t, x0)
         sal = {"z": z, "caja": np.array(ancha), "mpp": aj["m_por_px"]}
         if ZONAS[n]["fondo"]:
             sal["fondo"] = fondo_marino(aj, ancha, z)
