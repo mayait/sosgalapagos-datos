@@ -40,6 +40,7 @@ P = {
     "color_sol": (1.04, 1.00, 0.92), "color_cielo": (1.0, 1.0, 1.02),
     "fibra": 0.08, "fibra_albedo": 0.018, "grano": 0.16,
     "mar": 0.75,                                            # exponente de la sombra sobre el mar (1 = física)
+    "relleno": [(2275, 5838, 80, 1.1)],                    # x, y, radio (px del escaneo) y fuerza: caldera de Fernandina
     "contraste": 1.4, "suelo": 0.16,
 }
 
@@ -70,6 +71,7 @@ class Carta:
         self.aj = json.load(open(os.path.join(D, "ajuste.json")))
         self.alt = np.load(os.path.join(D, "alturas_finas.npz"))
         self.esc = Image.open(os.path.join(D, "carta1375_1953.jpg")).convert("RGB")
+        self._g = {}
         cache = os.path.join(D, "papel8.npz")
         if not os.path.exists(cache):
             self._papel(cache)
@@ -116,15 +118,16 @@ class Carta:
         w, h, xs, ys = self._coords(caja, e)
         sal = np.zeros((h, w), np.float32)
         for k, (xa, ya, xb, yb) in enumerate(self.aj["parches"], start=1):
-            if f"m{k}" not in self.alt:
+            if (k, campo, e) not in self._g:
+                g = self.alt[f"{campo}{k}"].astype(np.float32) / (255 if campo == "m" else 1) if f"m{k}" in self.alt else None
+                self._g[k, campo, e] = ndi.gaussian_filter(g, 0.5 / e) if g is not None and e < 1 else g
+            g = self._g[k, campo, e]
+            if g is None:
                 continue
             i0, i1 = np.searchsorted(xs, [xa, xb])
             j0, j1 = np.searchsorted(ys, [ya, yb])
             if i1 <= i0 or j1 <= j0:
                 continue
-            g = self.alt[f"{campo}{k}"].astype(np.float32) / (255 if campo == "m" else 1)
-            if e < 1:
-                g = ndi.gaussian_filter(g, 0.5 / e)
             YY, XX = np.meshgrid((ys[j0:j1] - ya) * 2 + 0.5, (xs[i0:i1] - xa) * 2 + 0.5, indexing="ij")
             sal[j0:j1, i0:i1] = np.maximum(sal[j0:j1, i0:i1], ndi.map_coordinates(g, [YY, XX], order=1))
         return sal
@@ -195,6 +198,24 @@ def limpiar(c, r, caja, e, borrar):
     return r
 
 
+def afilar(c, caja, e, base, lum):
+    """Tinta con el borde limpio para ampliar el escaneo, como en la carta de FitzRoy.
+
+    El escaneo se amplía al doble del tamaño final, la cobertura de tinta pasa por una curva suave
+    centrada en el borde del trazo (así no engorda ni adelgaza) y se promedia 2 × 2. Solo actúa donde
+    hay trazos: el papel, las manchas y el lápiz se quedan como están.
+    """
+    h, w = lum.shape[:2]
+    im = lin(np.asarray(c.esc.resize((2 * w, 2 * h), Image.BICUBIC, box=caja)))
+    a = 1 - (im / np.maximum(np.repeat(np.repeat(base, 2, 0), 2, 1), 0.02)).mean(2)
+    pico = ndi.gaussian_filter(ndi.maximum_filter(a, 9), 2)  # densidad del trazo que hay al lado
+    techo = np.clip(pico, 0.3, 0.94)
+    nit = suave(a / techo, 0.26, 0.86) * techo
+    peso = suave(pico, 0.25, 0.50)
+    a = a + peso * (nit - a)
+    return 1 - a.reshape(h, 2, w, 2).mean((1, 3))[..., None]
+
+
 def albedo(c, caja, e, p, borrar=()):
     """Tinta, envejecido del papel, tinte ocre y máscara de tierra de una caja del escaneo."""
     img = lin(c.escaneo(caja, e))
@@ -205,45 +226,55 @@ def albedo(c, caja, e, p, borrar=()):
     lum = r.mean(2, keepdims=True)
     # Sin el desajuste de color del escáner: el color del trazo se promedia con su entorno y la
     # forma la da solo la luminancia. Las tintas de color (faros morados) se dejan como están.
-    s = max(0.6, 2.2 * e)
+    s = max(0.6, 3.0 * e)
     mor = suave(gauss(np.minimum(r[..., 0], r[..., 2]) - r[..., 1], 1.2 * e), 0.06, 0.16)[..., None]
     q = 1 - ndi.maximum_filter(mor, (5, 5, 1)) + 1e-3
     crom = gauss(r * q, s) / np.maximum(gauss(lum * q, s), 1e-5)
+    if p.get("afilar"):
+        lum = afilar(c, caja, e, base, lum)
     r = limpiar(c, (lum * crom) * (1 - mor) + r * mor, caja, e, borrar)
     return r, (pap / c.ref) ** p["manchas"], ocr / np.maximum(pap, 0.02), m
 
 
-def montar(c, caja, e, p, piezas, borrar=()):
-    """Compone una página con trozos de la carta: [(caja en el escaneo, dx, dy, con su papel), ...]."""
+def montar(c, caja, e, p, piezas, borrar=(), origen=None):
+    """Compone una página con trozos de la carta: [(caja en el escaneo, dx, dy, con su papel), ...].
+
+    «origen» = (x, y de la página en el escaneo, columna, fila) cuando «caja» es solo un bloque de ella.
+    """
     w, h, _, _ = c._coords(caja, e)
+    ox, oy, ci, fi = origen or (caja[0], caja[1], 0, 0)
     r, viejo, ocre = (np.ones((h, w, 3), np.float32) for _ in range(3))
     m = np.zeros((h, w, 1), np.float32)
     for (x0, y0, x1, y1), dx, dy, con_papel in piezas:
-        i0, j0 = round((x0 + dx - caja[0]) * e), round((y0 + dy - caja[1]) * e)
-        i1, j1 = round((x1 + dx - caja[0]) * e), round((y1 + dy - caja[1]) * e)
-        # la caja de origen se ajusta a píxeles enteros de la página
-        sx, sy = caja[0] + i0 / e - dx, caja[1] + j0 / e - dy
+        # la pieza se ajusta a píxeles enteros de la página
+        I0, J0, I1, J1 = (round(v * e) for v in (x0 + dx - ox, y0 + dy - oy, x1 + dx - ox, y1 + dy - oy))
+        i0, i1, j0, j1 = max(I0, ci), min(I1, ci + w), max(J0, fi), min(J1, fi + h)
+        if i1 <= i0 or j1 <= j0:
+            continue
+        sx, sy = ox + i0 / e - dx, oy + j0 / e - dy
         pr, pv, po, pm = albedo(c, (sx, sy, sx + (i1 - i0) / e, sy + (j1 - j0) / e), e, p, borrar)
-        s = np.s_[j0:j1, i0:i1]
+        s = np.s_[j0 - fi:j1 - fi, i0 - ci:i1 - ci]
         if con_papel:                                        # el envejecido se funde con el margen
             b = 260 * e
-            fx = suave(np.minimum(np.arange(i1 - i0), np.arange(i1 - i0)[::-1]) / b, 0, 1)
-            fy = suave(np.minimum(np.arange(j1 - j0), np.arange(j1 - j0)[::-1]) / b, 0, 1)
+            i, j = np.arange(i0, i1), np.arange(j0, j1)
+            fx = suave(np.minimum(i - I0, I1 - 1 - i) / b, 0, 1)
+            fy = suave(np.minimum(j - J0, J1 - 1 - j) / b, 0, 1)
             viejo[s] = 1 + (pv - 1) * (fx[None, :] * fy[:, None])[..., None]
         r[s], ocre[s], m[s] = pr, po, pm
     return r, viejo, ocre, m
 
 
-def componer(c, caja, e, luz, p, k=1.0, sin_sombra_mar=False, piezas=None, pie=None, borrar=()):
+def componer(c, caja, e, luz, p, k=1.0, sin_sombra_mar=False, piezas=None, pie=None, borrar=(),
+             origen=None):
     """k: px de salida por px de un A0 a 300 ppp (la fibra se ve siempre a su tamaño real)."""
     sol, cie, par = luz
     h, w = sol.shape[:2]
-    partes = montar(c, caja, e, p, piezas, borrar) if piezas else albedo(c, caja, e, p)
+    partes = montar(c, caja, e, p, piezas, borrar, origen) if piezas else albedo(c, caja, e, p)
     r, viejo, ocre, m = (v[:h, :w] for v in partes)
     papel = lin(p["crema"]) * viejo
     if pie is not None:                                      # el pie es tinta sobre el mismo papel
         r = r * (1 - pie[:h, :w, None] * (1 - lin((62, 54, 50))))
-    f, nub, g = fibra(h, w, int(caja[1] * e), int(caja[0] * e), k=k)
+    f, nub, g = fibra(h, w, *(origen[:1:-1] if origen else (int(caja[1] * e), int(caja[0] * e))), k=k)
 
     # --- albedo ---
     piedra = np.clip(1 + p["grano"] * g[..., None] + 0.05 * nub[..., None], 0.3, 1.6)     # la tinta agarra en el grano
@@ -266,6 +297,11 @@ def componer(c, caja, e, luz, p, k=1.0, sin_sombra_mar=False, piezas=None, pie=N
     if sin_sombra_mar:
         mar = np.maximum(mar, 0.97)
     L = LL * m + mar * (1 - m)
+    for x, y, radio, fuerza in p["relleno"]:                 # sombras hondas que tapaban un rótulo
+        _, _, xs, ys = c._coords(caja, e)
+        d = np.hypot(xs[None, :w] - x, ys[:h, None] - y) / radio
+        hondo = suave(gauss(L.mean(2), 3 * e), 0.85, 0.35)
+        L = L * (1 + fuerza * suave(d, 1.5, 0.95) * hondo)[..., None]
     L = p["suelo"] + (1 - p["suelo"]) * L                    # luz de relleno: ninguna sombra se cierra
     v = alb * L
     # Hombro suave: la ladera al sol se acerca al blanco cálido sin quemarse.
@@ -280,8 +316,8 @@ def guardar(v, ruta):
 
 # Páginas A0 a 300 ppp. «caja» está en píxeles del escaneo, medidos en el trozo principal de la carta.
 CREDITOS = [
-    "Carta n.º 1375 del Almirantazgo británico, «Archipiélago de Colón (Galapagos Islands)», Londres, 1953. "
-    "Escaneo: Wikimedia Commons, dominio público.",
+    "Carta n.º 1375 del Almirantazgo británico, «Archipiélago de Colón (Galapagos Islands)», Londres, "
+    "edición de 1953 con correcciones hasta 1979. Escaneo: Wikimedia Commons.",
     "Relieve hecho con Copernicus WorldDEM-30 © DLR e.V. 2010–2014 y © Airbus Defence and Space GmbH 2014–2018, provisto por COPERNICUS para la Unión Europea y la ESA;",
     "todos los derechos reservados. Alturas exageradas 6 veces. Carta histórica: no sirve para navegar.",
 ]
@@ -302,24 +338,33 @@ PAGINAS = {
 }
 
 
-def pie(pag, w, h, e):
-    """Emblema de Art Galápagos y créditos, como máscara de tinta (0 a 1)."""
+def pie_capas(pag, e):
+    """Emblema de Art Galápagos y créditos: [(fila, columna, máscara de tinta de 0 a 1), ...]."""
     q = 4
     x0, y0 = pag["caja"][:2]
-    im = Image.new("L", (w * q, h * q), 0)
     cx, cy, lado = pag["emblema"]
-    t = max(8, round(lado * e * q))
-    png = subprocess.run(["rsvg-convert", "-w", str(t), "-h", str(t), EMBLEMA], check=True, capture_output=True).stdout
+    t = max(2, round(lado * e))
+    png = subprocess.run(["rsvg-convert", "-w", str(t * q), "-h", str(t * q), EMBLEMA], check=True, capture_output=True).stdout
     sello = Image.open(io.BytesIO(png)).convert("RGBA")
-    fondo = Image.new("RGBA", sello.size, (255, 255, 255, 255))
-    sello = Image.eval(Image.alpha_composite(fondo, sello).convert("L"), lambda v: 255 - v)
-    im.paste(sello, (round((cx - x0) * e * q - t / 2), round((cy - y0) * e * q - t / 2)))
-    d = ImageDraw.Draw(im)
+    sello = Image.alpha_composite(Image.new("RGBA", sello.size, (255, 255, 255, 255)), sello).convert("L").resize((t, t), Image.BOX)
+    capas = [(round((cy - y0) * e - t / 2), round((cx - x0) * e - t / 2), 1 - np.asarray(sello, np.float32) / 255)]
     tx, ty, cuerpo = pag["textos"]
     f = ImageFont.truetype(os.path.join(D, "fuentes", "CormorantGaramond-Medium.ttf"), round(cuerpo * e * q))
     for i, linea in enumerate(CREDITOS):
-        d.text(((tx - x0) * e * q, (ty - y0 + i * cuerpo * 1.3) * e * q), linea, font=f, fill=235, anchor="ms")
-    return np.asarray(im.resize((w, h), Image.BOX), np.float32) / 255
+        w, h = int(f.getlength(linea) / q) + 8, int(cuerpo * e * 1.6) + 2
+        im = Image.new("L", (w * q, h * q), 0)
+        ImageDraw.Draw(im).text((w * q / 2, h * q * 0.7), linea, font=f, fill=235, anchor="ms")
+        capas.append((round((ty - y0 + i * cuerpo * 1.3) * e - h * 0.7), round((tx - x0) * e - w / 2),
+                      np.asarray(im.resize((w, h), Image.BOX), np.float32) / 255))
+    return capas
+
+
+def pie(pag, w, h, e):
+    sal = np.zeros((h, w), np.float32)
+    for j, i, t in pie_capas(pag, e):
+        v = sal[j:j + t.shape[0], i:i + t.shape[1]]
+        np.maximum(v, t, out=v)
+    return sal
 
 
 def main():
