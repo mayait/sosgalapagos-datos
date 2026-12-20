@@ -1,0 +1,8 @@
+numpy
+scipy
+rasterio
+pillow
+reportlab
+pymupdf
+shapely
+tifffile

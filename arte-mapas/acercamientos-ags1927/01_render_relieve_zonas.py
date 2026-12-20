@@ -13,12 +13,24 @@ Uso (siempre detrás del candado común y con 4 hilos):
     /Applications/Blender.app/Contents/MacOS/Blender -b -t 4 --factory-startup \\
     -P 01_render_relieve_zonas.py -- '<json>'
 """
+import os
 import json
 import math
 import sys
 from pathlib import Path
 import numpy as np
 import bpy
+
+def _expandir(x):
+    """Expande ${ENTREGAS}, ${ARTE_TRABAJO} y demás variables de entorno en las rutas de la configuración."""
+    if isinstance(x, str):
+        return os.path.expandvars(x)
+    if isinstance(x, list):
+        return [_expandir(v) for v in x]
+    if isinstance(x, dict):
+        return {k: _expandir(v) for k, v in x.items()}
+    return x
+
 
 
 def gaussian_fft(z, sigma_px):
@@ -37,6 +49,7 @@ def gaussian_fft(z, sigma_px):
 def main():
     raw_arg = sys.argv[sys.argv.index("--") + 1]
     cfg = json.loads(raw_arg) if raw_arg.strip().startswith("{") else json.loads(Path(raw_arg).read_text())
+    cfg = _expandir(cfg)
 
     out_prefix = cfg["salida"]
     m_px = float(cfg["m_px"])

@@ -2,6 +2,27 @@
 
 Las cumbres de Galápagos puestas en fila, como los cuadros de «alturas comparadas» de los atlas del siglo XIX: 29 cimas a una misma escala, del volcán Wolf (1707 m) a Plaza Sur (25 m). Cada perfil es el del volcán real, visto en horizontal desde un rumbo elegido y ajustado en vertical a su altura publicada. No hay ningún monte inventado.
 
+## Estado y formatos
+
+- **terminada**. A 600 ppp; ya en main.
+
+Los archivos no van a git: están en la carpeta de entregas, en `posters/06-alturas-comparadas/`. Esta tabla sale del inventario del 20-dic-2026 (`arte-mapas/inventario/`): versiones, tamaños y formatos que existen de verdad, con los píxeles y los ppp medidos en cada TIFF o JPEG. Si cambian los archivos, se vuelve a correr el inventario y se copia de su «Detalle por versión».
+
+| Versión | Tamaño | Formatos | Píxeles y ppp reales |
+|---|---|---|---|
+| `v1-macizo-vertical` | A0 | JPEG, PDF, TIFF | 13245 × 18725 px, 400 ppp |
+| `v1-macizo-vertical` | A1 | JPEG, PDF, TIFF | 14032 × 19867 px, 600 ppp |
+| `v2-cordillera-horizontal` | A0 | JPEG, PDF, TIFF | 18725 × 13245 px, 400 ppp |
+| `v2-cordillera-horizontal` | A1 | JPEG, PDF, TIFF | 19867 × 14032 px, 600 ppp |
+| `v3-solo-tinta` | A1 | JPEG, PDF, TIFF | 9355 × 13245 px, 400 ppp |
+| `v3-solo-tinta` | A2 | JPEG, PDF, TIFF | 9922 × 14032 px, 600 ppp |
+
+## Lo que falta para cumplir las normas
+
+Visto al ordenar la colección (20-dic-2026):
+
+- «Cómo se rehace» no dice cuánto tarda cada paso ni cuánta memoria usa: no se ha medido.
+
 ## Las versiones
 
 | Versión | Qué es |

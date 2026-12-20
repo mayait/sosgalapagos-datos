@@ -22,6 +22,8 @@ Lee primero [README.md](README.md) (qué hay) y [CONTRIBUIR.md](CONTRIBUIR.md) (
 
 9. **Lo de los científicos reemplaza a lo de SOS (desde el 28-nov-2026).** Si aparece una versión de algo mejor hecha por científicos (universidades, institutos), reemplaza en la web a la que hizo SOS Galápagos; la nuestra queda solo donde no hay otra (por ejemplo, otras islas). Solo si uniendo lo de los científicos se puede mejorar algo se crea una capa nueva. Se hace con «reemplazos» en `geodatos/scripts/visor_mapas.json` (lo aplica `10_publicar_web.py`), sin tocar los cálculos internos. Los autores se citan con nombre.
 
+10. **Art Galápagos (desde el 20-dic-2026).** Todo el arte (láminas, pósters, objetos) vive en `arte-mapas/`, una carpeta por pieza con su `ficha.json` y su LEEME. Si vas a tocar algo de `arte-mapas/`, lee antes [`arte-mapas/NORMAS.md`](arte-mapas/NORMAS.md) y el índice [`arte-mapas/LEEME.md`](arte-mapas/LEEME.md). Ahí está qué se sube y qué no (nada de TIFF, JPEG, PDF ni renders: las láminas son para vender), cómo se nombran las ramas (`arte/<pieza>`, y `arte/en-proceso` para lo que aún no tiene rama), los formatos de impresión, el uso comercial de las fuentes y cómo se corre el inventario. Nada nuevo de arte en `laminas/`, `arte/` ni `geodatos/scripts/`.
+
 ## Convenciones
 
 - Idioma: español claro. En SOS Galápagos se dice **«refugio»**, nunca «albergue».
@@ -47,6 +49,7 @@ Lee primero [README.md](README.md) (qué hay) y [CONTRIBUIR.md](CONTRIBUIR.md) (
 | Tocar el pronóstico de lluvia | `clima/pronostico/LEEME.md` (evaluación en `fase0/informe.md`) |
 | Pasar los datos a científicos (paquete ordenado en Google Drive) | `docs/paquete-drive.md` y `geodatos/scripts/paquete_drive.py` |
 | Hacer un reel o un video del pronóstico del clima | Skill `reel-clima`: [`.claude/skills/reel-clima/SKILL.md`](.claude/skills/reel-clima/SKILL.md) (los scripts están en `clima/reel/`) |
+| Hacer o cambiar una lámina, un póster o un objeto de Art Galápagos | [`arte-mapas/NORMAS.md`](arte-mapas/NORMAS.md) y el índice [`arte-mapas/LEEME.md`](arte-mapas/LEEME.md) |
 
 ## Árbol de repositorios de SOS Galápagos
 

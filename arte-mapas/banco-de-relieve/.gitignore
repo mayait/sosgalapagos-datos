@@ -1,0 +1,5 @@
+.venv/
+datos/
+render/
+salida/
+__pycache__/

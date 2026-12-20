@@ -15,6 +15,7 @@ Principios inviolables:
 Uso:
   geodatos/.venv/bin/python -I 02_componer_acercamientos.py <config.json>
 """
+import os
 import json
 import math
 import subprocess
@@ -23,6 +24,17 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from scipy import ndimage as ndi
+
+def _expandir(x):
+    """Expande ${ENTREGAS}, ${ARTE_TRABAJO} y demás variables de entorno en las rutas de la configuración."""
+    if isinstance(x, str):
+        return os.path.expandvars(x)
+    if isinstance(x, list):
+        return [_expandir(v) for v in x]
+    if isinstance(x, dict):
+        return {k: _expandir(v) for k, v in x.items()}
+    return x
+
 
 Image.MAX_IMAGE_PIXELS = None
 
@@ -648,6 +660,7 @@ def guardar_vista(im, path, max_lado=2000):
 
 def main():
     cfg = json.loads(Path(sys.argv[1]).read_text())
+    cfg = _expandir(cfg)
     out_dir = Path(cfg["salida_dir"])
     out_dir.mkdir(parents=True, exist_ok=True)
     cache_dir = Path(cfg["cache_dir"])

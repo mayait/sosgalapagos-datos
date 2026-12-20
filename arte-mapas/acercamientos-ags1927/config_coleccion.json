@@ -1,16 +1,16 @@
 {
-  "carta": "/Users/julian/Library/Application Support/orca/chat-scratch/abfacd7178623292d2597dc447e7c094/fuente/ags1927_full.jpg",
-  "z_gal": "/Users/julian/Library/Application Support/orca/chat-scratch/abfacd7178623292d2597dc447e7c094/trabajo/z_gal.npy",
-  "z_cont": "/Users/julian/Library/Application Support/orca/chat-scratch/abfacd7178623292d2597dc447e7c094/trabajo/z_cont.npy",
-  "emblema_svg": "/Users/julian/.orca/bots/sosgalapagos/entregas/carta-galapagos/emblema-art-galapagos.svg",
-  "salida_dir": "/Users/julian/.orca/bots/sosgalapagos/entregas/relieve-sobre-carta/acercamientos-ags1927/avances",
-  "cache_dir": "/Users/julian/Library/Application Support/orca/agy-sessions/abfacd7178623292d2597dc447e7c094/brain/68ccea1d-02f6-47f1-ba47-e705c1362898/scratch/cache",
+  "carta": "${ARTE_TRABAJO}/fuente/ags1927_full.jpg",
+  "z_gal": "${ARTE_TRABAJO}/trabajo/z_gal.npy",
+  "z_cont": "${ARTE_TRABAJO}/trabajo/z_cont.npy",
+  "emblema_svg": "${ENTREGAS}/carta-galapagos/emblema-art-galapagos.svg",
+  "salida_dir": "${ENTREGAS}/relieve-sobre-carta/acercamientos-ags1927/avances",
+  "cache_dir": "${ARTE_TRABAJO}/cache",
   "dpi": 300,
   "pases": {
     "gal": {
       "tipo": "gal",
-      "sol": "/Users/julian/Library/Application Support/orca/agy-sessions/abfacd7178623292d2597dc447e7c094/brain/68ccea1d-02f6-47f1-ba47-e705c1362898/scratch/trabajo/relieve_gal_sub1_sol.png",
-      "cielo": "/Users/julian/Library/Application Support/orca/agy-sessions/abfacd7178623292d2597dc447e7c094/brain/68ccea1d-02f6-47f1-ba47-e705c1362898/scratch/trabajo/relieve_gal_sub1_cielo.png",
+      "sol": "${ARTE_TRABAJO}/trabajo/relieve_gal_sub1_sol.png",
+      "cielo": "${ARTE_TRABAJO}/trabajo/relieve_gal_sub1_cielo.png",
       "caja_z": [380, 910, 2295, 2700],
       "opciones_base": {
         "cielo_peso": 0.44
@@ -18,8 +18,8 @@
     },
     "andes": {
       "tipo": "cont",
-      "sol": "/Users/julian/Library/Application Support/orca/agy-sessions/abfacd7178623292d2597dc447e7c094/brain/68ccea1d-02f6-47f1-ba47-e705c1362898/scratch/trabajo/relieve_andes_sub1_sol.png",
-      "cielo": "/Users/julian/Library/Application Support/orca/agy-sessions/abfacd7178623292d2597dc447e7c094/brain/68ccea1d-02f6-47f1-ba47-e705c1362898/scratch/trabajo/relieve_andes_sub1_cielo.png",
+      "sol": "${ARTE_TRABAJO}/trabajo/relieve_andes_sub1_sol.png",
+      "cielo": "${ARTE_TRABAJO}/trabajo/relieve_andes_sub1_cielo.png",
       "caja_z": [2520, 1700, 4210, 2890],
       "opciones_base": {
         "cielo_peso": 0.46

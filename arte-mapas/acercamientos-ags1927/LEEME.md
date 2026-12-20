@@ -5,6 +5,20 @@
 
 Guía completa y guiones reproducibles para componer láminas artísticas de acercamiento —un **cuadríptico A2 de colección** con barra hipsométrica e índice sinóptico reales de 1927, y **láminas individuales A4/A3** en marco doble litográfico y en margen de museo contemporáneo— a partir de la litografía **American Geographical Society of New York, *Rio Mira – Islas Galápagos* (N.A-17, 1927)** y relieve moderno (**Copernicus DEM GLO-30** en **Blender 5.3 Cycles**).
 
+## Estado y formatos
+
+- **sin revisar**. No lo encargué yo.
+
+Los archivos no van a git: están en la carpeta de entregas, en `relieve-sobre-carta/acercamientos-ags1927/`. Esta tabla sale del inventario del 20-dic-2026 (`arte-mapas/inventario/`): versiones, tamaños y formatos que existen de verdad, con los píxeles y los ppp medidos en cada TIFF o JPEG. Si cambian los archivos, se vuelve a correr el inventario y se copia de su «Detalle por versión».
+
+Todavía no hay archivos finales con nombre de tamaño (solo avances).
+
+## Lo que falta para cumplir las normas
+
+Visto al ordenar la colección (20-dic-2026):
+
+- no hay sección «Decisiones de Julián» con fecha; lo que se sabe está en la nota de la ficha.
+
 ## 1. Dependencias y fuentes
 
 - Insumos previos producidos por [`arte-mapas/litografia-a-color/`](../litografia-a-color/) (`ags1927_full.jpg`, `z_gal.npy`, `z_cont.npy`, `registro.json`). Ver sus fuentes y licencias completas en [`../litografia-a-color/FUENTES.md`](../litografia-a-color/FUENTES.md).
@@ -42,7 +56,7 @@ $B -P arte-mapas/acercamientos-ags1927/01_render_relieve_zonas.py -- \
   '{"z_gal":"<trabajo>/z_gal.npy","z_cont":"<trabajo>/z_cont.npy","salida":"<scratch>/relieve_andes_sub1","m_px":169.95419847328245,"sub":1,"caja":[2520,1700,4210,2890],"exag_gal":0.0,"exag_cont":2.9,"azimut":310,"elevacion":14.5,"diametro_sol":2.7,"muestras":56,"bump":0.55,"sigma_m":950}'
 
 # 2. Componer las 8 láminas de vista previa (≤2000 px) y los 4 recortes al 100 %
-#    (ajustar rutas en config_coleccion.json antes de ejecutar)
+#    (las rutas de config_coleccion.json usan ${ENTREGAS} y ${ARTE_TRABAJO}: exporta esas dos variables antes)
 /usr/bin/lockf -k /tmp/art-galapagos-ligero.lock nice -n 10 \
   $P -I arte-mapas/acercamientos-ags1927/02_componer_acercamientos.py \
   arte-mapas/acercamientos-ags1927/config_coleccion.json
