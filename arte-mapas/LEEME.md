@@ -69,7 +69,7 @@ Estado al 20-dic-2026, tomado de cada ficha. El inventario lo vuelve a leer cada
 
 | Pieza | Carpeta | Estado | PR |
 |---|---|---|---|
-| Relieves en STL para yeso | [`relieve-stl/`](relieve-stl/) | espera a Julián | 181 |
+| Relieves en STL para yeso | [`relieve-stl/`](relieve-stl/) | terminada | 181 |
 | Mapa de madera por capas | [`mapa-madera/`](mapa-madera/) | en proceso (rama a medias) | 170 |
 
 ### Estudio (no se venden)

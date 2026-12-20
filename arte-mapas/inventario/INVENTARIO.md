@@ -1,6 +1,6 @@
 # Inventario de Art Galápagos
 
-Generado el 2026-12-20 15:08 con `arte-mapas/inventario/inventario.py` a partir de las fichas (`arte-mapas/<pieza>/ficha.json`) y de los archivos que hay en la carpeta de entregas. No lo edites a mano: el estado y los enlaces se cambian en la ficha de cada pieza; la lista archivo por archivo está en `inventario.csv`.
+Generado el 2026-12-20 15:16 con `arte-mapas/inventario/inventario.py` a partir de las fichas (`arte-mapas/<pieza>/ficha.json`) y de los archivos que hay en la carpeta de entregas. No lo edites a mano: el estado y los enlaces se cambian en la ficha de cada pieza; la lista archivo por archivo está en `inventario.csv`.
 
 37 piezas · 577 archivos finales · 26.9 GB. Los avances y recortes de control no se cuentan.
 
@@ -64,7 +64,7 @@ Generado el 2026-12-20 15:08 con `arte-mapas/inventario/inventario.py` a partir 
 | Pieza | Estado | Versiones | Tamaños | Formatos | Peso | Código |
 |---|---|---|---|---|---|---|
 | Mapa de madera por capas | en proceso. Segunda versión con maderas reales, parada a mitad | 1 | A0, A1, A2, A3 | JPEG, PDF, SVG, TIFF, TIFF 16 bits | 925 MB | [`arte-mapas/mapa-madera`](https://github.com/mayait/sosgalapagos-datos/tree/main/arte-mapas/mapa-madera) · [PR 170](https://github.com/mayait/sosgalapagos-datos/pull/170) |
-| Relieves en STL para yeso | espera a Julián. Calderas aceptadas (PR 181); archipiélago esculpido listo en 200, 300 y 400 mm (guion en el PR 161) | 17 | 100mm, 150mm, 200mm, 300mm, 400mm | 3MF, JPEG, STL, TIFF | 2.2 GB | [`arte-mapas/relieve-stl`](https://github.com/mayait/sosgalapagos-datos/tree/main/arte-mapas/relieve-stl) · [PR 181](https://github.com/mayait/sosgalapagos-datos/pull/181) |
+| Relieves en STL para yeso | terminada. Calderas y archipiélago esculpido aceptados por Julián (PR 181 y 161); archipiélago esculpido listo en 200, 300 y 400 mm (guion en el PR 161) | 17 | 100mm, 150mm, 200mm, 300mm, 400mm | 3MF, JPEG, STL, TIFF | 2.2 GB | [`arte-mapas/relieve-stl`](https://github.com/mayait/sosgalapagos-datos/tree/main/arte-mapas/relieve-stl) · [PR 181](https://github.com/mayait/sosgalapagos-datos/pull/181) |
 
 # Detalle por versión
 

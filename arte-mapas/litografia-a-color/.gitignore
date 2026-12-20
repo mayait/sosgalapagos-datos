@@ -3,3 +3,4 @@
 *.tif
 *.npy
 *.json
+!ficha.json

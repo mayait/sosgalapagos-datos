@@ -26,7 +26,7 @@ Los encuadres de las calderas salen de `arte-mapas/posters/01-calderas/medidas.j
 
 ## Estado y formatos
 
-- **espera a Julián**. Calderas aceptadas (PR 181); archipiélago esculpido listo en 200, 300 y 400 mm (guion en el PR 161).
+- **terminada**. Calderas y archipiélago esculpido aceptados por Julián (PR 181 y 161); archipiélago esculpido listo en 200, 300 y 400 mm (guion en el PR 161).
 
 Los archivos no van a git: están en la carpeta de entregas, en `relieve-stl/`. Esta tabla sale del inventario del 20-dic-2026 (`arte-mapas/inventario/`): versiones, tamaños y formatos que existen de verdad, con los píxeles y los ppp medidos en cada TIFF o JPEG. Si cambian los archivos, se vuelve a correr el inventario y se copia de su «Detalle por versión».
 
