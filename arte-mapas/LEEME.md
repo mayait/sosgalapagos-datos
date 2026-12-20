@@ -79,6 +79,22 @@ Estado al 20-dic-2026, tomado de cada ficha. El inventario lo vuelve a leer cada
 | Banco de pruebas del relieve | [`banco-de-relieve/`](banco-de-relieve/) | referencia | 157 |
 | Hipsométrico vibrante y tablero de referencias | [`versiones-modernas/`](versiones-modernas/) | descartada (código en `arte/en-proceso`) | — |
 
+## Dónde están hoy los datos descargados
+
+Los guiones leen sus datos de `geodatos/descargas/` (o de `$GEODATOS_DESCARGAS`), que no va a git. El 20-dic-2026, en la copia principal del Mac (`~/dev/sosgalapagos-datos/geodatos/descargas/`) solo estaba `dem/`; lo demás se bajó en el espacio de trabajo de cada agente. Antes de rehacer una pieza, copia esa carpeta a la copia principal o apunta `GEODATOS_DESCARGAS` a la `geodatos/descargas` del espacio donde está. **Hasta entonces, esos guiones no encuentran sus datos** (sin comprobar a fondo: solo se miró que la carpeta exista).
+
+| Carpeta en `geodatos/descargas/` | Espacio de trabajo donde está | La usan |
+|---|---|---|
+| `dem/` | copia principal | casi todas |
+| `arte/` (`osm/costa.json`, `gmrt/`, `fuentes/`) | `volute` | `relieve-galapagos`, `cartel-turistico`, `tematico-geologico`, `restauracion-ags1948`, `posters-modernos` |
+| `laminas/` (`dem/`, `gmrt/`) | `seadevil` | `tematico-geologico`, `mapas-islas`, `restauracion-ags1948-3d` |
+| `hoja-antigua/` | `bladderwrack`, `knifefish`, `kraken`, `waspfish` | `hoja-antigua-relieve`, `fitzroy-zonas/*`, `carta-1953-relieve/tinta-de-epoca` |
+| `fitzroy-color-de-epoca/` | `waspfish` | `fitzroy-zonas/color-de-epoca` |
+| `fitzroy-zonas/` | `goldeye` | `fitzroy-zonas/antiguo-y-moderno` |
+| `carta-1953/` | `isopod` | `carta-1953-relieve/luz-fisica` |
+| `relieve-stl/` | `chiton` | `relieve-stl`, `relieve-galapagos/esculpido_stl.py` |
+| `carta_nautica/` | `nursehound` | `carta-nautica`, `restauracion-ags1948-3d` |
+
 ## Código compartido
 
 - `hoja-antigua-relieve/` reconstruye la tinta y ajusta el relieve a las cartas de 1841 y 1953. La importan `fitzroy-zonas/color-de-epoca`, `fitzroy-zonas/antiguo-y-moderno`, `fitzroy-zonas/composiciones` y `carta-1953-relieve/tinta-de-epoca`.
