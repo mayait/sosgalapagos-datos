@@ -1,0 +1,6 @@
+__pycache__/
+*.tif
+*.png
+*.jpg
+*.npz
+*.npy

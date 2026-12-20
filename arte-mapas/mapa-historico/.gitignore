@@ -1,0 +1,9 @@
+descargas/
+trabajo/
+salida/
+*.npy
+*.npz
+*.exr
+*.blend
+*.blend1
+ESTADO.md
