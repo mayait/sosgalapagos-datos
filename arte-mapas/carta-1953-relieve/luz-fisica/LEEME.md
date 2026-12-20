@@ -41,7 +41,7 @@ Por cada encuadre y tamaño, en `final/`: `carta-1953-luz-fisica-<encuadre>_<tam
 
 **Los A2 y A3 de la lámina y el A3 del encuadre no cumplen los 5 pt de `FORMATOS.md`.** Están porque se pidieron los cuatro tamaños; no conviene ofrecerlos como carta legible.
 
-**Hasta dónde es nítida la tinta del encuadre:** hasta A1 el escaneo da 300 ppp reales o más y la letra es tan nítida como la carta. En A0 el escaneo se amplía 1,4 veces; la tinta se afiló (`afilar` en `03_componer.py`: se rehace el borde de cada trazo a doble resolución, sin mover ni inventar trazos) y el borde queda limpio al 300 %, aunque los remates finos salen algo más redondos que en A1. Por encima de A0 ya no se ve nítida: no conviene ampliarla.
+**Hasta dónde es nítida la tinta del encuadre:** hasta A1 el escaneo da 300 ppp reales o más y la letra es tan nítida como la carta. En A0 el escaneo se amplía 1,4 veces; la tinta se afiló, igual que en A1 (`afilar` en `03_componer.py`: se rehace el borde de cada trazo a doble resolución, sin mover ni inventar trazos) y el borde queda limpio al 300 %, aunque los remates finos salen algo más redondos que en A1. Por encima de A0 ya no se ve nítida: no conviene ampliarla.
 
 **Recomendación:** el encuadre de las islas en A1 para vender como lámina de pared; la lámina entera en A0 para quien quiera el documento.
 
