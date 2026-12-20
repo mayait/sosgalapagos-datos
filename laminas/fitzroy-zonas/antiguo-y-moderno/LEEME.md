@@ -14,13 +14,18 @@ El grabado de 1841 —tinta, achurado, sondas y rótulos— puesto a convivir co
 
 El escaneo mide 5793 px de ancho, así que una zona da muchos menos píxeles reales que la hoja entera. La tinta se amplía sin dientes ni borrones (ver «La tinta»), pero **la ampliación no añade detalle**: en A1 se ve como un grabado ampliado, con el trazo más grueso que en la carta original.
 
-| Póster | Recorte del escaneo (px) | ppp reales en A1 | ppp reales en A2 |
-|---|---|---|---|
-| v1 | 2173 × 3010 | 107 | 152 |
-| v2 | 2078 × 2055 | 97 | 137 |
-| v3 | 1904 × 1840 | 92 | 130 |
-| v4 | 3028 × 1593 | 97 | 136 |
-| v5 | 2194 × 3220 | 125 | 177 |
+| Póster y zona | Recorte del escaneo (px) | Tamaño (mm) | ppp reales | Archivos en `master/` |
+|---|---|---|---|---|
+| v1 · Isabela y Fernandina | 2173 × 3010 | A2: 420 × 594 | 152 | `v1-isabela-y-fernandina-fondo-marino_A2_300ppp.tif`, `v1-isabela-y-fernandina-fondo-marino_A2_300ppp.jpg`, `v1-isabela-y-fernandina-fondo-marino_A2.pdf` |
+| v1 · Isabela y Fernandina | 2173 × 3010 | A1: 594 × 841 | 107 | `v1-isabela-y-fernandina-fondo-marino_A1_300ppp.tif`, `v1-isabela-y-fernandina-fondo-marino_A1_300ppp.jpg`, `v1-isabela-y-fernandina-fondo-marino_A1.pdf` |
+| v2 · San Cristóbal, Santa Fe y Española | 2078 × 2055 | A2: 420 × 594 | 137 | `v2-san-cristobal-coral_A2_300ppp.tif`, `v2-san-cristobal-coral_A2_300ppp.jpg`, `v2-san-cristobal-coral_A2.pdf` |
+| v2 · San Cristóbal, Santa Fe y Española | 2078 × 2055 | A1: 594 × 841 | 97 | `v2-san-cristobal-coral_A1_300ppp.tif`, `v2-san-cristobal-coral_A1_300ppp.jpg`, `v2-san-cristobal-coral_A1.pdf` |
+| v3 · Santiago y Santa Cruz | 1904 × 1840 | A2: 420 × 594 | 130 | `v3-santiago-y-santa-cruz-dos-tiempos_A2_300ppp.tif`, `v3-santiago-y-santa-cruz-dos-tiempos_A2_300ppp.jpg`, `v3-santiago-y-santa-cruz-dos-tiempos_A2.pdf` |
+| v3 · Santiago y Santa Cruz | 1904 × 1840 | A1: 594 × 841 | 92 | `v3-santiago-y-santa-cruz-dos-tiempos_A1_300ppp.tif`, `v3-santiago-y-santa-cruz-dos-tiempos_A1_300ppp.jpg`, `v3-santiago-y-santa-cruz-dos-tiempos_A1.pdf` |
+| v4 · Pinta, Marchena y Genovesa | 3028 × 1593 | A2: 594 × 420 | 136 | `v4-islas-del-norte-anil_A2_300ppp.tif`, `v4-islas-del-norte-anil_A2_300ppp.jpg`, `v4-islas-del-norte-anil_A2.pdf` |
+| v4 · Pinta, Marchena y Genovesa | 3028 × 1593 | A1: 841 × 594 | 97 | `v4-islas-del-norte-anil_A1_300ppp.tif`, `v4-islas-del-norte-anil_A1_300ppp.jpg`, `v4-islas-del-norte-anil_A1.pdf` |
+| v5 · Isabela y Fernandina, recortadas | 2194 × 3220 | A2: 420 × 594 | 177 | `v5-isabela-mostaza_A2_300ppp.tif`, `v5-isabela-mostaza_A2_300ppp.jpg`, `v5-isabela-mostaza_A2.pdf` |
+| v5 · Isabela y Fernandina, recortadas | 2194 × 3220 | A1: 594 × 841 | 125 | `v5-isabela-mostaza_A1_300ppp.tif`, `v5-isabela-mostaza_A1_300ppp.jpg`, `v5-isabela-mostaza_A1.pdf` |
 
 - **El tamaño principal es el A2**: aguanta la mirada de cerca. El **A1 es para pared, visto a más de un metro**; de cerca se nota que es una ampliación.
 - En `master/`, de cada póster y de cada tamaño (A1 y A2), los tres a 300 ppp: `…_300ppp.tif` (sin pérdida, 8 bits, sRGB incrustado), `…_300ppp.jpg` (calidad 96, 4:4:4) y `….pdf` (página exacta que envuelve ese JPEG sin recomprimir). El A2 se reduce desde el A1.
@@ -33,7 +38,7 @@ Se miraron los másteres al 100 % y al 300 %, siempre sobre achurado denso y sob
 - **Al 100 % en A2:** el achurado son líneas separadas, de grosor y negro desiguales como en el grabado. Se leen las cotas (660, 2360, 3780, 1650, 1210, 1700, 1000, 800), las sondas y los nombres menudos (Kicker Rock, Watering Pl.). No hay píxeles ni halos.
 - **Al 100 % en A1:** las mismas cotas se leen, pero el trazo se ve grueso y en las zonas más negras las líneas se tocan o se bifurcan. Por eso el A1 es para verlo a distancia.
 - **Al 300 %:** el borde de la tinta es suave, sin escalones. Las cifras conservan las mellas del escaneo: no están redibujadas, y algunas (el 3 y el 7 de «3780», «1950» en Pinta) llegan gastadas.
-- **Sombra y color:** las laderas pasan de luz a sombra sin borde duro y la sombra no tapa la tinta. En la cima de Cerro Azul (v1 y v5) queda una mancha de sombra, la de su caldera, donde el grabador dejó el papel en blanco.
+- **Sombra y color:** las laderas pasan de luz a sombra sin borde duro y la sombra no tapa la tinta. En las cimas que el grabador dejó en blanco (Cerro Azul, Santa Cruz) la sombra se rebaja a un velo: entera parecía de aerógrafo.
 - **El relieve y el grabado no coinciden siempre:** la luz sale del terreno real y el achurado, de lo que se dibujó en 1836. En algunos volcanes la caldera de la sombra no cae justo sobre la dibujada.
 - **En v1 y v5** se lee «Hammond» sin su «C.»: la inicial está fuera de la línea del marco de la carta y se fue con él.
 

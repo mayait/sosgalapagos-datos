@@ -88,6 +88,11 @@ class Zona:
         mar = self.lee(self.tierra, 2.0, yy + rec[1] - self.t.oy, xx + rec[0] - self.t.ox) < .5
         self.t.limpia(mar, ZONAS["borrar"] + list(borrar))
         self.dens = ndi.gaussian_filter(self.t.a, 6.0)
+        # papel en blanco de las cimas: claros de más de unos 25 px, sin los pequeños de las laderas
+        b = ndi.gaussian_filter(self.t.a, 3.0) < .12
+        b = ndi.distance_transform_edt(b) >= 12
+        b = ndi.distance_transform_edt(~b) < 12
+        self.blanco = ndi.gaussian_filter(b.astype(np.float32), 5.0)
         self._luz(quita)
         h, w = self.z.shape
         rot = np.zeros((h, w), np.float32)
@@ -169,6 +174,12 @@ class Zona:
             c["prof"] = self.lee(self.fondo, 1.0, ys, xs)
         co = [ys - self.rec[1] + self.t.oy, xs - self.rec[0] + self.t.ox]
         c["dens"] = ndi.map_coordinates(self.dens, co, order=1, mode="nearest")
+        # En las cimas que el grabador dejó en blanco no hay trazo que sostenga una sombra fuerte y parecería de
+        # aerógrafo: ahí la sombra se queda en un velo. Las ondulaciones suaves del papel se conservan.
+        blanco = ndi.map_coordinates(self.blanco, co, order=1, mode="nearest") * suave(c["z"], 350, 600)
+        for n, velo in (("sol", .18), ("cielo", .09)):
+            d = np.maximum(1 - c[n], 0)
+            c[n] = c[n] + blanco * (d - velo * (1 - np.exp(-d / velo)))
         c["papel"] = np.stack([ndi.map_coordinates(self.t.papel[..., q], co, order=1, mode="nearest") for q in range(3)], -1)
         return c
 
