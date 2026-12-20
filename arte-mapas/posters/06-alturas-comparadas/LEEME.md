@@ -1,6 +1,6 @@
 # 06 · Alturas comparadas
 
-Las cumbres de Galápagos puestas en fila, como los cuadros de «alturas comparadas» de los atlas del siglo XIX: 29 cimas a una misma escala, del volcán Wolf (1710 m) a Plaza Sur (20 m). Cada perfil es el del volcán real, visto en horizontal desde un rumbo elegido. No hay ningún monte inventado.
+Las cumbres de Galápagos puestas en fila, como los cuadros de «alturas comparadas» de los atlas del siglo XIX: 29 cimas a una misma escala, del volcán Wolf (1707 m) a Plaza Sur (25 m). Cada perfil es el del volcán real, visto en horizontal desde un rumbo elegido y ajustado en vertical a su altura publicada. No hay ningún monte inventado.
 
 ## Las versiones
 
@@ -13,50 +13,61 @@ Las cumbres de Galápagos puestas en fila, como los cuadros de «alturas compara
 ## Decisiones
 
 - **Anchura reducida**: a 1/14 en v1 y v3, y a 1/18 en v2 (29 cumbres en fila no caben a 1/14). Es igual para todas las de una lámina y lo dice el pie. Por eso los volcanes se ven empinados y los islotes, como agujas.
-- **Qué es dato y qué es dibujo.** Son datos la silueta, las crestas interiores, la dirección de los trazos y la ladera en sombra (luz desde la izquierda). Son dibujo los colores, el borde del lavado, el mar, el cielo, las aves y el barco. Los colores solo separan un monte de otro; no significan nada más.
+- **Qué es dato y qué es dibujo.** Son datos la silueta (ajustada en vertical a la altura publicada), las crestas interiores, la dirección de los trazos y la ladera en sombra (luz desde la izquierda). Son dibujo los colores, el borde del lavado, el mar, el cielo, las aves y el barco. Los colores solo separan un monte de otro; no significan nada más.
 - **Los seis volcanes de Isabela** se separaron por las cuencas del relieve. Donde un volcán se une al vecino, ese corte se dejó detrás o tapado por otro monte.
 - **El barco** mide 30 m de la línea de agua al tope, a la escala de las alturas. Las aves no están a escala, y el pie lo dice.
 - **La garúa**: la nubecita de la escala marca unos 400 m, el borde inferior de la capa de niebla en la ladera de barlovento de Santa Cruz según [Pryet y otros, 2012](https://doi.org/10.1016/j.agrformet.2012.03.018), *Agricultural and Forest Meteorology*. Vale para esa ladera, no para todo el archipiélago.
 
 ## Las alturas
 
-Medidas en Copernicus GLO-30 y contrastadas con SRTM de 1″. La cifra de la lámina es la de Copernicus más 2,5 m (el modelo queda de 2 a 3 m bajo las cotas del IGM), redondeada a la decena. La columna «publicada» sale de la [lista de islas de Wikipedia](https://en.wikipedia.org/wiki/Gal%C3%A1pagos_Islands) o, donde se indica, de OpenStreetMap.
+La lámina rotula las alturas **publicadas** (decisión de Julián, 20-dic-2026), no las medidas en el relieve. Cada perfil se estira o se encoge en vertical hasta su cifra, así que el dibujo, la escala y la lista dicen lo mismo. La forma sigue siendo la del Copernicus.
 
-| N.º | Cumbre | Copernicus (m) | SRTM (m) | Publicada (m) | En la lámina (m) |
-|---|---|---|---|---|---|
-| 1 | Volcán Wolf, Isabela | 1705 | 1707 | 1707 | **1710** |
-| 2 | Cerro Azul, Isabela | 1674 | 1678 | 1640 (OSM) | **1680** |
-| 3 | La Cumbre, Fernandina | 1474 | 1481 | 1494 | **1480** |
-| 4 | Volcán Darwin, Isabela | 1401 | 1409 | 1330 (OSM) | **1400** |
-| 5 | Volcán Alcedo, Isabela | 1173 | 1176 | 1130 (OSM) | **1180** |
-| 6 | Sierra Negra, Isabela | 1132 | 1132 | — | **1130** |
-| 7 | Isla Santiago | 908 | 909 | 907 | **910** |
-| 8 | Volcán Ecuador, Isabela | 894 | 894 | 790 (OSM) | **900** |
-| 9 | Cerro Crocker, Santa Cruz | 861 | 863 | 864 | **860** |
-| 10 | Cerro San Joaquín, San Cristóbal | 724 | 720 | 896 | **730** |
-| 11 | Isla Pinta | 639 | 634 | 850; 636 (OSM) | **640** |
-| 12 | Cerro Pajas, Floreana | 573 | 568 | 640 | **580** |
-| 13 | Isla Pinzón | 453 | 455 | 458 | **460** |
-| 14 | Isla Rábida | 357 | 353 | 367 | **360** |
-| 15 | Isla Marchena | 340 | 337 | 343 | **340** |
-| 16 | Isla Santa Fe | 268 | 266 | 259 | **270** |
-| 17 | Isla Española | 215 | 211 | 206 | **220** |
-| 18 | Cuatro Hermanos, el del sur | 181 | 183 | — | **180** |
-| 19 | Cuatro Hermanos, el del centro | 152 | 145 | — | **150** |
-| 20 | Daphne Mayor | 108 | 100 | 120 (OSM) | **110** |
-| 21 | Isla Bartolomé | 104 | 102 | 114 | **110** |
-| 22 | Islote Edén | 89 | 85 | — | **90** |
-| 23 | Isla Genovesa | 76 | 204 (error) | 76 | **80** |
-| 24 | Islote Cowley | 76 | 70 | — | **80** |
-| 25 | Isla Baltra | 65 | 71 | 100 | **70** |
-| 26 | Islote Gardner, junto a Española | 55 | 54 | — | **60** |
-| 27 | Sombrero Chino | 42 | 43 | — | **40** |
-| 28 | Seymour Norte | 34 | 37 | — | **40** |
-| 29 | Plaza Sur | 15 | 18 | 23 | **20** |
+| N.º | Cumbre | Copernicus (m) | SRTM (m) | Publicada, en la lámina (m) | Fuente | Otras publicadas (m) | Ajuste vertical |
+|---|---|---|---|---|---|---|---|
+| 1 | Volcán Wolf, Isabela | 1705 | 1707 | **1707** | FCD | 1710 (GVP); 1707 (JR, W) | 0 % |
+| 2 | Cerro Azul, Isabela | 1674 | 1678 | **1640** | GVP | ≈ 1689 (FCD); 1640 (OSM) | −2 % |
+| 3 | La Cumbre, Fernandina | 1474 | 1481 | **1476** | GVP | 1494 (FCD, JR, W) | 0 % |
+| 4 | Volcán Darwin, Isabela | 1401 | 1409 | **1330** | GVP | 1330 (OSM) | −5 % |
+| 5 | Volcán Alcedo, Isabela | 1173 | 1176 | **1130** | GVP | 1130 (OSM) | −4 % |
+| 6 | Sierra Negra, Isabela | 1132 | 1132 | **1124** | GVP | — | −1 % |
+| 7 | Isla Santiago | 908 | 909 | **920** | GVP | 920 (FCD); 906 (JR); 907 (W) | +1 % |
+| 8 | Cerro Crocker, Santa Cruz | 861 | 863 | **864** | GVP | 870 (FCD); 864 (JR, W) | 0 % |
+| 9 | Volcán Ecuador, Isabela | 894 | 894 | **790** | GVP | 790 (OSM) | −12 % |
+| 10 | Cerro San Joaquín, San Cristóbal | 724 | 720 | **730** | FCD | 707 (GVP); 716 (JR); 896 (W) | +1 % |
+| 11 | Cerro Pajas, Floreana | 573 | 568 | **640** | GVP | 550 (FCD); 640 (JR, W) | +12 % |
+| 12 | Isla Pinta | 639 | 634 | **635** | FCD | 729 (GVP); 777 (JR); 850 (W); 636 (OSM) | −1 % |
+| 13 | Isla Pinzón | 453 | 455 | **458** | GVP | 435 (FCD); 458 (JR, W) | +1 % |
+| 14 | Isla Marchena | 340 | 337 | **343** | GVP | 340 (FCD); 343 (JR, W); 337 (OSM) | +1 % |
+| 15 | Isla Rábida | 357 | 353 | **340** | FCD | 338 (GVP); 367 (JR, W) | −5 % |
+| 16 | Isla Santa Fe | 268 | 266 | **255** | FCD | 200 (GVP); 259 (JR, W) | −5 % |
+| 17 | Isla Española | 215 | 211 | **220** | FCD | 198 (JR); 206 (W) | +2 % |
+| 18 | Cuatro Hermanos, el del sur | 181 | 183 | **≈ 180** | Sin cifra publicada fiable: medida | — | −1 % |
+| 19 | Cuatro Hermanos, el del centro | 152 | 145 | **≈ 150** | Sin cifra publicada fiable: medida | — | −1 % |
+| 20 | Daphne Mayor | 108 | 100 | **120** | FCD | 119 (JR); 120 (OSM) | +11 % |
+| 21 | Isla Bartolomé | 104 | 102 | **114** | FCD | 109 (JR); 114 (W) | +10 % |
+| 22 | Isla Baltra | 65 | 71 | **100** | FCD | 346 (JR, errónea); 100 (W) | +54 % |
+| 23 | Islote Cowley | 76 | 70 | **≈ 80** | Sin cifra publicada fiable: medida | 47 (Wikidata, cargada por un robot) | +5 % |
+| 24 | Isla Genovesa | 76 | 204 (error) | **76** | FCD | 64 (GVP); 76 (JR, W); 77 (OSM) | 0 % |
+| 25 | Islote Edén | 89 | 85 | **71** | JR | — | −20 % |
+| 26 | Islote Gardner, junto a Española | 55 | 54 | **49** | JR | 47 (W) | −11 % |
+| 27 | Sombrero Chino | 42 | 43 | **≈ 40** | Sin cifra publicada fiable: medida | ≈ 52 (dos páginas de viajes, sin origen) | −5 % |
+| 28 | Seymour Norte | 34 | 37 | **30** | FCD | 147 (JR, errónea); 28 (W) | −12 % |
+| 29 | Plaza Sur | 15 | 18 | **25** | FCD | 94 (JR, errónea); 23 (W) | +67 % |
 
-**Donde la cifra publicada no coincide**, se puso la medida, porque los dos modelos dan casi lo mismo: volcán Darwin (1400 frente a 1330), volcán Ecuador (900 frente a 790), Cerro Azul (1680 frente a 1640), volcán Alcedo (1180 frente a 1130), Cerro Pajas (580 frente a 640), San Cristóbal (730 frente a 896), Pinta (640 frente a 850) y Baltra (70 frente a 100).
+**Fuentes de las cifras**
 
-**Quedaron fuera por mal medidas**: las islas Wolf y Darwin (Copernicus da 131 y 82 m; lo publicado es 253 y 165), Tortuga, León Dormido, Gardner por Floreana, Caldwell, Enderby, Campeón y Daphne Menor. Son paredes tan estrechas que un modelo de 30 m no las resuelve. Así tampoco hay confusión entre la isla Wolf y el volcán Wolf.
+- **GVP**: Smithsonian Institution, [Global Volcanism Program](https://volcano.si.edu/), base *Volcanoes of the World*. Catálogo científico.
+- **FCD**: Fundación Charles Darwin, [*Galápagos, nuestras islas*](https://www.darwinfoundation.org/en/documents/49/fcd_ea_1994_galapagosnuestrasislas.pdf), 1994, «altura máxima» de cada isla (edición con autorización IGM-9404007). Da como aproximadas las de Daphne Mayor, Baltra, Seymour Norte, Plaza Sur y Genovesa.
+- **JR**: Johnson y Raven, 1973, *Science* 179: 893–895, leído en la [copia de sus datos](http://www.stat.nthu.edu.tw/~swcheng/Teaching/stat5410/data/gala.data), no en el artículo.
+- Solo para comparar: **W**, Wikipedia; **OSM**, OpenStreetMap.
+
+**Cómo se eligió.** Primero el GVP. Se cambió por la FCD cuando ninguna otra publicación repetía la cifra del GVP y la de la FCD quedaba más cerca del relieve medido: Wolf, San Cristóbal, Pinta, Rábida, Santa Fe y Genovesa. Las islas que no están en el GVP van con la FCD y, si tampoco están ahí, con Johnson y Raven (Edén y Gardner).
+
+**Sin cifra publicada fiable (cuatro)**: los dos Cuatro Hermanos, Cowley y Sombrero Chino. Llevan la medida en el Copernicus más 2,5 m (el modelo queda de 2 a 3 m bajo las cotas del IGM), redondeada a la decena, y en la lista van con «≈».
+
+**Dónde más se aparta lo publicado de lo medido.** En nueve cumbres el perfil se movió alrededor de un 10 % o más: Baltra y Plaza Sur crecen más de la mitad; Pajas, Daphne Mayor y Bartolomé, entre un 10 y un 12 %; el volcán Ecuador, Edén, Gardner y Seymour Norte se encogen entre un 11 y un 20 %. En el volcán Ecuador (790 frente a 894) y el Darwin (1330 frente a 1401) los dos modelos del relieve coinciden entre sí y no con la cifra publicada; conviene saberlo si alguien pregunta.
+
+**Islas Wolf y Darwin: siguen fuera.** Hay altura publicada (253 y 168 m), pero el Copernicus les da 131 y 82 m: son paredes tan estrechas que un modelo de 30 m no las resuelve. Habría que estirarlas al doble y la silueta no sería la suya. Por lo mismo faltan Tortuga, León Dormido, Gardner por Floreana, Caldwell, Enderby, Campeón y Daphne Menor.
 
 ## Tamaños
 
@@ -86,6 +97,7 @@ Solo se miraron. En la lámina no hay ni un píxel de ellas (el escaneo de Thoms
 |---|---|---|---|---|
 | Copernicus DEM GLO-30 | Todo el relieve | Licencia Copernicus, gratuita | Sí, con atribución | «Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved» (en el pie) |
 | SRTM de 1″ (NASA), por las teselas abiertas de AWS | Solo para comprobar alturas; no se dibuja | Dominio público | Sí | No la exige |
+| Smithsonian GVP; Fundación Charles Darwin, 1994; Johnson y Raven, 1973 | Solo las cifras de altura | Las obras tienen sus propios derechos | Sí: se usan datos sueltos (una cifra por cumbre), no sus textos, mapas ni tablas | Se citan en el pie |
 | OpenStreetMap y Wikipedia | Solo para comprobar nombres y alturas; no se dibuja nada suyo | ODbL y CC BY-SA | No se usan en la lámina | No hace falta en el pie |
 | Bodoni Moda, Old Standard TT, Pinyon Script | Tipografía | SIL OFL 1.1 | Sí | No la exige en la lámina; las licencias van con las fuentes |
 | Emblema de Art Galápagos | Pie | Propio | Sí | — |

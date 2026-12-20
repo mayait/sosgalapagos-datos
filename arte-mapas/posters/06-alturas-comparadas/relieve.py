@@ -53,6 +53,18 @@ CUMBRES = {
     'seymour': ('Seymour Norte', '', -.3947, -90.2803, 0),
     'plaza': ('Plaza Sur', '', -.5833, -90.1658, 0),
 }
+# altura que se rotula y a la que se lleva el perfil, en metros, y de dónde sale (criterio y demás cifras, en el LEEME):
+# GVP = Smithsonian, Global Volcanism Program; FCD = Fundación Charles Darwin, 1994; JR = Johnson y Raven, 1973;
+# None = sin cifra publicada fiable: la del DEM más SESGO, a la decena, y se rotula con «≈»
+ALTURAS = {
+    'wolf': (1707, 'FCD'), 'azul': (1640, 'GVP'), 'fernandina': (1476, 'GVP'), 'darwin': (1330, 'GVP'),
+    'alcedo': (1130, 'GVP'), 'negra': (1124, 'GVP'), 'santiago': (920, 'GVP'), 'crocker': (864, 'GVP'),
+    'ecuador': (790, 'GVP'), 'joaquin': (730, 'FCD'), 'pajas': (640, 'GVP'), 'pinta': (635, 'FCD'),
+    'pinzon': (458, 'GVP'), 'marchena': (343, 'GVP'), 'rabida': (340, 'FCD'), 'santafe': (255, 'FCD'),
+    'espanola': (220, 'FCD'), 'hermanosur': (180, None), 'hermanomed': (150, None), 'daphne': (120, 'FCD'),
+    'bartolome': (114, 'FCD'), 'baltra': (100, 'FCD'), 'cowley': (80, None), 'genovesa': (76, 'FCD'),
+    'eden': (71, 'JR'), 'gardner': (49, 'JR'), 'chino': (40, None), 'seymour': (30, 'FCD'), 'plaza': (25, 'FCD'),
+}
 ISABELA = ('wolf', 'azul', 'darwin', 'alcedo', 'negra', 'ecuador')
 
 
@@ -170,11 +182,11 @@ def girar(clave, rumbo, paso, suave, corte=None):
 
 
 def vista(clave, rumbo, paso, dz, suave, corte=None, suave_luz=None):
-    """Alzado: profundidad D[z, u] en m, pendientes visibles (gu, gv) y silueta, con la altura medida en el DEM."""
-    crudo = float(recorte(clave)[0].max())
+    """Alzado: profundidad D[z, u] en m, pendientes visibles (gu, gv) y silueta, llevada en vertical a la altura del rótulo."""
+    crudo, alto = float(recorte(clave)[0].max()), float(ALTURAS[clave][0])
     H, pu, pv = girar(clave, rumbo, paso, suave, corte)
-    H *= (crudo + SESGO) / H.max()
-    nz = int((crudo + SESGO) / dz) + 2
+    H *= alto / H.max()
+    nz = int(alto / dz) + 2
     D = _alzar(H, dz, nz)
     sil = H.max(1)
     if suave_luz:
@@ -186,4 +198,4 @@ def vista(clave, rumbo, paso, dz, suave, corte=None, suave_luz=None):
         G = np.full(D.shape, np.nan, 'f4')
         G[zz, uu] = ndi.map_coordinates(np.gradient(H, p, axis=eje), co, order=1, mode='nearest')
         sal.append(G)
-    return dict(D=D * pv, gu=sal[0], gv=sal[1], sil=sil, pu=pu, paso=paso, dz=dz, alto=crudo + SESGO, medido=crudo)
+    return dict(D=D * pv, gu=sal[0], gv=sal[1], sil=sil, pu=pu, paso=paso, dz=dz, alto=alto, medido=crudo)

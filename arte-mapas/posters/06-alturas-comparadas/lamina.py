@@ -204,10 +204,9 @@ class Hoja:
 
 
 def orden():
-    """Cumbres de mayor a menor según el DEM, con su cota redondeada a la decena."""
-    al = {k: float(relieve.recorte(k)[0].max()) + relieve.SESGO for k in relieve.CUMBRES}
-    ks = sorted(al, key=al.get, reverse=True)
-    return [(i + 1, k, int(round(al[k] / 10) * 10)) for i, k in enumerate(ks)]
+    """Cumbres de mayor a menor por la altura que se rotula."""
+    ks = sorted(relieve.ALTURAS, key=lambda k: -relieve.ALTURAS[k][0])
+    return [(i + 1, k, relieve.ALTURAS[k][0]) for i, k in enumerate(ks)]
 
 
 def montes(cfg, rng):
@@ -225,7 +224,7 @@ def montes(cfg, rng):
         X, az = cfg['sitio'][k][:2]
         an = max(relieve.recorte(k)[0].shape) * 30
         s, sl = (45, 110) if an > 8000 else (22, 45) if an > 3000 else (8, 14)
-        f = CACHE / f"v-{k}-{az}-{n}-{sc}-{X}-{x0}-{x1}.npz"
+        f = CACHE / f"v-{k}-{relieve.ALTURAS[k][0]}-{az}-{n}-{sc}-{X}-{x0}-{x1}.npz"
         if f.exists():
             z = np.load(f)
             v = {q: z[q] for q in ('D', 'gu', 'gv', 'sil')}
@@ -395,7 +394,7 @@ def cartela(H, cfg, rng):
 
 
 def lista(H, cfg):
-    it = [(i, *relieve.CUMBRES[k][:2], m) for i, k, m in orden() if k in cfg['sitio']]
+    it = [(i, *relieve.CUMBRES[k][:2], m if relieve.ALTURAS[k][1] else f'≈\u2009{m}') for i, k, m in orden() if k in cfg['sitio']]
     it.append((None, 'Donde empieza la garúa', 'barlovento de Santa Cruz', 400))
     L = cfg['lista']
     nc, pt, dy = L['col'], L['pt'], L['dy']

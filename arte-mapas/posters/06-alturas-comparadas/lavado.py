@@ -25,7 +25,7 @@ def _capa(R, rng, carga, mancha, T=None, desvio=True):
     f = d.shape
     # casi siempre llega a la tinta; a ratos se queda corto o se pasa un poco
     borde = .16 + .42 * ruido(f, 17 / PX, rng) + .10 * ruido(f, 3.5 / PX, rng)
-    d = d - np.clip(borde, -.5, 1.5)
+    d = d - np.clip(borde, -.5, min(1.5, .3 * d.max()))  # en un islote estrecho no se come el color
     if desvio:
         d = ndi.shift(d, rng.uniform(-1.8, 1.8, 2), order=1, mode='nearest')
     a = np.clip(d / .30 + .5, 0, 1)
