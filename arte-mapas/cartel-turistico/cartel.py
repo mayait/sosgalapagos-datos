@@ -123,11 +123,29 @@ def marco_poster(lz, rect, color, grosor=3, doble=None):
     lz.pintar(lz.m(c), color)
 
 
+def emblema(px):
+    """Emblema de Art Galápagos (emblema.svg) como máscara L de px × px; None si no se puede."""
+    import shutil
+    import subprocess
+    svg = AQUI / "emblema.svg"
+    rsvg = shutil.which("rsvg-convert")
+    if not (svg.exists() and rsvg):
+        return None
+    png = AQUI / "trabajo" / f"emblema-{px}.png"
+    if not png.exists():
+        png.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run([rsvg, "-w", str(px), "-h", str(px), "-o", str(png), str(svg)], check=True)
+    return Image.open(png).getchannel("A")
+
+
 def pie(lz, y, color, ancho_txt):
     """Pie fuera del marco: marca y créditos de los datos, como el pie de imprenta."""
     c = lz.capa()
     f = I.fuente("Jost[wght].ttf", s(17), 500)
-    I.rotulo(c, "ART GALÁPAGOS", f, W / 2, y, "c", interletra=0.35)
+    x0, x1 = I.rotulo(c, "ART GALÁPAGOS", f, W / 2, y, "c", interletra=0.35)
+    em = emblema(round(s(40)))
+    if em is not None:   # el emblema de la colección, a la izquierda de la marca
+        c.paste(255, (round(x0 - s(14) - em.width), round(y - s(9) - em.height / 2)), em)
     f2 = I.fuente("Jost[wght].ttf", s(10.5), 400)
     I.rotulo(c, CREDITOS, f2, W / 2, y + s(24), "c", interletra=0.06)
     lz.pintar(lz.m(c), color, 0.85)
@@ -292,6 +310,9 @@ def v2():
 
     def antes(sub):
         rayos(sub, *P(-90.34, -0.62), 18, tin["rayo"])
+        # la travesía a Floreana pasa por detrás del título
+        flo = [P(-90.313, -0.745), P(-90.36, -0.85), P(-90.42, -0.98), (P(-90.47, 0)[0], sub.H + 20)]
+        sub.pintar(I.trazo(sub.W, sub.H, flo, s(4.4)), tin["rojo"])
         c = Image.new("L", (sub.W, sub.H), 0)
         f = I.fuente("BigShouldersDisplay[wght].ttf", s(470), 900)
         I.rotulo(c, "SANTA CRUZ", f, sub.W / 2 - s(40), s(1780), "c", interletra=0.03, ancho=s(1640))
@@ -306,8 +327,7 @@ def v2():
         pa = P(-90.313, -0.745)
         # travesías en lancha desde Puerto Ayora (los otros puertos quedan fuera del mapa)
         rutas = [([pa, P(-90.45, -0.80), P(-90.62, -0.845), (-20, P(0, -0.86)[1])], "a Puerto Villamil · Isabela"),
-                 ([pa, P(-90.22, -0.80), P(-90.10, -0.865), (Wm + 20, P(0, -0.875)[1])], "a Puerto Baquerizo Moreno"),
-                 ([pa, P(-90.36, -0.85), P(-90.42, -0.98), (P(-90.47, 0)[0], Hm + 20)], "a Floreana")]
+                 ([pa, P(-90.22, -0.80), P(-90.10, -0.865), (Wm + 20, P(0, -0.875)[1])], "a Puerto Baquerizo Moreno")]
         for ruta, _ in rutas:
             sub.pintar(I.trazo(Wm, Hm, ruta, s(4.4)), tin["rojo"])
         # carretera: canal de Itabaca → parte alta → Puerto Ayora
@@ -322,19 +342,19 @@ def v2():
         I.punto(cp, *P(-90.266, -0.455), s(8))
         sub.pintar(I.Lienzo.m(cp), tin["rojo"])
         fP = I.fuente("BigShouldersDisplay[wght].ttf", s(60), 800)
-        I.rotulo(c, "PUERTO AYORA", fP, pa[0] + s(22), pa[1] + s(12), "i", interletra=0.08)
+        I.rotulo(c, "PUERTO AYORA", fP, pa[0] + s(70), pa[1] + s(92), "i", interletra=0.08)
         fl = I.fuente("JosefinSans[wght].ttf", s(31), 600)
         fi = I.fuente("JosefinSans[wght].ttf", s(27), 600)
         for txt, lon, lat, al, dx, dy in [("Los Gemelos", -90.385, -0.625, "d", -18, 8),
                                           ("Bellavista", -90.33, -0.695, "i", 16, 6),
                                           ("Santa Rosa", -90.40, -0.655, "d", -14, 26),
-                                          ("Bahía Tortuga", -90.338, -0.763, "d", -14, 24)]:
+                                          ("Bahía Tortuga", -90.338, -0.763, "d", -40, 62)]:
             x, y = P(lon, lat)
             I.punto(c, x, y, s(5))
             I.rotulo(c, txt, fi, x + s(dx), y + s(dy), al)
         x, y = P(-90.326, -0.643)
         I.rotulo(c, "Cerro Crocker  864 m", fi, x + s(20), y - s(6), "i")
-        I.rotulo(c, "Canal de Itabaca", fi, *P(-90.29, -0.50), "d")
+        I.rotulo(c, "Canal de Itabaca", fi, *P(-90.318, -0.462), "d")
         for txt, lon, lat, al in [("BALTRA", -90.235, -0.42, "i"), ("SANTA FE", -90.065, -0.775, "c"),
                                   ("PINZÓN", -90.665, -0.665, "c"), ("RÁBIDA", -90.69, -0.43, "i")]:
             I.rotulo(c, txt, fl, *P(lon, lat), al, interletra=0.22)
