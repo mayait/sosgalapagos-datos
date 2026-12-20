@@ -139,7 +139,7 @@ Las láminas son para vender como arte: todas las fuentes permiten el uso comerc
 | Relieve, curvas y cotas | Copernicus DEM GLO-30 | Licencia Copernicus WorldDEM-30: reproducción, distribución, comunicación pública y adaptación, gratis y sin límite de uso | Sí | produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved |
 | Tipografías | Cormorant Garamond (Christian Thalmann) y Jost (Owen Earl) | SIL OFL 1.1 | Sí (lo único que no se puede vender es la tipografía sola) | Cormorant Garamond y Jost, SIL OFL 1.1 |
 | Madera, tintes y marco | Versión 1: materiales procedurales hechos en Blender, sin texturas de terceros. Versión 2: fotos CC0 de ambientCG (ver arriba) | Propio / CC0 1.0 | Sí | No hace falta |
-| Emblema | Art Galápagos, dibujo propio (`geodatos/scripts/carta_nautica_emblema.svg`, de la rama de la carta náutica). Si no está, se graba solo el texto; se puede poner otro en `emblema-art-galapagos.svg` | Propio | Sí | No hace falta |
+| Emblema | Art Galápagos, dibujo propio (`arte-mapas/carta-nautica/carta_nautica_emblema.svg`). Si no está, se graba solo el texto; se puede poner otro con la variable `EMBLEMA_SVG` | Propio | Sí | No hace falta |
 
 Dos avisos que piden las fuentes: los datos de GMRT no deben usarse para navegar, y «The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30».
 

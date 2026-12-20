@@ -32,8 +32,8 @@ from shapely import affinity  # noqa: E402
 from shapely.geometry import LineString, MultiLineString, Point, Polygon, box  # noqa: E402
 from shapely.ops import unary_union  # noqa: E402
 
-EMBLEMA_LOCAL = C.AQUI / "emblema-art-galapagos.svg"      # el de la carta náutica (rama de la carta, 18-dic)
-EMBLEMA = Path(os.environ.get("EMBLEMA_SVG", EMBLEMA_LOCAL))  # EMBLEMA_SVG, si se da, manda
+# El emblema de Art Galápagos es el de la carta náutica (una sola copia). EMBLEMA_SVG, si se da, manda.
+EMBLEMA = Path(os.environ.get("EMBLEMA_SVG", C.RAIZ / "arte-mapas" / "carta-nautica" / "carta_nautica_emblema.svg"))
 
 V = C.VENTANA
 P = C.P
