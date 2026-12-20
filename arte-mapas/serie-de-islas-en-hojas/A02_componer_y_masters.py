@@ -27,12 +27,16 @@ import io
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
-import tifffile
-from PIL import Image, ImageCms, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from scipy import ndimage as ndi
+
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from exportar_formatos import guardar_formatos
 
 Image.MAX_IMAGE_PIXELS = None
 
@@ -43,8 +47,6 @@ RENDER_A = BASE / "render" / "serie_A"
 FONT_DIR = BASE / "datos" / "fuentes"
 ENTREGAS_DIR = Path(os.environ.get("ENTREGAS", "entregas"))
 EMBLEMA_SVG = Path(os.environ.get("EMBLEMA_SVG", str(ENTREGAS_DIR / "carta-galapagos" / "emblema-art-galapagos.svg")))
-
-SRGB_ICC = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
 
 
 def cargar_fuente(nombre, tam):
@@ -86,34 +88,6 @@ def rasterizar_emblema(tam_px, tinta=(44, 38, 32)):
     return Image.fromarray(arr, "RGBA")
 
 
-def guardar_tiff_y_jpeg(arr_f32, ruta_base, dpi=300, guardar_16bits=False):
-    """Guarda TIFF sin pérdida (8 bits LZW + sRGB + DPI), opcional 16 bits, y JPEG q=96 4:4:4."""
-    ruta_base = Path(ruta_base)
-    ruta_base.parent.mkdir(parents=True, exist_ok=True)
-    arr_clip = np.clip(arr_f32, 0.0, 1.0)
-    u8 = np.round(arr_clip * 255.0).astype(np.uint8)
-    im8 = Image.fromarray(u8, "RGB")
-
-    p_tif = ruta_base.with_suffix(".tif")
-    im8.save(p_tif, format="TIFF", compression="tiff_lzw", dpi=(dpi, dpi), icc_profile=SRGB_ICC)
-
-    if guardar_16bits:
-        p_tif16 = ruta_base.parent / (ruta_base.name + "_16bit.tif")
-        u16 = np.round(arr_clip * 65535.0).astype(np.uint16)
-        tifffile.imwrite(
-            str(p_tif16), u16, photometric="rgb", compression="deflate",
-            resolution=(dpi, dpi), resolutionunit="INCH",
-            extratags=[(34675, "B", len(SRGB_ICC), SRGB_ICC, False)],
-        )
-
-    p_jpg = ruta_base.with_suffix(".jpg")
-    im8.save(
-        p_jpg, format="JPEG", quality=96, subsampling=0, progressive=False,
-        optimize=True, dpi=(dpi, dpi), icc_profile=SRGB_ICC,
-    )
-    return im8, p_tif, p_jpg
-
-
 def componer_plano(nombre, pc, cfg_a):
     """Aplica el relieve de Blender al escaneo original de 1953 y lo monta en hoja A3 a 300 ppp."""
     meta = json.loads((DATA_A / f"{nombre}_meta.json").read_text(encoding="utf-8"))
@@ -150,7 +124,7 @@ def componer_plano(nombre, pc, cfg_a):
     med_cie = float(np.median(cie[tierra_in]))
     L = (1.0 - ps) * (sol / max(med_sol, 1e-6)) + ps * (cie / max(med_cie, 1e-6))
     p5, p50, p95 = np.percentile(L[tierra_in], [5, 50, 95])
-    o5, o50, o95 = 0.22, 0.72, 1.06
+    o5, o50, o95 = 0.38, 0.83, 1.07
     T_tierra = np.where(
         L < p50,
         o5 + (L - p5) * (o50 - o5) / max(p50 - p5, 1e-4),
@@ -160,7 +134,7 @@ def componer_plano(nombre, pc, cfg_a):
     mar_libre = (~ndi.binary_dilation(tierra, iterations=35)) & (interior > 0.5)
     med_mar = float(np.median(L[mar_libre])) if mar_libre.any() else 1.0
     T_mar = np.clip(L / max(med_mar, 1e-6), 0.0, 1.0)
-    T_mar = 1.0 - (1.0 - T_mar) * 0.72
+    T_mar = 1.0 - (1.0 - T_mar) * 0.56
 
     w_t = np.clip(ndi.gaussian_filter(tierra.astype(np.float32), 2.5) * 1.5, 0.0, 1.0)
     T = w_t * T_tierra + (1.0 - w_t) * T_mar
@@ -171,14 +145,14 @@ def componer_plano(nombre, pc, cfg_a):
     lum = 0.30 * scan[..., 0] + 0.59 * scan[..., 1] + 0.11 * scan[..., 2]
     tinta = np.clip((0.68 - lum) / 0.38, 0.0, 1.0)
 
-    tinte = np.array([0.30, 0.23, 0.16], np.float32)
+    tinte = np.array([0.36, 0.29, 0.22], np.float32)
     sh = np.clip(T, 0.0, 1.0)[..., None]
     res = scan * (tinte + (1.0 - tinte) * sh)
     papel_sol = np.array([0.99, 0.96, 0.89], np.float32)
-    hl = np.clip((T - 1.0) * 0.50 * 3.8, 0.0, 0.38)[..., None] * (1.0 - 0.85 * tinta[..., None])
+    hl = np.clip((T - 1.0) * 0.50 * 3.8, 0.0, 0.36)[..., None] * (1.0 - 0.85 * tinta[..., None])
     res = res + (papel_sol - res) * hl
     # Devolver nitidez a la tinta grabada incluso en las sombras
-    res = res * (1.0 - 0.36 * tinta[..., None]) + scan * (0.36 * tinta[..., None])
+    res = res * (1.0 - 0.52 * tinta[..., None]) + scan * (0.52 * tinta[..., None])
     res = np.clip(res, 0.0, 1.0)
 
     # --- Montaje en hoja A3 vertical (3508 × 4961 px a 300 ppp) ---
@@ -259,7 +233,7 @@ def componer_plano(nombre, pc, cfg_a):
     )
     d.text(
         (tx, ym_pie + 64 * s),
-        "Shaded relief: Copernicus DEM GLO-30 (© DLR e.V. / © Airbus, provided under COPERNICUS by the EU and ESA)",
+        "Shaded relief: Copernicus DEM GLO-30 (© DLR e.V. / © Airbus, EU & ESA) · Decorative relief print, not for navigation or official use",
         font=f_leg2, fill=tinta_s, anchor="lm"
     )
 
@@ -295,18 +269,24 @@ def main():
     dir_av.mkdir(parents=True, exist_ok=True)
     dir_m.mkdir(parents=True, exist_ok=True)
 
-    orden = ["bahia_academy", "bahia_stephens", "villamil", "bahia_elizabeth"]
+    orden = [
+        ("bahia_academy", "serieA-01-academy-bay"),
+        ("bahia_stephens", "serieA-02-stephens-bay"),
+        ("villamil", "serieA-03-villamil"),
+        ("bahia_elizabeth", "serieA-04-elizabeth-bay"),
+    ]
     previews = []
     infos = {}
     hoja_destacada_im = None
 
-    for idx, nombre in enumerate(orden, 1):
+    for idx, (nombre, slug_ver) in enumerate(orden, 1):
         pc = cfg_a["planos"][nombre]
         hoja_f32, info = componer_plano(nombre, pc, cfg_a)
         infos[nombre] = info
         es_destacada = (nombre == "bahia_stephens")
-        base_m = dir_m / f"{idx:02d}-{nombre}_A3_300ppp"
-        im8, p_tif, p_jpg = guardar_tiff_y_jpeg(hoja_f32, base_m, dpi=300, guardar_16bits=es_destacada)
+        im8, p_tif, p_tif16, p_jpg, p_pdf = guardar_formatos(
+            hoja_f32, dir_m, slug_ver, "A3", dpi=300, guardar_16bits=True
+        )
 
         # Vista previa 2000 px
         prev = im8.copy()
@@ -316,7 +296,7 @@ def main():
         previews.append(prev)
         if es_destacada:
             hoja_destacada_im = im8
-        print(f"Serie A [{idx}/4] {nombre}: {info['ppp_nativo_en_a3']} ppp nativos en A3 -> {p_tif.name}, {p_jpg.name}, {p_prev.name}")
+        print(f"Serie A [{idx}/4] {nombre}: {info['ppp_nativo_en_a3']} ppp nativos en A3 -> {p_tif.name}, {p_tif16.name}, {p_jpg.name}, {p_pdf.name}")
 
     (entrega / "serie-A-planos-1953" / "resumen_masters.json").write_text(
         json.dumps(infos, indent=2, ensure_ascii=False), encoding="utf-8"
