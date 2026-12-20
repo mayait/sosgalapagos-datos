@@ -332,10 +332,10 @@ def v1(k):
     """Isabela y Fernandina: tintas de altura apagadas y fondo marino real."""
     L = Lamina(594, 841, k)
     L.color_texto = SEPIA
-    rec = [257, 3140, 2430, 6150]
-    mx = 40.0
+    rec = [220, 3140, 2430, 6150]                # desde la «C.» de C. Hammond
+    mx = 35.6
     esc = (L.W - 2 * L.px(mx)) / (rec[2] - rec[0])
-    z = Zona("oeste", rec, esc)
+    z = Zona("oeste", rec, esc, ZONAS["hammond"])
     X0, Y0, X1, Y1 = recorte_mapa(L, z, mx, 36)
     base = (Y1 / L.mm)
     L.texto(mx - 1, base + 25, "Isabela y Fernandina", GLOOCK, 23)
@@ -421,9 +421,9 @@ def v3(k):
     L = Lamina(594, 841, k)
     L.color_texto = SEPIA
     m = 34.0
-    rec = [1846, 3790, 3750, 5630]
+    rec = [1829, 3790, 3750, 5630]
     esc = (L.W - 2 * L.px(m)) / (rec[2] - rec[0])
-    z = Zona("centro", rec, esc)
+    z = Zona("centro", rec, esc, ZONAS["borrar_v3"])
     X0, Y0, X1, Y1 = recorte_mapa(L, z, m, m)
     base = Y1 / L.mm
     L.texto(m - 2, base + 84, "Santiago", GLOOCK, 74)
@@ -519,12 +519,11 @@ def v5(k):
     L = Lamina(594, 841, k)
     L.color_texto = SEPIA
     most = lin((221, 164, 62))
-    rec = [257, 3140, 2430, 6150]
-    rec = [236, 3140, 2430, 6360]
+    rec = [220, 3140, 2430, 6360]
     alto_mm = 655.0
     esc = alto_mm * L.mm / (rec[3] - rec[1])
-    z = Zona("oeste", rec, esc, ZONAS["borrar_v5"], quita=[1965, 3700, 2440, 5100], luz="oeste_llano")
-    X0, Y0 = round(L.W / 2 - z.W * .455), L.px(33)
+    z = Zona("oeste", rec, esc, ZONAS["hammond"] + ZONAS["borrar_v5"], quita=[1965, 3700, 2440, 5100], luz="oeste_llano")
+    X0, Y0 = round(L.W / 2 - z.W * .4589), L.px(33)
     X1, Y1 = X0 + z.W, Y0 + z.H
     # el nombre, en otra plancha (crema), detrás de la isla
     L2 = Image.new("L", (L.W, L.H), 0)

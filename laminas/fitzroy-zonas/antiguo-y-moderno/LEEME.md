@@ -16,16 +16,16 @@ El escaneo mide 5793 px de ancho, así que una zona da muchos menos píxeles rea
 
 | Póster y zona | Recorte del escaneo (px) | Tamaño (mm) | ppp reales | Archivos en `master/` |
 |---|---|---|---|---|
-| v1 · Isabela y Fernandina | 2173 × 3010 | A2: 420 × 594 | 152 | `v1-isabela-y-fernandina-fondo-marino_A2_300ppp.tif`, `v1-isabela-y-fernandina-fondo-marino_A2_300ppp.jpg`, `v1-isabela-y-fernandina-fondo-marino_A2.pdf` |
-| v1 · Isabela y Fernandina | 2173 × 3010 | A1: 594 × 841 | 107 | `v1-isabela-y-fernandina-fondo-marino_A1_300ppp.tif`, `v1-isabela-y-fernandina-fondo-marino_A1_300ppp.jpg`, `v1-isabela-y-fernandina-fondo-marino_A1.pdf` |
+| v1 · Isabela y Fernandina | 2210 × 3010 | A2: 420 × 594 | 152 | `v1-isabela-y-fernandina-fondo-marino_A2_300ppp.tif`, `v1-isabela-y-fernandina-fondo-marino_A2_300ppp.jpg`, `v1-isabela-y-fernandina-fondo-marino_A2.pdf` |
+| v1 · Isabela y Fernandina | 2210 × 3010 | A1: 594 × 841 | 107 | `v1-isabela-y-fernandina-fondo-marino_A1_300ppp.tif`, `v1-isabela-y-fernandina-fondo-marino_A1_300ppp.jpg`, `v1-isabela-y-fernandina-fondo-marino_A1.pdf` |
 | v2 · San Cristóbal, Santa Fe y Española | 2078 × 2055 | A2: 420 × 594 | 137 | `v2-san-cristobal-coral_A2_300ppp.tif`, `v2-san-cristobal-coral_A2_300ppp.jpg`, `v2-san-cristobal-coral_A2.pdf` |
 | v2 · San Cristóbal, Santa Fe y Española | 2078 × 2055 | A1: 594 × 841 | 97 | `v2-san-cristobal-coral_A1_300ppp.tif`, `v2-san-cristobal-coral_A1_300ppp.jpg`, `v2-san-cristobal-coral_A1.pdf` |
-| v3 · Santiago y Santa Cruz | 1904 × 1840 | A2: 420 × 594 | 130 | `v3-santiago-y-santa-cruz-dos-tiempos_A2_300ppp.tif`, `v3-santiago-y-santa-cruz-dos-tiempos_A2_300ppp.jpg`, `v3-santiago-y-santa-cruz-dos-tiempos_A2.pdf` |
-| v3 · Santiago y Santa Cruz | 1904 × 1840 | A1: 594 × 841 | 92 | `v3-santiago-y-santa-cruz-dos-tiempos_A1_300ppp.tif`, `v3-santiago-y-santa-cruz-dos-tiempos_A1_300ppp.jpg`, `v3-santiago-y-santa-cruz-dos-tiempos_A1.pdf` |
+| v3 · Santiago y Santa Cruz | 1921 × 1840 | A2: 420 × 594 | 131 | `v3-santiago-y-santa-cruz-dos-tiempos_A2_300ppp.tif`, `v3-santiago-y-santa-cruz-dos-tiempos_A2_300ppp.jpg`, `v3-santiago-y-santa-cruz-dos-tiempos_A2.pdf` |
+| v3 · Santiago y Santa Cruz | 1921 × 1840 | A1: 594 × 841 | 93 | `v3-santiago-y-santa-cruz-dos-tiempos_A1_300ppp.tif`, `v3-santiago-y-santa-cruz-dos-tiempos_A1_300ppp.jpg`, `v3-santiago-y-santa-cruz-dos-tiempos_A1.pdf` |
 | v4 · Pinta, Marchena y Genovesa | 3028 × 1593 | A2: 594 × 420 | 136 | `v4-islas-del-norte-anil_A2_300ppp.tif`, `v4-islas-del-norte-anil_A2_300ppp.jpg`, `v4-islas-del-norte-anil_A2.pdf` |
 | v4 · Pinta, Marchena y Genovesa | 3028 × 1593 | A1: 841 × 594 | 97 | `v4-islas-del-norte-anil_A1_300ppp.tif`, `v4-islas-del-norte-anil_A1_300ppp.jpg`, `v4-islas-del-norte-anil_A1.pdf` |
-| v5 · Isabela y Fernandina, recortadas | 2194 × 3220 | A2: 420 × 594 | 177 | `v5-isabela-mostaza_A2_300ppp.tif`, `v5-isabela-mostaza_A2_300ppp.jpg`, `v5-isabela-mostaza_A2.pdf` |
-| v5 · Isabela y Fernandina, recortadas | 2194 × 3220 | A1: 594 × 841 | 125 | `v5-isabela-mostaza_A1_300ppp.tif`, `v5-isabela-mostaza_A1_300ppp.jpg`, `v5-isabela-mostaza_A1.pdf` |
+| v5 · Isabela y Fernandina, recortadas | 2210 × 3220 | A2: 420 × 594 | 177 | `v5-isabela-mostaza_A2_300ppp.tif`, `v5-isabela-mostaza_A2_300ppp.jpg`, `v5-isabela-mostaza_A2.pdf` |
+| v5 · Isabela y Fernandina, recortadas | 2210 × 3220 | A1: 594 × 841 | 125 | `v5-isabela-mostaza_A1_300ppp.tif`, `v5-isabela-mostaza_A1_300ppp.jpg`, `v5-isabela-mostaza_A1.pdf` |
 
 - **El tamaño principal es el A2**: aguanta la mirada de cerca. El **A1 es para pared, visto a más de un metro**; de cerca se nota que es una ampliación.
 - En `master/`, de cada póster y de cada tamaño (A1 y A2), los tres a 300 ppp: `…_300ppp.tif` (sin pérdida, 8 bits, sRGB incrustado), `…_300ppp.jpg` (calidad 96, 4:4:4) y `….pdf` (página exacta que envuelve ese JPEG sin recomprimir). El A2 se reduce desde el A1.
@@ -40,7 +40,8 @@ Se miraron los másteres al 100 % y al 300 %, siempre sobre achurado denso y sob
 - **Al 300 %:** el borde de la tinta es suave, sin escalones. Las cifras conservan las mellas del escaneo: no están redibujadas, y algunas (el 3 y el 7 de «3780», «1950» en Pinta) llegan gastadas.
 - **Sombra y color:** las laderas pasan de luz a sombra sin borde duro y la sombra no tapa la tinta. En las cimas que el grabador dejó en blanco (Cerro Azul, Santa Cruz) la sombra se rebaja a un velo: entera parecía de aerógrafo.
 - **El relieve y el grabado no coinciden siempre:** la luz sale del terreno real y el achurado, de lo que se dibujó en 1836. En algunos volcanes la caldera de la sombra no cae justo sobre la dibujada.
-- **En v1 y v5** se lee «Hammond» sin su «C.»: la inicial está fuera de la línea del marco de la carta y se fue con él.
+- **En v1 y v5** se lee «C. Hammond» completo. La «C.» está en el escaneo, montada sobre el marco graduado de la carta: se repuso de ahí, borrando solo las dos líneas y la marca de minuto que la cruzaban. No está redibujada; su curva llega algo gastada, como en el original.
+- **En v3** se lee «James Bay» completo: el borde izquierdo cortaba la «J» y el trozo que quedaba parecía una muesca.
 
 ## Fuentes y licencias
 
@@ -71,7 +72,7 @@ Sin generadores de imagen, sin servicios de pago y sin sellos de otras instituci
 
 **Las islas repetidas de `alturas2.npz`.** En los datos de la hoja entera, media Fernandina y el oeste de Santiago vienen en dos parches. En la luz de aquella hoja las dos mallas se hacen sombra y esas islas salen más oscuras. **A estos pósters no les afecta:** `preparar.py` funde los parches en una sola malla antes de pedir la luz, y las dos copias difieren como mucho en 4 m en Fernandina y 2 m en Santiago. Tampoco se usan las `teselas_c` de la hoja entera. De la corrección de `color-de-epoca/alturas_sin_doble.py` sí se tomó la otra mitad: el relieve de hoy se salía por el oeste de la costa dibujada de Fernandina y dejaba unos pliegues tenues en el mar de v1 y v5; ahora baja a cero hasta esa costa.
 
-**Qué se quitó de la carta:** motas de suciedad del papel, el marco graduado que cruza San Cristóbal y Fernandina, el recuadro de Gardner Bay que entraba en v2 y, en v5, las islas vecinas, los meridianos y las sondas lejanas. Las cajas están en `zonas.json`.
+**Qué se quitó de la carta:** motas de suciedad del papel, el marco graduado que cruza San Cristóbal y Fernandina, el recuadro de Gardner Bay que entraba en v2 y, en v5, las islas vecinas, los meridianos y las sondas lejanas. También los rótulos y signos que el borde del mapa dejaba a medias: en v3, «Cowley Islet», la flecha de corriente de 2,2 nudos y el arco de un bajo; en v1 y v5, «C. Douglas» y un «50» que caen fuera del marco de la carta. Las cajas están en `zonas.json`.
 
 ```sh
 export HOJA_DIR=…/geodatos/descargas/hoja-antigua   # escaneo, ajuste y alturas de la hoja entera
