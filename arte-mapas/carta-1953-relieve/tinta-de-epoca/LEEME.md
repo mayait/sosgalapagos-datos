@@ -15,7 +15,7 @@ Cuatro piezas: `carta-1953-levantado-entera`, `carta-1953-tinta-entera`, `carta-
 | `<pieza>_A1.pdf` | Página exacta en milímetros, con ese mismo JPEG dentro, sin recomprimir |
 | `<pieza>_A0_300ppp_16bit.tif` | Máster de 16 bits por canal, solo en A0 |
 
-Todos los archivos están a 300 ppp. «ppp reales» es el detalle que aporta el escaneo a ese tamaño; el achurado, el grano y los textos del margen se dibujan de nuevo para cada hoja, así que siempre son nativos. El cuerpo de las sondas se calcula con la altura medida de sus cifras (unos 19 px en el escaneo); las advertencias del título miden lo mismo en la lámina entera y algo menos que las sondas en el cercano.
+Todos los archivos están a 300 ppp. «ppp reales» es el detalle que aporta el escaneo a ese tamaño; el achurado, el grano y los textos del margen se dibujan de nuevo para cada hoja, así que siempre son nativos. El cuerpo de las sondas se calcula con la altura medida de sus cifras (unos 19 px en el escaneo); las advertencias del título miden lo mismo que las sondas de la lámina entera en los dos encuadres (≈ 5 pt en A1, 3,5 en A2).
 
 **Lámina entera, vertical** (levantado y tinta)
 
@@ -32,7 +32,7 @@ Todos los archivos están a 300 ppp. «ppp reales» es el detalle que aporta el 
 |---|---|---|---|---|---|
 | A0 | 1189 × 841 mm | 14043 × 9933 | 183 | ≈ 11 pt | Para ver desde un metro o más; de cerca la tinta de 1953 se ve blanda |
 | A1 | 841 × 594 mm | 9933 × 7016 | 259 | ≈ 8 pt | **Recomendado:** nítido de cerca y todo se lee |
-| A2 | 594 × 420 mm | 7016 × 4961 | 366 | ≈ 5,5 pt | Sí; es el mínimo con las sondas legibles |
+| A2 | 594 × 420 mm | 7016 × 4961 | 366 | ≈ 5,5 pt | Sí; es el mínimo con las sondas legibles (las advertencias del título ya cuestan) |
 | A3 | 420 × 297 mm | 4961 × 3508 | 518 | ≈ 4 pt | Decorativo: se leen las islas, no las sondas a simple vista |
 
 - **Dónde deja de ser nítido el encuadre cercano:** en A0. Hasta A1 aguanta de cerca. En A0 se afiló el borde de la tinta sin inventar trazos, pero el escaneo no da más.
