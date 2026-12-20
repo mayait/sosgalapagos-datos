@@ -212,17 +212,18 @@ def v2(ppp):
 # ---------------------------------------------------------------- 3 · friso de diez
 V3 = [  # nombre, x, ancho, espejo, altura de los pies sobre la línea de suelo (mm). De atrás hacia delante
     ("flamenco", 132, 186, False, 0),
-    ("garza", 668, 190, False, 0),
+    ("garza", 702, 180, False, 0),
     ("cormoran", 310, 138, False, 0),
     ("iguana-terrestre", 214, 184, False, -3),
-    ("tortuga-andando", 440, 172, False, -2),
-    ("gavilan", 428, 116, False, 46),
-    ("lobo-marino", 622, 168, True, -3),
-    ("piquero", 526, 136, False, -5),
+    ("tortuga-andando", 434, 172, False, -2),
+    ("gavilan", 422, 116, False, 46),
+    ("lobo-marino", 604, 164, True, -3),
+    ("piquero", 518, 134, False, -5),
     ("iguana-marina", 742, 132, False, -4),
-    ("zayapa", 644, 60, False, -9),
+    ("zayapa", 640, 58, False, -9),
 ]
-FILA = ["flamenco", "iguana-terrestre", "cormoran", "gavilan", "tortuga-andando", "piquero", "lobo-marino", "zayapa", "garza", "iguana-marina"]
+FILA = [("flamenco", 122), ("iguana-terrestre", 206), ("cormoran", 300), ("gavilan", 390), ("tortuga-andando", 458), ("piquero", 530),
+        ("lobo-marino", 598), ("zayapa", 644), ("garza", 696), ("iguana-marina", 762)]      # x del rótulo: bajo su animal
 SUELO = 436
 
 
@@ -265,8 +266,8 @@ def v3(ppp):
     for n, x, w, esp, sube in V3:
         fo = Image.open(f"{T}/planchas/{n}_forma.png")
         L.pega(n, x, SUELO - sube - w * fo.height / fo.width / 2, w, 0, esp, sombra=1.1)
-    for i, n in enumerate(FILA):
-        rotulo(L, n, izq + (der - izq) * (i + .5) / 10, SUELO + 19)
+    for n, x in FILA:
+        rotulo(L, n, x, SUELO + 19)
     titulo(L, 420.5, 514, 1.05, None)
     pie(L, 40, 801, 566, 1, PIE["v3"])
     return L
