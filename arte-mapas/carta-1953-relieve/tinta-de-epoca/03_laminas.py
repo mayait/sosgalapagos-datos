@@ -48,7 +48,7 @@ TITULO = (6330, 530, 8800, 2610)                          # escudo, título y no
 RECORTES = {                                              # esquina en el escaneo; 1500 × 1000 px al 100 % del A0
     "isabela-fernandina": (2000, 5400), "santa-cruz": (4400, 5900), "san-cristobal": (6500, 6350)}
 PIE = ["Carta n.º 1375 del Almirantazgo británico, «Archipiélago de Colón (Galapagos Islands)»,",
-       "Londres, 1953. Escaneo: Wikimedia Commons, dominio público.",
+       "Londres, 1953, con correcciones hasta 1979. Escaneo: Wikimedia Commons, dominio público.",
        "Relieve dibujado por Art Galápagos. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014",
        "and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union",
        "and ESA; all rights reserved. Carta histórica: no sirve para navegar."]
@@ -71,8 +71,9 @@ def zona(lam, xy, caja, esc, levantado):
     return w, h
 
 
-def papel(w, h, semilla=5):
-    """Papel del margen: el color del papel de la carta, con nubes y fibra como las suyas."""
+def papel_franjas(w, h, semilla=5):
+    """Papel del margen, por franjas (0–255 en coma flotante): el color del papel de la carta, con nubes
+    y fibra como las suyas."""
     img = T.datos()["img"]
     base = np.median(np.asarray(img.crop((1300, 700, 8700, 10300)).reduce(16), np.float32), (0, 1)) * T.PAPEL
     rng = np.random.default_rng(semilla)
@@ -81,11 +82,16 @@ def papel(w, h, semilla=5):
     nube, amarillo = 0.006 * n(a / 12) + 0.004 * n(a / 50), 0.010 * n(a / 9)
     f = np.stack([1 + nube, 1 + nube - 0.3 * amarillo, 1 + nube - amarillo], -1) * base
     capas = [Image.fromarray(f[..., k].astype(np.float32)).resize((w, h), Image.BICUBIC) for k in range(3)]
-    lam = Image.new("RGB", (w, h))
     for j in range(0, h, 1000):
         m = min(1000, h - j)
         t = np.stack([np.asarray(c.crop((0, j, w, j + m))) for c in capas], -1)
         t *= 1 + 0.010 * T.ruido(j, 0, m, w, 11, ((0.7, 1.0), (2.2, 0.8), (7.0, 0.6)))[..., None]
+        yield j, t
+
+
+def papel(w, h, semilla=5):
+    lam = Image.new("RGB", (w, h))
+    for j, t in papel_franjas(w, h, semilla):
         lam.paste(Image.fromarray(np.clip(t + 0.5, 0, 255).astype(np.uint8)), (0, j))
     return lam
 

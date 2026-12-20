@@ -32,7 +32,6 @@ G = ndi.gaussian_filter
 SOMBRA = np.array([0.375, 0.315, 0.275], np.float32)      # gris cálido, casi sepia
 VERDE = np.array([0.81, 0.815, 0.66], np.float32)        # oliva apagado
 PAPEL = np.array([0.965, 0.945, 0.925], np.float32)      # el escaneo está sobreexpuesto: se le devuelve el tono de papel
-SEPARACION, LARGO = 5.6, 62                              # px de salida: líneas a 0,47 mm, de 2 a 8 mm
 GRANO = ((1.0, 1.0), (2.1, -0.75))                        # ídem a doble resolución: diente de la piedra, ~0,25 mm
 AGUADA, AGUADA_LEVANTADA, FUERZA_VERDE = 0.36, 0.20, 0.36
 SOMBRA_PAPEL = 0.42                                       # lo más que oscurece la luz
@@ -161,6 +160,27 @@ def achura(dx, dy, cov, tierra, esc, sep, largo, semilla):
     return tinta
 
 
+def trama(esc):
+    """Separación y largo del achurado, en px de salida: 0,47 mm y hasta 8 mm en un A0; en las islas
+    más pequeñas se cierra hasta 0,36 mm, que es lo que una imprenta todavía separa bien."""
+    return float(np.interp(esc, (0.37, 1.0), (4.2, 5.6))), float(np.interp(esc, (0.37, 1.0), (34, 62)))
+
+
+def afila(carta, esc):
+    """Al ampliar el escaneo el borde de la tinta se ablanda. Se empina sin salirse de los tonos que ya hay
+    alrededor, así que no salen halos ni escalones; el papel, lejos de la tinta, no se toca."""
+    fuerza = float(np.clip((esc - 1.08) * 4.5, 0, 2.2))
+    if fuerza == 0:
+        return carta
+    n = 2 * int(round(1.1 * esc)) + 1
+    cerca = suave(0.02, 0.15, G(np.clip((0.80 - carta.min(2)) / 0.45, 0, 1), 1.2 * esc))[..., None]
+    nitida = np.empty_like(carta)
+    for k in range(3):
+        c = carta[..., k]
+        nitida[..., k] = np.clip(c + fuerza * (c - G(c, 0.95 * esc)), ndi.minimum_filter(c, n), ndi.maximum_filter(c, n))
+    return carta + cerca * (nitida - carta)
+
+
 def achurado(esc):
     """Plancha de achurado de toda la zona, a la escala pedida (se guarda: solo depende del paso 1)."""
     if esc not in _achurado:
@@ -168,7 +188,7 @@ def achurado(esc):
         base = os.path.join(W, "tinta", "planchas.npz")
         if not os.path.exists(ruta) or os.path.getmtime(ruta) < max(os.path.getmtime(base), os.path.getmtime(__file__)):
             D = datos()
-            np.save(ruta, achura(D["dx"], D["dy"], D["trazo"], D["tierra"], esc, SEPARACION, LARGO, 1953))
+            np.save(ruta, achura(D["dx"], D["dy"], D["trazo"], D["tierra"], esc, *trama(esc), 1953))
         _achurado[esc] = np.load(ruta, mmap_mode="r")
     return _achurado[esc]
 
@@ -184,16 +204,20 @@ def datos():
 def campo(a, zona, X, Y, orden=1):
     """Muestrea una plancha (píxeles del escaneo) en las coordenadas de salida."""
     ox, oy = zona[0], zona[1]
-    x0, x1 = max(int(X[0]) - ox - 4, 0), min(int(X[-1]) - ox + 5, a.shape[1])
-    y0, y1 = max(int(Y[0]) - oy - 4, 0), min(int(Y[-1]) - oy + 5, a.shape[0])
+    paso = X[1] - X[0]
+    b = 4 + int(3 * paso)
+    x0, x1 = max(int(X[0]) - ox - b, 0), min(int(X[-1]) - ox + b + 1, a.shape[1])
+    y0, y1 = max(int(Y[0]) - oy - b, 0), min(int(Y[-1]) - oy + b + 1, a.shape[0])
     if x1 <= x0 or y1 <= y0:
         return np.zeros((len(Y), len(X)), np.float32)
     s = a[y0:y1, x0:x1].astype(np.float32)
+    if paso > 1.1:                                           # al reducir, primero se promedia
+        s = G(s, 0.42 * paso, mode="nearest")
     yy, xx = np.meshgrid(Y - oy - y0, X - ox - x0, indexing="ij")
     return ndi.map_coordinates(s, [yy, xx], order=orden, mode="constant", cval=0, prefilter=orden > 1)
 
 
-def estampa(x0, y0, w, h, escala, levantado=True, margen=64):
+def estampa(x0, y0, w, h, escala, levantado=True, margen=64, bits=8):
     """Trozo de lámina de w × h px que empieza en el punto (x0, y0) del escaneo, a `escala` px por px."""
     D = datos()
     # Rejilla absoluta en píxeles de salida, para que el grano case entre teselas.
@@ -201,6 +225,7 @@ def estampa(x0, y0, w, h, escala, levantado=True, margen=64):
     Wm, Hm = w + 2 * margen, h + 2 * margen
     caja = (X0 / escala, Y0 / escala, (X0 + Wm) / escala, (Y0 + Hm) / escala)
     carta = np.asarray(D["img"].resize((Wm, Hm), Image.BICUBIC, box=caja), np.float32) / 255
+    carta = np.clip(afila(carta, escala), 0, 1)
     # El escaneo sobreexpuesto dejó el negro en gris: se entinta de nuevo, en proporción a la tinta que ya hay.
     negro = np.clip((0.80 - carta.min(2)) / 0.45, 0, 1)
     gris = 1 - suave(0.10, 0.28, carta.max(2) - carta.min(2))   # el morado de los faros se queda como está
@@ -267,7 +292,8 @@ def estampa(x0, y0, w, h, escala, levantado=True, margen=64):
         luz = luz + 0.011 * (fib - ndi.shift(fib, (1.2, 1.2), order=1, mode="nearest"))
         rgb *= luz[..., None] ** np.array([0.88, 1.0, 1.10], np.float32)
     m = margen
-    return np.clip(rgb[m:-m, m:-m] * 255 + 0.5, 0, 255).astype(np.uint8)
+    tope = 2 ** bits - 1
+    return np.clip(rgb[m:-m, m:-m] * tope + 0.5, 0, tope).astype(np.uint8 if bits == 8 else np.uint16)
 
 
 if __name__ == "__main__":
