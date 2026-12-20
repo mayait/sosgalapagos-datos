@@ -410,7 +410,7 @@ DESPLAZA = {
     "isabela": {"Ecuador": (60, -110), "Wolf": (150, -95), "Darwin": (150, 70), "Fernandina": (-60, -130),
                 "Alcedo": (190, -60), "Sierra Negra": (60, -190), "Cerro Azul": (-150, 120),
                 "Santiago": (-80, -140)},
-    "archipielago": {"Ecuador": (-40, -90), "Wolf": (110, -80), "Darwin": (110, -40), "Fernandina": (-60, -110),
+    "archipielago": {"Ecuador": (-40, -90), "Wolf": (110, -80), "Darwin": (100, 75), "Fernandina": (-60, -110),
                      "Alcedo": (130, 0), "Sierra Negra": (150, -60), "Cerro Azul": (-110, 90),
                      "Santiago": (90, -110), "Marchena": (110, 0), "Pinta": (100, 0), "Genovesa": (90, -40),
                      "Santa Cruz": (90, 120), "San Cristóbal": (90, -100)},
