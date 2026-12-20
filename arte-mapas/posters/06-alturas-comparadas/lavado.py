@@ -84,10 +84,11 @@ def pintar(cfg, regiones, rng, ppp, papel):
     peque = Image.fromarray(np.round(b).astype('u1'))
     del im, b
     k = ny / th
+    q = max(1.0, ppp / 425)  # el grano mide lo mismo en el papel a cualquier resolución
     for y in range(0, th, 1024):  # por franjas, con el grano a resolución final
         alto = min(1024, th - y)
         f = np.asarray(peque.resize((tw, alto), Image.BICUBIC, box=(0, y * k, nx, min(ny, (y + alto) * k))), 'f4')
-        g = ndi.gaussian_filter(rng.normal(size=(alto, tw)).astype('f4'), .8) * cfg.get('grano', 2.6)
+        g = ndi.gaussian_filter(rng.normal(size=(alto, tw)).astype('f4'), .8 * q) * q * cfg.get('grano', 2.6)
         osc = 1 + (245 - f.min(2)) / 60  # el pigmento granula más que el papel
         sal.paste(Image.fromarray(np.clip(f + (g * osc)[..., None], 0, 255).astype('u1')), (0, y))
     return sal

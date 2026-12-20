@@ -71,18 +71,24 @@ La lámina rotula las alturas **publicadas** (decisión de Julián, 20-dic-2026)
 
 ## Tamaños
 
-| Versión | Tamaño | ppp reales | Texto mínimo | Archivo en `master/` |
-|---|---|---|---|---|
-| v1 | **A1, 594 × 841 mm (recomendado)** | línea vectorial; lavado a 425 | 6,6 pt | `v1-macizo-vertical_A1` |
-| v1 | A0, 841 × 1189 mm | línea vectorial; lavado a 300 | 9,3 pt | `v1-macizo-vertical_A0` |
-| v2 | **A1, 841 × 594 mm (recomendado)** | línea vectorial; lavado a 425 | 6,6 pt | `v2-cordillera-horizontal_A1` |
-| v2 | A0, 1189 × 841 mm | línea vectorial; lavado a 300 | 9,3 pt | `v2-cordillera-horizontal_A0` |
-| v3 | **A2, 420 × 594 mm (recomendado)** | línea vectorial; papel a 425 | 6 pt | `v3-solo-tinta_A2` |
-| v3 | A1, 594 × 841 mm | línea vectorial; papel a 300 | 8,5 pt | `v3-solo-tinta_A1` |
+| Versión | Tamaño | Papel y color en el PDF | TIFF y JPEG | Texto mínimo | Archivo en `master/` |
+|---|---|---|---|---|---|
+| v1 | **A1, 594 × 841 mm (recomendado)** | 600 ppp | 600 ppp | 6,6 pt | `v1-macizo-vertical_A1` |
+| v1 | A0, 841 × 1189 mm | 424 ppp | 400 ppp | 9,3 pt | `v1-macizo-vertical_A0` |
+| v2 | **A1, 841 × 594 mm (recomendado)** | 600 ppp | 600 ppp | 6,6 pt | `v2-cordillera-horizontal_A1` |
+| v2 | A0, 1189 × 841 mm | 424 ppp | 400 ppp | 9,3 pt | `v2-cordillera-horizontal_A0` |
+| v3 | **A2, 420 × 594 mm (recomendado)** | 600 ppp | 600 ppp | 6 pt | `v3-solo-tinta_A2` |
+| v3 | A1, 594 × 841 mm | 424 ppp | 400 ppp | 8,5 pt | `v3-solo-tinta_A1` |
 
-Cada uno va en `.pdf`, `_300ppp.tif` (LZW, sRGB, sin pérdida) y `_300ppp.jpg` (calidad 96, 4:4:4, sacado del TIFF). **Para imprenta, el PDF**: la tinta es vectorial y el lavado va debajo como JPEG de calidad 97. No hay A3 (ni A2 de v1 y v2): los créditos bajarían de 5 pt.
+**Qué mandar a la imprenta**: el PDF `_con-sangre.pdf`. La línea y la letra son vectoriales, así que salen a la resolución de la máquina. Lleva 5 mm de papel fuera del corte (7 mm en el tamaño mayor), con la caja de corte marcada en el archivo.
 
-El lavado y el papel se calculan en una malla de 0,15 mm y se amplían; el grano se añade a la resolución final. Es suave a propósito: lo nítido es la línea.
+- `.pdf`: lo mismo, a tamaño exacto y sin sangre.
+- `.tif` (LZW, sin pérdida) y `.jpg` (calidad 96, 4:4:4, sacado del TIFF): a tamaño exacto, para quien no acepte PDF.
+- **Color**: todo va en sRGB, declarado dentro de cada archivo. No hay CMYK: la conversión depende de la máquina y del papel, y la hace la imprenta con su perfil. Conviene pedir una prueba de color.
+
+No hay A3 (ni A2 de v1 y v2): los créditos bajarían de 5 pt.
+
+Las manchas del lavado y del papel se calculan en una malla de 0,15 mm y se amplían; el grano se añade a la resolución final. Es suave a propósito: lo nítido es la línea.
 
 ## Referencias
 

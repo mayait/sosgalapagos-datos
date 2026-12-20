@@ -15,6 +15,9 @@ import numpy as np
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTFont as FT
 from fontTools.varLib.instancer import instantiateVariableFont
+from PIL import Image, ImageCms
+from pypdf import PdfWriter, apply_configuration, get_configuration
+from pypdf.generic import ArrayObject, DictionaryObject, NameObject, NumberObject, StreamObject
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
@@ -30,6 +33,7 @@ CACHE = relieve.CACHE
 ENTREGA = Path(os.environ.get('ENTREGA_06', Path.home() / '.orca/bots/sosgalapagos/entregas/posters/06-alturas-comparadas'))
 EMBLEMA = Path.home() / '.orca/bots/sosgalapagos/entregas/carta-galapagos/emblema-art-galapagos.svg'
 MM = 72 / 25.4
+SANGRE = 5  # mm de papel fuera del corte, a tamaño base
 PAPEL = (0xF0, 0xE7, 0xD3)
 TINTA = (0x33 / 255, 0x29 / 255, 0x1F / 255)
 OLIVA, OCRE, ROSA, AZUL = (0x8C, 0x94, 0x70), (0xC9, 0xA3, 0x68), (0xC0, 0x8B, 0x76), (0x9D, 0xB0, 0xB5)
@@ -56,10 +60,14 @@ KERN = {'PA': -.095, 'AT': -.075, 'LT': -.07, 'UA': -.03, 'LÁ': -.02, 'RA': -.0
 class Hoja:
     """Lienzo en milímetros con el origen abajo a la izquierda."""
 
-    def __init__(self, ruta, W, H, titulo, pagina=None):
+    def __init__(self, ruta, W, H, titulo, pagina=None, sangre=0):
         pw, ph = pagina or (W, H)
-        self.c = canvas.Canvas(str(ruta), pagesize=(pw * MM, ph * MM), pageCompression=1,
+        b = sangre * pw / W * MM
+        tam = (pw * MM + 2 * b, ph * MM + 2 * b)
+        self.c = canvas.Canvas(str(ruta), pagesize=tam, pageCompression=1, bleedBox=(0, 0, *tam),
+                               trimBox=(b, b, tam[0] - b, tam[1] - b),
                                initialFontName='OS')  # sin la Helvetica que reportlab declara por defecto
+        self.c.translate(b, b)
         self.c.scale(pw / W, ph / H)  # las series A se redondean al milímetro: difiere un 0,1 %
         self.c.setTitle(titulo)
         self.c.setAuthor('Art Galápagos')
@@ -68,7 +76,8 @@ class Hoja:
         self.W, self.H = W, H
 
     def fondo(self, jpg):
-        self.c.drawImage(str(jpg), 0, 0, self.W * MM, self.H * MM)
+        s = SANGRE * MM
+        self.c.drawImage(str(jpg), -s, -s, self.W * MM + 2 * s, self.H * MM + 2 * s)
 
     def poligonos(self, ps):
         """Trazos rellenos. Uno por objeto: si se unieran, los cruces quedarían en blanco."""
@@ -425,13 +434,44 @@ def lista(H, cfg):
             H.linea(x - g / 2, y + dy * .75, x - g / 2, y - (por - 1) * dy - dy * .3, .12)
 
 
+def con_sangre(im, ppp):
+    """El papel sigue 5 mm más allá del corte (reflejado, para que no haya junta)."""
+    m = round(SANGRE / 25.4 * ppp)
+    w, h = im.size
+    g = Image.new('RGB', (w + 2 * m, h + 2 * m))
+    g.paste(im, (m, m))
+    volt = Image.Transpose
+    for a, x in (((m, m, 2 * m, m + h), 0), ((w, m, w + m, m + h), w + m)):
+        g.paste(g.crop(a).transpose(volt.FLIP_LEFT_RIGHT), (x, m))
+    for a, y in (((0, m, w + 2 * m, 2 * m), 0), ((0, h, w + 2 * m, h + m), h + m)):
+        g.paste(g.crop(a).transpose(volt.FLIP_TOP_BOTTOM), (0, y))
+    return g
+
+
+def perfilar(pdf):
+    """Declara sRGB como el RGB del documento, para que la imprenta no tenga que adivinarlo."""
+    holgura = get_configuration().with_overwrites(maximum_declared_stream_length=2 ** 30)  # el lavado pasa de 75 MB
+    with apply_configuration(holgura):
+        w = PdfWriter(clone_from=str(pdf))
+    icc = StreamObject()
+    icc.set_data(ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes())
+    icc[NameObject('/N')] = NumberObject(3)
+    ref = w._add_object(icc.flate_encode())
+    for p in w.pages:
+        r = p['/Resources'].get_object()
+        r[NameObject('/ColorSpace')] = DictionaryObject(
+            {NameObject('/DefaultRGB'): ArrayObject([NameObject('/ICCBased'), ref])})
+    w.write(str(pdf))
+
+
 def componer(v, borrador=False):
     cfg = VERSIONES[v]()
     rng = np.random.default_rng(1707)
     fuentes()
     trazos, lav, nums, S = montes(cfg, rng)
     fondo = CACHE / f'fondo-{v}{"-b" if borrador else ""}.jpg'
-    pintar(cfg, lav, rng, 120 if borrador else cfg['ppp_lavado'], PAPEL).save(fondo, quality=97, subsampling=0)
+    ppp = 120 if borrador else cfg['ppp_lavado']
+    con_sangre(pintar(cfg, lav, rng, ppp, PAPEL), ppp).save(fondo, quality=97, subsampling=0)
     del lav
     env = np.max(np.array(list(S.values())), 0)
     if cfg.get('cielo_hasta'):
@@ -439,14 +479,17 @@ def componer(v, borrador=False):
     agua = olas(cfg, env, rng) + (cielo(cfg, env, rng) if cfg.get('cielo_hasta') else [])
     carpeta = CACHE / 'borrador' if borrador else ENTREGA / 'master'
     carpeta.mkdir(parents=True, exist_ok=True)
-    # el mismo dibujo a cada tamaño: la tinta es vector y el lavado alcanza para 300 ppp en el mayor
-    return [_hoja(cfg, carpeta / f"{cfg['archivo']}_{t}.pdf", pag, trazos, nums, agua, fondo, rng)
-            for t, pag in cfg['tamanos'][:1 if borrador else None]]
+    # el mismo dibujo a cada tamaño: la tinta es vector y el lavado da 424 ppp en el mayor
+    estado = rng.bit_generator.state
+    for t, pag in cfg['tamanos'][:1 if borrador else None]:
+        for sangre, cola in ((0, ''), (SANGRE, '_con-sangre')):
+            rng.bit_generator.state = estado  # el barco y las aves, idénticos en todos los archivos
+            _hoja(cfg, carpeta / f"{cfg['archivo']}_{t}{cola}.pdf", pag, trazos, nums, agua, fondo, rng, sangre)
 
 
-def _hoja(cfg, destino, pagina, trazos, nums, agua, fondo, rng):
+def _hoja(cfg, destino, pagina, trazos, nums, agua, fondo, rng, sangre):
     W, Hh = cfg['W'], cfg['H']
-    H = Hoja(destino, W, Hh, 'Cuadro comparativo de las alturas de las islas Galápagos', pagina)
+    H = Hoja(destino, W, Hh, 'Cuadro comparativo de las alturas de las islas Galápagos', pagina, sangre)
     H.fondo(fondo)
     x0, x1, y0 = cfg['x0'], cfg['x1'], cfg['y0']
     yt = y0 + cfg['techo'] * cfg['escala']
@@ -477,6 +520,7 @@ def _hoja(cfg, destino, pagina, trazos, nums, agua, fondo, rng):
     H.emblema(*cfg['emblema'])
     H.c.showPage()
     H.c.save()
+    perfilar(destino)
     print(destino, f'{destino.stat().st_size / 1e6:.1f} MB')
     return destino
 

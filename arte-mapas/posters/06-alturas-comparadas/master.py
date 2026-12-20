@@ -1,6 +1,6 @@
 # SOS Galápagos · © 2026 Universidad San Francisco de Quito (USFQ) · Autor: Julián Maya <jamaya@usfq.edu.ec>
 # Licencia Apache 2.0: ver LICENSE y NOTICE en la raíz del repositorio.
-"""De los PDF de master/: TIFF a 300 ppp, JPEG sacado del TIFF, vista de 2000 px, recortes y hoja de contacto.
+"""De los PDF de master/: TIFF a 600 ppp (400 en el tamaño mayor), JPEG sacado del TIFF, vista de 2000 px, recortes y hoja de contacto.
 
 Uso: python master.py [v1 v2 v3]   (sin argumentos, todas y la hoja de contacto)
 """
@@ -15,6 +15,7 @@ from versiones import VERSIONES
 
 Image.MAX_IMAGE_PIXELS = None
 SRGB = ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes()
+PPP = (600, 400)  # tamaño base y tamaño mayor
 # recortes al 100 % del tamaño base: centro en mm desde la esquina superior izquierda
 RECORTES = {
     'v1': {'linea-caldera-del-wolf': (365, 225), 'color-macizo': (330, 520), 'texto-lista-y-garua': (452, 778)},
@@ -28,18 +29,19 @@ TITULOS = {'v1': 'v1 · Macizo coloreado · A1, A0', 'v2': 'v2 · Cordillera en 
 def exportar(v):
     cfg = VERSIONES[v]()
     (ENTREGA / 'recortes').mkdir(exist_ok=True)
-    for n, (t, _) in enumerate(cfg['tamanos']):
+    for n, ((t, _), ppp) in enumerate(zip(cfg['tamanos'], PPP)):
         base = ENTREGA / 'master' / f"{cfg['archivo']}_{t}"
         with tempfile.TemporaryDirectory() as tmp:
-            subprocess.run(['pdftoppm', '-r', '300', '-singlefile', '-tiff', f'{base}.pdf', f'{tmp}/a'], check=True)
+            subprocess.run(['pdftoppm', '-r', str(ppp), '-singlefile', '-tiff', f'{base}.pdf', f'{tmp}/a'], check=True)
             im = Image.open(f'{tmp}/a.tif').convert('RGB')
             im.load()
-        im.save(f'{base}_300ppp.tif', compression='tiff_lzw', dpi=(300, 300), icc_profile=SRGB)
-        with Image.open(f'{base}_300ppp.tif') as tif:
-            tif.save(f'{base}_300ppp.jpg', quality=96, subsampling=0, dpi=(300, 300), icc_profile=SRGB)
+        im.save(f'{base}_{ppp}ppp.tif', compression='tiff_lzw', tiffinfo={317: 2}, dpi=(ppp, ppp), icc_profile=SRGB)
+        with Image.open(f'{base}_{ppp}ppp.tif') as tif:
+            tif.save(f'{base}_{ppp}ppp.jpg', quality=96, subsampling=0, dpi=(ppp, ppp), icc_profile=SRGB)
         print(base.name, im.size, flush=True)
         if n:
             continue
+        im = im.reduce(2)  # vista y recortes, a 300 ppp
         k = 2000 / max(im.size) if im.width > im.height else 2000 / im.width
         p = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS, reducing_gap=4)
         p.save(ENTREGA / f"{cfg['archivo']}.png", icc_profile=SRGB)

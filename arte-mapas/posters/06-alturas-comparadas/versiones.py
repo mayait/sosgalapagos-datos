@@ -46,7 +46,7 @@ def v1():
         'seymour': (228, 270, OLIVA), 'plaza': (474, 330, AZUL)}
     return dict(
         W=W, H=H, archivo='v1-macizo-vertical', tamanos=(('A1', (594, 841)), ('A0', (841, 1189))),
-        color=True, ppp_lavado=425, x0=x0, x1=x1, y0=y0, escala=sc, n=n, techo=techo,
+        color=True, ppp_lavado=600, x0=x0, x1=x1, y0=y0, escala=sc, n=n, techo=techo,
         mar=mar, tira=tira, cab=9, sitio=sitio, pt_num=10, pt_esc=8.5, grosor=1.0, fuerza=1.06, sep=(.95, .33),
         sep_chico=(.7, .32), corte=.17, cruz=.72, carga=.80,
         orden=None, claros=[(251, y0 + .5, 8.5, 7.5)],
@@ -98,7 +98,7 @@ def v2():
     cx = 568
     return dict(
         W=W, H=H, archivo='v2-cordillera-horizontal', tamanos=(('A1', (841, 594)), ('A0', (1189, 841))),
-        num={'negra': (6, 0)}, color=True, ppp_lavado=425, x0=x0, x1=x1, y0=y0, escala=sc, n=n, techo=techo,
+        num={'negra': (6, 0)}, color=True, ppp_lavado=600, x0=x0, x1=x1, y0=y0, escala=sc, n=n, techo=techo,
         mar=mar, tira=tira, cab=8, sitio=sitio, pt_num=10, pt_esc=8.5, grosor=1.0, fuerza=1.06, sep=(.95, .33),
         sep_chico=(.7, .32), corte=.17, cruz=.72, carga=.80, orden=None,
         marco=(30, 40, 811, 554 + 4), marcos=((0, .9), (1.9, .18), (3.2, .18)),
@@ -134,7 +134,7 @@ def v3():
         'seymour': (X(360), 300, OLIVA), 'plaza': (X(118), 330, AZUL)}
     return dict(
         W=W, H=H, archivo='v3-solo-tinta', tamanos=(('A2', (420, 594)), ('A1', (594, 841))),
-        color=False, ppp_lavado=425, x0=x0, x1=x1, y0=y0, escala=sc, n=n, techo=techo,
+        color=False, ppp_lavado=600, x0=x0, x1=x1, y0=y0, escala=sc, n=n, techo=techo,
         mar=mar, tira=tira, cab=7, sitio=sitio, pt_num=8.5, pt_esc=7, grosor=.88, fuerza=1.18, sep=(.72, .25),
         sep_chico=(.55, .25), corte=.10, cruz=.52, orden=None, claros=[(X(314), y0 + .5, 6.5, 5.8)],
         cielo_hasta=1150, cielo_sep=.8, plancha=(13.5, 13.5, W - 13.5, H - 13.5),
