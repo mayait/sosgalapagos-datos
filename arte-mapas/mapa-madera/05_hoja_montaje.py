@@ -75,7 +75,7 @@ def pagina(pdf, titulo):
     fig.text(0.05, 0.93, titulo, fontproperties=F_TIT, fontsize=22, color=TINTA)
     fig.text(0.95, 0.935, "ART GALÁPAGOS  ·  MAPAS EN MADERA", fontproperties=F_TXT, fontsize=7.5, color=TINTA, ha="right")
     fig.add_artist(plt.Line2D([0.05, 0.95], [0.915, 0.915], color=TINTA, lw=0.6))
-    fig.text(0.05, 0.035, "Archipiélago de Galápagos · hoja de montaje · geometría y render salen de los mismos archivos (arte/mapa-madera)",
+    fig.text(0.05, 0.035, "Archipiélago de Galápagos · hoja de montaje · geometría y render salen de los mismos archivos (arte-mapas/mapa-madera)",
              fontproperties=F_TXT, fontsize=6.5, color="#6b5a48")
     return fig
 

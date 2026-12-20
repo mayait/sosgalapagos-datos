@@ -5,11 +5,12 @@
 Todas las medidas van en milímetros, a escala real de la pieza grande.
 El origen (0, 0) es la esquina inferior izquierda del tablero y la «y» crece hacia arriba.
 """
+import os
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parents[1]
-DESCARGAS = RAIZ / "geodatos" / "descargas" / "mapa-madera"
+DESCARGAS = Path(os.environ.get("GEODATOS_DESCARGAS", RAIZ / "geodatos" / "descargas")) / "mapa-madera"
 SALIDA = AQUI / "salida"
 
 # ── La pieza ────────────────────────────────────────────────────────────────

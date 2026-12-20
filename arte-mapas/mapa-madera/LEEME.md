@@ -26,7 +26,7 @@ Todo lo generado va a `salida/` (fuera de git). Los entregables se copian a mano
 ## Cómo se rehace
 
 ```sh
-cd arte/mapa-madera
+cd arte-mapas/mapa-madera
 python3.12 -m venv .venv && .venv/bin/pip install numpy scipy shapely rasterio affine scikit-image matplotlib pillow mapbox_earcut pymupdf fonttools contourpy netCDF4 tifffile img2pdf opencv-python-headless
 .venv/bin/python -I 01_descargar.py
 .venv/bin/python -I 02_capas.py            && .venv/bin/python -I 03_grabado.py --textura 12000

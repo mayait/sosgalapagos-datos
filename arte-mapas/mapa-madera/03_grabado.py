@@ -15,6 +15,7 @@ Uso: .venv/bin/python -I 03_grabado.py [--factor 0.5] [--textura 8000]
 """
 import argparse
 import math
+import os
 import pickle
 import re
 import subprocess
@@ -31,8 +32,8 @@ from shapely import affinity  # noqa: E402
 from shapely.geometry import LineString, MultiLineString, Point, Polygon, box  # noqa: E402
 from shapely.ops import unary_union  # noqa: E402
 
-EMBLEMA = Path.home() / "orca/workspaces/sosgalapagos-datos/nursehound/geodatos/scripts/carta_nautica_emblema.svg"
-EMBLEMA_LOCAL = C.AQUI / "emblema-art-galapagos.svg"      # si existe, manda este
+EMBLEMA_LOCAL = C.AQUI / "emblema-art-galapagos.svg"      # el de la carta náutica (rama de la carta, 18-dic)
+EMBLEMA = Path(os.environ.get("EMBLEMA_SVG", EMBLEMA_LOCAL))  # EMBLEMA_SVG, si se da, manda
 
 V = C.VENTANA
 P = C.P
@@ -102,7 +103,7 @@ def rosa(G, c, R):
 
 
 def leer_emblema():
-    ruta = EMBLEMA_LOCAL if EMBLEMA_LOCAL.exists() else EMBLEMA
+    ruta = EMBLEMA
     if not ruta.exists():
         return None
     svg = ruta.read_text()
