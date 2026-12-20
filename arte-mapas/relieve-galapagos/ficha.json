@@ -1,0 +1,20 @@
+[
+  {
+    "titulo": "Carta batimétrica vintage",
+    "grupo": "Mapas nuevos",
+    "estado": "terminada",
+    "nota": "Recomendado A1 (300 ppp reales, 1 : 800 000). A0 ampliado (212 ppp de relieve, texto vectorial). A2 y A3 no: el texto bajaría de 5 pt",
+    "item": 45,
+    "pr": 161,
+    "entregas": "batimetrico-vintage"
+  },
+  {
+    "titulo": "Relieve esculpido y pintado",
+    "grupo": "Mapas nuevos",
+    "estado": "terminada",
+    "nota": "Recomendado A1 (render real). A0 ampliado (250 ppp). El lienzo de 700 mm lleva transparencia. La atribución de datos va en el reverso",
+    "item": 46,
+    "pr": 161,
+    "entregas": "relieve-esculpido"
+  }
+]

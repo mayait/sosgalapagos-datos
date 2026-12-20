@@ -1,0 +1,9 @@
+{
+  "titulo": "Relieves en STL para yeso",
+  "grupo": "Objetos",
+  "estado": "espera a Julián",
+  "nota": "Calderas aceptadas (PR 181); archipiélago esculpido listo en 200, 300 y 400 mm (guion en el PR 161)",
+  "item": 56,
+  "pr": 181,
+  "entregas": "relieve-stl"
+}
