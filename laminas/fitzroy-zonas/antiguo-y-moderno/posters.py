@@ -8,7 +8,12 @@ Cada póster es papel + pigmento + luz + tinta, calculado por franjas en luz lin
   · luz: los dos pases de Blender de la zona (o, si aún no están, la luz de la hoja entera);
   · tinta: la del grabado de 1841, oscura sobre lo claro o en reserva (crema) sobre lo oscuro.
 
-Uso:  … python -I posters.py v1 [v2 …] --salida DIR [--k 0.2]      (--k: vista rápida a esa fracción)
+Uso:  … python -I posters.py v1 [v2 …] --salida DIR [--nombres actuales|britanicos] [--k 0.2]
+      --nombres: el título grande con los nombres de hoy (por omisión) o con los británicos de la carta, y el otro en pequeño.
+      --k: vista rápida a esa fracción.
+
+El PDF lleva el mapa como imagen y, encima, los títulos y textos en vectorial (salvo lo que el mapa tapa, como el
+nombre de v5, que va detrás de la isla y queda en la imagen). El TIFF y el JPEG llevan todo en la imagen.
 """
 import argparse
 import json
@@ -239,19 +244,36 @@ JOST, GLOOCK = "Jost[wght].ttf", "Gloock-Regular.ttf"
 
 
 class Lamina:
-    """Lámina en mm, a 300 ppp × k. `mapa` y `fondo` pintan por franjas; el texto va como máscara entintada."""
+    """Lámina en mm, a 300 ppp × k. `mapa` y `fondo` pintan por franjas; el texto va como máscara entintada.
+
+    Cada texto se apunta también en `vector`, para ponerlo en vectorial en el PDF. `img_fondo` es la lámina sin
+    esos textos (con el emblema y los filetes, que sí van en la imagen)."""
 
     def __init__(self, ancho, alto, k):
         self.mm = PPP / 25.4 * k
         self.k, self.ancho, self.alto = k, ancho, alto
         self.W, self.H = round(ancho * self.mm), round(alto * self.mm)
         self.img = np.zeros((self.H, self.W, 3), np.uint8)
+        self.img_fondo = np.zeros((self.H, self.W, 3), np.uint8)
         self.r = Ruido(k)
         self.masc = Image.new("L", (self.W, self.H), 0)
         self.d = ImageDraw.Draw(self.masc)
+        self.masc_fondo = Image.new("L", (self.W, self.H), 0)
+        self.vector = []
 
     def px(self, v):
         return round(v * self.mm)
+
+    def ancho_de(self, s, f, cuerpo, peso=None, inter=0.0):
+        """Ancho en mm de un texto, medido como lo compone `texto`."""
+        fu = fuente(f, 1000, peso)
+        w = fu.getlength(s) if not inter else sum(fu.getlength(ch) for ch in s) + inter * 1000 * (len(s) - 1)
+        return w / 1000 * cuerpo
+
+    def marco(self, caja, ancho):
+        """Filete del mapa: va en la imagen también en el PDF."""
+        for m in (self.masc, self.masc_fondo):
+            ImageDraw.Draw(m).rectangle(caja, outline=255, width=ancho)
 
     def texto(self, x, y, s, f, cuerpo, peso=None, inter=0.0, ancla="l", ancho_max=None, masc=None):
         """Texto con línea base en y (mm). inter: interletra en fracción del cuerpo. Devuelve el ancho en mm."""
@@ -264,6 +286,13 @@ class Lamina:
         paso = inter * cuerpo * self.mm
         w = (fu.getlength(s) if not inter else sum(fu.getlength(ch) for ch in s) + paso * (len(s) - 1))
         px = x * self.mm - (w if ancla == "r" else w / 2 if ancla == "c" else 0)
+        if masc is None:
+            # posición de cada letra (mm desde el comienzo), con el mismo interletraje y kerning que la imagen
+            f1 = fuente(f, 1000, peso)
+            pos = [(sum(f1.getlength(ch) for ch in s[:i]) + inter * 1000 * i if inter
+                    else f1.getlength(s[:i + 1]) - f1.getlength(s[i])) / 1000 * cuerpo
+                   for i in range(len(s))]
+            self.vector.append(dict(x=px / self.mm, y=y, s=s, f=f, cuerpo=cuerpo, peso=peso, pos=pos))
         if not inter:
             d.text((px, y * self.mm), s, font=fu, fill=255, anchor="ls")
         else:
@@ -274,7 +303,9 @@ class Lamina:
 
     def emblema(self, x, y, lado):
         p = self.px(lado)
-        self.masc.paste(255, (self.px(x), self.px(y)), paso4.emblema_mascara(p))
+        e = paso4.emblema_mascara(p)
+        for m in (self.masc, self.masc_fondo):
+            m.paste(255, (self.px(x), self.px(y)), e)
 
     def pinta(self, f, franja=384, hilos=4):
         """f(j0, j1) → RGB lineal de la franja; se tiñe el texto con `self.color_texto` y se pasa a sRGB con punteado."""
@@ -284,12 +315,13 @@ class Lamina:
         def una(j0):
             j1 = min(self.H, j0 + franja)
             o = f(j0, j1)
-            m = np.asarray(self.masc.crop((0, j0, self.W, j1)), np.float32) / 255
             # el texto es tinta de imprenta: un pelo irregular, como el resto de las planchas
-            m *= np.clip(0.97 + .01 * self.r("mota", j0, j1, 0, self.W) + .012 * self.r("grano", j0, j1, 0, self.W), 0, 1)
-            o = o * (1 - m[..., None]) + lin(self.color_texto) * m[..., None]
-            o = paso4.a_srgb(o) + np.random.default_rng(semillas[j0 // franja]).random(o.shape[:2] + (1,), np.float32) - .5
-            self.img[j0:j1] = np.clip(o + .5, 0, 255).astype(np.uint8)
+            irr = np.clip(0.97 + .01 * self.r("mota", j0, j1, 0, self.W) + .012 * self.r("grano", j0, j1, 0, self.W), 0, 1)
+            pun = np.random.default_rng(semillas[j0 // franja]).random(o.shape[:2] + (1,), np.float32) - .5
+            for masc, img in ((self.masc, self.img), (self.masc_fondo, self.img_fondo)):
+                m = np.asarray(masc.crop((0, j0, self.W, j1)), np.float32) / 255 * irr
+                q = paso4.a_srgb(o * (1 - m[..., None]) + lin(self.color_texto) * m[..., None]) + pun
+                img[j0:j1] = np.clip(q + .5, 0, 255).astype(np.uint8)
         with ThreadPoolExecutor(hilos) as ex:
             list(ex.map(una, range(0, self.H, franja)))
 
@@ -316,6 +348,14 @@ def pie(L, x0, x1, y, cuerpo=2.6, gmrt=False, emb=15.0, lado="d"):
     L.emblema(x1 - emb, y - emb + 1.2, emb)
 
 
+def bajo_palabras(L, x, y, titulo, f, cuerpo, pequenos, c2, inter):
+    """Bajo cada palabra del título (separadas por espacios), su nombre de hoy, alineado a su comienzo; None la salta."""
+    pal = titulo.split(" ")
+    for i, s in enumerate(pequenos):
+        if s:
+            L.texto(x + L.ancho_de(" ".join(pal[:i]) + (" " if i else ""), f, cuerpo), y, s, JOST, c2, 400, inter)
+
+
 def recorte_mapa(L, z, x, y):
     """Posición en px del mapa de la zona z con su esquina en (x, y) mm."""
     return L.px(x), L.px(y), L.px(x) + z.W, L.px(y) + z.H
@@ -328,7 +368,7 @@ HIPSO = [(0, (158, 166, 142)), (150, (172, 174, 144)), (400, (193, 182, 142)), (
 MAR = [(0, (146, 174, 175)), (60, (143, 172, 174)), (300, (128, 162, 169)), (1000, (102, 143, 157)), (2200, (75, 118, 139)), (3600, (57, 98, 122))]
 
 
-def v1(k):
+def v1(k, nombres="actuales"):
     """Isabela y Fernandina: tintas de altura apagadas y fondo marino real."""
     L = Lamina(594, 841, k)
     L.color_texto = SEPIA
@@ -338,12 +378,18 @@ def v1(k):
     z = Zona("oeste", rec, esc, ZONAS["hammond"])
     X0, Y0, X1, Y1 = recorte_mapa(L, z, mx, 36)
     base = (Y1 / L.mm)
-    L.texto(mx - 1, base + 25, "Isabela y Fernandina", GLOOCK, 23)
-    L.texto(594 - mx, base + 15.5, "Albemarle & Narborough", JOST, 5.2, 400, .04, "r")
-    L.texto(594 - mx, base + 24.3, "0° 24' S   91° 20' O   ·   1836", JOST, 5.2, 400, .04, "r")
+    if nombres == "britanicos":
+        # cada nombre de hoy, pequeño, bajo el nombre británico que le corresponde
+        L.texto(mx - 1, base + 23, "Albemarle & Narborough", GLOOCK, 23)
+        bajo_palabras(L, mx - 1, base + 34.5, "Albemarle & Narborough", GLOOCK, 23, ["Isabela", None, "Fernandina"], 5.2, .04)
+        L.texto(594 - mx, base + 23, "0° 24' S   91° 20' O   ·   1836", JOST, 5.2, 400, .04, "r")
+    else:
+        L.texto(mx - 1, base + 25, "Isabela y Fernandina", GLOOCK, 23)
+        L.texto(594 - mx, base + 15.5, "Albemarle & Narborough", JOST, 5.2, 400, .04, "r")
+        L.texto(594 - mx, base + 24.3, "0° 24' S   91° 20' O   ·   1836", JOST, 5.2, 400, .04, "r")
     pie(L, mx, 594 - mx, 841 - 17, gmrt=True, emb=14)
     filete = max(1, L.px(.35))
-    L.d.rectangle((X0 - 1, Y0 - 1, X1, Y1), outline=255, width=filete)
+    L.marco((X0 - 1, Y0 - 1, X1, Y1), filete)
 
     def f(j0, j1):
         o = papel(None, L.r, j0, j1, 0, L.W).copy()
@@ -369,7 +415,7 @@ def v1(k):
     return L, z
 
 
-def v2(k):
+def v2(k, nombres="actuales"):
     """San Cristóbal, Santa Fe y la rosa de los vientos: un solo color plano, con la tinta en reserva."""
     L = Lamina(594, 841, k)
     L.color_texto = (244, 236, 218)
@@ -380,9 +426,14 @@ def v2(k):
     z = Zona("sureste", rec, esc, ZONAS["borrar_v2"])
     X0, Y0, X1, Y1 = recorte_mapa(L, z, m, m)
     PY1 = L.H - L.px(m)
-    L.texto(m + 17, 655, "San", GLOOCK, 104)
-    L.texto(m + 17, 744, "Cristóbal", GLOOCK, 104)
-    L.texto(m + 20, 763, "Chatham Island, 1836", JOST, 8.6, 400, .02)
+    if nombres == "britanicos":
+        # una sola palabra: más grande, a todo el ancho de la plancha, sobre la misma línea de base
+        L.texto(m + 17, 744, "Chatham", GLOOCK, 140, ancho_max=594 - 2 * (m + 17))
+        L.texto(m + 20, 763, "San Cristóbal, 1836", JOST, 8.6, 400, .02)
+    else:
+        L.texto(m + 17, 655, "San", GLOOCK, 104)
+        L.texto(m + 17, 744, "Cristóbal", GLOOCK, 104)
+        L.texto(m + 20, 763, "Chatham Island, 1836", JOST, 8.6, 400, .02)
     L.texto(594 - m - 20, 763, "0° 50' S   89° 26' O", JOST, 8.6, 400, .02, "r")
     pie(L, m + 20, 594 - m - 20, 841 - m - 17, emb=16)
     cor = lin(coral)
@@ -416,7 +467,7 @@ def v2(k):
     return L, z
 
 
-def v3(k):
+def v3(k, nombres="actuales"):
     """Santiago y Santa Cruz: una hoja de hoy puesta sobre la carta de 1841, cortada en diagonal."""
     L = Lamina(594, 841, k)
     L.color_texto = SEPIA
@@ -426,10 +477,18 @@ def v3(k):
     z = Zona("centro", rec, esc, ZONAS["borrar_v3"])
     X0, Y0, X1, Y1 = recorte_mapa(L, z, m, m)
     base = Y1 / L.mm
-    L.texto(m - 2, base + 84, "Santiago", GLOOCK, 74)
-    L.texto(594 - m + 1, base + 156, "Santa Cruz", GLOOCK, 74, ancla="r")
-    L.texto(m, base + 146.5, "James & Indefatigable, 1836", JOST, 6.0, 400, .02)
-    L.texto(m, base + 156, "0° 27' S   90° 33' O", JOST, 6.0, 400, .02)
+    if nombres == "britanicos":
+        # en escalera, como los de hoy; cada nombre de hoy va en la línea de base de su nombre británico
+        w = L.texto(m - 2, base + 84, "James", GLOOCK, 74)
+        L.texto(m - 2 + w + 9, base + 84, "Santiago", JOST, 6.0, 400, .02)
+        w = L.texto(594 - m + 1, base + 156, "Indefatigable", GLOOCK, 74, ancla="r")
+        L.texto(594 - m + 1 - w - 9, base + 156, "Santa Cruz", JOST, 6.0, 400, .02, "r")
+        L.texto(m, base + 176, "0° 27' S   90° 33' O   ·   1836", JOST, 6.0, 400, .02)
+    else:
+        L.texto(m - 2, base + 84, "Santiago", GLOOCK, 74)
+        L.texto(594 - m + 1, base + 156, "Santa Cruz", GLOOCK, 74, ancla="r")
+        L.texto(m, base + 146.5, "James & Indefatigable, 1836", JOST, 6.0, 400, .02)
+        L.texto(m, base + 156, "0° 27' S   90° 33' O", JOST, 6.0, 400, .02)
     pie(L, m, 594 - m, 841 - 20, emb=15)
     verde = lin((35, 84, 76))
     # el corte pasa por las dos cumbres: Santiago (2300, 4205) y Santa Cruz (3070, 4985)
@@ -470,7 +529,7 @@ def v3(k):
     return L, z
 
 
-def v4(k):
+def v4(k, nombres="actuales"):
     """Pinta, Marchena y Genovesa: añil de imprenta con el grabado en dorado pálido."""
     L = Lamina(841, 594, k)
     oro = (226, 200, 148)
@@ -483,9 +542,14 @@ def v4(k):
     z = Zona("norte", rec, esc)
     X0, Y0, X1, Y1 = recorte_mapa(L, z, ma, m)
     PY1 = L.H - L.px(m)
-    L.texto(m + 18, 594 - m - 49, "Las islas del norte", GLOOCK, 50)
-    L.texto(841 - m - 20, 594 - m - 60, "Pinta, Marchena y Genovesa", JOST, 6.6, 400, .02, "r")
-    L.texto(841 - m - 20, 594 - m - 49.5, "Abingdon, Bindloe & Tower, 1836", JOST, 6.6, 400, .02, "r")
+    if nombres == "britanicos":
+        L.texto(m + 18, 594 - m - 52, "Abingdon, Bindloe & Tower", GLOOCK, 50)
+        bajo_palabras(L, m + 18, 594 - m - 52 + 16, "Abingdon, Bindloe & Tower", GLOOCK, 50, ["Pinta", "Marchena", None, "Genovesa"], 6.6, .02)
+        L.texto(841 - m - 20, 594 - m - 52, "1836", JOST, 6.6, 400, .02, "r")
+    else:
+        L.texto(m + 18, 594 - m - 49, "Las islas del norte", GLOOCK, 50)
+        L.texto(841 - m - 20, 594 - m - 60, "Pinta, Marchena y Genovesa", JOST, 6.6, 400, .02, "r")
+        L.texto(841 - m - 20, 594 - m - 49.5, "Abingdon, Bindloe & Tower, 1836", JOST, 6.6, 400, .02, "r")
     pie(L, m + 20, 841 - m - 20, 594 - m - 15, emb=16)
 
     def f(j0, j1):
@@ -514,7 +578,7 @@ def v4(k):
     return L, z
 
 
-def v5(k):
+def v5(k, nombres="actuales"):
     """Isabela recortada, flotando sobre mostaza y sobre su propio nombre."""
     L = Lamina(594, 841, k)
     L.color_texto = SEPIA
@@ -528,9 +592,11 @@ def v5(k):
     # el nombre, en otra plancha (crema), detrás de la isla
     L2 = Image.new("L", (L.W, L.H), 0)
     fu = fuente("Anton-Regular.ttf", 1000)
-    cu = (594 - 2 * 30) / (fu.getlength("ISABELA") / 1000)
-    L.texto(297, 841 - 92, "ISABELA", "Anton-Regular.ttf", cu, ancla="c", masc=L2)
-    L.texto(32, 841 - 62, "Albemarle & Narborough Islands, 1836", JOST, 8.2, 500, .01)
+    titulo, bajo, linea = ("ALBEMARLE", 841 - 88, "Isabela, 1836") if nombres == "britanicos" else \
+        ("ISABELA", 841 - 92, "Albemarle & Narborough Islands, 1836")
+    cu = (594 - 2 * 30) / (fu.getlength(titulo) / 1000)
+    L.texto(297, bajo, titulo, "Anton-Regular.ttf", cu, ancla="c", masc=L2)
+    L.texto(32, 841 - 62, linea, JOST, 8.2, 500, .01)
     L.texto(594 - 32, 841 - 62, "0° 24' S   91° 20' O", JOST, 8.2, 500, .01, "r")
     pie(L, 32, 594 - 32, 841 - 24, emb=16)
     def f(j0, j1):
@@ -557,24 +623,83 @@ def v5(k):
     return L, z
 
 
-NOMBRES = {"v1": "v1-isabela-y-fernandina-fondo-marino", "v2": "v2-san-cristobal-coral", "v3": "v3-santiago-y-santa-cruz-dos-tiempos",
-           "v4": "v4-islas-del-norte-anil", "v5": "v5-isabela-mostaza"}
-PAPEL = {(594, 841): "A1", (841, 594): "A1"}
+NOMBRES = {
+    "actuales": {"v1": "v1-isabela-y-fernandina-fondo-marino", "v2": "v2-san-cristobal-coral", "v3": "v3-santiago-y-santa-cruz-dos-tiempos",
+                 "v4": "v4-islas-del-norte-anil", "v5": "v5-isabela-mostaza"},
+    "britanicos": {"v1": "v1-albemarle-y-narborough-fondo-marino", "v2": "v2-chatham-coral", "v3": "v3-james-e-indefatigable-dos-tiempos",
+                   "v4": "v4-abingdon-bindloe-y-tower-anil", "v5": "v5-albemarle-mostaza"},
+}
+
+
+def fuente_pdf(f, peso):
+    """Registra la tipografía en reportlab. De Jost (variable) se saca antes la instancia estática de ese peso."""
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    nombre = f.split(".")[0].split("[")[0] + (f"-{peso}" if peso else "")
+    if nombre not in pdfmetrics.getRegisteredFontNames():
+        ruta = os.path.join(F, f)
+        if peso:
+            from fontTools.ttLib import TTFont as FT
+            from fontTools.varLib import instancer
+            ruta = os.path.join(F, f"{nombre}-estatica.ttf")
+            if not os.path.exists(ruta):
+                instancer.instantiateVariableFont(FT(os.path.join(F, f)), {"wght": peso}).save(ruta)
+        pdfmetrics.registerFont(TTFont(nombre, ruta))
+    return nombre
+
+
+def pdf_vectorial(jpg_fondo, pdf, L, f, an, al, px, icc):
+    """PDF de página exacta: la lámina sin textos (el JPEG, sin recomprimir) y encima los textos en vectorial."""
+    import io
+    from pypdf import PdfReader, PdfWriter
+    from reportlab.pdfgen import canvas
+    base = pdf + ".fondo.pdf"
+    paso4.pdf_de_jpeg(jpg_fondo, base, an, al, px, icc)
+    pt = 72 / 25.4 * f                                   # pt por mm de la lámina A1
+    b = io.BytesIO()
+    c = canvas.Canvas(b, pagesize=(an * 72 / 25.4, al * 72 / 25.4), pageCompression=1)
+    for t in L.vector:
+        n = fuente_pdf(t["f"], t["peso"])
+        tam = t["cuerpo"] * pt
+        # en la imagen la tinta del texto deja ver un 3 % de lo que tiene debajo: el mismo tono aquí
+        x0, x1 = L.px(t["x"]), L.px(t["x"] + t["pos"][-1] + .5 * t["cuerpo"])
+        y0, y1 = L.px(t["y"] - .6 * t["cuerpo"]), L.px(t["y"])
+        debajo = np.median(L.img_fondo[max(0, y0):y1, max(0, x0):x1].reshape(-1, 3), 0)
+        col = paso4.a_srgb(.97 * lin(L.color_texto) + .03 * lin(debajo)) / 255
+        c.setFillColorRGB(*[float(v) for v in np.clip(col, 0, 1)])
+        c.setFont(n, tam)
+        # letra a letra, en la posición que tiene en la imagen: así el kerning y los anchos coinciden
+        for ch, x in zip(t["s"], t["pos"]):
+            if ch != " ":
+                c.drawString((t["x"] + x) * pt, (L.alto - t["y"]) * pt, ch)
+    c.save()
+    hoja = PdfReader(base).pages[0]
+    hoja.merge_page(PdfReader(io.BytesIO(b.getvalue())).pages[0])
+    w = PdfWriter()
+    w.add_page(hoja)
+    w.add_metadata({"/Title": os.path.basename(pdf)[:-4], "/Author": "Art Galápagos"})
+    with open(pdf, "wb") as o:
+        w.write(o)
+    os.remove(base)
 
 
 def exporta(L, z, nombre, salida):
-    """TIFF sin pérdida, JPEG 4:4:4 y PDF del máster A1, más el A2 reducido desde él."""
+    """TIFF sin pérdida, JPEG 4:4:4 y PDF (imagen y textos en vectorial) del máster A1, más el A2 reducido desde él."""
     icc = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
     m = os.path.join(salida, "master")
     os.makedirs(m, exist_ok=True)
-    im = Image.fromarray(L.img)
+    im, fo = Image.fromarray(L.img), Image.fromarray(L.img_fondo)
     for tam, f in (("A1", 1.0), ("A2", 420 / 594)):
         an, al = (L.ancho * f, L.alto * f) if tam == "A1" else ((420, 594) if L.ancho < L.alto else (594, 420))
-        q = im if tam == "A1" else im.resize((round(an * PPP / 25.4), round(al * PPP / 25.4)), Image.LANCZOS)
+        dim = (round(an * PPP / 25.4), round(al * PPP / 25.4))
+        q, qf = (im, fo) if tam == "A1" else (im.resize(dim, Image.LANCZOS), fo.resize(dim, Image.LANCZOS))
         b = os.path.join(m, f"{nombre}_{tam}")
         q.save(b + "_300ppp.tif", compression="tiff_adobe_deflate", dpi=(PPP, PPP), icc_profile=icc)
         q.save(b + "_300ppp.jpg", quality=96, subsampling=0, optimize=True, dpi=(300, 300), icc_profile=icc)
-        paso4.pdf_de_jpeg(b + "_300ppp.jpg", b + ".pdf", an, al, q.size, icc)
+        jf = b + ".fondo.jpg"
+        qf.save(jf, quality=96, subsampling=0, optimize=True, dpi=(300, 300), icc_profile=icc)
+        pdf_vectorial(jf, b + ".pdf", L, f, an, al, q.size, icc)
+        os.remove(jf)
         print(f"  {tam}: {q.size} px; mapa a {z.esc * f:.2f} px por px; {300 / z.esc / f:.0f} ppp reales", flush=True)
     im.thumbnail((2000, 2000) if L.ancho < L.alto else (2000, 2000), Image.LANCZOS)
     im.save(os.path.join(salida, nombre + ".png"), icc_profile=icc)
@@ -584,13 +709,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cuales", nargs="+")
     ap.add_argument("--salida", required=True)
+    ap.add_argument("--nombres", choices=sorted(NOMBRES), default="actuales")
     ap.add_argument("--k", type=float, default=1.0)
     a = ap.parse_args()
     os.makedirs(a.salida, exist_ok=True)
     for v in a.cuales:
-        L, z = globals()[v](a.k)
+        L, z = globals()[v](a.k, a.nombres)
         if a.k == 1:
-            exporta(L, z, NOMBRES[v], a.salida)
+            exporta(L, z, NOMBRES[a.nombres][v], a.salida)
         else:
             Image.fromarray(L.img).save(os.path.join(a.salida, f"prueba_{v}.png"))
         print("listo:", v, flush=True)

@@ -31,6 +31,25 @@ El escaneo mide 5793 px de ancho, así que una zona da muchos menos píxeles rea
 - En `master/`, de cada póster y de cada tamaño (A1 y A2), los tres a 300 ppp: `…_300ppp.tif` (sin pérdida, 8 bits, sRGB incrustado), `…_300ppp.jpg` (calidad 96, 4:4:4) y `….pdf` (página exacta que envuelve ese JPEG sin recomprimir). El A2 se reduce desde el A1.
 - A3 no se entrega: las sondas y el crédito bajarían de 5 pt. A0 tampoco: quedaría en unos 70 ppp reales.
 
+## Versión con los nombres británicos
+
+Julián, 20 dic: «quiero una versión donde los titulos son los nombres britanicos de las islas y en pequeño su nombre actual». Son los mismos cinco pósters (mapa, color, luz y composición); cambian el título y la línea pequeña. Los de arriba no se tocan. Van a `entregas/fitzroy-zonas/nombres-britanicos/`, con `master/`, una vista de cada uno y la hoja de contacto.
+
+| Póster | Título | En pequeño | Archivos (`master/`, A2 y A1) |
+|---|---|---|---|
+| v1 | Albemarle & Narborough | «Isabela» y «Fernandina», cada uno bajo su nombre británico; coordenadas y 1836 a la derecha | `v1-albemarle-y-narborough-fondo-marino_*` |
+| v2 | Chatham, una sola palabra a todo el ancho de la plancha | «San Cristóbal, 1836» y las coordenadas | `v2-chatham-coral_*` |
+| v3 | James / Indefatigable, en escalera como los de hoy | «Santiago» y «Santa Cruz», cada uno en la línea de base de su nombre; coordenadas y 1836 debajo | `v3-james-e-indefatigable-dos-tiempos_*` |
+| v4 | Abingdon, Bindloe & Tower | «Pinta», «Marchena» y «Genovesa», cada uno bajo su nombre británico; 1836 a la derecha | `v4-abingdon-bindloe-y-tower-anil_*` |
+| v5 | ALBEMARLE, detrás de la isla | «Isabela, 1836» y las coordenadas | `v5-albemarle-mostaza_*` |
+
+- **La grafía** es la de los rótulos de la propia carta de 1841: ALBEMARLE Iᵈ, NARBOROUGH Iᵈ, CHATHAM Iᵈ, JAMES Iᵈ, INDEFATIGABLE Iᵈ, ABINGDON Iᵈ, BINDLOE Iᵈ y TOWER Iᵈ.
+- **Tamaños y ppp reales:** los mismos de la tabla de arriba (el recorte del escaneo no cambia). Se recomienda el A2.
+- **El PDF lleva los textos en vectorial:** la lámina va como imagen (el JPEG sin recomprimir, con su perfil sRGB) sin los textos, y encima van títulos, líneas pequeñas y crédito con las tipografías incrustadas. Imprimen nítidos a cualquier resolución. El emblema, los filetes y el «ALBEMARLE» de v5 quedan en la imagen: el nombre de v5 está detrás de la isla, que le echa sombra, y no puede ir encima. El TIFF y el JPEG llevan todo en la imagen, como siempre.
+- **Cómo se rehace:** `$P -I $D/posters.py v1 v2 v3 v4 v5 --nombres britanicos --salida DIR` y luego `$P -I $D/entrega.py DIR`. Usa el relieve y la luz ya calculados; no hace falta Blender. Algo más de un minuto por póster en esta Mac, detrás de `/tmp/art-galapagos-memoria.lock`.
+- **Dónde se cambian los títulos:** en cada función `v1` … `v5` de `posters.py`, en la rama `if nombres == "britanicos"`. Los nombres de archivo están en `NOMBRES`.
+- Los PDF de la versión con los nombres de hoy son anteriores a este cambio y solo envuelven el JPEG. Si se rehacen, también llevarán los textos en vectorial.
+
 ## Lo que se ve de cerca
 
 Se miraron los másteres al 100 % y al 300 %, siempre sobre achurado denso y sobre una cota pequeña.

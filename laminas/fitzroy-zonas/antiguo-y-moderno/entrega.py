@@ -2,7 +2,8 @@
 # Licencia Apache 2.0 (ver LICENSE y NOTICE): puede reutilizarse dando crédito.
 """Pósters de zonas de FitzRoy · paso 4: recortes al 100 % del máster, hoja de contacto y comprobación.
 
-Comprueba cada máster: tamaño en píxeles, 300 ppp, perfil sRGB, JPEG sin submuestreo y PDF con la página exacta.
+Comprueba cada máster: tamaño en píxeles, 300 ppp, perfil sRGB, JPEG sin submuestreo y PDF con la página exacta
+(que envuelve el JPEG o, si lleva los textos en vectorial, una imagen del mismo tamaño).
 
 Uso:  python -I entrega.py DIR
 """
@@ -38,11 +39,16 @@ def main():
     for f in sorted(glob.glob(os.path.join(d, "master", "*.tif"))):
         t, j = Image.open(f), Image.open(f[:-4] + ".jpg")
         pdf = open(f[:-len("_300ppp.tif")] + ".pdf", "rb").read()
-        mb = [float(v) for v in re.search(rb"MediaBox \[0 0 ([\d.]+) ([\d.]+)", pdf).groups()]
+        mb = [float(v) for v in re.search(rb"MediaBox\s*\[\s*0 0 ([\d.]+) ([\d.]+)", pdf).groups()]
         assert t.size == j.size and t.mode == "RGB" and round(float(t.info["dpi"][0])) == 300 and j.info["dpi"][0] == 300
         assert t.info.get("icc_profile") and j.info.get("icc_profile") and all(c[1:3] == (1, 1) for c in j.layer)
-        assert open(f[:-4] + ".jpg", "rb").read() in pdf
-        print(os.path.basename(f), t.size, [round(v / 72 * 25.4, 1) for v in mb], "mm: bien")
+        if b"/Font" in pdf:          # PDF con los textos en vectorial: la imagen es la lámina sin ellos, del mismo tamaño
+            assert re.search(rb"/Width %d\b" % t.size[0], pdf) and re.search(rb"/Height %d\b" % t.size[1], pdf) and b"/ICCBased" in pdf
+            tipo = "imagen + texto vectorial"
+        else:
+            assert open(f[:-4] + ".jpg", "rb").read() in pdf
+            tipo = "imagen"
+        print(os.path.basename(f), t.size, [round(v / 72 * 25.4, 1) for v in mb], "mm,", tipo + ": bien")
     # hoja de contacto: los verticales en una fila y el horizontal debajo, sobre gris cálido claro
     v = [i for i in vistas if i.height > i.width]
     h = [i for i in vistas if i.height <= i.width]
