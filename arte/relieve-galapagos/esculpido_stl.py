@@ -7,7 +7,7 @@ adapta al yeso: detalle mínimo de 0,8 mm, pendiente máxima, placa algo más gr
 Triángulos, comprobaciones y escritura salen de la carpeta `relieve-stl` (malla.py, comprobar.py, alturas.py), la
 misma de las calderas. Si no está en esta rama, se indica con RELIEVE_STL=/ruta/a/relieve-stl.
 
-    .venv/bin/python -I esculpido_stl.py SALIDA [exacta 200 300 400 guia]
+    .venv/bin/python -I esculpido_stl.py SALIDA [exacta 200 300 400 guia color200 color300]
 """
 import json
 import os
@@ -286,6 +286,123 @@ def limpia(m, positivo, molde=None, tabique=None, cortes=(0, 0)):
     raise SystemExit(f"{positivo}: no sale limpia")
 
 
+PARED_COLOR = {200: 3.0, 300: 3.5}      # mm: grosor de la pieza a color, hueca por debajo
+CREMA = (226, 224, 212)                 # el yeso que asoma en el canto: también el dorso y el hueco
+
+
+def color(d, lado, sal, n=4096):
+    """La pieza a color para un servicio de impresión 3D: 3MF con textura y OBJ + MTL + JPEG en un ZIP, en mm."""
+    import io
+    import zipfile
+    Z, F, dist, c, inf = superficie(d, lado)
+    m, _ = solido(Z, F, dist, c, .015, 700_000)
+    # hueco por debajo: el techo queda a `g` mm del relieve en cualquier dirección
+    g = PARED_COLOR[lado]
+    q = max(1, round(.5 / c))
+    dentro = np.where(F > 0, Z, 0)[::q, ::q]
+    k = int(np.ceil(g / (c * q)))
+    ii, jj = np.mgrid[-k:k + 1, -k:k + 1]
+    techo = ndi.grey_erosion(dentro, footprint=ii * ii + jj * jj <= (g / (c * q)) ** 2) - g
+    techo = ndi.gaussian_filter(techo, 1.0) - .2
+    techo = np.where(techo > 1.0, techo, -1.0).astype(np.float32)
+    H, W = (v // 32 * 32 for v in (techo.shape[0] - 1, techo.shape[1] - 1))
+    techo = techo[:H + 1, :W + 1]
+    techo[[0, -1]] = -1
+    techo[:, [0, -1]] = -1
+    i, j, T, _ = M.relieve(techo, .05, 120_000)
+    cc, alto = c * q, (Z.shape[0] - 1) * c
+    V = np.column_stack([j * cc, alto - i * cc, techo[i, j]])
+    sur, este, nor, oes = (np.flatnonzero(v) for v in (i == H, j == W, i == 0, j == 0))
+    lp = np.concatenate([sur[np.argsort(j[sur])][:-1], este[np.argsort(-i[este])][:-1],
+                         nor[np.argsort(-j[nor])][:-1], oes[np.argsort(i[oes])][:-1]])
+    b, sg, nv = len(V) + np.arange(len(lp)), np.roll(np.arange(len(lp)), -1), len(V)
+    V = np.vstack([V, np.column_stack([V[lp, :2], np.full(len(lp), -3.)]), [[W * cc / 2, alto - H * cc / 2, -3]]])
+    T = np.vstack([T, np.column_stack([lp, b, b[sg]]), np.column_stack([lp, b[sg], lp[sg]]),
+                   np.column_stack([np.full(len(lp), nv + len(lp)), b[sg], b])])
+    macho = Manifold(Mesh(V.astype(np.float32), T.astype(np.uint32)))
+    assert macho.status().name == "NoError"
+    # `solido` deja la pieza con su esquina en el cero: el macho se mueve igual
+    cs = max(contourpy.contour_generator(z=d["dentro_km"].astype(np.float32)).lines(0), key=len)
+    cf = max(contourpy.contour_generator(z=F).lines(0), key=len) * c
+    off = LABIO * TD
+    macizo = m.volume()
+    m = m - macho.translate((off - cf[:, 0].min(), off - (alto - cf[:, 1].max()), 0))
+    m = max(m.decompose(), key=lambda v: v.volume()).simplify(.002)
+    base = f"archipielago-esculpido_{lado}mm_color"
+    tmp = E.TRAB / f"{base}.stl"
+    rep = guarda(m, tmp)
+    assert rep["aristas_abiertas"] == 0 and rep["piezas"] == 1, rep
+    t = lee(str(tmp))["v"]
+    tmp.unlink()
+    V, T = np.unique(t.reshape(-1, 3), axis=0, return_inverse=True)
+    T = T.reshape(-1, 3)
+
+    # pintura: la del render, con el sello de esta pieza en lugar del original
+    paso = inf["mm_por_km"] * float(d["ancho_km"]) / N_APROBADA     # mm por celda de la ronda 3
+    E.REF = (round(N_APROBADA * E.PROP), N_APROBADA)
+    _, _, aum, trazo, anio = TAM[lado]
+
+    def sello(shape, px_mm, g_):
+        ms, p = sello_mm(aum, trazo, anio, inf["mm_por_km"] * float(d["ancho_km"]) / E.PLACA_MM)
+        f = shape[1] / N_APROBADA                                   # celdas de la textura por celda de la ronda 3
+        esc = paso / f                                              # mm por píxel de la textura
+        im = Image.fromarray((ms * 255).astype(np.uint8)).resize(
+            (round(ms.shape[1] * p / esc), round(ms.shape[0] * p / esc)), Image.LANCZOS)
+        a = np.asarray(im, np.float32) / 255
+        x0, y1 = round(float(d["caja"][0]) * f), round(float(d["caja"][1] + d["caja"][3]) * f)
+        lleno = np.zeros(shape, np.float32)
+        lleno[y1 - a.shape[0]:y1, x0:x0 + a.shape[1]] = a
+        return lleno, (x0, y1 - a.shape[0], a.shape[1], a.shape[0])
+    previo, E.sello = E.sello, sello
+    E.esculpir(n, f"color{lado}")
+    E.sello = previo
+    im = Image.open(E.TRAB / f"esc_color{lado}_color.png").convert("RGB")
+    ny, nx = round(n * E.PROP), n
+    ImageDraw.Draw(im).rectangle([0, 0, 40, 40], fill=CREMA)        # fuera de la pieza: color del dorso
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=96, subsampling=0)
+    jpg = buf.getvalue()
+    u = (cs[:, 0].min() + (V[:, 0] - off) / paso + .5) / N_APROBADA
+    w = 1 - (cs[:, 1].min() + (V[:, 1].max() - V[:, 1] - off) / paso + .5) / E.REF[0]
+    uv = np.vstack([np.column_stack([u, w]), [[20 / nx, 1 - 20 / ny]]])
+    cr = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]])
+    TU = np.where((cr[:, 2] < 0)[:, None], len(V), T)               # lo que mira hacia abajo, color yeso
+
+    def lineas(fmt, a):
+        return "\n".join(map(fmt.__mod__, map(tuple, a.tolist()))) + "\n"
+    obj = (f"# SOS Galapagos USFQ. Milimetros.\nmtllib {base}.mtl\nusemtl pintura\n" + lineas("v %.4f %.4f %.4f", V)
+           + lineas("vt %.6f %.6f", uv) + lineas("f %d/%d %d/%d %d/%d", np.stack([T, TU], -1).reshape(-1, 6) + 1))
+    mtl = f"newmtl pintura\nKa 1 1 1\nKd 1 1 1\nKs 0 0 0\nd 1\nillum 1\nmap_Kd {base}.jpg\n"
+    with zipfile.ZipFile(sal / f"{base}_obj.zip", "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr(f"{base}.obj", obj)
+        zf.writestr(f"{base}.mtl", mtl)
+        zf.writestr(f"{base}.jpg", jpg)
+    del obj
+    modelo = ('<?xml version="1.0" encoding="UTF-8"?>\n<model unit="millimeter" xml:lang="es" '
+              'xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" '
+              'xmlns:m="http://schemas.microsoft.com/3dmanufacturing/material/2015/02" requiredextensions="m">\n'
+              '<metadata name="Title">Archipielago esculpido. Art Galapagos</metadata>\n<resources>\n'
+              '<m:texture2d id="1" path="/3D/Textures/pintura.jpg" contenttype="image/jpeg"/>\n<m:texture2dgroup id="2" texid="1">\n'
+              + lineas('<m:tex2coord u="%.6f" v="%.6f"/>', uv) + '</m:texture2dgroup>\n'
+              '<object id="3" type="model" pid="2" pindex="0"><mesh><vertices>\n' + lineas('<vertex x="%.4f" y="%.4f" z="%.4f"/>', V)
+              + '</vertices><triangles>\n' + lineas('<triangle v1="%d" v2="%d" v3="%d" pid="2" p1="%d" p2="%d" p3="%d"/>', np.hstack([T, TU]))
+              + '</triangles></mesh></object>\n</resources>\n<build><item objectid="3"/></build>\n</model>\n')
+    R = '<?xml version="1.0" encoding="UTF-8"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+    with zipfile.ZipFile(sal / f"{base}.3mf", "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+                    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+                    '<Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/>'
+                    '<Default Extension="jpg" ContentType="image/jpeg"/></Types>')
+        zf.writestr("_rels/.rels", R + '<Relationship Target="/3D/3dmodel.model" Id="rel0" '
+                    'Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')
+        zf.writestr("3D/_rels/3dmodel.model.rels", R + '<Relationship Target="/3D/Textures/pintura.jpg" Id="rel1" '
+                    'Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dtexture"/></Relationships>')
+        zf.writestr("3D/3dmodel.model", modelo)
+        zf.writestr("3D/Textures/pintura.jpg", jpg)
+    print(base, rep["mm"], rep["triangulos"], "triángulos;", rep["volumen_ml"], "ml de material; maciza,", round(macizo / 1000, 1), flush=True)
+    return {"mm": rep["mm"], "triangulos": rep["triangulos"], "volumen_ml": rep["volumen_ml"], "maciza_ml": round(macizo / 1000, 1)}
+
+
 def guia(sal, px=7000):
     """`guia-de-color`: la pieza pintada como en el render aprobado, desde arriba, con las mismas manchas."""
     import tifffile
@@ -315,6 +432,10 @@ def main():
     rj = E.TRAB / "esculpido_stl_medidas.json"
     res = json.loads(rj.read_text()) if rj.exists() else {}
     for q in que:
+        if q.startswith("color"):                                   # color200 o color300
+            res[q] = color(d, int(q[5:]), sal)
+            json.dump(res, open(rj, "w"), indent=1, ensure_ascii=False)
+            continue
         if q == "guia":
             guia(sal)
             continue

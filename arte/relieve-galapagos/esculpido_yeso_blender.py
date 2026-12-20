@@ -22,7 +22,11 @@ p.update(json.loads(sys.argv[sys.argv.index("--") + 1]))
 U = .01                                                         # 1 unidad = 100 mm
 bpy.ops.wm.read_factory_settings(use_empty=True)
 esc = bpy.context.scene
-bpy.ops.wm.stl_import(filepath=p["stl"], global_scale=U)
+COLOR = p["stl"].endswith(".obj")                               # la pieza a color, con su textura
+if COLOR:
+    bpy.ops.wm.obj_import(filepath=p["stl"], global_scale=U, forward_axis="Y", up_axis="Z")
+else:
+    bpy.ops.wm.stl_import(filepath=p["stl"], global_scale=U)
 o = bpy.context.object
 o.data.polygons.foreach_set("use_smooth", np.ones(len(o.data.polygons), bool))
 o.data.set_sharp_from_angle(angle=math.radians(75))
@@ -56,8 +60,12 @@ for tam, hondo in ((2.6, .80), (8.0, 1.3)):                    # poro y grano de
         l.new(previo.outputs["Normal"], bu.inputs["Normal"])
     previo = bu
 l.new(previo.outputs["Normal"], b.inputs["Normal"])
-o.data.materials.clear()
-o.data.materials.append(yeso)
+if COLOR:
+    b = o.data.materials[0].node_tree.nodes["Principled BSDF"]
+    b.inputs["Roughness"].default_value, b.inputs["Specular IOR Level"].default_value = .6, .3
+else:
+    o.data.materials.clear()
+    o.data.materials.append(yeso)
 bpy.ops.mesh.primitive_plane_add(size=400)
 bpy.context.object.data.materials.append(material("mesa", (.42, .41, .395), 1.0)[0])
 
