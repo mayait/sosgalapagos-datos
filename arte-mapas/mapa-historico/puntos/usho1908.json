@@ -1,0 +1,271 @@
+{
+ "fuente": "usho1908",
+ "imagen": "descargas/usho1908/full.jpg",
+ "puntos": [
+  {
+   "px": 2640.7,
+   "py": 2396.5,
+   "lon": -93,
+   "lat": 2,
+   "tipo": "reticula"
+  },
+  {
+   "px": 2642.6,
+   "py": 5051.8,
+   "lon": -93,
+   "lat": 1,
+   "tipo": "reticula"
+  },
+  {
+   "px": 2644.6,
+   "py": 7719.2,
+   "lon": -93,
+   "lat": 0,
+   "tipo": "reticula"
+  },
+  {
+   "px": 2646.6,
+   "py": 10386.0,
+   "lon": -93,
+   "lat": -1,
+   "tipo": "reticula"
+  },
+  {
+   "px": 2648.6,
+   "py": 13047.7,
+   "lon": -93,
+   "lat": -2,
+   "tipo": "reticula"
+  },
+  {
+   "px": 5297.8,
+   "py": 2395.5,
+   "lon": -92,
+   "lat": 2,
+   "tipo": "reticula"
+  },
+  {
+   "px": 5297.1,
+   "py": 5051.2,
+   "lon": -92,
+   "lat": 1,
+   "tipo": "reticula"
+  },
+  {
+   "px": 5296.5,
+   "py": 7719.8,
+   "lon": -92,
+   "lat": 0,
+   "tipo": "reticula"
+  },
+  {
+   "px": 5295.8,
+   "py": 10386.0,
+   "lon": -92,
+   "lat": -1,
+   "tipo": "reticula"
+  },
+  {
+   "px": 5295.1,
+   "py": 13049.3,
+   "lon": -92,
+   "lat": -2,
+   "tipo": "reticula"
+  },
+  {
+   "px": 7946.6,
+   "py": 2394.4,
+   "lon": -91,
+   "lat": 2,
+   "tipo": "reticula"
+  },
+  {
+   "px": 7945.2,
+   "py": 5050.7,
+   "lon": -91,
+   "lat": 1,
+   "tipo": "reticula"
+  },
+  {
+   "px": 7943.9,
+   "py": 7720.3,
+   "lon": -91,
+   "lat": 0,
+   "tipo": "reticula"
+  },
+  {
+   "px": 7942.6,
+   "py": 10386.0,
+   "lon": -91,
+   "lat": -1,
+   "tipo": "reticula"
+  },
+  {
+   "px": 7941.3,
+   "py": 13050.9,
+   "lon": -91,
+   "lat": -2,
+   "tipo": "reticula"
+  },
+  {
+   "px": 10592.1,
+   "py": 2393.4,
+   "lon": -90,
+   "lat": 2,
+   "tipo": "reticula"
+  },
+  {
+   "px": 10589.5,
+   "py": 5050.2,
+   "lon": -90,
+   "lat": 1,
+   "tipo": "reticula"
+  },
+  {
+   "px": 10586.9,
+   "py": 7720.8,
+   "lon": -90,
+   "lat": 0,
+   "tipo": "reticula"
+  },
+  {
+   "px": 10584.2,
+   "py": 10386.0,
+   "lon": -90,
+   "lat": -1,
+   "tipo": "reticula"
+  },
+  {
+   "px": 10581.6,
+   "py": 13052.4,
+   "lon": -90,
+   "lat": -2,
+   "tipo": "reticula"
+  },
+  {
+   "px": 13243.7,
+   "py": 2392.3,
+   "lon": -89,
+   "lat": 2,
+   "tipo": "reticula"
+  },
+  {
+   "px": 13239.7,
+   "py": 5049.7,
+   "lon": -89,
+   "lat": 1,
+   "tipo": "reticula"
+  },
+  {
+   "px": 13235.8,
+   "py": 7721.3,
+   "lon": -89,
+   "lat": 0,
+   "tipo": "reticula"
+  },
+  {
+   "px": 13231.8,
+   "py": 10386.0,
+   "lon": -89,
+   "lat": -1,
+   "tipo": "reticula"
+  },
+  {
+   "px": 13227.9,
+   "py": 13054.0,
+   "lon": -89,
+   "lat": -2,
+   "tipo": "reticula"
+  },
+  {
+   "px": 15892.5,
+   "py": 2391.3,
+   "lon": -88,
+   "lat": 2,
+   "tipo": "reticula"
+  },
+  {
+   "px": 15887.9,
+   "py": 5049.1,
+   "lon": -88,
+   "lat": 1,
+   "tipo": "reticula"
+  },
+  {
+   "px": 15883.2,
+   "py": 7721.9,
+   "lon": -88,
+   "lat": 0,
+   "tipo": "reticula"
+  },
+  {
+   "px": 15878.6,
+   "py": 10386.0,
+   "lon": -88,
+   "lat": -1,
+   "tipo": "reticula"
+  },
+  {
+   "px": 15874.0,
+   "py": 13055.6,
+   "lon": -88,
+   "lat": -2,
+   "tipo": "reticula"
+  },
+  {
+   "px": 11374.0,
+   "py": 11470.0,
+   "lon": -89.6812515258789,
+   "lat": -1.3769370317459106,
+   "tipo": "isla",
+   "origen": "manual",
+   "nombre": "Española"
+  },
+  {
+   "px": 10414.0,
+   "py": 9970.0,
+   "lon": -90.05940246582031,
+   "lat": -0.8186337351799011,
+   "tipo": "isla",
+   "origen": "manual",
+   "nombre": "Santa Fe"
+  },
+  {
+   "px": 9442.0,
+   "py": 11202.0,
+   "lon": -90.4322738647461,
+   "lat": -1.3064323663711548,
+   "tipo": "isla",
+   "origen": "manual",
+   "nombre": "Santa María (ancla)"
+  },
+  {
+   "px": 9602.0,
+   "py": 9402.0,
+   "lon": -90.37230682373047,
+   "lat": -0.6310190558433533,
+   "tipo": "isla",
+   "origen": "manual",
+   "nombre": "Santa Cruz (ancla)"
+  },
+  {
+   "px": 12122.0,
+   "py": 9922.0,
+   "lon": -89.42024230957031,
+   "lat": -0.826113224029541,
+   "tipo": "isla",
+   "origen": "manual",
+   "nombre": "San Cristóbal (ancla)"
+  },
+  {
+   "px": 7522.0,
+   "py": 9938.0,
+   "lon": -91.15789031982422,
+   "lat": -0.8261818289756775,
+   "tipo": "isla",
+   "origen": "manual",
+   "nombre": "Isabela S (ancla)"
+  }
+ ],
+ "suavizado": 0.0
+}
