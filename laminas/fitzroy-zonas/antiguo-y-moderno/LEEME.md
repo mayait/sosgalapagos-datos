@@ -1,0 +1,78 @@
+# Antiguo y moderno: cinco pósters de zonas de la carta de FitzRoy
+
+El grabado de 1841 —tinta, achurado, sondas y rótulos— puesto a convivir con relieve de hoy, color plano de serigrafía y composición de cartel. Cada póster es una zona de la carta n.º 1375 del Almirantazgo, no la hoja entera.
+
+| Póster | Zona | Qué tiene de antiguo | Qué tiene de moderno |
+|---|---|---|---|
+| `v1-isabela-y-fernandina-fondo-marino` | Isabela, Fernandina y el oeste de Santiago | La tinta completa: costa, achurado, sondas, rosa y paralelos | Tintas de altura apagadas (verde gris, ocre, hueso) y **fondo marino real** modelado bajo las sondas |
+| `v2-san-cristobal-coral` | San Cristóbal, Santa Fe, Española y la rosa de los vientos | El grabado del mar, en reserva de papel: la rosa queda como un sol | Un solo color plano, coral, y un título grande en didona |
+| `v3-santiago-y-santa-cruz-dos-tiempos` | Santiago, Santa Cruz y sus islotes | Abajo a la izquierda, la carta tal como es | Arriba a la derecha, una hoja de hoy cortada por las dos cumbres: verde botella, relieve y color de altura |
+| `v4-islas-del-norte-anil` | Pinta, Marchena, Genovesa y la rosa del norte (horizontal) | El grabado entero en dorado pálido | Fondo añil de imprenta dentro de un margen de papel crema |
+| `v5-isabela-mostaza` | Isabela y Fernandina, recortadas | La isla en papel y tinta, con sus rótulos de orilla | Mostaza plana y el nombre enorme detrás: la isla se apoya encima y le echa sombra |
+
+## Tamaños
+
+El escaneo mide 5793 px de ancho, así que una zona da muchos menos píxeles reales que la hoja entera. La tinta se amplía sin dientes ni borrones (ver «La tinta»), pero **la ampliación no añade detalle**: en A1 se ve como un grabado ampliado, con el trazo más grueso que en la carta original.
+
+| Póster | Recorte del escaneo (px) | ppp reales en A1 | ppp reales en A2 |
+|---|---|---|---|
+| v1 | 2173 × 3010 | 107 | 152 |
+| v2 | 2078 × 2055 | 97 | 137 |
+| v3 | 1904 × 1840 | 92 | 130 |
+| v4 | 3028 × 1593 | 97 | 136 |
+| v5 | 2194 × 3220 | 125 | 177 |
+
+- **El tamaño principal es el A2**: aguanta la mirada de cerca. El **A1 es para pared, visto a más de un metro**; de cerca se nota que es una ampliación.
+- En `master/`, de cada póster y de cada tamaño (A1 y A2), los tres a 300 ppp: `…_300ppp.tif` (sin pérdida, 8 bits, sRGB incrustado), `…_300ppp.jpg` (calidad 96, 4:4:4) y `….pdf` (página exacta que envuelve ese JPEG sin recomprimir). El A2 se reduce desde el A1.
+- A3 no se entrega: las sondas y el crédito bajarían de 5 pt. A0 tampoco: quedaría en unos 70 ppp reales.
+
+## Lo que se ve de cerca
+
+Se miraron los másteres al 100 % y al 300 %, siempre sobre achurado denso y sobre una cota pequeña.
+
+- **Al 100 % en A2:** el achurado son líneas separadas, de grosor y negro desiguales como en el grabado. Se leen las cotas (660, 2360, 3780, 1650, 1210, 1700, 1000, 800), las sondas y los nombres menudos (Kicker Rock, Watering Pl.). No hay píxeles ni halos.
+- **Al 100 % en A1:** las mismas cotas se leen, pero el trazo se ve grueso y en las zonas más negras las líneas se tocan o se bifurcan. Por eso el A1 es para verlo a distancia.
+- **Al 300 %:** el borde de la tinta es suave, sin escalones. Las cifras conservan las mellas del escaneo: no están redibujadas, y algunas (el 3 y el 7 de «3780», «1950» en Pinta) llegan gastadas.
+- **Sombra y color:** las laderas pasan de luz a sombra sin borde duro y la sombra no tapa la tinta. En la cima de Cerro Azul (v1 y v5) queda una mancha de sombra, la de su caldera, donde el grabador dejó el papel en blanco.
+- **El relieve y el grabado no coinciden siempre:** la luz sale del terreno real y el achurado, de lo que se dibujó en 1836. En algunos volcanes la caldera de la sombra no cae justo sobre la dibujada.
+- **En v1 y v5** se lee «Hammond» sin su «C.»: la inicial está fuera de la línea del marco de la carta y se fue con él.
+
+## Fuentes y licencias
+
+| Qué | Fuente | Licencia | ¿Permite venta? | Atribución (va en el pie) |
+|---|---|---|---|---|
+| Carta n.º 1375, «Galapagos Islands», FitzRoy y oficiales del H.M.S. Beagle, 1836, edición de 1841 | [Royal Museums Greenwich F0279, en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Admiralty_Chart_No_1375_Pacific_Ocean_-_Galapagos_Islands_surveyed_by_Captn._Robt._Fitz_Roy_R.N._and_the_officers_of_H.M.S._Beagle_1836._RMG_F0279,_Published_1841.tiff) | Dominio público | Sí | No la exige; se nombra la carta y el escaneo |
+| Relieve | Copernicus DEM GLO-30 | Libre, con atribución | Sí | «© DLR e.V. 2010–2014 y © Airbus Defence and Space GmbH 2014–2018, provisto bajo COPERNICUS por la Unión Europea y la ESA» |
+| Fondo marino (solo v1) | [GMRT](https://www.gmrt.org/) (Ryan et al., 2009, [doi:10.1029/2008GC002332](https://doi.org/10.1029/2008GC002332)) | CC BY 4.0 | Sí | «GMRT (Ryan et al., 2009), CC BY 4.0» |
+| Tipografías | Gloock, Jost y Anton | SIL Open Font License 1.1 | Sí | No la exigen en la lámina |
+| Emblema | Art Galápagos | Propio | Sí | — |
+
+Sin generadores de imagen, sin servicios de pago y sin sellos de otras instituciones.
+
+## Referencias
+
+- Scott Reinhard, relieve sobre mapas antiguos: [Colossal, 2019](https://www.thisiscolossal.com/2019/01/maps-by-scott-reinhard/) y [2020](https://www.thisiscolossal.com/2020/11/scott-reinhard-digital-maps/). De ahí salen la luz de estudio y el papel que se levanta (v3, v5).
+- Muir Way, [Hawaiian Islands 1971](https://muir-way.com/products/hawaiian-islands-1971-relief-map) y [Hawaii 1975](https://muir-way.com/products/hawaii-1975-relief-map): el fondo marino también modelado y el marco de papel (v1).
+- El tablero de la colección (`versiones-modernas/referencias/`) y sus reglas: paleta corta, nada de interfaz, que se note la técnica.
+
+## Cómo se hace
+
+1. **`preparar.py`**: alturas de cada zona (las de la hoja entera, ya encajadas en la costa dibujada), máscara de tierra cuyo borde cae sobre la línea de costa grabada, y fondo marino. FitzRoy puso las islas unos 9 km fuera de su sitio real: el GMRT se corre con cada isla para que el fondo le corresponda.
+2. **`luz.sh`** y **`luz_blender.py`**: la luz en Blender Cycles, arcilla blanca, sol y cielo por separado. Más volumen que en la hoja entera (exageración 8 a 10) pero con un sol muy ancho (34°) y a 30° de altura: con el sol bajo y pequeño los volcanes arrojaban sombras de borde recortado. El borde que aún quedaba en las paredes de las calderas se abre en `posters.py`.
+3. **`posters.py`**: papel, pigmento, luz y tinta, en luz lineal, y exporta los másteres.
+4. **`entrega.py`**: recortes, hoja de contacto y comprobación de los archivos.
+
+**La tinta** (`tinta.py`) parte del paso 0 de la hoja entera, con dos cambios porque aquí se amplía el triple. Conserva cuánto oscurece cada trazo: en el escaneo una cota llega a negro y el achurado fino que tiene debajo se queda en gris; la primera versión llevaba los dos al mismo negro y las cotas 1650 y 1210 de San Cristóbal no se leían. Y alisa muy poco a lo largo del trazo, nunca bajo una cota; con más alisado las líneas salían onduladas. Se comparó al 100 % con un trazado vectorial (potrace): perdía el achurado claro y emplastaba el denso, así que se descartó. No se redibuja ninguna letra ni línea.
+
+**Qué se quitó de la carta:** motas de suciedad del papel, el marco graduado que cruza San Cristóbal y Fernandina, el recuadro de Gardner Bay que entraba en v2 y, en v5, las islas vecinas, los meridianos y las sondas lejanas. Las cajas están en `zonas.json`.
+
+```sh
+export HOJA_DIR=…/geodatos/descargas/hoja-antigua   # escaneo, ajuste y alturas de la hoja entera
+export DEM_DIR=…/geodatos/descargas/dem GMRT_DIR=…/gmrt EMBLEMA_SVG=…/emblema-art-galapagos.svg
+export TRABAJO=geodatos/descargas/fitzroy-zonas      # intermedios; las tipografías van en $TRABAJO/fuentes
+P=geodatos/.venv/bin/python; D=laminas/fitzroy-zonas/antiguo-y-moderno      # además: scikit-image
+$P -I $D/preparar.py oeste sureste centro norte
+/usr/bin/lockf -k /tmp/art-galapagos-blender.lock sh $D/luz.sh
+$P -I $D/posters.py v1 v2 v3 v4 v5 --salida DIR      # con --k 0.28 saca una vista rápida
+$P -I $D/entrega.py DIR
+```
