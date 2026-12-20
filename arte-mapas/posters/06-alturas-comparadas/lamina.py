@@ -58,7 +58,8 @@ class Hoja:
 
     def __init__(self, ruta, W, H, titulo, pagina=None):
         pw, ph = pagina or (W, H)
-        self.c = canvas.Canvas(str(ruta), pagesize=(pw * MM, ph * MM), pageCompression=1)
+        self.c = canvas.Canvas(str(ruta), pagesize=(pw * MM, ph * MM), pageCompression=1,
+                               initialFontName='OS')  # sin la Helvetica que reportlab declara por defecto
         self.c.scale(pw / W, ph / H)  # las series A se redondean al milímetro: difiere un 0,1 %
         self.c.setTitle(titulo)
         self.c.setAuthor('Art Galápagos')

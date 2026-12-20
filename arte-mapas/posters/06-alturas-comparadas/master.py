@@ -21,8 +21,8 @@ RECORTES = {
     'v2': {'linea-cumbres-altas': (190, 120), 'color-islotes': (675, 490), 'texto-lista': (672, 222)},
     'v3': {'linea-cerro-azul': (330, 175), 'trama-volcan-ecuador': (215, 330), 'texto-lista-y-pie': (322, 553)},
 }
-TITULOS = {'v1': 'v1 · Macizo coloreado a mano · A1 y A0', 'v2': 'v2 · Cordillera en fila · A1 y A0',
-           'v3': 'v3 · Solo tinta · A2 y A1'}
+TITULOS = {'v1': 'v1 · Macizo coloreado · A1, A0', 'v2': 'v2 · Cordillera en fila · A1, A0',
+           'v3': 'v3 · Solo tinta · A2, A1'}
 
 
 def exportar(v):
