@@ -20,7 +20,7 @@ Salidas en geodatos/descargas/hoja-antigua/1841/: piel_<ancho>.npy (uint8, alto 
 tamaño final), piel_<ancho>.json y densidad.npy (cuánta tinta hay alrededor de cada píxel del
 escaneo; el paso 4 la usa para que la sombra no tape los rótulos).
 
-Uso:  geodatos/.venv/bin/python -I laminas/hoja-antigua-relieve/00_reconstruir_tinta.py --ancho 9277
+Uso:  geodatos/.venv/bin/python -I arte-mapas/hoja-antigua-relieve/00_reconstruir_tinta.py --ancho 9277
           [--escaneo RUTA] [--prueba DIR]
 """
 import argparse

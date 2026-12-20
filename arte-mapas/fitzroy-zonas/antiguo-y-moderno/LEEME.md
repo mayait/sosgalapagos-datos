@@ -97,7 +97,7 @@ Sin generadores de imagen, sin servicios de pago y sin sellos de otras instituci
 export HOJA_DIR=…/geodatos/descargas/hoja-antigua   # escaneo, ajuste y alturas de la hoja entera
 export DEM_DIR=…/geodatos/descargas/dem GMRT_DIR=…/gmrt EMBLEMA_SVG=…/emblema-art-galapagos.svg
 export TRABAJO=geodatos/descargas/fitzroy-zonas      # intermedios; las tipografías van en $TRABAJO/fuentes
-P=geodatos/.venv/bin/python; D=laminas/fitzroy-zonas/antiguo-y-moderno      # además: scikit-image
+P=geodatos/.venv/bin/python; D=arte-mapas/fitzroy-zonas/antiguo-y-moderno      # además: scikit-image
 $P -I $D/preparar.py oeste sureste centro norte
 /usr/bin/lockf -k /tmp/art-galapagos-blender.lock sh $D/luz.sh
 $P -I $D/posters.py v1 v2 v3 v4 v5 --salida DIR      # con --k 0.28 saca una vista rápida

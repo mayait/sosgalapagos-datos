@@ -22,7 +22,7 @@ from scipy import ndimage as ndi
 Image.MAX_IMAGE_PIXELS = None
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(AQUI)))
-HOJA = os.path.join(RAIZ, "laminas", "hoja-antigua-relieve")
+HOJA = os.path.join(RAIZ, "arte-mapas", "hoja-antigua-relieve")
 # Insumos de la hoja entera (solo lectura) y carpeta propia de intermedios.
 BASE = os.environ.get("HOJA_DIR", os.path.join(RAIZ, "geodatos", "descargas", "hoja-antigua"))
 TRABAJO = os.environ.get("ZONAS_DIR", os.path.join(RAIZ, "geodatos", "descargas", "fitzroy-color-de-epoca"))

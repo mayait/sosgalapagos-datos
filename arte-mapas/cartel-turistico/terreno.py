@@ -19,9 +19,9 @@ import numpy as np
 from scipy import ndimage as ndi
 
 AQUI = Path(__file__).resolve().parent
-DEM_DIR = Path(os.environ.get("DEM_DIR", Path.home() / "dev/sosgalapagos-datos/geodatos/descargas/dem"))
+DEM_DIR = Path(os.environ.get("DEM_DIR", Path(os.environ.get("GEODATOS_DESCARGAS", "geodatos/descargas")) / "dem"))
 COSTA_OSM = Path(os.environ.get(
-    "COSTA_OSM", Path.home() / "orca/workspaces/sosgalapagos-datos/volute/geodatos/descargas/arte/osm/costa.json"))
+    "COSTA_OSM", Path(os.environ.get("GEODATOS_DESCARGAS", "geodatos/descargas")) / "arte/osm/costa.json"))
 KM_GRADO = 111.32
 
 

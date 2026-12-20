@@ -15,7 +15,7 @@ from numba import njit, prange
 from scipy import ndimage as ndi
 from skimage.segmentation import watershed
 
-DEM = Path(os.environ.get('DEM_GLO30', Path.home() / 'dev/sosgalapagos-datos/geodatos/descargas/dem'))
+DEM = Path(os.environ.get('DEM_GLO30', Path(os.environ.get('GEODATOS_DESCARGAS', 'geodatos/descargas')) / 'dem'))
 CACHE = Path(os.environ.get('CACHE_06', '/tmp/p06/cache'))
 SESGO = 2.5  # m: el Copernicus queda 2 a 3 m por debajo de las cotas del IGM
 MLAT = 110574.0

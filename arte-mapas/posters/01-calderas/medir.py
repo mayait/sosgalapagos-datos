@@ -10,6 +10,7 @@ recentra en el centroide del borde y se repite. Sale `medidas.json` y una hoja d
   profundidad  mediana de la altura del borde menos el percentil 2 del interior
   cumbre       máximo del modelo en la zona del edificio (ver `cumbre` en SITIOS)
 """
+import os
 import glob
 import json
 import math
@@ -24,7 +25,7 @@ from scipy.ndimage import gaussian_filter, map_coordinates
 from skimage.draw import polygon as relleno
 
 AQUI = Path(__file__).parent
-DEM = "/Users/julian/dev/sosgalapagos-datos/geodatos/descargas/dem/*.tif"
+DEM = os.environ.get("GEODATOS_DESCARGAS", "geodatos/descargas") + "/dem/*.tif"
 MY, MX = 110574 / 3600, 111320 / 3600      # metros por segundo de arco cerca del ecuador
 
 # nombre: lat, lon aproximadas; radio mínimo y máximo del borde (m); tipo; sector abierto (azimut); radio de cumbre (km)

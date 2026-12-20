@@ -7,7 +7,7 @@ la claridad L*) en los dos y busca los sitios donde la lámina conserva menos de
 que es donde una sombra puede estar tapando un rótulo o una cota. Saca un mapa de toda la hoja y los
 peores sitios, lado a lado con el escaneo, para mirarlos.
 
-Uso:  geodatos/.venv/bin/python -I laminas/hoja-antigua-relieve/06_comprobar_tinta.py LAMINA_A0.tif DIR
+Uso:  geodatos/.venv/bin/python -I arte-mapas/hoja-antigua-relieve/06_comprobar_tinta.py LAMINA_A0.tif DIR
 """
 import os
 import sys

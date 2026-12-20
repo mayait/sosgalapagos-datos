@@ -4,7 +4,7 @@
 
     blender -b --factory-startup -P esculpido_yeso_blender.py -- '{"stl": "…_positivo.stl", "vista": "cenital", "px": 6400, "salida": "x.npy"}'
 
-Escribe luz lineal (.npy); la revela `laminas/relieve-stl/revelar.py`. La perspectiva usa la cámara de
+Escribe luz lineal (.npy); la revela `arte-mapas/relieve-stl/revelar.py`. La perspectiva usa la cámara de
 `esculpido_blender.py` (desde el sur-suroeste, a 40°), sin desenfoque. `ventana`: recorte [x0, y0, x1, y1] de 0 a 1.
 """
 import json

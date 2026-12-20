@@ -16,9 +16,9 @@ from scipy import ndimage as nd
 
 AQUI = Path(__file__).resolve().parent
 TRABAJO = Path(os.environ.get("NG07_TRABAJO", "/private/tmp/ng07"))
-DEM = Path(os.environ.get("NG07_DEM", "/Users/julian/dev/sosgalapagos-datos/geodatos/descargas/dem"))
-SALIDA = Path(os.environ.get("NG07_SALIDA", "/Users/julian/.orca/bots/sosgalapagos/entregas/posters/07-naturgemalde"))
-EMBLEMA = Path("/Users/julian/.orca/bots/sosgalapagos/entregas/carta-galapagos/emblema-art-galapagos.svg")
+DEM = Path(os.environ.get("NG07_DEM", os.environ.get("GEODATOS_DESCARGAS", "geodatos/descargas") + "/dem"))
+SALIDA = Path(os.environ.get("NG07_SALIDA", os.environ.get("ENTREGAS", "entregas") + "/posters/07-naturgemalde"))
+EMBLEMA = Path(os.environ.get("ENTREGAS", "entregas") + "/carta-galapagos/emblema-art-galapagos.svg")
 
 PAPEL = (0xF4, 0xED, 0xDC)
 VERDE = (0x7E, 0x8F, 0x62)

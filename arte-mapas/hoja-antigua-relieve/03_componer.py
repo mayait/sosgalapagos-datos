@@ -8,7 +8,7 @@ con su sombra y un pie editorial de Art Galápagos. Saca el PNG (todo ráster) y
 (imagen + textos vectoriales con las fuentes incrustadas).
 
 Uso:
-  geodatos/.venv/bin/python -I laminas/hoja-antigua-relieve/03_componer.py --pieza 1953 \
+  geodatos/.venv/bin/python -I arte-mapas/hoja-antigua-relieve/03_componer.py --pieza 1953 \
       [--ppp 400] [--tinta 0.6] [--exag 6] [--salida DIR] [--nombre hoja] [--solo-png]
 """
 import argparse

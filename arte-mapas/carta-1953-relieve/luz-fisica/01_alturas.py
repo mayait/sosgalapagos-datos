@@ -2,7 +2,7 @@
 # Licencia Apache 2.0 (ver LICENSE y NOTICE): puede reutilizarse dando crédito.
 """Carta de 1953, luz física · paso 1: alturas finas recortadas por la costa dibujada.
 
-Parte del ajuste que ya hizo laminas/hoja-antigua-relieve/01_ajuste_1953.py (ajuste.json y
+Parte del ajuste que ya hizo arte-mapas/hoja-antigua-relieve/01_ajuste_1953.py (ajuste.json y
 alturas.npz) y vuelve a muestrear el Copernicus GLO-30 al doble de resolución (≈ 24 m por
 celda), con la misma traslación de cada isla. Diferencias con la vista previa:
   · el relieve termina donde la carta dibuja la costa: ninguna mancha se sale de la línea;

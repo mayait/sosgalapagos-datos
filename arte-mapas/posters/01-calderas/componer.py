@@ -10,6 +10,7 @@ Escribe en <salida>/master el TIFF (16 bits en v1 y v3), el JPEG 95 4:4:4 y el P
 Todo lo que es línea o letra se dibuja primero en un PDF vectorial con la página en
 milímetros; el sombreado se calcula a la resolución final, sin ampliar ninguna imagen.
 """
+import os
 import argparse
 import hashlib
 import math
@@ -33,7 +34,7 @@ from relieve import LADO, medidas
 
 Image.MAX_IMAGE_PIXELS = None
 ICC = Path("/System/Library/ColorSync/Profiles/sRGB Profile.icc").read_bytes()
-EMBLEMA = Path("/Users/julian/.orca/bots/sosgalapagos/entregas/carta-galapagos/emblema-art-galapagos.svg")
+EMBLEMA = Path(os.environ.get("ENTREGAS", "entregas") + "/carta-galapagos/emblema-art-galapagos.svg")
 MM = 72 / 25.4
 
 PAPEL = (0xF2, 0xED, 0xE3)

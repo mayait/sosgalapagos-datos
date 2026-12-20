@@ -99,7 +99,7 @@ Aviso de Copernicus que va en el pie: «Produced using Copernicus WorldDEM-30 ©
 
 ## Cómo se rehace
 
-Antes hace falta `laminas/hoja-antigua-relieve/01_ajuste_1953.py` (lleva la elevación a los píxeles de la carta), y para las comparaciones, los pases de luz de esa misma carpeta. Los datos viven en `geodatos/descargas/hoja-antigua/`, fuera de git, junto con el emblema (`emblema-art-galapagos.svg`).
+Antes hace falta `arte-mapas/hoja-antigua-relieve/01_ajuste_1953.py` (lleva la elevación a los píxeles de la carta), y para las comparaciones, los pases de luz de esa misma carpeta. Los datos viven en `geodatos/descargas/hoja-antigua/`, fuera de git, junto con el emblema (`emblema-art-galapagos.svg`).
 
 ```sh
 P="geodatos/.venv/bin/python -I"; A=arte-mapas/carta-1953-relieve/tinta-de-epoca

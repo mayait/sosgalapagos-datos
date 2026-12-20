@@ -22,7 +22,7 @@ Salidas en trabajo/:
   control_ajuste.jpg   comprobación visual: costa y calderas modernas sobre la carta
 
 Uso:
-  /Users/julian/dev/sosgalapagos-datos/geodatos/.venv/bin/python -I arte-mapas/volcanes-del-oeste/01_alinear_dem.py
+  geodatos/.venv/bin/python -I arte-mapas/volcanes-del-oeste/01_alinear_dem.py
 """
 import glob
 import json
@@ -40,7 +40,7 @@ Image.MAX_IMAGE_PIXELS = None
 
 AQUI = Path(__file__).resolve().parent
 ESCANEO = Path(os.environ.get("ESCANEO_1953", AQUI / "descargas" / "carta1375_1953.jpg"))
-DEM_DIR = Path(os.environ.get("DEM_DIR", "/Users/julian/dev/sosgalapagos-datos/geodatos/descargas/dem"))
+DEM_DIR = Path(os.environ.get("DEM_DIR", os.environ.get("GEODATOS_DESCARGAS", "geodatos/descargas") + "/dem"))
 TRABAJO = AQUI / "trabajo"
 TRABAJO.mkdir(parents=True, exist_ok=True)
 

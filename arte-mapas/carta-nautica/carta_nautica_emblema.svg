@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Emblema de «Art Galápagos» para la lámina batimétrica: dibujo original, a una tinta.
-     Lo genera geodatos/scripts/42_carta_nautica.py si este archivo no existe. Para usar otro emblema,
+     Lo genera arte-mapas/carta-nautica/carta_nautica.py si este archivo no existe. Para usar otro emblema,
      reemplaza este archivo por un SVG de trazados con relleno (textos convertidos a curvas).
      SOS Galápagos · © 2026 Universidad San Francisco de Quito (USFQ) · Autor: Julián Maya. Apache 2.0. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">

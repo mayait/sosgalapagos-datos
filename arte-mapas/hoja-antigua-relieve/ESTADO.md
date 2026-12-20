@@ -1,7 +1,7 @@
 # Estado · hoja antigua con relieve (20-dic-2026)
 
 ## Entregado
-- Carta de FitzRoy (1841) con relieve, segunda versión (tinta sin umbral duro, luz sin parches): láminas A1 (la recomendada), A2 y A0 y máster de 1000 × 1333 mm, a 300 ppp, cada una en TIFF, JPEG y PDF; el máster también en TIFF de 16 bits. Están en `~/.orca/bots/sosgalapagos/entregas/hoja-antigua-relieve/`, con recortes al 100 % y al 300 % en `avances/`.
+- Carta de FitzRoy (1841) con relieve, segunda versión (tinta sin umbral duro, luz sin parches): láminas A1 (la recomendada), A2 y A0 y máster de 1000 × 1333 mm, a 300 ppp, cada una en TIFF, JPEG y PDF; el máster también en TIFF de 16 bits. Están en `$ENTREGAS/hoja-antigua-relieve/`, con recortes al 100 % y al 300 % en `avances/`.
 - Carta de 1953: vistas 02 (sepia) y 03 (tinta de color) en `avances/`. Su render de impresión no está hecho.
 
 ## Pendiente

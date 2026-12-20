@@ -22,7 +22,7 @@ Salidas (en geodatos/descargas/hoja-antigua/, fuera de git):
   ajuste.json        retícula, traslación y solape de cada isla
   control_ajuste.jpg carta con la costa moderna encima, para mirarla
 
-Uso:  geodatos/.venv/bin/python -I laminas/hoja-antigua-relieve/01_ajuste_1953.py
+Uso:  geodatos/.venv/bin/python -I arte-mapas/hoja-antigua-relieve/01_ajuste_1953.py
 """
 import glob
 import json

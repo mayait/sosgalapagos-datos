@@ -19,7 +19,7 @@ from shapely.ops import polygonize, unary_union
 CRS = "+proj=merc +lon_0=-90.5 +datum=WGS84 +units=m"  # en el ecuador, Mercator casi no deforma
 A_M = Transformer.from_crs("EPSG:4326", CRS, always_xy=True)
 DATOS = os.environ.get("HACHURAS_DATOS", "/tmp/hach/datos")
-DEM = os.environ.get("HACHURAS_DEM", "/Users/julian/dev/sosgalapagos-datos/geodatos/descargas/dem")
+DEM = os.environ.get("HACHURAS_DEM", os.environ.get("GEODATOS_DESCARGAS", "geodatos/descargas") + "/dem")
 
 
 class Hoja:

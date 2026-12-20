@@ -20,7 +20,7 @@ Y saca los 3 recortes de verificación de 1500 × 1000 px al 100 % y al 300 % de
 
 Uso (detrás del candado de memoria si convive con otros procesos grandes):
   /usr/bin/lockf -k /tmp/art-galapagos-memoria.lock nice -n 10 \
-    /Users/julian/dev/sosgalapagos-datos/geodatos/.venv/bin/python -I \
+    geodatos/.venv/bin/python -I \
     arte-mapas/volcanes-del-oeste/04_final_impresion.py
 """
 import io
@@ -44,9 +44,9 @@ TESELAS = TRABAJO / "teselas_final"
 FUENTES = AQUI / "descargas" / "fuentes"
 EMBLEMA_SVG = Path(os.environ.get(
     "EMBLEMA_SVG",
-    "/Users/julian/.orca/bots/sosgalapagos/entregas/carta-galapagos/emblema-art-galapagos.svg",
+    os.environ.get("ENTREGAS", "entregas") + "/carta-galapagos/emblema-art-galapagos.svg",
 ))
-ENTREGA = Path("/Users/julian/.orca/bots/sosgalapagos/entregas/relieve-sobre-carta/volcanes-del-oeste")
+ENTREGA = Path(os.environ.get("ENTREGAS", "entregas") + "/relieve-sobre-carta/volcanes-del-oeste")
 FINAL_DIR = ENTREGA / "final"
 AVANCES_DIR = ENTREGA / "avances"
 VERIF_DIR = FINAL_DIR / "verificacion"

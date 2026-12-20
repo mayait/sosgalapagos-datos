@@ -70,7 +70,7 @@ Las obras de Scott Reinhard y Muir Way solo se miraron como referencia; nada de 
 
 ## Cómo se rehace
 
-Datos en `geodatos/descargas/carta-1953/` (fuera de git): el escaneo (`carta1375_1953.jpg`), `ajuste.json` y `alturas.npz` de `laminas/hoja-antigua-relieve/01_ajuste_1953.py`, `emblema.svg` y las carpetas `fuentes/` y `dem/` (teselas de Darwin y Wolf).
+Datos en `geodatos/descargas/carta-1953/` (fuera de git): el escaneo (`carta1375_1953.jpg`), `ajuste.json` y `alturas.npz` de `arte-mapas/hoja-antigua-relieve/01_ajuste_1953.py`, `emblema.svg` y las carpetas `fuentes/` y `dem/` (teselas de Darwin y Wolf).
 
 ```sh
 P="geodatos/.venv/bin/python -I"; D=arte-mapas/carta-1953-relieve/luz-fisica

@@ -85,7 +85,7 @@ Decisiones de Julián (20-dic-2026): quiere esta pieza en yeso, la misma del ren
 ## Cómo se rehacen
 
 ```sh
-cd arte/relieve-galapagos
+cd arte-mapas/relieve-galapagos
 uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python -I terreno.py descargar          # ≈ 40 min: GMRT arma cada tesela al vuelo (≈ 1 por minuto)
 .venv/bin/python -I batimetrico.py --ppp 100      # borrador, 1 min

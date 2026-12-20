@@ -18,7 +18,7 @@ FitzRoy, que está corrida y deformada respecto a la real.
 Salidas en geodatos/descargas/hoja-antigua/1841/: alturas.npz, ajuste.json y control_ajuste.jpg
 (la costa moderna encajada, en rojo, sobre la carta).
 
-Uso:  geodatos/.venv/bin/python -I laminas/hoja-antigua-relieve/01_ajuste_1841.py
+Uso:  geodatos/.venv/bin/python -I arte-mapas/hoja-antigua-relieve/01_ajuste_1841.py
 """
 import glob
 import json

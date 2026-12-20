@@ -30,8 +30,8 @@ from lavado import pintar
 
 AQUI = Path(__file__).parent
 CACHE = relieve.CACHE
-ENTREGA = Path(os.environ.get('ENTREGA_06', Path.home() / '.orca/bots/sosgalapagos/entregas/posters/06-alturas-comparadas'))
-EMBLEMA = Path.home() / '.orca/bots/sosgalapagos/entregas/carta-galapagos/emblema-art-galapagos.svg'
+ENTREGA = Path(os.environ.get('ENTREGA_06', Path(os.environ.get('ENTREGAS', 'entregas')) / 'posters/06-alturas-comparadas'))
+EMBLEMA = Path(os.environ.get('ENTREGAS', 'entregas')) / 'carta-galapagos/emblema-art-galapagos.svg'
 MM = 72 / 25.4
 SANGRE = 5  # mm de papel fuera del corte, a tamaño base
 PAPEL = (0xF0, 0xE7, 0xD3)

@@ -7,6 +7,7 @@
 Cada tamaño se graba de nuevo (no se reduce el grande): el hueco entre líneas y el grosor mínimo
 son de imprenta, en milímetros reales. Después, `master.py` saca TIFF, JPEG, vistas y recortes.
 """
+import os
 import math
 import re
 import sys
@@ -21,7 +22,7 @@ import grabado as B
 import vistas as V
 
 AQUI = Path(__file__).resolve().parent
-ENTREGAS = Path('/Users/julian/.orca/bots/sosgalapagos/entregas')
+ENTREGAS = Path(os.environ.get("ENTREGAS", "entregas"))
 SALIDA = ENTREGAS / 'posters/02-perfiles-de-costa'
 EMBLEMA = ENTREGAS / 'carta-galapagos/emblema-art-galapagos.svg'
 MM = 72 / 25.4

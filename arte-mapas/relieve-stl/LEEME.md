@@ -14,7 +14,7 @@ Los doce cuadros del póster «Calderas de Galápagos», y algunas islas, como s
 
 ```sh
 export DEM_DIR=…/geodatos/descargas/dem
-P="geodatos/.venv/bin/python -I"; D=laminas/relieve-stl        # además: numba y tifffile
+P="geodatos/.venv/bin/python -I"; D=arte-mapas/relieve-stl        # además: numba y tifffile
 $P $D/generar.py SALIDA                  # todo; o: generar.py SALIDA calderas
 blender -b -t 4 --factory-startup -P $D/vista_blender.py -- \
   '{"stl": ["…_positivo.stl"], "columnas": 3, "vista": "cenital", "lado_px": 6400, "muestras": 128, "salida": "foto.npy"}'

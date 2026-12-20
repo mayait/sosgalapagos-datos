@@ -6,7 +6,7 @@ Solo es una vista de cómo quedaría en la pared: parte la vista de 2000 px de u
 serie A en una cuadrícula de cuadros iguales (2 × 2 cuadros A2 suman un A0) con su marco y su
 separación. No genera archivos de impresión.
 
-Uso:  geodatos/.venv/bin/python -I laminas/hoja-antigua-relieve/05_propuesta_cuadros.py VISTA.jpg SALIDA.jpg \
+Uso:  geodatos/.venv/bin/python -I arte-mapas/hoja-antigua-relieve/05_propuesta_cuadros.py VISTA.jpg SALIDA.jpg \
           [--filas 2] [--columnas 2] [--cuadro A2] [--separacion-mm 40]
 """
 import argparse

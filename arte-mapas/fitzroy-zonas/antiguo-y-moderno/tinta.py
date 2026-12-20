@@ -28,7 +28,7 @@ CORTE, PENDIENTE = 0.48, 0.15       # la curva: dónde cruza entre hueco y trazo
 
 
 def _modulo(nombre, archivo):
-    s = importlib.util.spec_from_file_location(nombre, os.path.join(RAIZ, "laminas", "hoja-antigua-relieve", archivo))
+    s = importlib.util.spec_from_file_location(nombre, os.path.join(RAIZ, "arte-mapas", "hoja-antigua-relieve", archivo))
     m = importlib.util.module_from_spec(s)
     s.loader.exec_module(m)
     return m

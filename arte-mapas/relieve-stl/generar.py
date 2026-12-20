@@ -2,7 +2,7 @@
 # Licencia Apache 2.0 (ver LICENSE y NOTICE): puede reutilizarse dando crédito.
 """Relieve en STL · genera las piezas: positivo, positivo ligero y molde, y comprueba cada archivo en disco.
 
-  DEM_DIR=… python laminas/relieve-stl/generar.py SALIDA [calderas | isabela-y-fernandina | archipielago | …]
+  DEM_DIR=… python arte-mapas/relieve-stl/generar.py SALIDA [calderas | isabela-y-fernandina | archipielago | …]
 """
 import json
 import os

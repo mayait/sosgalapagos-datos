@@ -23,7 +23,7 @@ import trazos as T
 AQUI = os.path.dirname(os.path.abspath(__file__))
 FUENTES = os.environ.get("HACHURAS_FUENTES", "/tmp/hach/font")
 EMBLEMA = os.environ.get("HACHURAS_EMBLEMA",
-                         "/Users/julian/.orca/bots/sosgalapagos/entregas/carta-galapagos/emblema-art-galapagos.svg")
+                         os.environ.get("ENTREGAS", "entregas") + "/carta-galapagos/emblema-art-galapagos.svg")
 NEGRO, HUESO, SEPIA, AZUL = "#1E1A17", "#F3EEE2", "#4A3524", "#5D7C88"
 R, I, TIT = (P.Letra(os.path.join(FUENTES, f)) for f in
              ("OldStandard-Regular.ttf", "OldStandard-Italic.ttf", "LibreCaslonDisplay-Regular.ttf"))

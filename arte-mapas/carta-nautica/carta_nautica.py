@@ -14,7 +14,7 @@ Fuentes (todas se descargan a descargas/carta_nautica/, que no va a git)
   Reservas marinas . Trazo propio y aproximado, sin capas de terceros: la Reserva Marina de Galápagos es la línea de
                      40 millas náuticas alrededor de la envolvente de las islas (costa de OpenStreetMap), y la
                      Reserva Marina Hermandad sale de los siete vértices del Acuerdo Ministerial MAATE-2022-041.
-                     Todas las fuentes permiten la venta de la lámina: ver docs/carta-nautica.md.
+                     Todas las fuentes permiten la venta de la lámina: ver arte-mapas/carta-nautica/LEEME.md.
   Declinación ...... Modelo Magnético Mundial WMM2025 (NOAA NCEI y BGS). Dominio público.
   Tipografía ....... Liberation Serif y Liberation Sans (SIL OFL 1.1), incrustadas en el PDF.
 
@@ -27,13 +27,13 @@ Qué hace
      cartela, notas, escalas gráficas y los sellos de «Art Galápagos».
   5. Escribe el PDF, comprueba su tamaño y sus fuentes, y saca las vistas PNG.
 
-El emblema se lee de scripts/carta_nautica_emblema.svg. Si se borra, se vuelve a dibujar; si Julián tiene el
-suyo, lo pone ahí (trazados con relleno; ver docs/carta-nautica.md).
+El emblema se lee de arte-mapas/carta-nautica/carta_nautica_emblema.svg. Si se borra, se vuelve a dibujar; si Julián tiene el
+suyo, lo pone ahí (trazados con relleno; ver arte-mapas/carta-nautica/LEEME.md).
 
 Uso, desde geodatos/:
-  .venv/bin/python -I scripts/42_carta_nautica.py                # todo: descarga, PDF y vistas
-  .venv/bin/python -I scripts/42_carta_nautica.py --sin-vistas   # solo el PDF
-  .venv/bin/python -I scripts/42_carta_nautica.py --sin-reservas # sin los límites de las reservas marinas
+  geodatos/.venv/bin/python -I arte-mapas/carta-nautica/carta_nautica.py                # todo: descarga, PDF y vistas
+  geodatos/.venv/bin/python -I arte-mapas/carta-nautica/carta_nautica.py --sin-vistas   # solo el PDF
+  geodatos/.venv/bin/python -I arte-mapas/carta-nautica/carta_nautica.py --sin-reservas # sin los límites de las reservas marinas
 Salidas: ../informes/carta-galapagos/ (solo local, no va a git)
 """
 import argparse
@@ -71,7 +71,7 @@ from shapely.ops import linemerge, polygonize, polylabel, substring, unary_union
 
 Image.MAX_IMAGE_PIXELS = None
 
-RAIZ = Path(__file__).resolve().parents[1]
+RAIZ = Path(__file__).resolve().parents[2] / "geodatos"  # carpeta geodatos/ (la carta vivía en geodatos/scripts/)
 CACHE = RAIZ / "descargas" / "carta_nautica"
 SALIDA = RAIZ.parent / "informes" / "carta-galapagos"
 EMBLEMA_SVG = Path(__file__).with_name("carta_nautica_emblema.svg")
@@ -715,7 +715,7 @@ def escribir_svg(geom, ruta, lado=400):
     ruta.write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<!-- Emblema de «Art Galápagos» para la lámina batimétrica: dibujo original, a una tinta.\n'
-        '     Lo genera geodatos/scripts/42_carta_nautica.py si este archivo no existe. Para usar otro emblema,\n'
+        '     Lo genera arte-mapas/carta-nautica/carta_nautica.py si este archivo no existe. Para usar otro emblema,\n'
         '     reemplaza este archivo por un SVG de trazados con relleno (textos convertidos a curvas).\n'
         '     SOS Galápagos · © 2026 Universidad San Francisco de Quito (USFQ) · Autor: Julián Maya. Apache 2.0. -->\n'
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {lado} {lado}" width="{lado}" height="{lado}">\n'

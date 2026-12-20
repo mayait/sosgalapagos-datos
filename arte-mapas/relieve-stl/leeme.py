@@ -122,6 +122,6 @@ Se volvieron a leer del disco los {sum(len(v['archivos']) for v in d.values())} 
 
 Si se venden las piezas, la mención puede ir en una etiqueta en el dorso o en la caja. Las organizaciones a cargo de Copernicus no responden por el uso de estos datos. Es una pieza artística, no un dato oficial ni una carta para navegar.
 
-Guion: `laminas/relieve-stl/` en el repositorio `sosgalapagos-datos`.
+Guion: `arte-mapas/relieve-stl/` en el repositorio `sosgalapagos-datos`.
 """
 open(os.path.join(sys.argv[1], "LEEME.md"), "w", encoding="utf-8").write(txt)

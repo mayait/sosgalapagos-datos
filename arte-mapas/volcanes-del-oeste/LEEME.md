@@ -12,7 +12,7 @@ Requisitos: Python del proyecto (`geodatos/.venv/bin/python` con `numpy`, `scipy
 2. Alinear el DEM Copernicus al recorte vertical (`3100 × 4384 px`, proporción 1:√2):
    ```sh
    /usr/bin/lockf -k /tmp/art-galapagos-ligero.lock nice -n 10 \
-     /Users/julian/dev/sosgalapagos-datos/geodatos/.venv/bin/python -I \
+     geodatos/.venv/bin/python -I \
      arte-mapas/volcanes-del-oeste/01_alinear_dem.py
    ```
 3. **Vistas previas (2000 px):**
@@ -20,7 +20,7 @@ Requisitos: Python del proyecto (`geodatos/.venv/bin/python` con `numpy`, `scipy
    /usr/bin/lockf -k /tmp/art-galapagos-blender.lock \
      /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup \
      -P arte-mapas/volcanes-del-oeste/02_render_blender.py -- --modo vista --nombre vista --lado 2000
-   nice -n 10 /Users/julian/dev/sosgalapagos-datos/geodatos/.venv/bin/python -I \
+   nice -n 10 geodatos/.venv/bin/python -I \
      arte-mapas/volcanes-del-oeste/03_componer.py --modo vistas
    ```
 4. **Másteres finales de impresión (1:1 por teselas, TIFF 16 b, TIFF 8 b, JPEG 97 4:4:4 y PDF en mm):**
@@ -32,7 +32,7 @@ Requisitos: Python del proyecto (`geodatos/.venv/bin/python` con `numpy`, `scipy
 
    # Exportación final (A3 300 ppp para violáceo y cálido; A4 300 ppp para encuadre cerrado) + recortes 100 % y 300 %
    /usr/bin/lockf -k /tmp/art-galapagos-memoria.lock nice -n 10 \
-     /Users/julian/dev/sosgalapagos-datos/geodatos/.venv/bin/python -I \
+     geodatos/.venv/bin/python -I \
      arte-mapas/volcanes-del-oeste/04_final_impresion.py
    ```
 

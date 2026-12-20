@@ -7,7 +7,7 @@ formas grandes generalizadas y detalle fino encima, luz del noroeste que gira un
 la ladera, pendiente fuerte siempre algo más oscura y más contraste cuanto más alto.
 
 Entrada: escaneo/carta1375_1953.jpg y 1953/{alturas.npz,ajuste.json}, que deja
-laminas/hoja-antigua-relieve/01_ajuste_1953.py. Salida: tinta/planchas.npz, en píxeles del escaneo:
+arte-mapas/hoja-antigua-relieve/01_ajuste_1953.py. Salida: tinta/planchas.npz, en píxeles del escaneo:
   tono   aguada: sombreado con todo el detalle (0 = papel, 1 = tinta llena)
   trazo  grosor del achurado: solo formas generalizadas, sin manchas
   luz    luz que recibe el papel gofrado (128 = papel plano)

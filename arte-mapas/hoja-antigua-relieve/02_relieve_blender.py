@@ -3,7 +3,7 @@
 """Hoja antigua con relieve · paso 2: la luz, en Blender (Cycles) y sin ventana.
 
     /usr/bin/lockf -k /tmp/art-galapagos-blender.lock blender -b -t 4 --factory-startup \
-        -P laminas/hoja-antigua-relieve/02_relieve_blender.py -- '{"pieza": "1953", "escala": 0.2}'
+        -P arte-mapas/hoja-antigua-relieve/02_relieve_blender.py -- '{"pieza": "1953", "escala": 0.2}'
 
 Levanta las islas de `<pieza>/alturas.npz` (paso 1) sobre una hoja blanca y las mira desde
 el cenit con cámara ortográfica. Como la cámara es cenital y el relieve solo sube, la carta

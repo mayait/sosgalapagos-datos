@@ -16,8 +16,8 @@ Genera:
     (tinta fina, relieve de calderas y texto pequeño), renderizados con malla paso=1.
 
 Uso:
-  /Users/julian/dev/sosgalapagos-datos/geodatos/.venv/bin/python -I arte-mapas/volcanes-del-oeste/03_componer.py --modo vistas
-  /Users/julian/dev/sosgalapagos-datos/geodatos/.venv/bin/python -I arte-mapas/volcanes-del-oeste/03_componer.py --modo recortes
+  geodatos/.venv/bin/python -I arte-mapas/volcanes-del-oeste/03_componer.py --modo vistas
+  geodatos/.venv/bin/python -I arte-mapas/volcanes-del-oeste/03_componer.py --modo recortes
 """
 import argparse
 import json
@@ -37,9 +37,9 @@ RENDERS = TRABAJO / "renders"
 FUENTES = AQUI / "descargas" / "fuentes"
 EMBLEMA_SVG = Path(os.environ.get(
     "EMBLEMA_SVG",
-    "/Users/julian/.orca/bots/sosgalapagos/entregas/carta-galapagos/emblema-art-galapagos.svg",
+    os.environ.get("ENTREGAS", "entregas") + "/carta-galapagos/emblema-art-galapagos.svg",
 ))
-SALIDA_DEF = Path("/Users/julian/.orca/bots/sosgalapagos/entregas/relieve-sobre-carta/volcanes-del-oeste/avances")
+SALIDA_DEF = Path(os.environ.get("ENTREGAS", "entregas") + "/relieve-sobre-carta/volcanes-del-oeste/avances")
 
 PALETAS = {
     # Referencia directa a Mount St. Helens 1983 (Scott Reinhard):

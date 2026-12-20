@@ -13,9 +13,9 @@ AQUI = pathlib.Path(__file__).resolve().parent
 PIEZA = AQUI.parent
 DATOS = PIEZA / "datos"            # no va a git
 SALIDA = PIEZA / "salida"          # no va a git
-WS = pathlib.Path.home() / "orca" / "workspaces" / "sosgalapagos-datos"
-COPERNICUS = pathlib.Path(os.environ.get("TG_COPERNICUS", WS / "seadevil/geodatos/descargas/laminas/dem"))
-GMRT = pathlib.Path(os.environ.get("TG_GMRT", WS / "volute/geodatos/descargas/arte/gmrt"))
+DESCARGAS = pathlib.Path(os.environ.get("GEODATOS_DESCARGAS", PIEZA.parents[1] / "geodatos" / "descargas"))
+COPERNICUS = pathlib.Path(os.environ.get("TG_COPERNICUS", DESCARGAS / "laminas/dem"))
+GMRT = pathlib.Path(os.environ.get("TG_GMRT", DESCARGAS / "arte/gmrt"))
 
 # Encuadres: límites en grados (oeste, sur, este, norte) y tamaño del raster del mapa (px, lado largo).
 ENCUADRES = {

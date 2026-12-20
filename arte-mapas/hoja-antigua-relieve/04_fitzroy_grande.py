@@ -12,8 +12,8 @@ un PDF que solo envuelve ese JPEG en una página del tamaño exacto; el máster 
 16 bits por canal.
 
 Uso:
-  geodatos/.venv/bin/python -I laminas/hoja-antigua-relieve/04_fitzroy_grande.py --recortes DIR   # tres recortes al 100 %
-  geodatos/.venv/bin/python -I laminas/hoja-antigua-relieve/04_fitzroy_grande.py --salida DIR     # máster, A0, A1 y A2
+  geodatos/.venv/bin/python -I arte-mapas/hoja-antigua-relieve/04_fitzroy_grande.py --recortes DIR   # tres recortes al 100 %
+  geodatos/.venv/bin/python -I arte-mapas/hoja-antigua-relieve/04_fitzroy_grande.py --salida DIR     # máster, A0, A1 y A2
 """
 import argparse
 import json

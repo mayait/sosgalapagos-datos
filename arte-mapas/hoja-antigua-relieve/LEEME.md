@@ -57,15 +57,15 @@ P=geodatos/.venv/bin/python
 C="nice -n 10 /usr/bin/lockf -k /tmp/art-galapagos-blender.lock"      # un trabajo pesado a la vez
 B="$C /Applications/Blender.app/Contents/MacOS/Blender -b -t 4 --factory-startup"
 
-$C $P -I laminas/hoja-antigua-relieve/00_reconstruir_tinta.py --ancho 9277      # piel del A0
-$C $P -I laminas/hoja-antigua-relieve/00_reconstruir_tinta.py --ancho 10867     # piel del máster
-DEM_DIR=geodatos/descargas/dem $P -I laminas/hoja-antigua-relieve/01_ajuste_1841.py
+$C $P -I arte-mapas/hoja-antigua-relieve/00_reconstruir_tinta.py --ancho 9277      # piel del A0
+$C $P -I arte-mapas/hoja-antigua-relieve/00_reconstruir_tinta.py --ancho 10867     # piel del máster
+DEM_DIR=geodatos/descargas/dem $P -I arte-mapas/hoja-antigua-relieve/01_ajuste_1841.py
 # luz en pequeño (da el papel plano y los percentiles) y luz por teselas a la mitad del tamaño de impresión
-$B -P laminas/hoja-antigua-relieve/02_relieve_blender.py -- '{"pieza":"1841","escala":0.3,"paso":2,"exag":6,"sol_altura":15}'
-$B -P laminas/hoja-antigua-relieve/02_relieve_blender.py -- \
+$B -P arte-mapas/hoja-antigua-relieve/02_relieve_blender.py -- '{"pieza":"1841","escala":0.3,"paso":2,"exag":6,"sol_altura":15}'
+$B -P arte-mapas/hoja-antigua-relieve/02_relieve_blender.py -- \
   '{"pieza":"1841","escala":0.937856033143449,"paso":2,"factor":2,"exag":6,"sol_altura":15,"sol_tamano":10,"suaviza_m":130,"muestras":160,"tesela":1024,"margen":32,"carpeta":"teselas_c"}'
-EMBLEMA_SVG=ruta/al/emblema.svg $C $P -I laminas/hoja-antigua-relieve/04_fitzroy_grande.py --teselas teselas_c --salida DIR
-$P -I laminas/hoja-antigua-relieve/06_comprobar_tinta.py DIR/fitzroy-1841-relieve_A0_300ppp.tif DIR/comprobacion
+EMBLEMA_SVG=ruta/al/emblema.svg $C $P -I arte-mapas/hoja-antigua-relieve/04_fitzroy_grande.py --teselas teselas_c --salida DIR
+$P -I arte-mapas/hoja-antigua-relieve/06_comprobar_tinta.py DIR/fitzroy-1841-relieve_A0_300ppp.tif DIR/comprobacion
 ```
 
 En una Mac de 16 GB compartida: un solo trabajo pesado a la vez (`lockf`), Blender con 4 hilos y en CPU (la GPU se queda sin memoria).

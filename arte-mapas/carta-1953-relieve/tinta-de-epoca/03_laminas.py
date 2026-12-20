@@ -210,7 +210,7 @@ def recortes(dir_, lev):
 
 def comparaciones(dir_, lev, fitz=None):
     """A la misma escala: vista previa anterior (recalculada) | esta versión | FitzRoy. Y plana | levantada."""
-    C = modulo(os.path.join(T.RAIZ, "laminas", "hoja-antigua-relieve", "03_componer.py"))
+    C = modulo(os.path.join(T.RAIZ, "arte-mapas", "hoja-antigua-relieve", "03_componer.py"))
     previa = C.carta_con_relieve("1953", C.PIEZAS["1953"], 0.7, 0.45)
     f = ImageFont.truetype(os.path.join(W, "fuentes", "CormorantGaramond-SemiBold.ttf"), 40)
 
@@ -243,8 +243,7 @@ if __name__ == "__main__":
     ap.add_argument("que", nargs="*", default=["recortes", "entera", "cercana"])
     ap.add_argument("--salida", required=True)
     ap.add_argument("--plana", action="store_true", help="sin la luz del papel gofrado")
-    ap.add_argument("--fitzroy", default=os.path.expanduser(
-        "~/.orca/bots/sosgalapagos/entregas/hoja-antigua-relieve/avances"))
+    ap.add_argument("--fitzroy", default=os.path.join(os.environ.get("ENTREGAS", "entregas"), "hoja-antigua-relieve", "avances"))
     a = ap.parse_args()
     os.makedirs(a.salida, exist_ok=True)
     for q in a.que:

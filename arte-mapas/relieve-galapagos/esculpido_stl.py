@@ -23,8 +23,7 @@ from shapely.geometry import Polygon
 from skimage.morphology import skeletonize
 
 AQUI = pathlib.Path(__file__).resolve().parent
-MALLAS = next((c for c in (pathlib.Path(os.environ.get("RELIEVE_STL", "/no")), AQUI.parents[1] / "arte-mapas" / "relieve-stl",
-                          AQUI.parents[1] / "laminas" / "relieve-stl") if (c / "malla.py").exists()), None)
+MALLAS = next((c for c in (pathlib.Path(os.environ.get("RELIEVE_STL", "/no")), AQUI.parent / "relieve-stl") if (c / "malla.py").exists()), None)
 if MALLAS is None:
     sys.exit("Falta la carpeta relieve-stl (malla.py, comprobar.py, alturas.py): indícala con RELIEVE_STL=…")
 sys.path[:0] = [str(AQUI), str(MALLAS)]

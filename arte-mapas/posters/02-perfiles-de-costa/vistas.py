@@ -6,6 +6,7 @@ Para cada columna de la vista se marcha desde el mar hacia tierra y se guarda, p
 de la imagen, el primer punto de terreno que se ve (distancia, altura, pendientes). Con eso
 `grabado.py` traza siluetas, crestas y líneas de buril. Nada se suaviza en la silueta.
 """
+import os
 import glob
 import math
 from pathlib import Path
@@ -16,7 +17,7 @@ from numba import njit, prange
 from rasterio.merge import merge
 from scipy.ndimage import gaussian_filter, label
 
-DEM = Path('/Users/julian/dev/sosgalapagos-datos/geodatos/descargas/dem')
+DEM = Path(os.environ.get("GEODATOS_DESCARGAS", "geodatos/descargas") + '/dem')
 R = 6371000.0
 MLAT = 110574.0   # m por grado de latitud en el ecuador
 MLON = 111320.0   # m por grado de longitud (por cos lat)

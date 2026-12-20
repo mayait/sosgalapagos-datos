@@ -4,13 +4,13 @@ Pieza artística de la edición «Art Galápagos»: un mapa batimétrico del arc
 
 ## Cómo se genera
 
-Desde `geodatos/`:
+Desde la raíz del repositorio:
 
 ```sh
-.venv/bin/python -I scripts/42_carta_nautica.py --formato todos   # B0, A0, A1, A2 y A3
-.venv/bin/python -I scripts/42_carta_nautica.py --formato A0      # un solo tamaño
-.venv/bin/python -I scripts/42_carta_nautica.py --borrador        # solo PDF y vista de 2000 px
-.venv/bin/python -I scripts/42_carta_nautica.py --sin-reservas    # sin los límites de las reservas
+geodatos/.venv/bin/python -I arte-mapas/carta-nautica/carta_nautica.py --formato todos   # B0, A0, A1, A2 y A3
+geodatos/.venv/bin/python -I arte-mapas/carta-nautica/carta_nautica.py --formato A0      # un solo tamaño
+geodatos/.venv/bin/python -I arte-mapas/carta-nautica/carta_nautica.py --borrador        # solo PDF y vista de 2000 px
+geodatos/.venv/bin/python -I arte-mapas/carta-nautica/carta_nautica.py --sin-reservas    # sin los límites de las reservas
 ```
 
 Descarga lo que falta a `geodatos/descargas/carta_nautica/` (no va a git) y escribe en `informes/carta-galapagos/` (solo local): un PDF por tamaño, el TIFF del A0 a 300 ppp, las vistas, los recortes y `resumen.json`. Tarda unos 30 segundos por tamaño.
@@ -51,7 +51,7 @@ Como comprobación, los cuatro vértices oficiales que caen sobre las líneas de
 
 ## Emblema y sellos
 
-Los sellos son de «Art Galápagos» y son dibujos propios. El emblema se lee de `geodatos/scripts/carta_nautica_emblema.svg`. Para usar otro, se reemplaza ese archivo por un SVG de trazados con relleno (textos convertidos a curvas, sin arcos `A`); si se borra, el guion lo vuelve a dibujar.
+Los sellos son de «Art Galápagos» y son dibujos propios. El emblema se lee de `arte-mapas/carta-nautica/carta_nautica_emblema.svg`. Para usar otro, se reemplaza ese archivo por un SVG de trazados con relleno (textos convertidos a curvas, sin arcos `A`); si se borra, el guion lo vuelve a dibujar.
 
 ## Lo que no lleva
 
