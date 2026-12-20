@@ -7,12 +7,14 @@
 set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
-PY="${PY:-/Users/julian/dev/sosgalapagos-datos/geodatos/.venv/bin/python}"
+ROOT="$(cd "$DIR/../.." && pwd)"
+PY="${PY:-$ROOT/geodatos/.venv/bin/python}"
 BLENDER="${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}"
-ENTREGA="${1:-/Users/julian/.orca/bots/sosgalapagos/entregas/relieve-sobre-carta/serie-de-islas-en-hojas}"
+ENTREGAS="${ENTREGAS:-$ROOT/entregas}"
+ENTREGA="${1:-$ENTREGAS/relieve-sobre-carta/serie-de-islas-en-hojas}"
 
 echo "=== 1. Preparar DEM Copernicus y base histórica 1953 ==="
-/usr/bin/lockf -k /tmp/art-galapagos-ligero.lock nice -n 10 "$PY" -I "$DIR/01_preparar_datos.py"
+/usr/bin/lockf -k /tmp/art-galapagos-memoria.lock nice -n 10 "$PY" -I "$DIR/01_preparar_datos.py"
 
 for isla in santa_cruz san_cristobal floreana santiago; do
   echo "=== 2. Piel cartográfica 2000 px: $isla ==="
@@ -47,6 +49,6 @@ cp "$DIR/salida/santa_cruz_2000_reinhard.png" "$ENTREGA/avances/01-santa-cruz-ho
 cp "$DIR/salida/santa_cruz_2000_suave.png" "$ENTREGA/avances/02-santa-cruz-luz-suave.png"
 
 echo "=== 5. Piel A2 (300 ppp) de Santa Cruz + montajes + recortes 100 % ==="
-/usr/bin/lockf -k /tmp/art-galapagos-ligero.lock nice -n 10 \
+/usr/bin/lockf -k /tmp/art-galapagos-memoria.lock nice -n 10 \
   "$PY" -I "$DIR/02_piel_cuadrangulo.py" --isla santa_cruz --alto 7016
 nice -n 10 "$PY" -I "$DIR/05_montaje_y_recortes.py" --entrega "$ENTREGA" --modo reinhard

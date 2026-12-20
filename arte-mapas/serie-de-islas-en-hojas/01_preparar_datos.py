@@ -14,7 +14,7 @@ Para cada isla definida en islas.json:
   4. Genera la silueta general del archipiélago para el mapa índice del pie.
 
 Uso:
-  nice -n 10 /Users/julian/dev/sosgalapagos-datos/geodatos/.venv/bin/python -I \
+  nice -n 10 geodatos/.venv/bin/python -I \
     arte-mapas/serie-de-islas-en-hojas/01_preparar_datos.py [--islas santa_cruz ...]
 """
 import argparse
@@ -33,7 +33,7 @@ from scipy import ndimage as ndi
 Image.MAX_IMAGE_PIXELS = None
 
 BASE = Path(__file__).resolve().parent
-DEM_DIR = Path(os.environ.get("DEM_DIR", "/Users/julian/dev/sosgalapagos-datos/geodatos/descargas/dem"))
+DEM_DIR = Path(os.environ.get("DEM_DIR", os.path.join(os.environ.get("GEODATOS_DESCARGAS", str(BASE.parents[1] / "geodatos" / "descargas")), "dem")))
 CARTA_1953 = BASE / "datos" / "fuentes_historicas" / "admiralty_1375_1953.jpg"
 OUT_DEM = BASE / "datos" / "dem"
 OUT_HIST = BASE / "datos" / "fuentes_historicas"

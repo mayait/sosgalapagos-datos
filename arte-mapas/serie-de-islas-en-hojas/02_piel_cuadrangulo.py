@@ -24,6 +24,7 @@ import argparse
 import io
 import json
 import math
+import os
 import subprocess
 from pathlib import Path
 
@@ -44,7 +45,8 @@ HIST_DIR = BASE / "datos" / "fuentes_historicas"
 OSM_PATH = BASE / "datos" / "osm" / "galapagos_4islas.json"
 FONT_DIR = BASE / "datos" / "fuentes"
 RENDER_DIR = BASE / "render"
-EMBLEMA_SVG = Path("/Users/julian/.orca/bots/sosgalapagos/entregas/carta-galapagos/emblema-art-galapagos.svg")
+ENTREGAS_DIR = Path(os.environ.get("ENTREGAS", "entregas"))
+EMBLEMA_SVG = Path(os.environ.get("EMBLEMA_SVG", str(ENTREGAS_DIR / "carta-galapagos" / "emblema-art-galapagos.svg")))
 
 
 def merc(lat):
@@ -73,18 +75,29 @@ def cargar_fuente(nombre, tam):
     return ImageFont.load_default(size=max(6, int(round(tam))))
 
 
-def teselar_papel(w, h, tono_objetivo=(243, 238, 226), fuerza_grano=0.85):
-    """Genera papel de archivo continuo a partir de la muestra de 1953."""
-    p_path = HIST_DIR / "papel_1953_tile.png"
-    tile = np.asarray(Image.open(p_path).convert("RGB"), np.float32)
-    # Extraer solo el grano relativo respecto a su media, luego aplicar tono cálido uniforme
-    media = tile.mean(axis=(0, 1), keepdims=True, dtype=np.float64).astype(np.float32)
-    grano = (tile - media) * fuerza_grano
-    th, tw = grano.shape[:2]
-    # Repetir sin costuras
+def teselar_papel(w, h, tono_objetivo=(243, 238, 226), fuerza_grano=0.85, sintetico=False):
+    """Genera papel de archivo continuo (muestra de 1953 o grano procedural de algodón para Serie C)."""
+    if sintetico:
+        # Grano procedural suave de papel de algodón (sin depender de escaneo)
+        rng = np.random.default_rng(1953)
+        tw, th = 512, 512
+        g_fino = rng.standard_normal((th, tw)).astype(np.float32) * 2.2
+        g_medio = ndi.gaussian_filter(rng.standard_normal((th, tw)).astype(np.float32), sigma=3.0) * 5.0
+        g_fibra = ndi.gaussian_filter(rng.standard_normal((th, tw)).astype(np.float32), sigma=(0.8, 4.5)) * 2.4
+        grano_1c = np.clip((g_fino + g_medio + g_fibra) * fuerza_grano, -7.0, 7.0)
+        grano = np.stack([grano_1c, grano_1c * 0.98, grano_1c * 0.92], axis=-1)
+        # Hacer tesela simétrica sin costuras
+        top = np.concatenate([grano, grano[:, ::-1]], axis=1)
+        tile_g = np.concatenate([top, top[::-1, :]], axis=0)
+    else:
+        p_path = HIST_DIR / "papel_1953_tile.png"
+        tile = np.asarray(Image.open(p_path).convert("RGB"), np.float32)
+        media = tile.mean(axis=(0, 1), keepdims=True, dtype=np.float64).astype(np.float32)
+        tile_g = (tile - media) * fuerza_grano
+    th, tw = tile_g.shape[:2]
     ny = int(math.ceil(h / th))
     nx = int(math.ceil(w / tw))
-    tiled = np.tile(grano, (ny, nx, 1))[:h, :w]
+    tiled = np.tile(tile_g, (ny, nx, 1))[:h, :w]
     base = np.array(tono_objetivo, np.float32)[None, None, :]
     return np.clip((base + tiled) / 255.0, 0.0, 1.0)
 
@@ -370,7 +383,7 @@ def rasterizar_emblema(tam_px, tinta=(44, 38, 32)):
     return Image.fromarray(arr, "RGBA")
 
 
-def dibujar_collar_y_marco(hoja, cfg, cfg_isla, meta, x0, y0, mw, mh, s):
+def dibujar_collar_y_marco(hoja, cfg, cfg_isla, meta, x0, y0, mw, mh, s, modo_c=False):
     """Dibuja marco graduado al minuto, coordenadas, cabecera de cuadrángulo y pie completo."""
     H, W = hoja.size[1], hoja.size[0]
     d = ImageDraw.Draw(hoja, "RGBA")
@@ -476,7 +489,14 @@ def dibujar_collar_y_marco(hoja, cfg, cfg_isla, meta, x0, y0, mw, mh, s):
     texto_espaciado(d, (W / 2.0, y_sub + 2 * s), sub_txt, f_sub, tinta_suave, tracking=2.2 * s, anchor="mm")
 
     # Derecha
-    texto_espaciado(d, (rx, y_top - 2 * s), f"CUADRÁNGULO {cfg_isla['escala_a2']}", f_sup_k, tinta_suave, tracking=1.3 * s, anchor="rm")
+    if modo_c:
+        # Escala exacta referida a A0 (ancho interior ≈ 703 mm)
+        dlon_m = (meta["lon_max"] - meta["lon_min"]) * 111320.0 * math.cos(math.radians(cfg_isla["lat_centro"]))
+        esc_a0 = int(round((dlon_m / 0.703) / 2500.0) * 2500)
+        esc_txt = f"CUADRÁNGULO 1 : {esc_a0:,}".replace(",", " ")
+    else:
+        esc_txt = f"CUADRÁNGULO {cfg_isla['escala_a2']}"
+    texto_espaciado(d, (rx, y_top - 2 * s), esc_txt, f_sup_k, tinta_suave, tracking=1.3 * s, anchor="rm")
     d.text((rx, y_sub - 6 * s), cfg_isla["centro_texto"], font=f_sup_s, fill=tinta_suave, anchor="rm")
 
     # 4. Pie de cuadrángulo (mapa índice + norte | escalas + leyenda | emblema + atribución)
@@ -561,21 +581,38 @@ def dibujar_collar_y_marco(hoja, cfg, cfg_isla, meta, x0, y0, mw, mh, s):
     # Líneas técnicas debajo de las escalas (con holgura respecto al emblema y al borde inferior)
     f_leg = cargar_fuente("CormorantGaramond-Medium.ttf", 10.6 * s)
     y_leg = y_bar2 + bh + int(round(20 * s))
-    d.text(
-        (cx, y_leg),
-        f"Curvas de nivel cada {cfg_isla['curva_menor']} m (maestras {cfg_isla['curva_maestra']} m) · Altitudes en metros · Mercator (WGS 84)",
-        font=f_leg, fill=tinta_suave, anchor="mt"
-    )
-    d.text(
-        (cx, y_leg + 14 * s),
-        "Base histórica: Carta del Almirantazgo n.º 1375 (1953, sobre cartas de EE. UU. hasta 1946, dominio público)",
-        font=f_leg, fill=tinta_suave, anchor="mt"
-    )
-    d.text(
-        (cx, y_leg + 28 * s),
-        "Relieve: Copernicus DEM GLO-30 (ESA / UE) · Cartografía base: © OpenStreetMap (ODbL)",
-        font=f_leg, fill=tinta_suave, anchor="mt"
-    )
+    if modo_c:
+        d.text(
+            (cx, y_leg),
+            f"Dibujo cartográfico contemporáneo en estilo de época (no es escaneo histórico) · Curvas cada {cfg_isla['curva_menor']} m (maestras {cfg_isla['curva_maestra']} m)",
+            font=f_leg, fill=tinta_suave, anchor="mt"
+        )
+        d.text(
+            (cx, y_leg + 14 * s),
+            "Altitudes en metros · Proyección Mercator (Datum WGS 84) · Escala referida al formato A0 (841 × 1 189 mm)",
+            font=f_leg, fill=tinta_suave, anchor="mt"
+        )
+        d.text(
+            (cx, y_leg + 28 * s),
+            "Relieve: Copernicus DEM GLO-30 (© DLR / Airbus, UE y ESA) · Cartografía base: © OpenStreetMap (ODbL)",
+            font=f_leg, fill=tinta_suave, anchor="mt"
+        )
+    else:
+        d.text(
+            (cx, y_leg),
+            f"Curvas de nivel cada {cfg_isla['curva_menor']} m (maestras {cfg_isla['curva_maestra']} m) · Altitudes en metros · Mercator (WGS 84)",
+            font=f_leg, fill=tinta_suave, anchor="mt"
+        )
+        d.text(
+            (cx, y_leg + 14 * s),
+            "Base histórica: Carta del Almirantazgo n.º 1375 (1953, sobre cartas de EE. UU. hasta 1946, dominio público)",
+            font=f_leg, fill=tinta_suave, anchor="mt"
+        )
+        d.text(
+            (cx, y_leg + 28 * s),
+            "Relieve: Copernicus DEM GLO-30 (ESA / UE) · Cartografía base: © OpenStreetMap (ODbL)",
+            font=f_leg, fill=tinta_suave, anchor="mt"
+        )
 
     # 4c. Emblema de Art Galápagos (derecha)
     emb_sz = int(round(pie_h * 0.72))
@@ -585,7 +622,7 @@ def dibujar_collar_y_marco(hoja, cfg, cfg_isla, meta, x0, y0, mw, mh, s):
     hoja.paste(emb, (ex0, ey0), emb)
 
 
-def generar_piel(nombre, alto=2000):
+def generar_piel(nombre, alto=2000, modo_c=False, sufijo=""):
     RENDER_DIR.mkdir(parents=True, exist_ok=True)
     cfg = json.loads((BASE / "islas.json").read_text(encoding="utf-8"))
     cfg_isla = cfg["islas"][nombre]
@@ -601,21 +638,19 @@ def generar_piel(nombre, alto=2000):
     y0 = int(round(H * cfg["margen_sup"]))
     mh = H - y0 - int(round(H * cfg["margen_inf"]))
 
-    # 1. Papel de archivo de toda la hoja (desde la muestra real de 1953)
-    hoja_arr = teselar_papel(W, H, tono_objetivo=(243, 238, 226), fuerza_grano=0.80)
+    # 1. Papel de archivo de toda la hoja
+    hoja_arr = teselar_papel(W, H, tono_objetivo=(243, 238, 226), fuerza_grano=0.80, sintetico=modo_c)
 
     # 2. Recortar el DEM al marco interior (sin el 10 % de padding de Blender)
     dem_pad = np.load(DEM_DIR / f"{nombre}_dem.npy")
     ph, pw = dem_pad.shape
     m = meta["margen_dem"]
-    # El rango con margen va de -m a 1+m (longitud 1 + 2m)
     f0 = m / (1.0 + 2.0 * m)
     f1 = (1.0 + m) / (1.0 + 2.0 * m)
     r0, r1 = int(round(ph * f0)), int(round(ph * f1))
     c0, c1 = int(round(pw * f0)), int(round(pw * f1))
     z_in = dem_pad[r0:r1, c0:c1]
 
-    # Remuestrear z_in al tamaño exacto del mapa (mh, mw) con spline suave
     ys_m = np.linspace(0, z_in.shape[0] - 1, mh)
     xs_m = np.linspace(0, z_in.shape[1] - 1, mw)
     z_map = ndi.map_coordinates(z_in, np.meshgrid(ys_m, xs_m, indexing="ij"), order=1, mode="nearest")
@@ -623,30 +658,36 @@ def generar_piel(nombre, alto=2000):
 
     # 3. Fondo marino plano en azul pálido de archivo + cinta litoral suave
     mar_base = np.array([216, 229, 228], np.float32) / 255.0
-    mar_litoral = np.array([199, 219, 219], np.float32) / 255.0
-    # Distancia desde la costa en píxeles (~350 m en el terreno)
+    mar_litoral = np.array([196, 217, 217], np.float32) / 255.0
     lon0, lon1 = meta["lon_min"], meta["lon_max"]
     my0, my1 = meta["y_min"], meta["y_max"]
     m_ancho = (lon1 - lon0) * 111320.0 * math.cos(math.radians(cfg_isla["lat_centro"]))
     px_por_km = mw / (m_ancho / 1000.0)
     dist_mar = ndi.distance_transform_edt(~tierra)
-    litoral = np.exp(-((dist_mar / max(2.0, 0.45 * px_por_km)) ** 1.6))
-    mapa = mar_base * (1.0 - 0.65 * litoral[..., None]) + mar_litoral * (0.65 * litoral[..., None])
+    litoral = np.exp(-((dist_mar / max(2.0, 0.55 * px_por_km)) ** 1.5))
+    mapa = mar_base * (1.0 - 0.70 * litoral[..., None]) + mar_litoral * (0.70 * litoral[..., None])
 
-    # 4. Integrar el grabado marino REAL de 1953 (sondeos, isóbatas, brújula) sin umbral duro
-    im_1953 = Image.open(HIST_DIR / f"{nombre}_1953.png").convert("RGB").resize((mw, mh), Image.LANCZOS)
-    c1953 = np.asarray(im_1953, np.float32) / 255.0
-    lum_1953 = 0.30 * c1953[..., 0] + 0.59 * c1953[..., 1] + 0.11 * c1953[..., 2]
-    # Fondo local suave para aislar tinta grabada (sondeos y líneas punteadas) sin alterar el azul del mar
-    bg_1953 = ndi.gaussian_filter(lum_1953, sigma=max(12.0, 20.0 * s))
-    tinta_1953 = np.clip((bg_1953 - lum_1953) / 0.48, 0.0, 1.0) ** 1.12
-    # Alejar suavemente de la costa (~0.45 km) para que la costa de 1953 no duplique la costa moderna
-    guarda_mar = np.clip((dist_mar - 0.38 * px_por_km) / max(3.0, 0.35 * px_por_km), 0.0, 1.0)
-    tinta_mar_1953 = tinta_1953 * guarda_mar
-    # Multiplicar tinta marina histórica en pizarra-azul suave (subcapa de archivo delicada)
-    color_tinta_mar = np.array([72, 90, 96], np.float32) / 255.0
-    fuerza_mar_1953 = 0.44
-    mapa = mapa * (1.0 - fuerza_mar_1953 * tinta_mar_1953[..., None]) + color_tinta_mar * (fuerza_mar_1953 * tinta_mar_1953[..., None])
+    if modo_c:
+        # Serie C (dibujo nuevo en estilo de época, 100 % nítido para A0 sin escaneo reescalado):
+        # bandas de agua grabadas (líneas costeras concéntricas clásicas tipo agua grabada en cobre)
+        for d_km, op in [(0.35, 0.28), (0.85, 0.20), (1.55, 0.13), (2.40, 0.08)]:
+            dist_px = d_km * px_por_km
+            banda = np.exp(-(((dist_mar - dist_px) / max(0.7, 0.85 * s)) ** 2))
+            col_lin = np.array([104, 134, 140], np.float32) / 255.0
+            mapa = mapa * (1.0 - op * banda[..., None]) + col_lin * (op * banda[..., None])
+        c1953 = None
+    else:
+        # 4. Integrar el grabado marino REAL de 1953 (sondeos, isóbatas, brújula) sin umbral duro
+        im_1953 = Image.open(HIST_DIR / f"{nombre}_1953.png").convert("RGB").resize((mw, mh), Image.LANCZOS)
+        c1953 = np.asarray(im_1953, np.float32) / 255.0
+        lum_1953 = 0.30 * c1953[..., 0] + 0.59 * c1953[..., 1] + 0.11 * c1953[..., 2]
+        bg_1953 = ndi.gaussian_filter(lum_1953, sigma=max(12.0, 20.0 * s))
+        tinta_1953 = np.clip((bg_1953 - lum_1953) / 0.48, 0.0, 1.0) ** 1.12
+        guarda_mar = np.clip((dist_mar - 0.38 * px_por_km) / max(3.0, 0.35 * px_por_km), 0.0, 1.0)
+        tinta_mar_1953 = tinta_1953 * guarda_mar
+        color_tinta_mar = np.array([72, 90, 96], np.float32) / 255.0
+        fuerza_mar_1953 = 0.44
+        mapa = mapa * (1.0 - fuerza_mar_1953 * tinta_mar_1953[..., None]) + color_tinta_mar * (fuerza_mar_1953 * tinta_mar_1953[..., None])
 
     # 5. Tierra en verdes y ocres suaves al estilo cuadrángulo USGS (Scott Reinhard)
     with open(OSM_PATH, encoding="utf-8") as f:
@@ -692,10 +733,11 @@ def generar_piel(nombre, alto=2000):
     tierra_col = tierra_col * (1.0 - 0.45 * cumbre_v[..., None]) + verde_alto * (0.45 * cumbre_v[..., None])
     tierra_col = tierra_col * (1.0 - 0.55 * lava_osm[..., None]) + lava_col * (0.55 * lava_osm[..., None])
 
-    # Sutil pátina histórica del tinte de papel/tierra de 1953 (15 %)
-    patina_1953 = ndi.gaussian_filter(c1953, sigma=(max(3.0, 5.0 * s), max(3.0, 5.0 * s), 0))
-    patina_med = float(patina_1953.mean(dtype=np.float64))
-    tierra_col = tierra_col * 0.88 + (tierra_col * (patina_1953 / (patina_med + 1e-5))) * 0.12
+    # Sutil pátina histórica del tinte de papel/tierra de 1953 (solo si no es modo_c)
+    if c1953 is not None:
+        patina_1953 = ndi.gaussian_filter(c1953, sigma=(max(3.0, 5.0 * s), max(3.0, 5.0 * s), 0))
+        patina_med = float(patina_1953.mean(dtype=np.float64))
+        tierra_col = tierra_col * 0.88 + (tierra_col * (patina_1953 / (patina_med + 1e-5))) * 0.12
 
     # Asentamientos urbanos OSM (trama sepia suave)
     urb_osm = rasterizar_poligonos_osm(
@@ -737,26 +779,29 @@ def generar_piel(nombre, alto=2000):
     # 7. Pegar mapa interior en la hoja completa y dibujar marco + cabecera + pie
     hoja_pil = Image.fromarray((hoja_arr * 255).astype(np.uint8)).convert("RGB")
     hoja_pil.paste(mapa_pil.convert("RGB"), (x0, y0))
-    dibujar_collar_y_marco(hoja_pil, cfg, cfg_isla, meta, x0, y0, mw, mh, s)
+    dibujar_collar_y_marco(hoja_pil, cfg, cfg_isla, meta, x0, y0, mw, mh, s, modo_c=modo_c)
 
-    piel_path = RENDER_DIR / f"{nombre}_piel_{H}.png"
-    tinta_path = RENDER_DIR / f"{nombre}_tinta_{H}.png"
-    layout_path = RENDER_DIR / f"{nombre}_layout_{H}.json"
+    tag = f"{sufijo}_{H}" if sufijo else f"{H}"
+    piel_path = RENDER_DIR / f"{nombre}_piel_{tag}.png"
+    tinta_path = RENDER_DIR / f"{nombre}_tinta_{tag}.png"
+    layout_path = RENDER_DIR / f"{nombre}_layout_{tag}.json"
 
     hoja_pil.save(piel_path)
     Image.fromarray((tinta_mask * 255).astype(np.uint8)).save(tinta_path)
     layout_path.write_text(json.dumps({
         "nombre": nombre, "W": W, "H": H, "x0": x0, "y0": y0, "mw": mw, "mh": mh
     }, indent=2), encoding="utf-8")
-    print(f"Piel guardada: {piel_path} ({W}x{H}, mapa interior {mw}x{mh})")
+    print(f"Piel guardada: {piel_path} ({W}x{H}, mapa interior {mw}x{mh}, modo_c={modo_c})")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--isla", required=True)
     ap.add_argument("--alto", type=int, default=2000)
+    ap.add_argument("--modo-c", action="store_true", help="Dibujo contemporáneo estilo época sin escaneo 1953 (para Serie C A0)")
+    ap.add_argument("--sufijo", default="")
     args = ap.parse_args()
-    generar_piel(args.isla, args.alto)
+    generar_piel(args.isla, args.alto, modo_c=args.modo_c, sufijo=args.sufijo)
 
 
 if __name__ == "__main__":

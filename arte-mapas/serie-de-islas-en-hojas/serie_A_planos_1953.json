@@ -1,0 +1,60 @@
+{
+  "serie": "Serie A · Planos hidrográficos de 1953 (escaneo histórico real)",
+  "formato_a3_px": [3508, 4961],
+  "dpi": 300,
+  "escala_natural": "1 : 36 000",
+  "planos": {
+    "bahia_academy": {
+      "hoja": "SHEET I OF IV",
+      "isla": "SANTA CRUZ ISLAND",
+      "titulo": "ACADEMY BAY",
+      "bbox_1953": [9148, 3898, 12288, 6930],
+      "margen_borde_px": [104, 100, 104, 96],
+      "lon_aprox": [-90.320, -90.258],
+      "lat_aprox": [-0.793, -0.733],
+      "exag": 5.5,
+      "sigma_km": 0.45,
+      "bump": 0.55,
+      "descripcion": "Puerto Ayora, Punta Estrada, Caamano Islet & Santa Cruz coastal escarpment"
+    },
+    "bahia_stephens": {
+      "hoja": "SHEET II OF IV",
+      "isla": "SAN CRISTOBAL ISLAND",
+      "titulo": "STEPHENS BAY",
+      "bbox_1953": [12284, 3898, 15926, 6930],
+      "margen_borde_px": [104, 100, 108, 96],
+      "lon_aprox": [-89.528, -89.457],
+      "lat_aprox": [-0.822, -0.766],
+      "exag": 4.8,
+      "sigma_km": 0.45,
+      "bump": 0.55,
+      "descripcion": "Kicker Rock, Cerro Brujo & 1954 magnetic compass rose"
+    },
+    "villamil": {
+      "hoja": "SHEET III OF IV",
+      "isla": "ISABELA ISLAND",
+      "titulo": "VILLAMIL",
+      "bbox_1953": [12456, 366, 15926, 3902],
+      "margen_borde_px": [104, 128, 134, 136],
+      "lon_aprox": [-91.022, -90.950],
+      "lat_aprox": [-1.022, -0.950],
+      "exag": 4.5,
+      "sigma_km": 0.50,
+      "bump": 0.55,
+      "descripcion": "Puerto Villamil, coastal reefs & southern slopes of Sierra Negra"
+    },
+    "bahia_elizabeth": {
+      "hoja": "SHEET IV OF IV",
+      "isla": "ISABELA ISLAND",
+      "titulo": "ELIZABETH BAY",
+      "bbox_1953": [9148, 366, 12460, 3902],
+      "margen_borde_px": [104, 128, 108, 136],
+      "lon_aprox": [-91.132, -91.065],
+      "lat_aprox": [-0.642, -0.573],
+      "exag": 5.5,
+      "sigma_km": 0.45,
+      "bump": 0.55,
+      "descripcion": "Perry Isthmus & volcanic coast between Sierra Negra and Alcedo"
+    }
+  }
+}
