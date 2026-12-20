@@ -31,7 +31,7 @@ from mathutils import Vector
 AQUI = os.path.dirname(os.path.abspath(__file__))
 p = {"pieza": "1953", "escala": 0.2, "paso": 3, "exag": 6.0, "bump": 0.5, "bump_km": 1.2, "sol_acimut": 315.0,
      "sol_altura": 25.0, "sol_tamano": 3.0, "muestras": 64,
-     "factor": 1, "tesela": 0, "margen": 48, "solo": None}
+     "factor": 1, "tesela": 0, "margen": 48, "solo": None, "suaviza_m": 0.0, "carpeta": "teselas"}
 if "--" in sys.argv:
     p.update(json.loads(sys.argv[sys.argv.index("--") + 1]))
 W = os.path.join(os.path.dirname(os.path.dirname(AQUI)), "geodatos", "descargas", "hoja-antigua", p["pieza"])
@@ -104,6 +104,10 @@ for k, (xa, ya, xb, yb) in enumerate(aj["parches"], start=1):
     z = alt[f"z{k}"].astype(np.float32)
     if min(z.shape) < 2 * paso + 2:
         continue
+    if p["suaviza_m"] > 0:
+        # El Copernicus trae rugosidad de pocos metros (lava, copas de árboles). Con el sol a 15° y exagerada,
+        # cada grumo arroja su sombrita y la luz queda a parches. Se alisa lo más fino antes de modelar.
+        z = np.where(z > 0, np.maximum(gauss(z, p["suaviza_m"] / mpp * F), 0.01), 0)
     if p["bump"] < 1:
         # «Resolution bumping»: se aplana a medias la rugosidad fina (lava, bosque) frente a la forma grande.
         g = gauss(z, p["bump_km"] * 1000 / mpp * F)
@@ -196,7 +200,7 @@ else:
         ca = [(xa - x0) * e, (ya - y0) * e, (xb - x0) * e, (yb - y0) * e]
         cajas.append((min(ca[0], ca[0] + dx_s * r) - 8, min(ca[1], ca[1] + dy_s * r) - 8,
                       max(ca[2], ca[2] + dx_s * r) + 8, max(ca[3], ca[3] + dy_s * r) + 8))
-    dt = os.path.join(W, "teselas")
+    dt = os.path.join(W, p["carpeta"])
     os.makedirs(dt, exist_ok=True)
     esc.render.use_border = True
     esc.render.use_crop_to_border = True

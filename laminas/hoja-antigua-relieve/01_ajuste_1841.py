@@ -36,7 +36,7 @@ Image.MAX_IMAGE_PIXELS = None
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 W = os.path.join(RAIZ, "geodatos", "descargas", "hoja-antigua")
 D = os.path.join(W, "1841")
-ESCANEO = os.path.join(W, "escaneo", "carta1375_1841.jpg")
+ESCANEO = os.environ.get("HOJA_ESCANEO", os.path.join(W, "escaneo", "carta1375_1841_rmg.tiff"))
 DEMS = [os.environ.get("DEM_DIR", os.path.join(RAIZ, "geodatos", "descargas", "dem")), os.path.join(W, "dem")]
 # Zona de la carta general donde se buscan islas (fuera quedan el título y los planos de fondeaderos).
 EXCLUIR = [(3300, 250, 5793, 4750), (0, 6725, 4350, 7828), (0, 0, 1100, 1560), (1500, 250, 3000, 1500),
