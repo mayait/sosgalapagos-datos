@@ -6,8 +6,10 @@ La luz se normaliza con el valor del mar plano (= 1). Donde es menor que 1 (lade
 sombras proyectadas) la carta se oscurece por multiplicación; donde es mayor (laderas al sol) se
 aclara hacia el papel. El marco y los márgenes no tienen relieve, así que quedan intactos.
 
-Uso: python -I 05_componer.py <carta.png> <luz.png> <salida.png> [opciones clave=valor]
-  sombra=1.0     fuerza de las sombras        luz=0.6   fuerza de las luces
+Uso: python -I 05_componer.py <carta.png> <prefijo_luz> <salida.png> z=<z.npy> [opciones clave=valor]
+  (lee <prefijo_luz>_sol.png y <prefijo_luz>_cielo.png de 04_relieve_blender.py)
+  sombra=1.0  sombras arrojadas en el mar   luz=0.6  aclarado de laderas al sol
+  cielo_peso=0.45   tono=0.14,0.64,1.04   tinte=0.32,0.19,0.11
   recorte=x0,y0,x1,y1  (píxeles de la carta)  lado=2000 lado largo de la salida
   pie="texto de la fuente"                     fuentes=<carpeta con Jost y Cormorant>
 """
@@ -15,6 +17,15 @@ import sys, os
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from scipy import ndimage
+
+
+def ndi_dilate(m, n):
+    return ndimage.binary_dilation(m, iterations=n)
+
+
+def gauss(a, s):
+    return ndimage.gaussian_filter(a, s)
 
 Image.MAX_IMAGE_PIXELS = None
 carta_p, luz_p, out_p = sys.argv[1:4]
@@ -25,16 +36,32 @@ lado = int(op.get("lado", 2000))
 fuentes = Path(op.get("fuentes", os.environ.get("FUENTES", "")))
 
 carta = np.asarray(Image.open(carta_p).convert("RGB"), np.float32) / 255
-L = np.asarray(Image.open(luz_p), np.float32)
-L = L / np.median(L)  # el mar plano domina la imagen: su valor es la luz de referencia
-sh = np.clip(L, 0, 1) ** k_s
-hi = np.clip(L - 1, 0, None) * k_l
-# Sombras algo cálidas (como la tinta sepia del papel), luces hacia el papel claro
-tinte = np.array([1.0, 0.97, 0.93], np.float32)
-mult = sh[..., None] * (tinte + (1 - tinte) * sh[..., None])
+# Receta del banco de relieve: pases de sol y de cielo, cada uno dividido por su mediana en
+# tierra, mezclados 55/45; curva de tono por percentiles de la tierra (5 % -> 0,14, 50 % -> 0,64,
+# 95 % -> 1,04) y sombra sepia rojiza t = (0,32 0,19 0,11).
+z = np.load(op["z"])
+tierra = z > 0.5
+sol = np.asarray(Image.open(luz_p + "_sol.png"), np.float32)
+cie = np.asarray(Image.open(luz_p + "_cielo.png"), np.float32)
+ps = float(op.get("cielo_peso", 0.45))
+L = (1 - ps) * sol / np.median(sol[tierra]) + ps * cie / np.median(cie[tierra])
+p5, p50, p95 = np.percentile(L[tierra], [5, 50, 95])
+o5, o50, o95 = [float(v) for v in op.get("tono", "0.14,0.64,1.04").split(",")]
+def tono(x):
+    return np.where(x < p50, o5 + (x - p5) * (o50 - o5) / (p50 - p5),
+                    o50 + (x - p50) * (o95 - o50) / (p95 - p50))
+T_tierra = tono(L)
+# En el mar (plano en la carta) solo cuentan las sombras arrojadas: luz relativa al mar libre
+mar_libre = ~ndi_dilate(tierra, 25)
+T_mar = np.clip(L / np.median(L[mar_libre]), 0, 1)
+T_mar = 1 - (1 - T_mar) * k_s
+w = np.clip(gauss(tierra.astype(np.float32), 1.5) * 1.6, 0, 1)
+T = w * T_tierra + (1 - w) * T_mar
+t = np.array([float(v) for v in op.get("tinte", "0.32,0.19,0.11").split(",")], np.float32)
+sh = np.clip(T, 0, 1)[..., None]
+res = carta * (t + (1 - t) * sh)
 papel = np.array([0.97, 0.93, 0.84], np.float32)
-res = carta * mult
-res = res + (papel - res) * np.clip(hi, 0, 1)[..., None]
+res = res + (papel - res) * np.clip((T - 1) * k_l * 4, 0, 1)[..., None]
 img = Image.fromarray((np.clip(res, 0, 1) * 255).astype(np.uint8))
 
 if "recorte" in op:

@@ -117,6 +117,28 @@ with rasterio.open(dem_path) as d:
 c, rr = T * (lon, lat)
 z = ndimage.map_coordinates(dem, [rr - 0.5, c - 0.5], order=1, mode="constant", cval=0).astype(np.float32)
 
+# Islotes que la carta dibuja algo corridos: se mueve SOLO el relieve de esa isla (componente
+# conexa), sin deformar las vecinas. «mover»: [{"px","py" (punto dentro de la isla moderna,
+# imagen completa), "dx","dy" (píxeles de la imagen completa), "nombre"}]
+if cfg.get("mover"):
+    lab, _ = ndimage.label(z > 0.5)
+    for mv in cfg["mover"]:
+        cy, cx = int(mv["py"] / red), int(mv["px"] / red)
+        r = 12  # el punto puede caer en el hueco de un cráter: se busca la isla más cercana
+        win = lab[max(0, cy - r):cy + r + 1, max(0, cx - r):cx + r + 1]
+        i = 0
+        if win.any():
+            yy_, xx_ = np.nonzero(win)
+            k = np.argmin((yy_ - min(r, cy)) ** 2 + (xx_ - min(r, cx)) ** 2)
+            i = win[yy_[k], xx_[k]]
+        if i == 0:
+            print("aviso: no hay isla en", mv.get("nombre")); continue
+        sel = lab == i
+        trozo = np.where(sel, z, 0)
+        z = np.where(sel, 0, z)
+        dy, dx = int(round(mv["dy"] / red)), int(round(mv["dx"] / red))
+        z = np.maximum(z, ndimage.shift(trozo, (dy, dx), order=0))
+
 # Zona útil: dentro del marco (neatline) de la carta, si se declara
 mask = np.ones_like(z, bool)
 if "marco_px" in cfg:  # [x0, y0, x1, y1] en píxeles de la imagen completa

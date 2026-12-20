@@ -25,6 +25,18 @@ cielo = float(a[8]) if len(a) > 8 else 0.35
 
 z = np.load(z_path).astype(np.float32)
 H, W = z.shape
+# «Resolution bumping» (Patterson) al 50 %: el DSM de 30 m es casi todo rugosidad de lava y
+# bosque; se atenúa el detalle fino frente a la forma del volcán (sigma = 1,2 km).
+bump = float(a[9]) if len(a) > 9 else 0.5
+if bump < 1:
+    # Gaussiano por FFT (el Python de Blender no trae scipy), con relleno contra el borde
+    sig = 1200.0 / m_px
+    p = int(3 * sig) + 1
+    zp = np.pad(z, p, mode="edge")
+    fy = np.fft.fftfreq(zp.shape[0])[:, None]; fx = np.fft.rfftfreq(zp.shape[1])[None, :]
+    k = np.exp(-2 * (np.pi * sig) ** 2 * (fx ** 2 + fy ** 2))
+    g = np.fft.irfft2(np.fft.rfft2(zp) * k, s=zp.shape)[p:-p, p:-p]
+    z = np.where(z > 0, g + bump * (z - g), 0).astype(np.float32)
 # Unidades: 1 px = 1 unidad de Blender
 alt = z / m_px * exag
 
@@ -98,6 +110,14 @@ sc.view_settings.look = "None"
 sc.render.image_settings.file_format = "PNG"
 sc.render.image_settings.color_depth = "16"
 sc.render.image_settings.color_mode = "BW"
-sc.render.filepath = out
+# Dos pases en gris lineal: sol solo y cielo solo (se mezclan en 05_componer.py)
+sc.view_settings.view_transform = "Standard"
+fondo = w.node_tree.nodes["Background"].inputs["Strength"]
+fondo.default_value = 0.0
+sc.render.filepath = out + "_sol.png"
+bpy.ops.render.render(write_still=True)
+sol.energy = 0.0
+fondo.default_value = 1.0
+sc.render.filepath = out + "_cielo.png"
 bpy.ops.render.render(write_still=True)
 print("OK", out, W, H)

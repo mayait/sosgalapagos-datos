@@ -267,5 +267,35 @@
    "nombre": "Isabela S (ancla)"
   }
  ],
- "suavizado": 0.0
+ "suavizado": 0.0,
+ "mover": [
+  {
+   "nombre": "Pinzón",
+   "px": 8828,
+   "py": 9328,
+   "dx": -60,
+   "dy": -20
+  },
+  {
+   "nombre": "Rábida",
+   "px": 8708,
+   "py": 8808,
+   "dx": -40,
+   "dy": 20
+  },
+  {
+   "nombre": "Tortuga",
+   "px": 8276,
+   "py": 10424,
+   "dx": -80,
+   "dy": 32
+  },
+  {
+   "nombre": "Daphne",
+   "px": 9600,
+   "py": 8840,
+   "dx": -32,
+   "dy": 0
+  }
+ ]
 }
