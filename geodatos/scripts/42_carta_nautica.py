@@ -11,8 +11,10 @@ Fuentes (todas se descargan a descargas/carta_nautica/, que no va a git)
   Costa y nombres .. OpenStreetMap (ODbL 1.0) y GeoNames (CC BY 4.0).
   Relieve .......... Copernicus DEM GLO-90 (© DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018,
                      facilitado por la Unión Europea y la ESA).
-  Reservas marinas . WDPA / Protected Planet (UNEP-WCMC y UICN): Reserva Marina de Galápagos y Hermandad.
-                     Sus condiciones de uso no permiten el uso comercial sin permiso: ver docs/carta-nautica.md.
+  Reservas marinas . Trazo propio y aproximado, sin capas de terceros: la Reserva Marina de Galápagos es la línea de
+                     40 millas náuticas alrededor de la envolvente de las islas (costa de OpenStreetMap), y la
+                     Reserva Marina Hermandad sale de los siete vértices del Acuerdo Ministerial MAATE-2022-041.
+                     Todas las fuentes permiten la venta de la lámina: ver docs/carta-nautica.md.
   Declinación ...... Modelo Magnético Mundial WMM2025 (NOAA NCEI y BGS). Dominio público.
   Tipografía ....... Liberation Serif y Liberation Sans (SIL OFL 1.1), incrustadas en el PDF.
 
@@ -31,7 +33,7 @@ suyo, lo pone ahí (trazados con relleno; ver docs/carta-nautica.md).
 Uso, desde geodatos/:
   .venv/bin/python -I scripts/42_carta_nautica.py                # todo: descarga, PDF y vistas
   .venv/bin/python -I scripts/42_carta_nautica.py --sin-vistas   # solo el PDF
-  .venv/bin/python -I scripts/42_carta_nautica.py --sin-reservas # sin los límites de WDPA (para uso comercial)
+  .venv/bin/python -I scripts/42_carta_nautica.py --sin-reservas # sin los límites de las reservas marinas
 Salidas: ../informes/carta-galapagos/ (solo local, no va a git)
 """
 import argparse
@@ -65,7 +67,7 @@ import contourpy
 import shapely
 from shapely import affinity
 from shapely.geometry import LineString, MultiLineString, Point, Polygon, box
-from shapely.ops import linemerge, polygonize, polylabel, unary_union
+from shapely.ops import linemerge, polygonize, polylabel, substring, unary_union
 
 Image.MAX_IMAGE_PIXELS = None
 
@@ -212,7 +214,7 @@ def _baja(url, destino, params=None, data=None, minimo=200):
     sys.exit(f"No pude descargar {destino.name} de {urls}")
 
 
-def descargar(con_reservas=True):
+def descargar():
     o, e, s, n = LON_O - MARGEN, LON_E + MARGEN, LAT_S - MARGEN, LAT_N + MARGEN
     d = {}
     d["gebco"] = _baja(
@@ -233,13 +235,6 @@ def descargar(con_reservas=True):
     d["wmm"] = _baja("https://www.ncei.noaa.gov/sites/default/files/2024-12/WMM2025COF.zip", CACHE / "WMM2025COF.zip")
     d["fuentes"] = _baja("https://github.com/liberationfonts/liberation-fonts/files/7261482/"
                          "liberation-fonts-ttf-2.1.5.tar.gz", CACHE / "liberation-fonts.tar.gz", minimo=10**5)
-    if con_reservas:
-        d["wdpa"] = _baja(
-            "https://data-gis.unep-wcmc.org/server/rest/services/ProtectedSites/"
-            "The_World_Database_of_Protected_Areas/FeatureServer/1/query", CACHE / "wdpa_reservas.geojson",
-            params={"where": "site_id IN (11753,555745151)", "outFields": "site_id,name,desig,status_yr",
-                    "outSR": 4326, "geometryPrecision": 5, "maxAllowableOffset": 0.0005, "f": "geojson"},
-            minimo=10**4)
     d["dem"] = []
     for la in range(-2, 2):
         for lo in range(-93, -89):
@@ -630,13 +625,48 @@ def leer_dem(teselas):
     return lons, lats[::-1].copy(), m[::-1].copy()
 
 
-def reservas_wdpa(ruta):
-    res = {}
-    for f in json.loads(Path(ruta).read_text())["features"]:
-        g = shapely.geometry.shape(f["geometry"])
-        mayor = max(poligonos_de(g), key=lambda p: p.area)
-        res[f["properties"]["site_id"]] = a_mm(Polygon(mayor.exterior))
-    return res.get(11753), res.get(555745151)
+# Vértices de la Reserva Marina Hermandad (WGS 84), del Acuerdo Ministerial MAATE-2022-041 de Ecuador, como los
+# recoge la tabla 1 de su Plan de Manejo (2023): latitud norte y longitud oeste en grados, minutos y segundos.
+HERMANDAD = [((0, 0, 0.0), (92, 23, 41.799894)), ((0, 0, 0.0), (92, 33, 49.682268)),
+             ((1, 30, 25.2273924), (92, 59, 34.2118896)), ((2, 39, 47.6722692), (92, 13, 5.4636924)),
+             ((3, 23, 44.7659844), (89, 36, 31.6403496)), ((2, 23, 55.853682), (87, 55, 25.5407916)),
+             ((1, 34, 47.330976), (90, 50, 30.4973412))]
+
+
+def reservas_propias(islas):
+    """Límites APROXIMADOS de las dos reservas, de trazo propio: no se toma la geometría de ninguna capa ajena.
+
+    Reserva Marina de Galápagos: 40 millas náuticas alrededor de la envolvente de las islas, que hace de línea
+    base (la legal une los puntos más salientes del archipiélago). La envolvente es convexa salvo al norte, donde
+    la línea base va de Darwin a Pinta y de Pinta a Genovesa: por eso se unen dos envolventes, una sin Genovesa
+    y otra sin Darwin ni Wolf. Reserva Marina Hermandad: según el texto
+    de su acuerdo, del vértice 1 al 2 por el ecuador, al 3, de ahí por la línea de 60 millas hasta el 4, rectas
+    al 5, al 6 y al 7, y de vuelta al 1 por el límite de la otra reserva. Devuelve también cuánto se apartan
+    nuestras líneas de 40 y 60 millas de los vértices oficiales que caen sobre ellas (en millas náuticas).
+    """
+    (_x, y_norte), (x_o, y_s), (x_e, y_n) = P(0, 1.2), P(-90.1, 0.2), P(-89.8, 0.45)
+    c = [i.representative_point() for i in islas]
+    lejanas = [c[k].y > y_norte for k in range(len(islas))]                              # Darwin y Wolf
+    genovesa = [x_o < c[k].x < x_e and y_s < c[k].y < y_n for k in range(len(islas))]
+    base = unary_union([unary_union([i for i, g in zip(islas, genovesa) if not g]).convex_hull,
+                        unary_union([i for i, l in zip(islas, lejanas) if not l]).convex_hull])
+    rmg, amp = base.buffer(40 * MILLA, 48), base.buffer(60 * MILLA, 48)
+    gms = lambda g: g[0] + g[1] / 60 + g[2] / 3600
+    v = [Point(*P(-gms(lon), gms(lat))) for lat, lon in HERMANDAD]
+    aro = LineString(amp.exterior.coords)
+    s3, s4 = aro.project(v[2]), aro.project(v[3])
+    a, b = min(s3, s4), max(s3, s4)
+    directo = list(substring(aro, a, b).coords)
+    vuelta = list(substring(aro, b, aro.length).coords) + list(substring(aro, 0, a).coords)[1:]
+    arco = directo if b - a <= aro.length / 2 else vuelta
+    if (s3 > s4) == (arco is directo):
+        arco = arco[::-1]
+    c = base.centroid
+    cerco = Polygon([(p.x, p.y) for p in v[:3]] + arco + [(p.x, p.y) for p in v[3:]] + [(c.x, c.y)])
+    rmh = max(poligonos_de(cerco.buffer(0).difference(rmg)), key=lambda p: p.area)
+    desvio = {"RMG_40_millas": [round(rmg.exterior.distance(v[k]) / MILLA, 2) for k in (0, 6)],
+              "linea_60_millas": [round(amp.exterior.distance(v[k]) / MILLA, 2) for k in (2, 3)]}
+    return rmg, Polygon(rmh.exterior), desvio
 
 
 # ───────────────────────────── Emblema y sellos ─────────────────────────────
@@ -981,7 +1011,7 @@ class Carta:
                 self.curvas[nivel] = ls
 
         if self.con_reservas:
-            self.rmg, self.rmh = reservas_wdpa(d["wdpa"])
+            self.rmg, self.rmh, self.resumen["reservas_desvio_millas"] = reservas_propias(self.islas)
         else:
             self.rmg = self.rmh = None
         self.wmm = leer_wmm(d["wmm"])
@@ -1043,7 +1073,8 @@ class Carta:
                 n = max(1, int(ln.length // (420 * razon(9.5))))
                 for k in range(n):
                     self._rotulo_en_linea(ln, ln.length * (k + 0.5) / n, f"{sigla} (ver nota)", "sans_i", 9.5, pol)
-            self.resumen[f"limite_{sigla}"] = "WDPA"
+            self.resumen[f"limite_{sigla}"] = ("trazo propio: 40 millas desde la envolvente de las islas" if marcas
+                                               else "trazo propio: vértices del Acuerdo Ministerial MAATE-2022-041")
 
     def _rotulo_en_linea(self, ln, s0, txt, f, pt, pol, separa=3.6):
         w, h = medir(txt, f, pt)
@@ -1090,7 +1121,7 @@ class Carta:
         parrafo = ("Lámina batimétrica de la edición «Art Galápagos», compuesta con el oficio de las",
                    "cartas náuticas a partir de datos abiertos: batimetría de la rejilla GEBCO_2026",
                    "(15 segundos de arco); línea de costa y topónimos de OpenStreetMap y GeoNames;",
-                   "relieve de Copernicus DEM; reservas marinas de la base mundial WDPA.")
+                   "relieve de Copernicus DEM; límites aproximados de las reservas marinas.")
         for txt in (parrafo if rc < 1.5 else ()):   # en los formatos pequeños las fuentes van solo en las notas
             self.rotulo(cx, y, txt, "serif", 6.6, margen=0.8)
             y -= 3.35 * rc
@@ -1158,10 +1189,12 @@ class Carta:
         notas = [
             ("RESERVA MARINA DE GALÁPAGOS (RMG)", TINTA,
              "Creada en 1998. Se extiende 40 millas náuticas mar afuera de la línea base que une los puntos más "
-             "salientes del archipiélago. Su límite se dibuja en magenta, con las rayas hacia el interior."),
+             "salientes del archipiélago. Límite APROXIMADO, de trazo propio: 40 millas alrededor de la envolvente de "
+             "las islas. Va en magenta, con las rayas hacia el interior."),
             ("RESERVA MARINA HERMANDAD (RMH)", TINTA,
              "Creada en 2022. Añade unos 60 000 km² de aguas protegidas al norte y al nordeste de la RMG, sobre la "
-             "ruta de las especies migratorias hacia la isla del Coco."),
+             "ruta de las especies migratorias hacia la isla del Coco. Límite APROXIMADO, de trazo propio, a partir "
+             "de los vértices del Acuerdo Ministerial MAATE-2022-041."),
             ("SONDAS Y VERILES", TINTA,
              "Las profundidades salen de la rejilla GEBCO_2026, que une sondeos reales con fondos estimados desde "
              "satélite: lejos de las islas son aproximadas. Los veriles se han suavizado para la lámina."),
@@ -1176,15 +1209,14 @@ class Carta:
             ("FUENTES Y LICENCIAS", TINTA,
              "Batimetría: GEBCO Compilation Group (2026), GEBCO_2026 Grid, doi:10.5285/4f68d5c7-45eb-f999-e063-"
              "7086abc036fa; dominio público. Costa, islas y topónimos: © colaboradores de OpenStreetMap, licencia "
-             "ODbL 1.0. Topónimos: GeoNames, CC BY 4.0. Relieve: Copernicus DEM GLO-90, © DLR e.V. 2010-2014 y "
+             "ODbL 1.0 (openstreetmap.org/copyright). Topónimos: GeoNames (geonames.org), CC BY 4.0. Relieve: Copernicus DEM GLO-90, © DLR e.V. 2010-2014 y "
              "© Airbus Defence and Space GmbH 2014-2018, facilitado bajo COPERNICUS por la Unión Europea y la ESA; "
-             "todos los derechos reservados. Reservas marinas: UNEP-WCMC y UICN (2026), Protected Planet: Base de "
-             "Datos Mundial sobre Áreas Protegidas (WDPA), diciembre de 2026, www.protectedplanet.net; según sus "
-             "condiciones de uso. Declinación: WMM2025, dominio público. Tipografía: Liberation, SIL OFL 1.1."),
+             "todos los derechos reservados. Reservas marinas: límites aproximados, de trazo propio (Art Galápagos); "
+             "Hermandad, con los vértices del Acuerdo Ministerial MAATE-2022-041 (Ecuador). Declinación: WMM2025, dominio público. Tipografía: Liberation, SIL OFL 1.1."),
         ]
         if not self.con_reservas:
             notas = [n for n in notas if "RESERVA" not in n[0]]
-            notas[-1] = (notas[-1][0], notas[-1][1], re.sub(r" Reservas marinas:.*?condiciones de uso\.", "", notas[-1][2]))
+            notas[-1] = (notas[-1][0], notas[-1][1], re.sub(r" Reservas marinas:.*?\(Ecuador\)\.", "", notas[-1][2]))
         if rn > 1.6:   # en los formatos pequeños solo caben las notas imprescindibles
             notas = [n for n in notas if n[0].startswith(("RESERVA", "PRECAUCIÓN", "FUENTES"))]
         pt, inter, salto_t, salto_n = 7.4, 3.65 * rn, 4.8 * rn, 4.2 * rn
@@ -1392,7 +1424,7 @@ class Carta:
             self.texto(ANCHO / 2, FY0 - g3 - 4.6 * razon(6.2), f"Art Galápagos · {ANIO}", "serif_b", 8.5)
             self.texto(ANCHO / 2, FY0 - g3 - 8.6 * razon(6.2),
                        "No apto para la navegación. Lámina decorativa elaborada con datos abiertos (GEBCO, OpenStreetMap, "
-                       "GeoNames, Copernicus, WDPA, WMM).", "serif_i", 6.2)
+                       "GeoNames, Copernicus, WMM).", "serif_i", 6.2)
         else:   # formatos pequeños: una sola línea por margen
             self.texto(FX0 + 330, ys, "SONDAS EN METROS", "sans", 24, MAGENTA)
             self.texto(FX0 + 640, ys, "LAS POSICIONES WGS 84", "sans", 11.5, MAGENTA)
@@ -1791,7 +1823,7 @@ def reducir_pdf(origen, destino, formato):
     pag.compress_content_streams()
     esc.add_metadata({"/Title": "Archipiélago de Galápagos. Lámina batimétrica (no apta para la navegación)",
                       "/Author": "Art Galápagos", "/Subject": f"Lámina decorativa elaborada con datos abiertos. {formato}",
-                      "/Keywords": "GEBCO_2026; OpenStreetMap (ODbL); GeoNames (CC BY 4.0); Copernicus DEM; WDPA; WMM2025"})
+                      "/Keywords": "GEBCO_2026; OpenStreetMap (ODbL); GeoNames (CC BY 4.0); Copernicus DEM; WMM2025"})
     with open(destino, "wb") as f:
         esc.write(f)
 
@@ -1862,54 +1894,18 @@ def tiff(pdf, destino, formato, ppp=300):
     return list(im.size)
 
 
-def propuesta_cuadros(pdf, destino):
-    """Vista de cómo quedaría la lámina partida en varios cuadros (solo propuesta, 2000 px de ancho)."""
-    base = vista(pdf, destino.with_suffix(".tmp.png"), 1500)
-    destino.with_suffix(".tmp.png").unlink()
-    W, H = base.size
-    pared, marco_c, sombra = (226, 221, 211), (58, 44, 34), (196, 190, 180)
-    lienzo = Image.new("RGB", (2000, 1000), pared)
-    d = ImageDraw.Draw(lienzo)
-    from PIL import ImageFont
-    fuente = ImageFont.truetype(FP["serif_b"].get_file(), 30)
-    chica = ImageFont.truetype(FP["serif"].get_file(), 22)
-    opciones = [("Díptico · 2 cuadros apaisados", 1, 2), ("Tríptico · 3 cuadros apaisados", 1, 3),
-                ("Políptico · 2 × 2 cuadros verticales", 2, 2)]
-    alto = 700
-    esc = alto / H
-    ancho = int(W * esc)
-    chico = base.resize((ancho, alto), Image.LANCZOS)
-    hueco, borde = 16, 7
-    x = (2000 - 3 * ancho - 2 * 150 - hueco) // 2
-    for titulo, cols, filas in opciones:
-        cw, ch = ancho // cols, alto // filas
-        for f in range(filas):
-            for c in range(cols):
-                pieza = chico.crop((c * cw, f * ch, (c + 1) * cw, (f + 1) * ch))
-                px, py = x + c * (cw + hueco), 130 + f * (ch + hueco)
-                d.rectangle([px - borde + 5, py - borde + 6, px + cw + borde + 5, py + ch + borde + 6], fill=sombra)
-                d.rectangle([px - borde, py - borde, px + cw + borde, py + ch + borde], fill=marco_c)
-                lienzo.paste(pieza, (px, py))
-        d.text((x + (ancho + (cols - 1) * hueco) / 2, 60), titulo, font=fuente, fill=(40, 34, 30), anchor="mm")
-        w_mm, h_mm = FORMATOS["A0"][0] / cols, FORMATOS["A0"][1] / filas
-        d.text((x + (ancho + (cols - 1) * hueco) / 2, 130 + alto + (filas - 1) * hueco + 55),
-               f"desde A0: {filas * cols} cuadros de {w_mm:.0f} × {h_mm:.0f} mm", font=chica, fill=(70, 62, 56), anchor="mm")
-        x += ancho + (cols - 1) * hueco + 150
-    lienzo.save(destino, optimize=True)
-
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--formato", default="B0", help="B0, A0, A1, A2, A3 o «todos» (por defecto, B0)")
     ap.add_argument("--borrador", action="store_true", help="solo el PDF y una vista de 2000 px, para revisar")
-    ap.add_argument("--sin-reservas", action="store_true", help="no dibuja los límites de WDPA")
+    ap.add_argument("--sin-reservas", action="store_true", help="no dibuja los límites de las reservas marinas")
     ap.add_argument("--salida", type=Path, default=SALIDA)
     a = ap.parse_args()
     formatos = list(FORMATOS) if a.formato == "todos" else [a.formato.upper()]
     a.salida.mkdir(parents=True, exist_ok=True)
     (a.salida / "vistas").mkdir(exist_ok=True)
     print(f"Marco: {LON_O:.3f} a {LON_E:.3f} de longitud, {LAT_S:.3f} a {LAT_N:.3f} de latitud; 1:{ESCALA} en el ecuador (B0).")
-    datos = descargar(not a.sin_reservas)
+    datos = descargar()
     cargar_fuentes(datos["fdir"])
     plt.rcParams["pdf.fonttype"] = 42
     plt.rcParams["path.simplify"] = False
@@ -1935,7 +1931,6 @@ def main():
             if formato == "A0":
                 r["recortes"] = recortes(pdf, carta, a.salida / "vistas", formato)
                 r["tiff_px"] = tiff(pdf, a.salida / "carta-galapagos-A0-300ppp.tif", formato)
-                propuesta_cuadros(pdf, a.salida / "vistas" / "propuesta-varios-cuadros.png")
         resumen["formatos"][formato] = r
         if not r["pdf"]["correcto"]:
             fallos.append(formato)

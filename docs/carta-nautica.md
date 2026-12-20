@@ -1,6 +1,6 @@
 # Lámina batimétrica de Galápagos (estilo de carta náutica)
 
-Pieza artística de la edición «Art Galápagos»: un mapa batimétrico del archipiélago con el oficio gráfico de una carta náutica, en PDF vectorial para imprimir en grande. **No es una carta oficial ni sirve para navegar**, y lo dice en la cartela, en las notas y al pie. Es un mapa nuevo hecho con datos abiertos: no copia ninguna carta publicada ni lleva sellos, nombres o numeración de instituciones.
+Pieza artística de la edición «Art Galápagos»: un mapa batimétrico del archipiélago con el oficio gráfico de una carta náutica, en PDF vectorial para imprimir en grande. **No es una carta oficial ni sirve para navegar**, y lo dice en la cartela, en las notas y al pie. Es un mapa nuevo hecho con datos abiertos que permiten venderlo: no copia ninguna carta publicada ni lleva sellos, nombres o numeración de instituciones.
 
 ## Cómo se genera
 
@@ -10,24 +10,34 @@ Desde `geodatos/`:
 .venv/bin/python -I scripts/42_carta_nautica.py --formato todos   # B0, A0, A1, A2 y A3
 .venv/bin/python -I scripts/42_carta_nautica.py --formato A0      # un solo tamaño
 .venv/bin/python -I scripts/42_carta_nautica.py --borrador        # solo PDF y vista de 2000 px
-.venv/bin/python -I scripts/42_carta_nautica.py --sin-reservas    # sin los límites de WDPA
+.venv/bin/python -I scripts/42_carta_nautica.py --sin-reservas    # sin los límites de las reservas
 ```
 
 Descarga lo que falta a `geodatos/descargas/carta_nautica/` (no va a git) y escribe en `informes/carta-galapagos/` (solo local): un PDF por tamaño, el TIFF del A0 a 300 ppp, las vistas, los recortes y `resumen.json`. Tarda unos 30 segundos por tamaño.
 
 ## Fuentes y licencias
 
-| Capa | Fuente | Licencia |
-|---|---|---|
-| Batimetría, veriles y sondas | GEBCO Compilation Group (2026), GEBCO_2026 Grid, 15 segundos de arco, doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa | Dominio público |
-| Costa, islas y topónimos | OpenStreetMap | ODbL 1.0 |
-| Topónimos (canales, puntas, bahías, rocas) | GeoNames | CC BY 4.0 |
-| Curvas de nivel y cotas | Copernicus DEM GLO-90, © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, facilitado bajo COPERNICUS por la Unión Europea y la ESA | Uso libre con esa mención |
-| Reserva Marina de Galápagos y Hermandad | UNEP-WCMC y UICN, Protected Planet (WDPA), diciembre de 2026 | Condiciones de uso de Protected Planet: **el uso comercial necesita permiso de UNEP-WCMC** |
-| Declinación magnética | WMM2025 (NOAA NCEI y British Geological Survey) | Dominio público |
-| Tipografía | Liberation Serif y Liberation Sans | SIL OFL 1.1 |
+| Capa | Fuente | Licencia | ¿Permite venta? | Atribución exacta (va en la nota «Fuentes y licencias» de la lámina) |
+|---|---|---|---|---|
+| Batimetría, veriles y sondas | GEBCO_2026 Grid, 15 segundos de arco | Dominio público | Sí | GEBCO Compilation Group (2026), GEBCO_2026 Grid, doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa |
+| Costa, islas y topónimos | OpenStreetMap | ODbL 1.0 | Sí, con atribución (la lámina es una «obra producida») | © colaboradores de OpenStreetMap, licencia ODbL 1.0 (openstreetmap.org/copyright) |
+| Topónimos (canales, puntas, bahías, rocas) | GeoNames | CC BY 4.0 | Sí, con atribución | GeoNames (geonames.org), CC BY 4.0 |
+| Curvas de nivel y cotas | Copernicus DEM GLO-90 | Licencia del Copernicus DEM (GLO-30 y GLO-90): uso libre, también comercial, con su mención | Sí, con la mención obligatoria | © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, facilitado bajo COPERNICUS por la Unión Europea y la ESA; todos los derechos reservados |
+| Límite de la Reserva Marina de Galápagos | Trazo propio: 40 millas náuticas alrededor de la envolvente de las islas, calculada con la costa de OpenStreetMap | Propio (la costa, ODbL 1.0) | Sí | Límites aproximados, de trazo propio (Art Galápagos) |
+| Límite de la Reserva Marina Hermandad | Trazo propio con los siete vértices del Acuerdo Ministerial MAATE-2022-041 de Ecuador (texto oficial, recogido en el Plan de Manejo de 2023) | Propio; las coordenadas son un texto legal público | Sí | Hermandad, con los vértices del Acuerdo Ministerial MAATE-2022-041 (Ecuador) |
+| Declinación magnética | WMM2025 (NOAA NCEI y British Geological Survey) | Dominio público | Sí | WMM2025, dominio público |
+| Tipografía | Liberation Serif y Liberation Sans | SIL OFL 1.1 | Sí (incrustada en el PDF) | Liberation, SIL OFL 1.1 |
 
-Si la lámina se va a vender, hay que pedir permiso a UNEP-WCMC por los límites de las reservas o generarla con `--sin-reservas`.
+**Todas las fuentes permiten vender la lámina.** Se quitó WDPA (Protected Planet), que no permite el uso comercial sin permiso: ya no se descarga ni se usa su geometría. La atribución completa va en la nota «Fuentes y licencias» de la lámina (en todos los tamaños) y el pie nombra las fuentes.
+
+### Límites de las reservas: trazo propio y aproximado
+
+OpenStreetMap no sirve aquí: tiene la Reserva Marina de Galápagos solo como una línea suelta y no tiene Hermandad. Por eso los dos límites se trazan en el guion:
+
+- **Reserva Marina de Galápagos**: la línea de 40 millas náuticas alrededor de la envolvente de las islas, que hace de línea base (de Darwin a Pinta y de Pinta a Genovesa al norte; convexa en el resto).
+- **Reserva Marina Hermandad**: del vértice 1 al 2 por el ecuador, al 3, de ahí por la línea de 60 millas hasta el 4, rectas al 5, al 6 y al 7, y de vuelta al 1 por el límite de la otra reserva, como lo describe su acuerdo. El tramo entre el 5 y el 6, que sigue la zona especial de la frontera con Costa Rica, va como una recta.
+
+Como comprobación, los cuatro vértices oficiales que caen sobre las líneas de 40 y 60 millas quedan a menos de 0,05 millas náuticas de las nuestras. Aun así son límites **aproximados**, y la lámina lo dice en sus notas.
 
 ## Método
 
@@ -45,4 +55,4 @@ Los sellos son de «Art Galápagos» y son dibujos propios. El emblema se lee de
 
 ## Lo que no lleva
 
-No se encontró una fuente abierta fiable para la zona marina especialmente sensible (ZMES), la zona a evitar, la línea base ni la zonificación interna de las reservas (no pesca, pesca responsable), así que no se dibujan. Tampoco lleva faros ni los recuadros de las cartas de detalle.
+No se encontró una fuente abierta fiable para la zona marina especialmente sensible (ZMES), la zona a evitar, la línea base legal ni la zonificación interna de las reservas (no pesca, pesca responsable), así que no se dibujan. Tampoco lleva faros ni los recuadros de las cartas de detalle.
