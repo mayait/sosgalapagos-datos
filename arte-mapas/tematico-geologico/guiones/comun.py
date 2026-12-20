@@ -43,13 +43,13 @@ PALETAS = {
     # fiel a la litografía antigua: tintas planas vivas pero algo apagadas por el papel
     "litografia": dict(
         papel=(236, 226, 205), mar=(236, 226, 205), tinta=(52, 40, 36), linea=(70, 48, 42),
-        lava=(122, 62, 92), matorral=(214, 150, 86), bosque=(150, 168, 92), pastizal=(226, 196, 74),
+        lava=(140, 84, 112), matorral=(214, 150, 86), bosque=(150, 168, 92), pastizal=(226, 196, 74),
         cultivo=(206, 112, 78), poblado=(190, 40, 40), manglar=(86, 132, 120), humedal=(130, 170, 170),
         agua=(118, 156, 196), sombra=(92, 70, 60)),
     # propia y atrevida: lava casi negra con violeta, naranjas de cadmio, verde loro
     "atrevida": dict(
         papel=(242, 236, 222), mar=(242, 236, 222), tinta=(28, 24, 30), linea=(30, 22, 34),
-        lava=(58, 40, 70), matorral=(236, 120, 40), bosque=(40, 150, 110), pastizal=(250, 206, 40),
+        lava=(78, 56, 96), matorral=(236, 120, 40), bosque=(40, 150, 110), pastizal=(250, 206, 40),
         cultivo=(232, 70, 110), poblado=(214, 20, 40), manglar=(0, 120, 130), humedal=(90, 190, 200),
         agua=(30, 110, 200), sombra=(40, 34, 70)),
 }

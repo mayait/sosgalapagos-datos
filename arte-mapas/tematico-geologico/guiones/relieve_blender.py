@@ -22,6 +22,7 @@ SALIDA = AQUI.parent / "salida"
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 ap = argparse.ArgumentParser()
 ap.add_argument("encuadre")
+ap.add_argument("--bumping", type=float, default=0.5, help="resolution bumping (Patterson): peso del detalle")
 ap.add_argument("--exag", type=float, default=5.0, help="exageración vertical")
 ap.add_argument("--elev", type=float, default=22.0, help="altura del sol (grados)")
 ap.add_argument("--azim", type=float, default=315.0, help="acimut del sol (grados desde el norte)")
@@ -41,6 +42,13 @@ if a.recorte:
     dem, tierra = dem[y0:y1, x0:x1], tierra[y0:y1, x0:x1]
 H, W = dem.shape
 km_px = paso * 111.32
+if a.bumping < 1:  # z = g + b·(z − g), g gaussiano de σ = 1,2 km (receta del banco de relieve)
+    # gaussiano por FFT (el Python de Blender no trae scipy)
+    sig = 1.2 / km_px
+    fy = np.fft.fftfreq(dem.shape[0])[:, None]
+    fx = np.fft.rfftfreq(dem.shape[1])[None, :]
+    g = np.fft.irfft2(np.fft.rfft2(dem) * np.exp(-2 * (np.pi * sig) ** 2 * (fx ** 2 + fy ** 2)), s=dem.shape)
+    dem = np.where(tierra, np.maximum(g + a.bumping * (dem - g), 0), 0)
 r = a.reduce
 z = (dem[::r, ::r] / 1000.0) * a.exag + tierra[::r, ::r] * (a.escalon / 1000.0) * a.exag
 h, w = z.shape
@@ -120,12 +128,18 @@ try:
     esc.cycles.device = "GPU"
 except Exception as ex:  # sin GPU: CPU
     print("sin GPU:", ex)
-esc.view_settings.view_transform = "Standard"
+esc.view_settings.view_transform = "Raw"
 esc.view_settings.look = "None"
 esc.render.image_settings.file_format = "PNG"
 esc.render.image_settings.color_mode = "BW"
 esc.render.image_settings.color_depth = "16"
-out = pathlib.Path(a.salida) if a.salida else SALIDA / a.encuadre / f"luz_x{a.exag:g}_e{a.elev:g}.png"
-esc.render.filepath = str(out)
-bpy.ops.render.render(write_still=True)
-print("escrito", out)
+base = pathlib.Path(a.salida) if a.salida else SALIDA / a.encuadre / f"luz_x{a.exag:g}_e{a.elev:g}"
+fondo = mundo.node_tree.nodes["Background"].inputs["Strength"]
+for pase in ("sol", "cielo"):   # dos pases en gris lineal: sol solo y cielo blanco solo
+    sol.energy = 0.8 if pase == "sol" else 0.0
+    fondo.default_value = 0.0 if pase == "sol" else 0.8
+    so.hide_render = pase != "sol"
+    out = base.parent / f"{base.name}_{pase}.png"
+    esc.render.filepath = str(out)
+    bpy.ops.render.render(write_still=True)
+    print("escrito", out)

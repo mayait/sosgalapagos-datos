@@ -104,7 +104,7 @@ def contactos(cls_ext):
     return b
 
 
-def mapa(nombre, pal, luz_png):
+def mapa(nombre, pal, luz_png, peso_cielo=None):
     d = np.load(SALIDA / nombre / "rejilla.npz")
     cls, dem, tierra, lim, paso = d["cls"], d["dem"], d["tierra"], tuple(d["lim"]), float(d["paso"])
     rgb, alto = tintas(cls, dem, pal)
@@ -136,17 +136,24 @@ def mapa(nombre, pal, luz_png):
     a_c = np.clip(cos_ * 0.8, 0, 0.85)[..., None]
     rgb = rgb * (1 - a_c) + np.array(pal["tinta"], np.float32) * a_c
 
-    # luz de Blender: 1 = papel plano
-    luz = np.array(Image.open(luz_png)).astype(np.float32) / 65535
-    luz = luz[: cls.shape[0], : cls.shape[1]]
-    ref = np.median(luz[~ndi.binary_dilation(tierra, iterations=60)])
-    s = (luz / ref) ** 1.7
-    sombra = np.clip(s, 0, 1)[..., None]
-    brillo = np.clip(s - 1, 0, 0.8)[..., None]
-    # sombras algo cálidas (no grises): se mezcla hacia el color de sombra de la paleta
-    col_s = np.array(pal["sombra"], np.float32)
-    rgb = rgb * (0.35 + 0.65 * sombra) * (0.55 + 0.45 * sombra) + col_s * (1 - sombra) * 0.18
-    rgb = rgb + (255 - rgb) * brillo * 0.75
+    # luz de Blender (receta del banco de relieve): pases de sol y de cielo, cada uno dividido por su
+    # mediana en tierra, mezclados 65/35 (55/45 en el archipiélago) y llevados por una curva de tono
+    # fijada en percentiles de la tierra: 5 % → 0,14 · 50 % → 0,64 · 95 % → 1,04.
+    def pase(nom):
+        a = np.array(Image.open(f"{luz_png}_{nom}.png")).astype(np.float32) / 65535
+        a = a[: cls.shape[0], : cls.shape[1]]
+        return a / np.median(a[tierra])
+    w = pal.get("peso_cielo", 0.35) if peso_cielo is None else peso_cielo
+    L = (1 - w) * pase("sol") + w * pase("cielo")
+    p5, p50, p95 = np.percentile(L[tierra], [5, 50, 95])
+    L = np.interp(L, [p5 - 10, p5, p50, p95, p95 + 10], [0.14 - 10 * 0.5 / (p50 - p5) * 1, 0.14, 0.64, 1.04,
+                                                          1.04 + 10 * 0.4 / (p95 - p50)])
+    lejos = ~ndi.binary_dilation(tierra, iterations=80)
+    L = np.where(tierra, L, L / np.median(L[lejos]))         # en el mar, el papel plano queda en 1
+    L = np.clip(L, 0, 1.6)
+    t = np.array(pal.get("tono_sombra", (0.32, 0.19, 0.11)), np.float32)
+    rgb = rgb * (t + (1 - t) * np.clip(L, 0, 1)[..., None])
+    rgb = rgb + (255 - rgb) * np.clip(L - 1, 0, 0.6)[..., None] * 0.8
     return np.clip(rgb, 0, 255).astype(np.uint8), cls, dem, lim, paso, alto
 
 
@@ -188,10 +195,11 @@ def dibujar_perfil(lam, caja, pal, exag, escala_txt):
     dr = ImageDraw.Draw(hoja)
     ancho_px = x1 - x0
     km_px = km[-1] / ancho_px
+    # la exageración baja (a un entero) si el perfil no cabe en la caja: deja 70 px para los rótulos
+    cabe = (y1 - y0 - 70) / ((z.max() - z.min()) / (km_px * 1000))
+    exag = float(min(exag, math.floor(cabe)))
     m_px = km_px * 1000 / exag            # metros por píxel en vertical
-    zmax, zmin = 1800, -3400
-    alto_px = (zmax - zmin) / m_px
-    yc = y0 + (y1 - y0 - alto_px) / 2 + zmax / m_px   # línea del nivel del mar
+    yc = y0 + 70 + z.max() / m_px          # línea del nivel del mar
     X = x0 + km / km_px
     Y = yc - z / m_px
     fondo = y1
@@ -252,7 +260,7 @@ def dibujar_perfil(lam, caja, pal, exag, escala_txt):
             dr.text((x1 - 18, yy + 6), f"{-prof} m", font=fp, fill=pal["tinta"], anchor="rs")
     dr.text((x0, y0 - 16), "O", font=fp, fill=pal["tinta"], anchor="ls")
     dr.text((x1, y0 - 16), "E", font=fp, fill=pal["tinta"], anchor="rs")
-    return km[-1]
+    return km[-1], exag
 
 
 # ───────────────────────── lámina ─────────────────────────
@@ -397,6 +405,18 @@ def titulo_grabado(lam, centro, lineas, pal):
     return y
 
 
+# desplazamiento (px) de la cartela de cada volcán respecto al cráter: fuera de la isla cuando cabe
+DESPLAZA = {
+    "isabela": {"Ecuador": (60, -110), "Wolf": (150, -95), "Darwin": (150, 70), "Fernandina": (-60, -130),
+                "Alcedo": (190, -60), "Sierra Negra": (60, -190), "Cerro Azul": (-150, 120),
+                "Santiago": (-80, -140)},
+    "archipielago": {"Ecuador": (-40, -90), "Wolf": (110, -80), "Darwin": (110, -40), "Fernandina": (-60, -110),
+                     "Alcedo": (130, 0), "Sierra Negra": (150, -60), "Cerro Azul": (-110, 90),
+                     "Santiago": (90, -110), "Marchena": (110, 0), "Pinta": (100, 0), "Genovesa": (90, -40),
+                     "Santa Cruz": (90, 120), "San Cristóbal": (90, -100)},
+}
+
+
 def rotulos_mapa(lam, nombre, lon2x, lat2y, lim, pal):
     dr = ImageDraw.Draw(lam)
     t = pal["tinta"]
@@ -404,25 +424,42 @@ def rotulos_mapa(lam, nombre, lon2x, lat2y, lim, pal):
     fa = fuente("Baskerville.ttc", 21, 2)
     for lon, lat, nom, anio in volcanes(lim):
         x, y = lon2x(lon), lat2y(lat)
-        dr.polygon([(x, y - 9), (x - 8, y + 6), (x + 8, y + 6)], outline=t, fill=(250, 244, 232))
-        lbl = nom if nom.startswith(("Sierra", "Cerro")) else f"V. {nom}"
-        sombra_txt(lam, (x + 16, y + 4), lbl, fv, t, pal)
-        if anio:
-            sombra_txt(lam, (x + 16, y + 30), f"última erupción {anio}", fa, t, pal)
+        dx, dy = DESPLAZA.get(nombre, {}).get(nom, (90, -70))
+        lbl = nom if nom.startswith(("Sierra", "Cerro")) else f"Volcán {nom}"
+        if not anio:   # sin erupción conocida: solo el triángulo (el nombre ya lo da la isla)
+            dr.polygon([(x, y - 11), (x - 10, y + 7), (x + 10, y + 7)], outline=t,
+                       fill=mezclar(pal["papel"], (255, 255, 255), 0.5), width=2)
+            continue
+        lineas = [(lbl, fv), (f"última erupción {anio}", fa)]
+        anchos = [dr.textlength(tx, font=f) for tx, f in lineas]
+        bw, bh = max(anchos) + 28, 22 + 30 * len(lineas)
+        bx = x + dx - (bw if dx < 0 else 0)
+        by = y + dy - bh / 2
+        # sombra corta de la cartela
+        capa = Image.new("L", lam.size, 0)
+        ImageDraw.Draw(capa).rectangle([bx + 4, by + 5, bx + bw + 4, by + bh + 5], fill=120)
+        lam.paste(Image.new("RGB", lam.size, pal["sombra"]), (0, 0), capa.filter(ImageFilter.GaussianBlur(4)))
+        dr = ImageDraw.Draw(lam)
+        ancla = (bx if dx > 0 else bx + bw, by + bh / 2)
+        dr.line([x, y, ancla[0], ancla[1]], fill=t, width=2)
+        dr.rectangle([bx, by, bx + bw, by + bh], fill=mezclar(pal["papel"], (255, 255, 255), 0.35), outline=t, width=2)
+        for j, (tx, f) in enumerate(lineas):
+            dr.text((bx + 14, by + 36 + 30 * j), tx, font=f, fill=t, anchor="ls")
+        dr.polygon([(x, y - 11), (x - 10, y + 7), (x + 10, y + 7)], outline=t, fill=mezclar(pal["papel"], (255, 255, 255), 0.5), width=2)
     islas = {
         "isabela": [("ISABELA", -91.05, -0.62, 64, 0.5), ("FERNANDINA", -91.55, -0.50, 40, 0.4),
                     ("SANTIAGO", -90.80, -0.33, 34, 0.35)],
         "archipielago": [("ISABELA", -91.10, -0.62, 54, 0.5), ("FERNANDINA", -91.55, -0.52, 30, 0.35),
-                         ("SANTIAGO", -90.78, -0.12, 34, 0.35), ("SANTA CRUZ", -90.35, -0.48, 36, 0.35),
+                         ("SANTIAGO", -90.88, -0.135, 30, 0.35), ("SANTA CRUZ", -90.35, -0.48, 36, 0.35),
                          ("SAN CRISTÓBAL", -89.48, -0.70, 32, 0.35), ("FLOREANA", -90.43, -1.38, 28, 0.35),
                          ("ESPAÑOLA", -89.68, -1.45, 26, 0.3), ("PINTA", -90.62, 0.60, 24, 0.3),
                          ("MARCHENA", -90.33, 0.42, 24, 0.3), ("GENOVESA", -89.95, 0.38, 22, 0.3),
                          ("SANTA FE", -90.06, -0.89, 20, 0.3), ("PINZÓN", -90.66, -0.66, 18, 0.3)],
     }[nombre]
     mares = {
-        "isabela": [("CANAL", -91.445, -0.255, 26), ("BOLÍVAR", -91.445, -0.280, 26),
+        "isabela": [("CANAL", -91.53, -0.165, 28), ("BOLÍVAR", -91.53, -0.192, 28),
                     ("OCÉANO", -91.58, -0.80, 40), ("PACÍFICO", -91.58, -0.845, 40)],
-        "archipielago": [("OCÉANO  PACÍFICO", -91.45, -1.30, 42), ("CANAL BOLÍVAR", -91.43, -0.12, 22)],
+        "archipielago": [("OCÉANO  PACÍFICO", -91.45, -1.30, 42), ("CANAL", -91.53, -0.165, 20), ("BOLÍVAR", -91.53, -0.19, 20)],
     }[nombre]
     for txt, lon, lat, tam, tr in islas:
         f = fuente("Copperplate.ttc", tam, 0)
@@ -456,9 +493,10 @@ def main():
     ap.add_argument("--exag-perfil", type=float, default=10)
     ap.add_argument("--exag-mapa", type=float, default=5)
     ap.add_argument("--lado", type=int, default=2000)
+    ap.add_argument("--peso-cielo", type=float, default=None)
     a = ap.parse_args()
     pal = PALETAS[a.paleta]
-    img, cls, dem, lim, paso, alto = mapa(a.encuadre, pal, a.luz)
+    img, cls, dem, lim, paso, alto = mapa(a.encuadre, pal, a.luz, a.peso_cielo)
     mh, mw = img.shape[:2]
 
     M = 150                         # margen exterior
@@ -525,11 +563,11 @@ def main():
     ft = fuente("Copperplate.ttc", 26, 0)
     texto_espaciado(dr, ((px0 + px1) / 2, yp + 10),
                     "CORTE TOPOGRÁFICO DE FERNANDINA A SAN CRISTÓBAL POR ISABELA Y SANTA CRUZ", ft, pal["tinta"], 0.12, "c")
-    long_km = dibujar_perfil(lam, (px0, yp + 75, px1, yp + per_h - 70), pal, a.exag_perfil, "")
+    long_km, exag_p = dibujar_perfil(lam, (px0, yp + 75, px1, yp + per_h - 70), pal, a.exag_perfil, "")
     dr = ImageDraw.Draw(lam)
     fq = fuente("Baskerville.ttc", 21, 2)
     dr.text(((px0 + px1) / 2, yp + per_h - 36),
-            f"{long_km:.0f} km de costa a costa  ·  escala vertical {a.exag_perfil:g} veces la horizontal  ·  "
+            f"{long_km:.0f} km de costa a costa  ·  escala vertical {exag_p:g} veces la horizontal  ·  "
             "relieve Copernicus GLO-30, fondo marino GMRT", font=fq, fill=pal["tinta"], anchor="ms")
     # pie (fuera del marco)
     fpie = fuente("GillSans.ttc", 17, 0)
