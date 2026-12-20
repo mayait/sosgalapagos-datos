@@ -30,9 +30,10 @@ Un «35» a lápiz en la esquina inferior derecha del marco (anotación de archi
 
 ## Qué falta
 
-- Render a tamaño completo y archivos de `FORMATOS.md`. El encuadre amplía el escaneo 1,4 veces (unos 214 ppp reales en A0); la lámina entera, 1,05 veces (unos 285).
+- Render a tamaño completo y archivos de `FORMATOS.md`. Los tres recortes y las comparaciones están a la escala de la **lámina entera**; `recorte-santa-cruz-100-del-encuadre.png` enseña la del encuadre. El encuadre amplía el escaneo 1,4 veces (unos 214 ppp reales en A0); la lámina entera, 1,05 veces (unos 285). Al 100 % la tinta del encuadre se ve limpia; al 300 % el borde es algo blando, así que antes del A0 conviene afilarla como se hizo con FitzRoy (`00_reconstruir_tinta.py`).
 - Darwin, Wolf, Tortuga, las Daphne y otros islotes dibujados solo con tinta van planos.
-- En la cima de Santa Cruz parte de la rugosidad es vegetación (el Copernicus mide copas). Está suavizada, no borrada.
+- Las motas de la cima de Santa Cruz son conos y cráteres reales, comprobados en las alturas (se ven Los Gemelos), pero algunos caen bajo las cotas «2553» y «2835». En las laderas, parte de la rugosidad es vegetación (el Copernicus mide copas). Está suavizada, no borrada.
+- La caldera de Fernandina queda entera en sombra: tiene unos 900 m de hondo y va exagerada 6 veces. El rótulo se lee, con menos contraste que al sol.
 - La tierra queda más clara que en FitzRoy: aquí no hay achurado que la oscurezca. Si se quiere más dramatismo, se sube `contraste` en `03_componer.py` sin volver a renderizar.
 
 ## Fuentes
