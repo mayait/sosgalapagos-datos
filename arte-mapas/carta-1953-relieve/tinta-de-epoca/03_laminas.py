@@ -1,23 +1,27 @@
 # SOS Galápagos · © 2026 Universidad San Francisco de Quito (USFQ) · Autor: Julián Maya <jamaya@usfq.edu.ec>
 # Licencia Apache 2.0 (ver LICENSE y NOTICE): puede reutilizarse dando crédito.
-"""Carta de 1953 en tinta de época · paso 3: vistas de las láminas, recortes y comparaciones.
+"""Carta de 1953 en tinta de época · paso 3: másteres A0, vistas, recortes y comparaciones.
 
-Todo se estampa a la escala real de un A0 a 300 ppp, por teselas, y las vistas se reducen después
-1:7: así la vista enseña el grano que de verdad llevará la lámina, sin guardar nada a tamaño completo.
+Cada lámina se estampa por teselas a su tamaño real (A0 a 300 ppp) y se guarda en TIFF sin pérdida y
+JPEG de calidad 95; la vista de 2000 px es ese mismo máster reducido 1:7.
 
   entera   A0 vertical: la carta general completa, con su marco.
   cercana  A0 horizontal: las islas y la rosa de los vientos a 1,56 veces el tamaño de la entera; el título
            impreso (escudo, rótulo y advertencias) pasa a la columna de la derecha, sin tocar el mapa.
 
-Uso: python -I 03_laminas.py --salida DIR [entera] [cercana] [recortes] [comparaciones]
+Cada una sale con el papel levantado; con `--plana`, solo la tinta.
+
+Uso: python -I 03_laminas.py --salida DIR [--plana] [entera] [cercana] [recortes] [comparaciones]
 """
 import argparse
 import importlib.util
+import io
 import os
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageCms, ImageDraw, ImageFont
 from scipy import ndimage as ndi
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -50,18 +54,21 @@ PIE = ["Carta n.º 1375 del Almirantazgo británico, «Archipiélago de Colón (
        "and ESA; all rights reserved. Carta histórica: no sirve para navegar."]
 
 
-def zona(caja, esc):
-    """Vista reducida 1:R de una zona de la carta, estampada a escala real por teselas."""
+def zona(lam, xy, caja, esc, levantado):
+    """Estampa una zona de la carta sobre la lámina, por teselas, a tamaño real. Devuelve su tamaño."""
     x0, y0, x1, y1 = caja
-    w, h = int((x1 - x0) * esc) // R, int((y1 - y0) * esc) // R
-    out = np.empty((h, w, 3), np.uint8)
-    p = 200                                               # px de vista por tesela
-    for j in range(0, h, p):
-        for i in range(0, w, p):
-            a, b = min(p, w - i), min(p, h - j)
-            t = T.estampa(x0 + i * R / esc, y0 + j * R / esc, a * R, b * R, esc).astype(np.float32)
-            out[j:j + b, i:i + a] = t.reshape(b, R, a, R, 3).mean((1, 3)) + 0.5
-    return Image.fromarray(out)
+    w, h = int((x1 - x0) * esc), int((y1 - y0) * esc)
+    p = 1400
+    T.estampa(x0, y0, 64, 64, esc, levantado)              # deja cargados el escaneo, el grano y el achurado
+
+    def tesela(ij):
+        i, j = ij
+        return ij, Image.fromarray(T.estampa(x0 + i / esc, y0 + j / esc, min(p, w - i), min(p, h - j), esc, levantado))
+
+    with ThreadPoolExecutor(4) as ex:
+        for (i, j), t in ex.map(tesela, [(i, j) for j in range(0, h, p) for i in range(0, w, p)]):
+            lam.paste(t, (xy[0] + i, xy[1] + j))
+    return w, h
 
 
 def papel(w, h, semilla=5):
@@ -69,11 +76,18 @@ def papel(w, h, semilla=5):
     img = T.datos()["img"]
     base = np.median(np.asarray(img.crop((1300, 700, 8700, 10300)).reduce(16), np.float32), (0, 1)) * T.PAPEL
     rng = np.random.default_rng(semilla)
-    n = lambda s: (lambda a: a / a.std())(ndi.gaussian_filter(rng.standard_normal((h, w)), s))
-    nube = 0.006 * n(w / 12) + 0.004 * n(w / 50) + 0.003 * n(0.7)
-    amarillo = 0.010 * n(w / 9)
-    f = np.stack([1 + nube, 1 + nube - 0.3 * amarillo, 1 + nube - amarillo], -1)
-    return Image.fromarray(np.clip(base * f, 0, 255).astype(np.uint8))
+    a, b = w // 35, h // 35
+    n = lambda s: (lambda v: v / v.std())(ndi.gaussian_filter(rng.standard_normal((b, a)), s))
+    nube, amarillo = 0.006 * n(a / 12) + 0.004 * n(a / 50), 0.010 * n(a / 9)
+    f = np.stack([1 + nube, 1 + nube - 0.3 * amarillo, 1 + nube - amarillo], -1) * base
+    capas = [Image.fromarray(f[..., k].astype(np.float32)).resize((w, h), Image.BICUBIC) for k in range(3)]
+    lam = Image.new("RGB", (w, h))
+    for j in range(0, h, 1000):
+        m = min(1000, h - j)
+        t = np.stack([np.asarray(c.crop((0, j, w, j + m))) for c in capas], -1)
+        t *= 1 + 0.010 * T.ruido(j, 0, m, w, 11, ((0.7, 1.0), (2.2, 0.8), (7.0, 0.6)))[..., None]
+        lam.paste(Image.fromarray(np.clip(t + 0.5, 0, 255).astype(np.uint8)), (0, j))
+    return lam
 
 
 def multiplica(lam, capa, xy):
@@ -87,7 +101,6 @@ def multiplica(lam, capa, xy):
 def emblema(alto):
     png = subprocess.run(["rsvg-convert", "-h", str(alto), os.path.join(W, "emblema-art-galapagos.svg")],
                          capture_output=True, check=True).stdout
-    import io
     e = Image.open(io.BytesIO(png)).convert("RGBA")
     b = Image.new("RGBA", e.size, "white")
     return Image.alpha_composite(b, e).convert("RGB")
@@ -108,57 +121,63 @@ def titulo_impreso(esc):
     t = np.repeat(t, 3, 2)
     t[1850:, :770] = 1
     t[1960:, :795] = 1
-    t[1180:, 1720:] = 1
+    t[1215:, 1720:] = 1
     t[:480, :1000] = t[:480, 1480:] = 1                     # junto al escudo no hay más que motas
     im = Image.fromarray((t * 255).astype(np.uint8))
-    return im.resize((round(im.width * esc / R), round(im.height * esc / R)), Image.LANCZOS)
+    return im.resize((round(im.width * esc), round(im.height * esc)), Image.LANCZOS)
 
 
 def letra(nombre, mm):
-    return ImageFont.truetype(os.path.join(W, "fuentes", f"CormorantGaramond-{nombre}.ttf"), mm * MM / R)
+    return ImageFont.truetype(os.path.join(W, "fuentes", f"CormorantGaramond-{nombre}.ttf"), mm * MM)
 
 
 def pie(lam, x, y, ancla="la", lineas=PIE, cuerpo=3.2):
     d = ImageDraw.Draw(lam)
     for i, s in enumerate(lineas):
-        d.text((x, y + i * cuerpo * 1.45 * MM / R), s, font=letra("Medium", cuerpo), fill=TINTA2, anchor=ancla, features=["lnum"])
+        d.text((x, y + i * cuerpo * 1.45 * MM), s, font=letra("Medium", cuerpo), fill=TINTA2, anchor=ancla, features=["lnum"])
 
 
-def entera(dir_):
-    w, h = A0[0] // R, A0[1] // R
+def guarda(lam, dir_, nombre):
+    """Máster (TIFF sin pérdida y JPEG de calidad 95, sRGB, 300 ppp) y vista de 2000 px."""
+    icc = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
+    m = os.path.join(dir_, "masteres")
+    os.makedirs(m, exist_ok=True)
+    lam.save(os.path.join(m, nombre + "_A0_300ppp.tif"), compression="tiff_lzw", dpi=(300, 300), icc_profile=icc)
+    lam.save(os.path.join(m, nombre + "_A0_300ppp.jpg"), quality=95, subsampling=0, dpi=(300, 300), icc_profile=icc)
+    lam.reduce(R).save(os.path.join(dir_, nombre + "_vista-2000px.png"))
+    print(nombre, lam.size, flush=True)
+
+
+def entera(dir_, lev):
+    w, h = A0
     lam = papel(w, h)
-    c = zona(CARTA, ESC_ENTERA)
-    x, y = (w - c.width) // 2, 92
-    lam.paste(c, (x, y))
-    yb = y + c.height
-    e = emblema(190)
-    ye = yb + (h - yb - e.height) // 2 - 8
-    multiplica(lam, e, (x + c.width - e.width, ye))
-    d = ImageDraw.Draw(lam)
-    d.text((x, ye + 40), "La carta de 1953, con el relieve dibujado a lápiz litográfico", font=letra("Italic", 9),
-           fill=TINTA, anchor="ls", features=["lnum"])
-    pie(lam, x, ye + 78, cuerpo=3.8)
-    lam.save(os.path.join(dir_, "01-lamina-entera.png"))
-    print("entera", lam.size)
+    cw = int((CARTA[2] - CARTA[0]) * ESC_ENTERA)
+    x, y = (w - cw) // 2, 92 * R
+    cw, ch = zona(lam, (x, y), CARTA, ESC_ENTERA, lev)
+    yb = y + ch
+    e = emblema(190 * R)
+    ye = yb + (h - yb - e.height) // 2 - 8 * R
+    multiplica(lam, e, (x + cw - e.width, ye))
+    ImageDraw.Draw(lam).text(
+        (x, ye + 40 * R), "La carta de 1953, con las islas " + ("levantadas del papel" if lev else "achuradas"),
+        font=letra("Italic", 9), fill=TINTA, anchor="ls", features=["lnum"])
+    pie(lam, x, ye + 78 * R, cuerpo=3.8)
+    guarda(lam, dir_, f"{'10' if lev else '12'}-lamina-entera-{'levantada' if lev else 'plana'}")
 
 
-def cercana(dir_):
-    w, h = A0[1] // R, A0[0] // R
+def cercana(dir_, lev):
+    w, h = A0[1], A0[0]
     lam = papel(w, h, 6)
-    c = zona(CERCA, ESC_CERCA)
-    x = y = (h - c.height) // 2
-    lam.paste(c, (x, y))
+    ch = int((CERCA[3] - CERCA[1]) * ESC_CERCA)
+    x = y = (h - ch) // 2
+    cw, ch = zona(lam, (x, y), CERCA, ESC_CERCA, lev)
     d = ImageDraw.Draw(lam)
-    d.rectangle([x - 1, y - 1, x + c.width, y + c.height], outline=TINTA, width=1)
-    d.rectangle([x - 8, y - 8, x + c.width + 7, y + c.height + 7], outline=TINTA, width=3)
-    xa = x + c.width + 8
+    d.rectangle([x - 4, y - 4, x + cw + 3, y + ch + 3], outline=TINTA, width=5)
+    d.rectangle([x - 60, y - 60, x + cw + 59, y + ch + 59], outline=TINTA, width=20)
+    xc = (x + cw + 60 + w) // 2
     t = titulo_impreso(1.05)
-    xc = (xa + w) // 2
-    multiplica(lam, t, (xc - t.width // 2, y + 10))
-    e = emblema(150)
-    n = 8
-    yp = y + c.height - round(n * 3.1 * 1.45 * MM / R)
-    multiplica(lam, e, (xc - e.width // 2, yp - e.height - 30))
+    multiplica(lam, t, (xc - t.width // 2, y + 10 * R))
+    e = emblema(150 * R)
     lineas = ["Carta n.º 1375 del Almirantazgo británico, Londres, 1953:",
               "detalle. El título se ha llevado al margen.",
               "Escaneo: Wikimedia Commons, dominio público.",
@@ -167,48 +186,61 @@ def cercana(dir_):
               "GmbH 2014–2018 provided under COPERNICUS by the European",
               "Union and ESA; all rights reserved.",
               "Carta histórica: no sirve para navegar."]
+    yp = y + ch - round(len(lineas) * 3.1 * 1.45 * MM)
+    multiplica(lam, e, (xc - e.width // 2, yp - e.height - 30 * R))
     pie(lam, xc, yp, "ma", lineas, 3.1)
-    lam.save(os.path.join(dir_, "02-encuadre-cercano.png"))
-    print("cercana", lam.size)
+    guarda(lam, dir_, f"{'11' if lev else '13'}-encuadre-cercano-{'levantado' if lev else 'plano'}")
 
 
-def recortes(dir_):
-    for k, (n, (x, y)) in enumerate(RECORTES.items(), start=3):
-        Image.fromarray(T.estampa(x, y, 1500, 1000, ESC_ENTERA)).save(os.path.join(dir_, f"{k:02d}-recorte-100-{n}.png"))
-    Image.fromarray(T.estampa(2120, 4900, 1500, 1000, ESC_CERCA)).save(
-        os.path.join(dir_, "06-recorte-100-encuadre-cercano.png"))
-    print("recortes")
+def recortes(dir_, lev):
+    v = "levantado" if lev else "plano"
+    for k, (n, (x, y)) in enumerate(RECORTES.items(), start=20 if lev else 30):
+        Image.fromarray(T.estampa(x, y, 1500, 1000, ESC_ENTERA, lev)).save(
+            os.path.join(dir_, f"{k}-recorte-100-{n}-{v}.png"))
+    Image.fromarray(T.estampa(2120, 4900, 1500, 1000, ESC_CERCA, lev)).save(
+        os.path.join(dir_, f"{23 if lev else 33}-recorte-100-encuadre-cercano-{v}.png"))
+    print("recortes", v, flush=True)
 
 
-def comparaciones(dir_, fitz):
-    """Vista previa anterior (recalculada a la misma escala) | esta versión | FitzRoy."""
+def comparaciones(dir_, lev, fitz=None):
+    """A la misma escala: vista previa anterior (recalculada) | esta versión | FitzRoy. Y plana | levantada."""
     C = modulo(os.path.join(T.RAIZ, "laminas", "hoja-antigua-relieve", "03_componer.py"))
     previa = C.carta_con_relieve("1953", C.PIEZAS["1953"], 0.7, 0.45)
     f = ImageFont.truetype(os.path.join(W, "fuentes", "CormorantGaramond-SemiBold.ttf"), 40)
-    for k, (n, (x, y)) in enumerate(RECORTES.items(), start=3):
+
+    def hoja(nombre, columnas):
+        h = Image.new("RGB", (1530 * len(columnas) - 30, 1070), (243, 241, 236))
+        d = ImageDraw.Draw(h)
+        for i, (im, s) in enumerate(columnas):
+            h.paste(im, (i * 1530, 70))
+            d.text((i * 1530 + 10, 50), s + " · 100 % del A0", font=f, fill=TINTA, anchor="ls", features=["lnum"])
+        h.save(os.path.join(dir_, nombre))
+
+    for k, (n, (x, y)) in enumerate(RECORTES.items()):
         caja = (x - CARTA[0], y - CARTA[1], x - CARTA[0] + 1500 / ESC_ENTERA, y - CARTA[1] + 1000 / ESC_ENTERA)
         a = previa.resize((1500, 1000), Image.BICUBIC, box=caja)
-        b = Image.open(os.path.join(dir_, f"{k:02d}-recorte-100-{n}.png"))
+        lv = Image.open(os.path.join(dir_, f"{20 + k}-recorte-100-{n}-levantado.png"))
+        pl = Image.open(os.path.join(dir_, f"{30 + k}-recorte-100-{n}-plano.png"))
         q = {"isabela-fernandina": "cumbre-santa-cruz", "santa-cruz": "ladera-santa-cruz", "san-cristobal": "chatham"}[n]
         c = Image.open(os.path.join(fitz, f"08-comparacion-{q}-100.png")).convert("RGB")
         c = c.crop((c.width - 1800, c.height - 1200, c.width, c.height)).crop((150, 100, 1650, 1100))
-        hoja = Image.new("RGB", (4560, 1070), (243, 241, 236))
-        d = ImageDraw.Draw(hoja)
-        for i, (im, s) in enumerate([(a, "Vista previa anterior · 100 % del A0"), (b, "Tinta de época · 100 % del A0"),
-                                     (c, "FitzRoy 1841, la que le gusta a Julián · 100 % del A0")]):
-            hoja.paste(im, (i * 1530, 70))
-            d.text((i * 1530 + 10, 50), s, font=f, fill=TINTA, anchor="ls", features=["lnum"])
-        hoja.save(os.path.join(dir_, f"{k + 4:02d}-comparacion-{n}.png"))
-    print("comparaciones")
+        hoja(f"{40 + k}-comparacion-{n}.png",
+             [(a, "Vista previa anterior"), (lv, "Tinta de época, papel levantado"), (c, "FitzRoy 1841")])
+        hoja(f"{50 + k}-plano-y-levantado-{n}.png", [(pl, "Solo tinta"), (lv, "Papel levantado")])
+    print("comparaciones", flush=True)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("que", nargs="*", default=["recortes", "comparaciones", "entera", "cercana"])
+    ap.add_argument("que", nargs="*", default=["recortes", "entera", "cercana"])
     ap.add_argument("--salida", required=True)
+    ap.add_argument("--plana", action="store_true", help="sin la luz del papel gofrado")
     ap.add_argument("--fitzroy", default=os.path.expanduser(
         "~/.orca/bots/sosgalapagos/entregas/hoja-antigua-relieve/avances"))
     a = ap.parse_args()
     os.makedirs(a.salida, exist_ok=True)
     for q in a.que:
-        {"entera": entera, "cercana": cercana, "recortes": recortes}.get(q, lambda d: comparaciones(d, a.fitzroy))(a.salida)
+        if q == "comparaciones":
+            comparaciones(a.salida, True, a.fitzroy)
+        else:
+            {"entera": entera, "cercana": cercana, "recortes": recortes}[q](a.salida, not a.plana)
