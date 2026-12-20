@@ -1,0 +1,18 @@
+# Lo pesado se queda en entregas/ (ver arte-mapas/NORMAS.md)
+salida/
+salidas/
+trabajo/
+descargas/
+datos/
+__pycache__/
+*.pyc
+*.tif
+*.tiff
+*.jpg
+*.jpeg
+*.png
+*.pdf
+*.npy
+*.npz
+*.exr
+*.stl

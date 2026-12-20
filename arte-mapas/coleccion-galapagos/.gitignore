@@ -1,0 +1,12 @@
+descargas/
+trabajo/
+__pycache__/
+*.pyc
+*.tif
+*.tiff
+*.npy
+*.npz
+*.exr
+*.png
+*.jpg
+*.jpeg

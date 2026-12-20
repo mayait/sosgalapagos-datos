@@ -1,0 +1,10 @@
+# Archivos descargados y salidas grandes no se versionan
+cache/
+salida/
+*.tif
+*.tiff
+*.jp2
+*.jpg
+*.png
+*.pdf
+__pycache__/

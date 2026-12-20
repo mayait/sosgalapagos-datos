@@ -1,0 +1,99 @@
+{
+  "spots": {
+    "islas-centrales": {
+      "titulo": "I S L A S   C E N T R A L E S",
+      "subtitulo": "Santiago · Santa Cruz · Baltra · Rábida · Pinzón · Santa Fe · Floreana",
+      "recorte": [3720, 4860, 6520, 8820],
+      "margen": 220,
+      "exag": 4.2,
+      "az": 310.0,
+      "el": 16.0,
+      "disco": 4.2,
+      "bump": 0.70,
+      "sigma_km": 0.65,
+      "mar_libre_box": [120, 120, 320, 320],
+      "paletas": [
+        ["salvia", "01-islas-centrales-salvia.png"],
+        ["verde_mar", "02-islas-centrales-verde-mar.png"]
+      ],
+      "sectores": {
+        "santiago":   [3780, 5150, 5260, 6080],
+        "baltra":     [5150, 5760, 5660, 6160],
+        "santa_cruz": [4680, 5980, 5980, 6960],
+        "pinzon":     [4120, 6120, 4520, 6500],
+        "santa_fe":   [5880, 6620, 6380, 6980],
+        "floreana":   [4580, 7780, 5450, 8500]
+      }
+    },
+    "san-cristobal-y-espanola": {
+      "titulo": "S A N   C R I S T Ó B A L   Y   E S P A Ñ O L A",
+      "subtitulo": "El oriente del archipiélago · León Dormido · Punta Pitt · Santa Fe · Bahía Gardner",
+      "recorte": [5620, 4520, 8520, 8621],
+      "margen": 220,
+      "exag": 4.5,
+      "az": 310.0,
+      "el": 15.0,
+      "disco": 4.0,
+      "bump": 0.72,
+      "sigma_km": 0.60,
+      "mar_libre_box": [150, 150, 380, 380],
+      "paletas": [
+        ["terracota", "03-san-cristobal-espanola-terracota.png"],
+        ["ocre_oro", "04-san-cristobal-espanola-ocre.png"]
+      ],
+      "sectores": {
+        "santa_cruz_e":  [5500, 5950, 6020, 6950],
+        "santa_fe":      [5880, 6620, 6380, 6980],
+        "san_cristobal": [6620, 6320, 8220, 7480],
+        "espanola":      [6150, 7950, 7060, 8550]
+      }
+    },
+    "islas-del-norte": {
+      "titulo": "I S L A S   D E L   N O R T E",
+      "subtitulo": "Pinta · Marchena · Genovesa (Bahía Darwin) · Santiago norte · Línea ecuatorial",
+      "recorte": [3620, 2440, 6420, 6400],
+      "margen": 220,
+      "exag": 4.5,
+      "az": 310.0,
+      "el": 15.0,
+      "disco": 4.0,
+      "bump": 0.72,
+      "sigma_km": 0.55,
+      "mar_libre_box": [100, 100, 340, 340],
+      "paletas": [
+        ["azul_pizarra", "05-islas-del-norte-azul-pizarra.png"],
+        ["indigo_noche", "06-islas-del-norte-indigo.png"]
+      ],
+      "sectores": {
+        "pinta":      [3880, 3300, 4520, 3960],
+        "marchena":   [4580, 3980, 5280, 4580],
+        "genovesa":   [5660, 4080, 6160, 4520],
+        "santiago":   [3780, 5150, 5260, 6080],
+        "baltra":     [5150, 5760, 5660, 6160]
+      }
+    },
+    "sur-volcanico": {
+      "titulo": "E L   S U R   V O L C Á N I C O",
+      "subtitulo": "Cerro Azul · Sierra Negra · Isla Tortuga · Bahía Academy · Isla Floreana",
+      "recorte": [2120, 6150, 5620, 8625],
+      "margen": 220,
+      "exag": 3.6,
+      "az": 310.0,
+      "el": 17.0,
+      "disco": 4.5,
+      "bump": 0.68,
+      "sigma_km": 0.75,
+      "mar_libre_box": [100, 1450, 360, 1750],
+      "paletas": [
+        ["borgona", "07-sur-volcanico-borgona.png"],
+        ["carbon_marfil", "08-sur-volcanico-carbon.png"]
+      ],
+      "sectores": {
+        "isabela_sur":  [2220, 6320, 4120, 7560],
+        "pinzon":       [4120, 6120, 4520, 6500],
+        "santa_cruz_s": [4680, 6050, 5850, 6980],
+        "floreana":     [4580, 7780, 5450, 8500]
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# Escaneos, temporales y salidas pesadas (los scripts los regeneran)
+descargas/
+trabajo/
+salidas/
+__pycache__/
+*.pyc
+*.tif
+*.tiff
+*.npy
+*.png
+*.jpg
+*.jpeg
