@@ -1,6 +1,6 @@
 # Inventario de Art Galápagos
 
-Generado el 2026-12-20 15:05 con `arte-mapas/inventario/inventario.py` a partir de las fichas (`arte-mapas/<pieza>/ficha.json`) y de los archivos que hay en la carpeta de entregas. No lo edites a mano: el estado y los enlaces se cambian en la ficha de cada pieza; la lista archivo por archivo está en `inventario.csv`.
+Generado el 2026-12-20 15:08 con `arte-mapas/inventario/inventario.py` a partir de las fichas (`arte-mapas/<pieza>/ficha.json`) y de los archivos que hay en la carpeta de entregas. No lo edites a mano: el estado y los enlaces se cambian en la ficha de cada pieza; la lista archivo por archivo está en `inventario.csv`.
 
 37 piezas · 577 archivos finales · 26.9 GB. Los avances y recortes de control no se cuentan.
 

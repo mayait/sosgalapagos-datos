@@ -33,9 +33,9 @@ Estado al 20-dic-2026, tomado de cada ficha. El inventario lo vuelve a leer cada
 | Volcanes del oeste (carta de 1953) | [`volcanes-del-oeste/`](volcanes-del-oeste/) | espera a Julián | 166 |
 | Colección Galápagos (acercamientos de la carta de 1953) | [`coleccion-galapagos/`](coleccion-galapagos/) | sin revisar; no estaba en el catálogo (código en `arte/en-proceso`) | — |
 | Archipiélago con fondo marino (AGS 1927) | [`archipielago-con-fondo-marino/`](archipielago-con-fondo-marino/) | falta el final (rama a medias) | 164 |
-| Litografía a color (AGS 1927) | [`litografia-a-color/`](litografia-a-color/) | falta el final | 165 |
+| Litografía a color (AGS 1927) | [`litografia-a-color/`](litografia-a-color/) | falta el final de imprenta; receta documentada (en `main` desde la 165) | 165 |
 | Serie de islas en hojas | [`serie-de-islas-en-hojas/`](serie-de-islas-en-hojas/) | en proceso (rama a medias) | 167 |
-| Acercamientos AGS 1927 | [`acercamientos-ags1927/`](acercamientos-ags1927/) | sin revisar (rama a medias) | 178 |
+| Acercamientos AGS 1927 | [`acercamientos-ags1927/`](acercamientos-ags1927/) | sin revisar (entró en `main` el 20-dic con la 178) | 178 |
 | Restauración de la hoja AGS 1948 | [`restauracion-ags1948/`](restauracion-ags1948/) | sin revisar (código en `arte/en-proceso`) | — |
 | AGS 1948 con relieve 3D | [`restauracion-ags1948-3d/`](restauracion-ags1948-3d/) | sin revisar (código en `arte/en-proceso`) | — |
 | Mapas históricos con relieve (1827, 1832, 1908) | [`mapa-historico/`](mapa-historico/) | falta el final | 158 |
@@ -110,6 +110,5 @@ Las ramas que no entraron en `arte/ordenar` siguen con sus carpetas de antes. Cu
 | 164 | `mayait/relieve-moderno-carta-antigua-2` | `arte-mapas/archipielago-con-fondo-marino/` | la misma | `git merge origin/main`: solo entra su `ficha.json`. Cambia sus rutas `/Users/…` por `ENTREGAS` y `GEODATOS_DESCARGAS`. |
 | 167 | `mayait/relieve-moderno-carta-antigua-4` | `arte-mapas/serie-de-islas-en-hojas/` | la misma | `git merge origin/main`. Los guiones que estaban sin subir en el espacio `batfish` están en la rama `arte/en-proceso`, carpeta `serie-de-islas-en-hojas/pendiente-sin-subir/`: muévelos a la carpeta de la pieza, aplica `02_piel_cuadrangulo.patch` y borra esa carpeta. |
 | 170 | `mayait/mapa-madera-galapagos` | `arte/mapa-madera/` | `arte-mapas/mapa-madera/` | Primero `git merge origin/main` (entra la ficha), luego `git mv arte/mapa-madera/* arte-mapas/mapa-madera/` (también `.gitignore`) y arregla las rutas relativas a la raíz (`parents[…]`). Lo que estaba sin subir en `weakfish` está en `arte/en-proceso`, carpeta `mapa-madera/pendiente-sin-subir/` (`07_comparar.py` y un parche con rutas `arte/mapa-madera/`: aplícalo antes de mover). |
-| 178 | `mayait/acercamientos-ags1927` | `arte-mapas/acercamientos-ags1927/` | la misma | `git merge origin/main`: solo entra su `ficha.json`. |
 
 Las piezas que solo estaban en el Mac (pósters 04 y 15, composiciones de FitzRoy, islas en cuatro paletas, versiones modernas, colección Galápagos, arte con fotos, restauración AGS 1948 y su versión 3D, pósters modernos) están en la rama común `arte/en-proceso`, ya en sus carpetas nuevas. En `arte/ordenar` solo tienen la ficha y, salvo las tres que traen el LEEME de entregas (restauración AGS 1948, su versión 3D y pósters modernos), un LEEME corto que dice «en proceso».
