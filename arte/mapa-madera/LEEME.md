@@ -18,6 +18,7 @@ No toca el sitio web ni las capas de `/mapas/`. Es una estimación decorativa: l
 | `04_blender.py` | Escena y materiales (abedul, tinte, canto quemado, marco). Vistas: `frente`, `trescuartos`, `detalle`, `pared`. |
 | `render.sh`, `lamina.sh` | Lanzan Blender en cola (`lockf`) y con 4 hilos; `lamina.sh` renderiza por teselas y se puede retomar. |
 | `05_hoja_montaje.py` | Hoja de montaje en PDF y comprobación de fabricación (`comprobacion.json`). |
+| `07_comparar.py` | Comparación lado a lado de dos versiones de la lámina (vista y recortes al 100 %). |
 | `06_lamina.py` | Une las teselas y saca, por tamaño de la serie A, TIFF, JPEG y PDF con el pie de atribución; del mayor, el máster de 16 bits y los recortes de control. |
 
 Todo lo generado va a `salida/` (fuera de git). Los entregables se copian a mano a la carpeta de entregas.
@@ -49,7 +50,7 @@ Hace falta `rsvg-convert` (librsvg) y Blender 5.x. En esta Mac, un solo Blender 
 4. **Islas.** Costa de OpenStreetMap; curvas de nivel cada 200 m y cotas del Copernicus GLO-30.
 5. **Proyección.** Plana (plate carrée) a 1 : 570 000; a ±1,6° del ecuador el error es menor del 0,04 %. Darwin y Wolf van en un recuadro a la misma escala.
 6. **Grabado.** Cada rótulo va al tablero que se ve en ese punto. En las capas de mar se graba después de teñir: el láser levanta el tinte y deja ver la madera.
-7. **Render.** Las mallas son los mismos polígonos de los SVG, con 3 mm de grosor. Materiales procedurales; ninguna textura externa.
+7. **Render.** Las mallas son los mismos polígonos de los SVG, con 3 mm de grosor. Materiales procedurales en la primera versión; fotos de madera CC0 en la segunda.
 
 ## Capas
 
@@ -96,6 +97,36 @@ Todas a 300 ppp reales (ninguna está ampliada), apaisadas, con la pieza centrad
 
 La cola de Blender se comparte con otras láminas (`lockf`), así que el tiempo de reloj fue mucho mayor.
 
+## Segunda versión: madera fotográfica (`--madera real`)
+
+La primera versión usa una veta de procedimiento. La segunda, que no la reemplaza, cambia solo los materiales y la luz; la geometría, los grabados y los archivos de corte son los mismos.
+
+- **Madera**: fotos de madera real (color, rugosidad y normal) en vez de ruido. La chapa clara es una foto de 16 384 × 8192 px puesta a 1,2 m de ancho: 13,7 px por milímetro de pieza, lo que pide el A0 al 100 %, y cubre el tablero entero sin repetirse. Cada tablero toma otro trozo de la chapa y uno de cada dos va girado 180°.
+- **Mar**: madera teñida. El tinte multiplica la veta de la foto (más marcada, porque el tinte se queda en el poro), con manchas suaves, una diferencia leve de tono entre tableros y un 20 % menos de saturación.
+- **Canto**: tostado por el láser, del marrón al carbón, con las chapas a la vista y un halo irregular de humo en la cara, junto al corte.
+- **Luz**: de estudio. Una caja de luz grande y rasante arriba a la izquierda, un relleno frío muy suave y un contra tenue.
+- **Marco**: foto de madera oscura, con otro trozo de la tabla en cada listón.
+
+```sh
+.venv/bin/python -I 01_descargar.py        # baja también las texturas
+./render.sh --vista frente --ancho 14043 --aspecto 0.70733 --muestras 96 --margen 0.137 --madera real --rejilla 6,4 --salida salida/lamina-real-a0/t.png
+./render.sh --vista frente --ancho 7016 --aspecto 0.70733 --muestras 96 --margen 0.11 --factor 0.5 --texturas salida/render-reducida --madera real --rejilla 3,2 --salida salida/lamina-real-a2/t.png
+.venv/bin/python -I 06_lamina.py --teselas salida/lamina-real-a0 --ancho 14043 --tamanos A0,A1 --ajuste A1:0.92 --salida salida/laminas-madera-real --nombre galapagos-madera-real --credito "Texturas de madera: ambientCG, CC0"
+.venv/bin/python -I 06_lamina.py --teselas salida/lamina-real-a2 --ancho 7016 --tamanos A2,A3 --recortes "" --salida salida/laminas-madera-real --nombre galapagos-madera-real --credito "Texturas de madera: ambientCG, CC0"
+.venv/bin/python -I 07_comparar.py salida/laminas/galapagos-madera salida/laminas-madera-real/galapagos-madera-real
+```
+
+`--rejilla` renderiza todas las teselas en un solo proceso de Blender (las fotos de 16K se cargan una vez y el candado se pide una vez); salta las que ya existen.
+
+| Textura | Para qué | Fuente | Licencia | ¿Permite venta? | Atribución |
+|---|---|---|---|---|---|
+| `Wood095` (16K, color, rugosidad y normal) | Los nueve tableros: la tapa al natural y el mar teñido | ambientCG, <https://ambientcg.com/view?id=Wood095> | CC0 1.0 | Sí | No la exige; en el pie va «Texturas de madera: ambientCG, CC0» |
+| `Wood067` (8K, color y rugosidad) | El marco | ambientCG, <https://ambientcg.com/view?id=Wood067> | CC0 1.0 | Sí | La misma |
+
+La foto clara es de un arce anaranjado: en el material se aclara y se le baja el color hasta el tono del abedul. La del marco es casi negra y se sube hasta un nogal.
+
+Las láminas de esta versión llevan el mismo formato y los mismos tamaños que las de la primera, con el nombre `galapagos-madera-real_…`, y van en `laminas-madera-real/` de la carpeta de entregas junto a la comparación lado a lado.
+
 ## Fuentes y licencias
 
 Las láminas son para vender como arte: todas las fuentes permiten el uso comercial. No hay ninguna con cláusula «no comercial» y no hizo falta sustituir ni quitar nada. La atribución exacta va en el pie de cada lámina (`06_lamina.py`, lista `PIE`).
@@ -107,7 +138,7 @@ Las láminas son para vender como arte: todas las fuentes permiten el uso comerc
 | Línea de costa | OpenStreetMap | ODbL 1.0 | Sí | © OpenStreetMap contributors, ODbL 1.0 |
 | Relieve, curvas y cotas | Copernicus DEM GLO-30 | Licencia Copernicus WorldDEM-30: reproducción, distribución, comunicación pública y adaptación, gratis y sin límite de uso | Sí | produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved |
 | Tipografías | Cormorant Garamond (Christian Thalmann) y Jost (Owen Earl) | SIL OFL 1.1 | Sí (lo único que no se puede vender es la tipografía sola) | Cormorant Garamond y Jost, SIL OFL 1.1 |
-| Madera, tintes y marco | Materiales procedurales hechos en Blender para esta pieza; ninguna textura ni foto de terceros | Propio | Sí | No hace falta |
+| Madera, tintes y marco | Versión 1: materiales procedurales hechos en Blender, sin texturas de terceros. Versión 2: fotos CC0 de ambientCG (ver arriba) | Propio / CC0 1.0 | Sí | No hace falta |
 | Emblema | Art Galápagos, dibujo propio (`geodatos/scripts/carta_nautica_emblema.svg`, de la rama de la carta náutica). Si no está, se graba solo el texto; se puede poner otro en `emblema-art-galapagos.svg` | Propio | Sí | No hace falta |
 
 Dos avisos que piden las fuentes: los datos de GMRT no deben usarse para navegar, y «The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30».

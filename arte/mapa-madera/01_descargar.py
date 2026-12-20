@@ -74,6 +74,17 @@ def main():
             instancer.instantiateVariableFont(f, {"wght": peso}, inplace=True)
             f.save(DESCARGAS / "fuentes" / salida)
 
+    # Texturas fotográficas de madera para «04_blender.py --madera real»: ambientCG, licencia CC0 1.0
+    import zipfile
+    for paquete in ("Wood095_16K-JPG", "Wood067_8K-JPG"):
+        carpeta = DESCARGAS / "texturas" / paquete.split("_")[0]
+        if not (carpeta / f"{paquete}_Color.jpg").exists():
+            z = DESCARGAS / "texturas" / f"{paquete}.zip"
+            bajar(f"https://ambientcg.com/get?file={paquete}.zip", z)
+            with zipfile.ZipFile(z) as f:
+                f.extractall(carpeta)
+            z.unlink()
+
 
 if __name__ == "__main__":
     main()

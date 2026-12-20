@@ -158,9 +158,12 @@ def main():
     ap.add_argument("--salida", default="salida/laminas")
     ap.add_argument("--nombre", default="galapagos-madera")
     ap.add_argument("--recortes", default="si")
+    ap.add_argument("--credito", default="", help="texto que se añade al final del pie (p. ej. la fuente de las texturas)")
     ap.add_argument("--ajuste", default="", help="p. ej. A1:0.92 → usa solo el 92 % central del máster en ese tamaño")
     a = ap.parse_args()
     ajuste = {t.split(":")[0]: float(t.split(":")[1]) for t in a.ajuste.split(",") if t}
+    if a.credito:
+        PIE[-1] += " · " + a.credito
     destino = Path(a.salida)
     destino.mkdir(parents=True, exist_ok=True)
     base = destino / a.nombre
