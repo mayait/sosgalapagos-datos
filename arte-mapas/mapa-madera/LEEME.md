@@ -34,6 +34,7 @@ Carpeta de entregas: `mapa-madera/` (`$ENTREGAS/mapa-madera`). Tamaños y ppp sa
 - Control de calidad (`control-calidad/`): recortes al 100 % y al 300 % del A0 y del A2 de las dos versiones, en tres zonas (veta y borde de capas, rótulo grabado, cartela). Revisado el 20-dic-2026: los recortes de la versión 2 del A0 (rótulo al 100 %, cartela al 300 %) y del A2 (veta al 100 %), la versión 1 del A2 al 300 %, la costura entre teselas de la versión 2 en TIFF y JPEG, y el texto más pequeño (leyenda de profundidad, latitud y longitud, pie) del A1 y del A3 de las dos versiones al 100 %. Sin bordes dentados, sin bandas, sin costuras (la fila de abajo del A0 de la versión 2 se renderizó en dos sesiones; diferencia media en el solape: 0,25 niveles de 255), JPEG igual al TIFF y todo el texto legible.
 - Archivos de corte (`fabricacion-800x600/`, `fabricacion-reducida-400x300/`, `hoja-de-montaje.pdf`): regenerados el 20-dic-2026 con el código de esta carpeta, idénticos byte a byte a los entregados.
 - Una sola lámina; no se hizo propuesta de varios cuadros.
+- **Para fresadora CNC** (`cnc/` de la carpeta de entregas, 20-dic-2026): `instrucciones-cnc.pdf` (17 páginas, para un taller que no nos conoce: medidas, capas, maderas, acabado de las dos versiones, fresas, avances, sujeción, grabado, montaje, marco y lista de comprobación), un DXF (R2000, mm) y un SVG (capas de Inkscape, mm) por tablero y tamaño, `todas-las-capas-1a1.pdf` y las dos vistas de referencia. El corte es el mismo de los SVG del láser, comprobado anillo por anillo; solo cambia el sello grabado, que dice «NOVENTA OESTE · MAPAS EN MADERA» sin emblema. Capas de dibujo, en orden de mecanizado: `1_GRABADO_RELLENO`, `2_GRABADO_LINEA`, `3_GUIA_MONTAJE`, `4_TALADRO_PASADORES`, `5_CORTE_PIEZAS_SUELTAS`, `6_CORTE_HUECOS`, `7_CORTE_CONTORNO`.
 
 ## Qué hay
 
@@ -49,6 +50,8 @@ Carpeta de entregas: `mapa-madera/` (`$ENTREGAS/mapa-madera`). Tamaños y ppp sa
 | `05_hoja_montaje.py` | Hoja de montaje en PDF y comprobación de fabricación (`comprobacion.json`). |
 | `06_lamina.py` | Une las teselas y saca, por tamaño, TIFF, JPEG y PDF con el pie de atribución; del mayor, el máster de 16 bits y los recortes de control. |
 | `07_comparar.py` | Las dos versiones lado a lado (vistas A0 y A2, recortes al 100 % y al 300 %) y `comparacion.html`. |
+| `08_cnc.py` | Archivos para CNC (DXF y SVG por capa, en mm, con el corte separado en piezas sueltas, huecos y contorno), su comprobación contra el láser, lo que pierde cada fresa y las figuras del PDF. Necesita `ezdxf`. |
+| `09_pdf_cnc.py` | El PDF de instrucciones para el taller (HTML impreso con Chrome sin ventana; `--chrome` o `CHROME` si no está en `/Applications`). |
 | `ficha.json` | La ficha de la pieza para el inventario. |
 
 Todo lo generado va a `salida/` (fuera de git). Los entregables se mueven a mano a la carpeta de entregas.
@@ -86,6 +89,10 @@ $M .venv/bin/python -I 06_lamina.py --teselas salida/lamina-real-a2 --ancho 7016
 
 # 4. comparación (necesita las vistas y los recortes de las dos)
 .venv/bin/python -I 07_comparar.py salida/laminas/galapagos-madera salida/laminas-madera-real/galapagos-madera-real
+
+# 5. archivos e instrucciones para CNC (necesita el paso 2 de los dos tamaños; ≈ 1 min)
+.venv/bin/python -m pip install ezdxf
+.venv/bin/python -I 08_cnc.py && .venv/bin/python -I 09_pdf_cnc.py
 ```
 
 ### Tiempos y memoria (Mac con Apple M3, 16 GB, Cycles en GPU, 4 hilos)
@@ -117,6 +124,8 @@ Las teselas (≈ 850 MB por versión) se pueden borrar después de sacar las lá
 | Pie de atribución | `06_lamina.py` | `PIE`, `PIE_PT`, y `--credito` |
 | Zonas de los recortes de control | `06_lamina.py` | `RECORTES` |
 | Emblema | entorno | `EMBLEMA_SVG` (solo trazos M, L y Z) |
+| Marca del sello grabado | `03_grabado.py` (láser) y `08_cnc.py` (CNC) | `MARCA`, `SUBMARCA`, `CON_EMBLEMA` |
+| Fresas, avances y textos del PDF de CNC | `09_pdf_cnc.py` | `FRESAS`, `MARCA`, `FECHA` |
 
 ## Método
 
@@ -179,6 +188,7 @@ Guiones: Apache 2.0. Diseño de la pieza: CC BY 4.0.
 - **19-dic-2026, 23:40.** Cada tamaño en TIFF y JPEG de muy alta calidad, más un PDF de imprenta.
 - **20-dic-2026.** Siempre un máster de alta calidad guardado (aquí, el TIFF de 16 bits del A0 y del A2 de cada versión). Un solo trabajo pesado a la vez en la Mac.
 - **20-dic-2026 (item 43).** Hacer una versión con texturas de madera reales; la primera no se reemplaza. Pendiente: elegir entre las dos con `comparacion.html`.
+- **20-dic-2026 (item 43).** «La vamos a mandar a cortar en madera»: instrucciones completas para CNC en un PDF. La marca pasa a llamarse **Noventa Oeste**: en el PDF y en el sello de los archivos de CNC va en palabras, sin logo y sin «Art Galápagos».
 
 ## Antes de mandarlo a cortar
 
@@ -186,5 +196,6 @@ Guiones: Apache 2.0. Diseño de la pieza: CC BY 4.0.
 - Las cotas son el máximo del modelo Copernicus, no la cota oficial del IGM.
 - Los rótulos de mar que cruzan un escalón quedan repartidos entre dos tableros.
 - En la reducida los pasadores son de Ø 2 mm y el galce del marco debe pisar 4 mm.
-- El resto está en la hoja de montaje (`05_hoja_montaje.py`).
+- El resto está en la hoja de montaje (`05_hoja_montaje.py`) y, para fresadora, en `instrucciones-cnc.pdf`.
+- Con fresa de Ø 3,175 mm sola se pierden 15 huecos enteros y ≈ 850 mm² de detalle de costa; con Ø 1,5 mm, 1 hueco y 74 mm²; con Ø 1,0 mm, ninguno y 20 mm². Recomendado: desbaste con 3,175 y restos con 1,5 (o 1,0). En la reducida, restos con 1,0.
 - En la pieza reducida (láminas A2 y A3 de las dos versiones y su archivo de corte), el punto de un islote grabado cae sobre la «u» de «Puerto Ayora». Si se corrige, se mueve el rótulo en `PUERTOS` (`03_grabado.py`) y hay que volver a renderizar.

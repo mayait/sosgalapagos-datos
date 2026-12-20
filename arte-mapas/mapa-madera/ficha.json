@@ -2,7 +2,7 @@
   "titulo": "Mapa de madera por capas",
   "grupo": "Objetos",
   "estado": "falta el final",
-  "nota": "Dos versiones completas (veta de procedimiento y maderas reales CC0), A0–A3 en TIFF, JPEG y PDF con máster de 16 bits, y archivos de corte al día; falta que Julián elija con laminas-madera-real/comparacion.html",
+  "nota": "Dos versiones completas (veta de procedimiento y maderas reales CC0), A0–A3 en TIFF, JPEG y PDF con máster de 16 bits, archivos de corte láser y, para fresadora, DXF y SVG por capa con instrucciones-cnc.pdf (marca Noventa Oeste); falta que Julián elija con laminas-madera-real/comparacion.html",
   "item": 43,
   "pr": 170,
   "entregas": "mapa-madera",

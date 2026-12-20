@@ -34,6 +34,10 @@ from shapely.ops import unary_union  # noqa: E402
 
 # El emblema de Art Galápagos es el de la carta náutica (una sola copia). EMBLEMA_SVG, si se da, manda.
 EMBLEMA = Path(os.environ.get("EMBLEMA_SVG", C.RAIZ / "arte-mapas" / "carta-nautica" / "carta_nautica_emblema.svg"))
+# Sello de la marca en la cartela. 08_cnc.py los cambia (Noventa Oeste, sin emblema) para los archivos de CNC.
+MARCA = "ART GALÁPAGOS"
+SUBMARCA = "MAPAS EN MADERA"
+CON_EMBLEMA = True
 
 V = C.VENTANA
 P = C.P
@@ -206,7 +210,7 @@ def componer(d, f):
         G.txt("BATIMETRÍA: GMRT Y GEBCO  ·  COSTA: OPENSTREETMAP (ODBL)  ·  RELIEVE: COPERNICUS DEM", "palo", 1.5, cx, P + 8.4, "tapa", espaciado=0.12)
 
     # sello de la colección
-    emb = leer_emblema()
+    emb = leer_emblema() if CON_EMBLEMA else None
     sx, sy = V[0] + 2.0, P + 40.0
     if emb is not None:
         diam = 27.0
@@ -214,11 +218,11 @@ def componer(d, f):
         tx = sx + diam + 5.0
     else:
         tx = sx
-    G.txt("ART GALÁPAGOS", "titulo", 4.0, tx, sy - 1.0, "tapa", ancla="i", espaciado=0.24)
-    a_sello = ancho_texto("ART GALÁPAGOS", "titulo", 4.0, 0.24)
+    G.txt(MARCA, "titulo", 4.0, tx, sy - 1.0, "tapa", ancla="i", espaciado=0.24)
+    a_sello = ancho_texto(MARCA, "titulo", 4.0, 0.24)
     G.linea(LineString([(tx, sy + 6.2), (tx + a_sello, sy + 6.2)]), "tapa")
     G.linea(LineString([(tx, sy - 4.2), (tx + a_sello, sy - 4.2)]), "tapa")
-    G.txt("MAPAS EN MADERA", "palo", alto(1.55), tx, sy - 8.4, "tapa", ancla="i", espaciado=0.42)
+    G.txt(SUBMARCA, "palo", alto(1.55), tx, sy - 8.4, "tapa", ancla="i", espaciado=0.42)
 
     # leyenda de profundidades
     lx0, ly0, lw, lh, lsep = d["leyenda_caja"]
