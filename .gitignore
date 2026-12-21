@@ -60,7 +60,3 @@ reportes/publicar/
 
 # Caché de 09_nino_historico.py --diario (se regenera)
 clima/datos/nino/.cache_oisst/
-
-# Art Galápagos: si un guion corre sin ENTREGAS ni ARTE_TRABAJO, escribe aquí; las láminas no se suben
-/entregas/
-/trabajo/

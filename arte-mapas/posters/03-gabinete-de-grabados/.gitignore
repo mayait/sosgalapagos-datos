@@ -1,5 +1,0 @@
-# Escaneos, máscaras y másteres van fuera de git (GABINETE, por omisión ~/.cache/gabinete)
-fuentes/
-trabajo/
-salida/
-__pycache__/
