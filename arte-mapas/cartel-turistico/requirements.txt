@@ -1,5 +1,0 @@
-numpy
-scipy
-rasterio
-shapely
-pillow
