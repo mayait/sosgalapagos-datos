@@ -135,65 +135,73 @@
   {
    "lista": "con servicios",
    "zona": "Bellavista (170–220 m)",
-   "pct_supuestos_varianza": 89,
-   "pct_supuestos_avisos": 100,
-   "eficiencia_media_varianza": 98,
-   "eficiencia_media_avisos": 100
+   "pct_supuestos_varianza": 58,
+   "pct_supuestos_avisos": 78,
+   "eficiencia_media_varianza": 86,
+   "eficiencia_media_avisos": 94
+  },
+  {
+   "lista": "con servicios",
+   "zona": "Bellavista–El Camote (270–390 m)",
+   "pct_supuestos_varianza": 73,
+   "pct_supuestos_avisos": 60,
+   "eficiencia_media_varianza": 90,
+   "eficiencia_media_avisos": 87
   },
   {
    "lista": "con servicios",
    "zona": "El Cascajo y este (240–440 m)",
-   "pct_supuestos_varianza": 33,
-   "pct_supuestos_avisos": 11,
-   "eficiencia_media_varianza": 72,
-   "eficiencia_media_avisos": 63
+   "pct_supuestos_varianza": 4,
+   "pct_supuestos_avisos": 9,
+   "eficiencia_media_varianza": 68,
+   "eficiencia_media_avisos": 67
   },
   {
    "lista": "con servicios",
    "zona": "Puerto Ayora y costa",
    "pct_supuestos_varianza": 0,
    "pct_supuestos_avisos": 0,
-   "eficiencia_media_varianza": 9,
-   "eficiencia_media_avisos": 25
+   "eficiencia_media_varianza": 6,
+   "eficiencia_media_avisos": 11
   },
   {
    "lista": "con servicios",
    "zona": "Santa Rosa y oeste",
    "pct_supuestos_varianza": 0,
    "pct_supuestos_avisos": 0,
-   "eficiencia_media_varianza": 20,
-   "eficiencia_media_avisos": 31
+   "eficiencia_media_varianza": 16,
+   "eficiencia_media_avisos": 12
   },
   {
    "lista": "con servicios",
    "zona": "norte",
    "pct_supuestos_varianza": 0,
    "pct_supuestos_avisos": 0,
-   "eficiencia_media_varianza": 8,
-   "eficiencia_media_avisos": 23
+   "eficiencia_media_varianza": 6,
+   "eficiencia_media_avisos": 0
   },
   {
    "lista": "todos",
    "zona": "Bellavista (170–220 m)",
-   "pct_supuestos_varianza": 33,
-   "pct_supuestos_avisos": 28,
-   "eficiencia_media_varianza": 80,
-   "eficiencia_media_avisos": 82
+   "pct_supuestos_varianza": 31,
+   "pct_supuestos_avisos": 24,
+   "eficiencia_media_varianza": 73,
+   "eficiencia_media_avisos": 77
   },
   {
    "lista": "todos",
    "zona": "Bellavista–El Camote (270–390 m)",
-   "pct_supuestos_varianza": 72,
-   "pct_supuestos_avisos": 100,
-   "eficiencia_media_varianza": 93,
-   "eficiencia_media_avisos": 100
+   "pct_supuestos_varianza": 71,
+   "pct_supuestos_avisos": 76,
+   "eficiencia_media_varianza": 91,
+   "eficiencia_media_avisos": 94
   },
   {
    "lista": "todos",
    "zona": "El Cascajo y este (240–440 m)",
-   "pct_supuestos_varianza": 0,
-   "pct_supuestos_avisos": 0,
-   "eficiencia_media_varianza": 68,
+   "pct_supuestos_varianza": 4,
+   "pct_supuestos_avisos": 2,
+   "eficiencia_media_varianza": 69,
    "eficiencia_media_avisos": 63
   },
   {
@@ -202,299 +210,242 @@
    "pct_supuestos_varianza": 0,
    "pct_supuestos_avisos": 0,
    "eficiencia_media_varianza": 10,
-   "eficiencia_media_avisos": 23
+   "eficiencia_media_avisos": 9
   },
   {
    "lista": "todos",
    "zona": "Santa Rosa y oeste",
    "pct_supuestos_varianza": 0,
    "pct_supuestos_avisos": 0,
-   "eficiencia_media_varianza": 27,
-   "eficiencia_media_avisos": 28
+   "eficiencia_media_varianza": 23,
+   "eficiencia_media_avisos": 23
   },
   {
    "lista": "todos",
    "zona": "cabecera de Bellavista (450–620 m)",
-   "pct_supuestos_varianza": 33,
-   "pct_supuestos_avisos": 22,
-   "eficiencia_media_varianza": 74,
-   "eficiencia_media_avisos": 78
+   "pct_supuestos_varianza": 73,
+   "pct_supuestos_avisos": 80,
+   "eficiencia_media_varianza": 92,
+   "eficiencia_media_avisos": 92
   },
   {
    "lista": "todos",
    "zona": "cumbre",
-   "pct_supuestos_varianza": 17,
-   "pct_supuestos_avisos": 6,
+   "pct_supuestos_varianza": 0,
+   "pct_supuestos_avisos": 0,
    "eficiencia_media_varianza": 52,
-   "eficiencia_media_avisos": 60
+   "eficiencia_media_avisos": 56
   },
   {
    "lista": "todos",
    "zona": "ladera oeste (130–340 m)",
    "pct_supuestos_varianza": 0,
    "pct_supuestos_avisos": 0,
-   "eficiencia_media_varianza": 20,
-   "eficiencia_media_avisos": 37
+   "eficiencia_media_varianza": 15,
+   "eficiencia_media_avisos": 27
   },
   {
    "lista": "todos",
    "zona": "norte",
    "pct_supuestos_varianza": 0,
    "pct_supuestos_avisos": 0,
-   "eficiencia_media_varianza": 34,
-   "eficiencia_media_avisos": 37
+   "eficiencia_media_varianza": 32,
+   "eficiencia_media_avisos": 38
   },
   {
    "lista": "todos",
    "zona": "vía Puerto Ayora–Bellavista (110–155 m)",
    "pct_supuestos_varianza": 0,
    "pct_supuestos_avisos": 0,
-   "eficiencia_media_varianza": 50,
-   "eficiencia_media_avisos": 53
+   "eficiencia_media_varianza": 42,
+   "eficiencia_media_avisos": 47
   }
  ],
+ "remuestreo": {
+  "n": 60,
+  "kappa_3h": {
+   "40.0": 24,
+   "26.0": 14,
+   "18.0": 10,
+   "12.0": 5,
+   "8.0": 4,
+   "0.0": 2,
+   "4.0": 1
+  }
+ },
+ "base": {
+  "vigente": {
+   "perdidos_pct": 47.7615,
+   "ic90": [
+    41.1358,
+    61.1804
+   ],
+   "varianza_sin_explicar_pct": 35.7657,
+   "varianza_ic90": [
+    30.7893,
+    52.0161
+   ]
+  },
+  "i": {
+   "perdidos_pct": 40.7038,
+   "ic90": [
+    33.8474,
+    53.4525
+   ],
+   "varianza_sin_explicar_pct": 35.7657,
+   "varianza_ic90": [
+    30.7893,
+    52.0161
+   ]
+  },
+  "g": {
+   "perdidos_pct": 27.5538,
+   "ic90": [
+    22.0126,
+    37.7392
+   ],
+   "varianza_sin_explicar_pct": 27.7934,
+   "varianza_ic90": [
+    23.9627,
+    40.6165
+   ]
+  },
+  "ii": {
+   "perdidos_pct": 19.0115,
+   "ic90": [
+    14.7098,
+    29.966
+   ],
+   "varianza_sin_explicar_pct": 19.7089,
+   "varianza_ic90": [
+    15.9881,
+    31.018
+   ]
+  }
+ },
  "acciones": {
   "Añadir Miconia y EPMAPASC a la regla de La Cascada": {
-   "perdidos_igual_falsas_pct": [
-    51.0269,
-    46.2808
-   ],
-   "perdidos_igual_reduce_pct": [
-    9.3013,
-    6.9436,
-    10.6433
-   ],
    "varianza_pct": [
     0.0,
     0.0,
     0.0
    ],
    "perdidos_reduce_pct": [
-    17.5774,
-    15.6073,
-    21.4973
+    14.7769,
+    10.6491,
+    18.9263
    ],
-   "perdidos_antes_pct": 51.0269,
-   "perdidos_despues_pct": 42.0577,
+   "perdidos_igual_reduce_pct": [
+    7.4408,
+    4.7286,
+    11.1331
+   ],
+   "varianza_total_falta_pct": [
+    35.7657,
+    35.7657
+   ],
+   "varianza_total_quita_puntos": 0.0,
+   "perdidos_antes_pct": 47.7615,
+   "perdidos_despues_pct": 40.7038,
+   "perdidos_igual_falsas_pct": [
+    47.7615,
+    44.2077
+   ],
+   "perdidos_despues_ic90": [
+    33.8474,
+    53.4525
+   ],
+   "perdidos_igual_ic90": [
+    37.0854,
+    57.9249
+   ],
    "perdidos_por_ventana_pct": {
     "1 h": [
-     78.0308,
-     69.0
+     75.2462,
+     67.5846
     ],
     "3 h": [
-     54.4923,
-     43.6615
+     51.8462,
+     43.0
     ],
     "6 h": [
-     43.8308,
-     35.5538
+     41.1538,
+     33.8923
     ],
     "24 h": [
-     27.7538,
-     20.0154
+     22.8,
+     18.3385
     ]
    },
    "perdidos_por_cuenca_pct": {
     "La Cascada": [
-     44.9,
-     33.2
+     39.25,
+     30.35
     ],
     "Bellavista": [
-     52.4,
-     52.4
+     53.4,
+     53.4
     ],
     "Tomás de Berlanga": [
-     55.2,
-     42.95
+     49.7,
+     40.05
     ],
     "El Bosque y Miramar": [
-     55.45,
-     41.8
+     49.9,
+     38.85
     ],
     "Occidente": [
-     56.45,
-     38.3
+     54.15,
+     39.0
     ],
     "Santa Rosa": [
-     43.75,
-     43.75
+     46.2,
+     46.2
     ],
     "Las Acacias (Puerto Ayora)": [
-     32.1,
-     20.55
+     26.25,
+     17.75
     ],
     "El Cascajo": [
-     70.25,
-     70.25
-    ]
-   },
-   "varianza_por_cuenca_pct": {
-    "La Cascada": [
-     30.9461,
-     30.9461
-    ],
-    "Bellavista": [
-     43.0679,
-     43.0679
-    ],
-    "Tomás de Berlanga": [
-     36.418,
-     36.418
-    ],
-    "El Bosque y Miramar": [
-     32.8255,
-     32.8255
-    ],
-    "Occidente": [
-     26.4116,
-     26.4116
-    ],
-    "Santa Rosa": [
-     45.8186,
-     45.8186
-    ],
-    "Las Acacias (Puerto Ayora)": [
-     18.0958,
-     18.0958
-    ],
-    "El Cascajo": [
-     63.5309,
-     63.5309
+     70.55,
+     70.55
     ]
    },
    "avisos_sin_lluvia_en_la_cuenca_pct": [
-    49.9371,
-    49.6997
+    51.1998,
+    50.9604
    ],
-   "tormentas_todas": {
-    "La Cascada": {
-     "n": 150,
-     "antes": {
-      "perdidos": 0.0667,
-      "tardios": 0.0067,
-      "minutos": 88.5333,
-      "falsas": 0.2886
-     },
-     "despues": {
-      "perdidos": 0.0533,
-      "tardios": 0.0067,
-      "minutos": 90.2667,
-      "falsas": 0.3171
-     },
-     "igual_falsas": {
-      "perdidos": 0.08,
-      "tardios": 0.0067,
-      "minutos": 82.3333,
-      "falsas": 0.2543,
-      "factor": 1.1
-     },
-     "minutos_ganados": 1.7333,
-     "minutos_ganados_ic90": [
-      0.638,
-      2.7797
-     ],
-     "minutos_ganados_igual_falsas": -6.2,
-     "minutos_ganados_igual_falsas_ic90": [
-      -8.683,
-      -4.2426
-     ]
-    },
-    "Tomás de Berlanga": {
-     "n": 73,
-     "antes": {
-      "perdidos": 0.0137,
-      "tardios": 0.0,
-      "minutos": 71.3699,
-      "falsas": 0.3981
-     },
-     "despues": {
-      "perdidos": 0.0,
-      "tardios": 0.0,
-      "minutos": 73.1507,
-      "falsas": 0.4239
-     },
-     "igual_falsas": {
-      "perdidos": 0.0,
-      "tardios": 0.0,
-      "minutos": 68.6986,
-      "falsas": 0.3653,
-      "factor": 1.1
-     },
-     "minutos_ganados": 1.7808,
-     "minutos_ganados_ic90": [
-      0.5637,
-      2.9755
-     ],
-     "minutos_ganados_igual_falsas": -2.6712,
-     "minutos_ganados_igual_falsas_ic90": [
-      -4.0672,
-      -1.2688
-     ]
-    },
-    "Bellavista": {
-     "n": 84,
-     "antes": {
-      "perdidos": 0.0952,
-      "tardios": 0.1071,
-      "minutos": 28.869,
-      "falsas": 0.4279
-     },
-     "despues": {
-      "perdidos": 0.0952,
-      "tardios": 0.1071,
-      "minutos": 28.869,
-      "falsas": 0.4279
-     },
-     "igual_falsas": {
-      "perdidos": 0.0952,
-      "tardios": 0.1071,
-      "minutos": 28.869,
-      "falsas": 0.4279,
-      "factor": 1.0
-     },
-     "minutos_ganados": 0.0,
-     "minutos_ganados_ic90": [
-      0.0,
-      0.0
-     ],
-     "minutos_ganados_igual_falsas": 0.0,
-     "minutos_ganados_igual_falsas_ic90": [
-      0.0,
-      0.0
-     ]
-    }
-   },
    "tormentas_celdas": {
     "La Cascada": {
      "n": 37,
      "antes": {
-      "perdidos": 0.2703,
+      "perdidos": 0.2432,
       "tardios": 0.027,
-      "minutos": 73.3784,
+      "minutos": 75.6757,
       "falsas": 0.1187
      },
      "despues": {
       "perdidos": 0.2162,
-      "tardios": 0.027,
-      "minutos": 80.0,
+      "tardios": 0.0,
+      "minutos": 81.8919,
       "falsas": 0.1644
      },
      "igual_falsas": {
       "perdidos": 0.3784,
       "tardios": 0.0,
-      "minutos": 60.8108,
-      "falsas": 0.1187,
-      "factor": 1.2
+      "minutos": 57.973,
+      "falsas": 0.0868,
+      "factor": 1.3
      },
-     "minutos_ganados": 6.6216,
+     "minutos_ganados": 6.2162,
      "minutos_ganados_ic90": [
-      1.9214,
-      12.9499
+      1.8132,
+      12.571
      ],
-     "minutos_ganados_igual_falsas": -12.5676,
+     "minutos_ganados_igual_falsas": -17.7027,
      "minutos_ganados_igual_falsas_ic90": [
-      -27.5096,
-      1.2156
+      -28.5646,
+      -4.0264
      ]
     },
     "Tomás de Berlanga": {
@@ -512,21 +463,21 @@
       "falsas": 0.2181
      },
      "igual_falsas": {
-      "perdidos": 0.0,
+      "perdidos": 0.0769,
       "tardios": 0.0,
-      "minutos": 66.5385,
-      "falsas": 0.1728,
-      "factor": 1.1
+      "minutos": 60.7692,
+      "falsas": 0.1687,
+      "factor": 1.2
      },
      "minutos_ganados": 9.6154,
      "minutos_ganados_ic90": [
       3.6091,
       18.8889
      ],
-     "minutos_ganados_igual_falsas": 4.6154,
+     "minutos_ganados_igual_falsas": -1.1538,
      "minutos_ganados_igual_falsas_ic90": [
-      -11.0125,
-      11.5404
+      -14.5023,
+      9.0115
      ]
     },
     "Bellavista": {
@@ -564,246 +515,127 @@
    }
   },
   "Añadir solo Miconia": {
-   "perdidos_igual_falsas_pct": [
-    51.0269,
-    46.8577
-   ],
-   "perdidos_igual_reduce_pct": [
-    8.1706,
-    5.9579,
-    10.3655
-   ],
    "varianza_pct": [
     0.0,
     0.0,
     0.0
    ],
    "perdidos_reduce_pct": [
-    12.06,
-    9.652,
-    14.8327
+    10.5411,
+    6.4056,
+    12.8635
    ],
-   "perdidos_antes_pct": 51.0269,
-   "perdidos_despues_pct": 44.8731,
+   "perdidos_igual_reduce_pct": [
+    6.9254,
+    3.8307,
+    9.9444
+   ],
+   "varianza_total_falta_pct": [
+    35.7657,
+    35.7657
+   ],
+   "varianza_total_quita_puntos": 0.0,
+   "perdidos_antes_pct": 47.7615,
+   "perdidos_despues_pct": 42.7269,
+   "perdidos_igual_falsas_pct": [
+    47.7615,
+    44.4538
+   ],
+   "perdidos_despues_ic90": [
+    36.4275,
+    56.1036
+   ],
+   "perdidos_igual_ic90": [
+    37.8539,
+    58.1448
+   ],
    "perdidos_por_ventana_pct": {
     "1 h": [
-     78.0308,
-     71.5385
+     75.2462,
+     69.5692
     ],
     "3 h": [
-     54.4923,
-     46.9538
+     51.8462,
+     45.5077
     ],
     "6 h": [
-     43.8308,
-     38.1846
+     41.1538,
+     36.0769
     ],
     "24 h": [
-     27.7538,
-     22.8154
+     22.8,
+     19.7538
     ]
    },
    "perdidos_por_cuenca_pct": {
     "La Cascada": [
-     44.9,
-     37.15
+     39.25,
+     33.2
     ],
     "Bellavista": [
-     52.4,
-     52.4
+     53.4,
+     53.4
     ],
     "Tomás de Berlanga": [
-     55.2,
-     46.5
+     49.7,
+     42.3
     ],
     "El Bosque y Miramar": [
-     55.45,
-     44.9
+     49.9,
+     41.3
     ],
     "Occidente": [
-     56.45,
-     40.8
+     54.15,
+     40.95
     ],
     "Santa Rosa": [
-     43.75,
-     43.75
+     46.2,
+     46.2
     ],
     "Las Acacias (Puerto Ayora)": [
-     32.1,
-     29.5
+     26.25,
+     24.15
     ],
     "El Cascajo": [
-     70.25,
-     70.25
-    ]
-   },
-   "varianza_por_cuenca_pct": {
-    "La Cascada": [
-     30.9461,
-     30.9461
-    ],
-    "Bellavista": [
-     43.0679,
-     43.0679
-    ],
-    "Tomás de Berlanga": [
-     36.418,
-     36.418
-    ],
-    "El Bosque y Miramar": [
-     32.8255,
-     32.8255
-    ],
-    "Occidente": [
-     26.4116,
-     26.4116
-    ],
-    "Santa Rosa": [
-     45.8186,
-     45.8186
-    ],
-    "Las Acacias (Puerto Ayora)": [
-     18.0958,
-     18.0958
-    ],
-    "El Cascajo": [
-     63.5309,
-     63.5309
+     70.55,
+     70.55
     ]
    },
    "avisos_sin_lluvia_en_la_cuenca_pct": [
-    49.9371,
-    48.9528
+    51.1998,
+    50.4487
    ],
-   "tormentas_todas": {
-    "La Cascada": {
-     "n": 150,
-     "antes": {
-      "perdidos": 0.0667,
-      "tardios": 0.0067,
-      "minutos": 88.5333,
-      "falsas": 0.2886
-     },
-     "despues": {
-      "perdidos": 0.06,
-      "tardios": 0.0067,
-      "minutos": 89.7,
-      "falsas": 0.3143
-     },
-     "igual_falsas": {
-      "perdidos": 0.08,
-      "tardios": 0.0067,
-      "minutos": 81.9667,
-      "falsas": 0.2543,
-      "factor": 1.1
-     },
-     "minutos_ganados": 1.1667,
-     "minutos_ganados_ic90": [
-      0.2137,
-      2.1702
-     ],
-     "minutos_ganados_igual_falsas": -6.5667,
-     "minutos_ganados_igual_falsas_ic90": [
-      -8.923,
-      -4.6929
-     ]
-    },
-    "Tomás de Berlanga": {
-     "n": 73,
-     "antes": {
-      "perdidos": 0.0137,
-      "tardios": 0.0,
-      "minutos": 71.3699,
-      "falsas": 0.3981
-     },
-     "despues": {
-      "perdidos": 0.0,
-      "tardios": 0.0,
-      "minutos": 72.8767,
-      "falsas": 0.4192
-     },
-     "igual_falsas": {
-      "perdidos": 0.0,
-      "tardios": 0.0,
-      "minutos": 68.5616,
-      "falsas": 0.363,
-      "factor": 1.1
-     },
-     "minutos_ganados": 1.5068,
-     "minutos_ganados_ic90": [
-      0.4021,
-      2.8251
-     ],
-     "minutos_ganados_igual_falsas": -2.8082,
-     "minutos_ganados_igual_falsas_ic90": [
-      -4.1595,
-      -1.4989
-     ]
-    },
-    "Bellavista": {
-     "n": 84,
-     "antes": {
-      "perdidos": 0.0952,
-      "tardios": 0.1071,
-      "minutos": 28.869,
-      "falsas": 0.4279
-     },
-     "despues": {
-      "perdidos": 0.0952,
-      "tardios": 0.1071,
-      "minutos": 28.869,
-      "falsas": 0.4279
-     },
-     "igual_falsas": {
-      "perdidos": 0.0952,
-      "tardios": 0.1071,
-      "minutos": 28.869,
-      "falsas": 0.4279,
-      "factor": 1.0
-     },
-     "minutos_ganados": 0.0,
-     "minutos_ganados_ic90": [
-      0.0,
-      0.0
-     ],
-     "minutos_ganados_igual_falsas": 0.0,
-     "minutos_ganados_igual_falsas_ic90": [
-      0.0,
-      0.0
-     ]
-    }
-   },
    "tormentas_celdas": {
     "La Cascada": {
      "n": 37,
      "antes": {
-      "perdidos": 0.2703,
+      "perdidos": 0.2432,
       "tardios": 0.027,
-      "minutos": 73.3784,
+      "minutos": 75.6757,
       "falsas": 0.1187
      },
      "despues": {
-      "perdidos": 0.2432,
+      "perdidos": 0.2162,
       "tardios": 0.027,
-      "minutos": 77.973,
+      "minutos": 80.2703,
       "falsas": 0.1598
      },
      "igual_falsas": {
-      "perdidos": 0.3784,
+      "perdidos": 0.4324,
       "tardios": 0.0,
-      "minutos": 58.1081,
-      "falsas": 0.1187,
-      "factor": 1.2
+      "minutos": 53.9189,
+      "falsas": 0.0822,
+      "factor": 1.3
      },
      "minutos_ganados": 4.5946,
      "minutos_ganados_ic90": [
       0.6752,
       10.6907
      ],
-     "minutos_ganados_igual_falsas": -15.2703,
+     "minutos_ganados_igual_falsas": -21.7568,
      "minutos_ganados_igual_falsas_ic90": [
-      -31.3381,
-      -0.5354
+      -32.1797,
+      -5.625
      ]
     },
     "Tomás de Berlanga": {
@@ -821,21 +653,21 @@
       "falsas": 0.2099
      },
      "igual_falsas": {
-      "perdidos": 0.0,
+      "perdidos": 0.0769,
       "tardios": 0.0,
-      "minutos": 65.7692,
+      "minutos": 59.2308,
       "falsas": 0.1687,
-      "factor": 1.1
+      "factor": 1.2
      },
      "minutos_ganados": 8.4615,
      "minutos_ganados_ic90": [
       2.5,
       17.8264
      ],
-     "minutos_ganados_igual_falsas": 3.8462,
+     "minutos_ganados_igual_falsas": -2.6923,
      "minutos_ganados_igual_falsas_ic90": [
-      -16.3736,
-      11.9519
+      -22.6722,
+      7.5417
      ]
     },
     "Bellavista": {
@@ -873,246 +705,127 @@
    }
   },
   "Añadir solo EPMAPASC": {
-   "perdidos_igual_falsas_pct": [
-    51.0269,
-    50.1654
-   ],
-   "perdidos_igual_reduce_pct": [
-    1.6884,
-    0.6765,
-    3.4149
-   ],
    "varianza_pct": [
     0.0,
     0.0,
     0.0
    ],
    "perdidos_reduce_pct": [
-    6.9119,
-    5.9716,
-    9.0189
+    5.025,
+    3.4867,
+    8.3214
    ],
-   "perdidos_antes_pct": 51.0269,
-   "perdidos_despues_pct": 47.5,
+   "perdidos_igual_reduce_pct": [
+    1.1516,
+    0.0598,
+    3.6496
+   ],
+   "varianza_total_falta_pct": [
+    35.7657,
+    35.7657
+   ],
+   "varianza_total_quita_puntos": 0.0,
+   "perdidos_antes_pct": 47.7615,
+   "perdidos_despues_pct": 45.3615,
+   "perdidos_igual_falsas_pct": [
+    47.7615,
+    47.2115
+   ],
+   "perdidos_despues_ic90": [
+    37.9856,
+    58.6554
+   ],
+   "perdidos_igual_ic90": [
+    39.7731,
+    60.8916
+   ],
    "perdidos_por_ventana_pct": {
     "1 h": [
-     78.0308,
-     75.0769
+     75.2462,
+     73.0923
     ],
     "3 h": [
-     54.4923,
-     50.4308
+     51.8462,
+     48.7385
     ],
     "6 h": [
-     43.8308,
-     40.2769
+     41.1538,
+     38.5385
     ],
     "24 h": [
-     27.7538,
-     24.2154
+     22.8,
+     21.0769
     ]
    },
    "perdidos_por_cuenca_pct": {
     "La Cascada": [
-     44.9,
-     39.9
+     39.25,
+     35.8
     ],
     "Bellavista": [
-     52.4,
-     52.4
+     53.4,
+     53.4
     ],
     "Tomás de Berlanga": [
-     55.2,
-     50.7
+     49.7,
+     47.05
     ],
     "El Bosque y Miramar": [
-     55.45,
-     51.25
+     49.9,
+     46.8
     ],
     "Occidente": [
-     56.45,
-     52.95
+     54.15,
+     51.55
     ],
     "Santa Rosa": [
-     43.75,
-     43.75
+     46.2,
+     46.2
     ],
     "Las Acacias (Puerto Ayora)": [
-     32.1,
-     22.15
+     26.25,
+     19.5
     ],
     "El Cascajo": [
-     70.25,
-     70.25
-    ]
-   },
-   "varianza_por_cuenca_pct": {
-    "La Cascada": [
-     30.9461,
-     30.9461
-    ],
-    "Bellavista": [
-     43.0679,
-     43.0679
-    ],
-    "Tomás de Berlanga": [
-     36.418,
-     36.418
-    ],
-    "El Bosque y Miramar": [
-     32.8255,
-     32.8255
-    ],
-    "Occidente": [
-     26.4116,
-     26.4116
-    ],
-    "Santa Rosa": [
-     45.8186,
-     45.8186
-    ],
-    "Las Acacias (Puerto Ayora)": [
-     18.0958,
-     18.0958
-    ],
-    "El Cascajo": [
-     63.5309,
-     63.5309
+     70.55,
+     70.55
     ]
    },
    "avisos_sin_lluvia_en_la_cuenca_pct": [
-    49.9371,
-    50.4737
+    51.1998,
+    51.5692
    ],
-   "tormentas_todas": {
-    "La Cascada": {
-     "n": 150,
-     "antes": {
-      "perdidos": 0.0667,
-      "tardios": 0.0067,
-      "minutos": 88.5333,
-      "falsas": 0.2886
-     },
-     "despues": {
-      "perdidos": 0.06,
-      "tardios": 0.0067,
-      "minutos": 89.1667,
-      "falsas": 0.2943
-     },
-     "igual_falsas": {
-      "perdidos": 0.0867,
-      "tardios": 0.0067,
-      "minutos": 81.3,
-      "falsas": 0.2343,
-      "factor": 1.1
-     },
-     "minutos_ganados": 0.6333,
-     "minutos_ganados_ic90": [
-      0.2494,
-      0.8843
-     ],
-     "minutos_ganados_igual_falsas": -7.2333,
-     "minutos_ganados_igual_falsas_ic90": [
-      -8.7561,
-      0.6193
-     ]
-    },
-    "Tomás de Berlanga": {
-     "n": 73,
-     "antes": {
-      "perdidos": 0.0137,
-      "tardios": 0.0,
-      "minutos": 71.3699,
-      "falsas": 0.3981
-     },
-     "despues": {
-      "perdidos": 0.0137,
-      "tardios": 0.0,
-      "minutos": 71.7808,
-      "falsas": 0.4052
-     },
-     "igual_falsas": {
-      "perdidos": 0.0137,
-      "tardios": 0.0,
-      "minutos": 67.3973,
-      "falsas": 0.3489,
-      "factor": 1.1
-     },
-     "minutos_ganados": 0.411,
-     "minutos_ganados_ic90": [
-      0.1246,
-      0.7793
-     ],
-     "minutos_ganados_igual_falsas": -3.9726,
-     "minutos_ganados_igual_falsas_ic90": [
-      -4.7594,
-      0.3041
-     ]
-    },
-    "Bellavista": {
-     "n": 84,
-     "antes": {
-      "perdidos": 0.0952,
-      "tardios": 0.1071,
-      "minutos": 28.869,
-      "falsas": 0.4279
-     },
-     "despues": {
-      "perdidos": 0.0952,
-      "tardios": 0.1071,
-      "minutos": 28.869,
-      "falsas": 0.4279
-     },
-     "igual_falsas": {
-      "perdidos": 0.0952,
-      "tardios": 0.1071,
-      "minutos": 28.869,
-      "falsas": 0.4279,
-      "factor": 1.0
-     },
-     "minutos_ganados": 0.0,
-     "minutos_ganados_ic90": [
-      0.0,
-      0.0
-     ],
-     "minutos_ganados_igual_falsas": 0.0,
-     "minutos_ganados_igual_falsas_ic90": [
-      0.0,
-      0.0
-     ]
-    }
-   },
    "tormentas_celdas": {
     "La Cascada": {
      "n": 37,
      "antes": {
-      "perdidos": 0.2703,
+      "perdidos": 0.2432,
       "tardios": 0.027,
-      "minutos": 73.3784,
+      "minutos": 75.6757,
       "falsas": 0.1187
      },
      "despues": {
       "perdidos": 0.2432,
-      "tardios": 0.027,
-      "minutos": 75.6757,
+      "tardios": 0.0,
+      "minutos": 77.5676,
       "falsas": 0.1279
      },
      "igual_falsas": {
-      "perdidos": 0.3514,
-      "tardios": 0.0,
-      "minutos": 65.1351,
-      "falsas": 0.0959,
+      "perdidos": 0.2703,
+      "tardios": 0.027,
+      "minutos": 71.8919,
+      "falsas": 0.1142,
       "factor": 1.1
      },
-     "minutos_ganados": 2.2973,
+     "minutos_ganados": 1.8919,
      "minutos_ganados_ic90": [
-      0.9063,
-      3.7851
+      0.6242,
+      3.1725
      ],
-     "minutos_ganados_igual_falsas": -8.2432,
+     "minutos_ganados_igual_falsas": -3.7838,
      "minutos_ganados_igual_falsas_ic90": [
-      -14.1201,
-      2.2413
+      -5.6776,
+      1.7817
      ]
     },
     "Tomás de Berlanga": {
@@ -1133,7 +846,7 @@
       "perdidos": 0.0769,
       "tardios": 0.0,
       "minutos": 59.2308,
-      "falsas": 0.144,
+      "falsas": 0.1687,
       "factor": 1.1
      },
      "minutos_ganados": 1.9231,
@@ -1143,7 +856,7 @@
      ],
      "minutos_ganados_igual_falsas": -2.6923,
      "minutos_ganados_igual_falsas_ic90": [
-      -5.8333,
+      -15.6073,
       0.8371
      ]
     },
@@ -1182,246 +895,127 @@
    }
   },
   "Devolver Los Guayabillos a la regla": {
-   "perdidos_igual_falsas_pct": [
-    51.0269,
-    38.0885
-   ],
-   "perdidos_igual_reduce_pct": [
-    25.3561,
-    20.9048,
-    26.9717
-   ],
    "varianza_pct": [
-    22.6469,
-    21.7087,
-    25.6935
+    22.2903,
+    18.476,
+    27.2215
    ],
    "perdidos_reduce_pct": [
-    38.0116,
-    35.1466,
-    40.8527
+    35.3922,
+    30.0167,
+    39.6838
    ],
-   "perdidos_antes_pct": 51.0269,
-   "perdidos_despues_pct": 31.6308,
+   "perdidos_igual_reduce_pct": [
+    23.7317,
+    20.1043,
+    29.0256
+   ],
+   "varianza_total_falta_pct": [
+    35.7657,
+    27.7934
+   ],
+   "varianza_total_quita_puntos": 7.9723,
+   "perdidos_antes_pct": 47.7615,
+   "perdidos_despues_pct": 30.8577,
+   "perdidos_igual_falsas_pct": [
+    47.7615,
+    36.4269
+   ],
+   "perdidos_despues_ic90": [
+    25.6686,
+    42.1689
+   ],
+   "perdidos_igual_ic90": [
+    30.5215,
+    48.9311
+   ],
    "perdidos_por_ventana_pct": {
     "1 h": [
-     78.0308,
-     51.9077
+     75.2462,
+     52.4462
     ],
     "3 h": [
-     54.4923,
-     33.3692
+     51.8462,
+     31.8615
     ],
     "6 h": [
-     43.8308,
-     25.2462
+     41.1538,
+     26.5846
     ],
     "24 h": [
-     27.7538,
-     16.0
+     22.8,
+     12.5385
     ]
    },
    "perdidos_por_cuenca_pct": {
     "La Cascada": [
-     44.9,
-     21.85
+     39.25,
+     19.95
     ],
     "Bellavista": [
-     52.4,
-     36.05
+     53.4,
+     37.55
     ],
     "Tomás de Berlanga": [
-     55.2,
-     32.35
+     49.7,
+     30.65
     ],
     "El Bosque y Miramar": [
-     55.45,
-     28.1
+     49.9,
+     26.95
     ],
     "Occidente": [
-     56.45,
-     37.0
+     54.15,
+     37.65
     ],
     "Santa Rosa": [
-     43.75,
-     39.45
+     46.2,
+     42.25
     ],
     "Las Acacias (Puerto Ayora)": [
-     32.1,
-     16.65
+     26.25,
+     12.35
     ],
     "El Cascajo": [
-     70.25,
-     59.55
-    ]
-   },
-   "varianza_por_cuenca_pct": {
-    "La Cascada": [
-     30.9461,
-     19.9158
-    ],
-    "Bellavista": [
-     43.0679,
-     38.0582
-    ],
-    "Tomás de Berlanga": [
-     36.418,
-     24.8165
-    ],
-    "El Bosque y Miramar": [
-     32.8255,
-     21.2546
-    ],
-    "Occidente": [
-     26.4116,
-     21.3604
-    ],
-    "Santa Rosa": [
-     45.8186,
-     45.8072
-    ],
-    "Las Acacias (Puerto Ayora)": [
-     18.0958,
-     10.4073
-    ],
-    "El Cascajo": [
-     63.5309,
-     58.9981
+     70.55,
+     58.75
     ]
    },
    "avisos_sin_lluvia_en_la_cuenca_pct": [
-    49.9371,
-    46.5887
+    51.1998,
+    48.3977
    ],
-   "tormentas_todas": {
-    "La Cascada": {
-     "n": 150,
-     "antes": {
-      "perdidos": 0.0667,
-      "tardios": 0.0067,
-      "minutos": 88.5333,
-      "falsas": 0.2886
-     },
-     "despues": {
-      "perdidos": 0.0133,
-      "tardios": 0.0,
-      "minutos": 99.4333,
-      "falsas": 0.3543
-     },
-     "igual_falsas": {
-      "perdidos": 0.0467,
-      "tardios": 0.0,
-      "minutos": 82.5,
-      "falsas": 0.2371,
-      "factor": 1.2
-     },
-     "minutos_ganados": 10.9,
-     "minutos_ganados_ic90": [
-      7.215,
-      16.4185
-     ],
-     "minutos_ganados_igual_falsas": -6.0333,
-     "minutos_ganados_igual_falsas_ic90": [
-      -9.1825,
-      3.2179
-     ]
-    },
-    "Tomás de Berlanga": {
-     "n": 73,
-     "antes": {
-      "perdidos": 0.0137,
-      "tardios": 0.0,
-      "minutos": 71.3699,
-      "falsas": 0.3981
-     },
-     "despues": {
-      "perdidos": 0.0,
-      "tardios": 0.0,
-      "minutos": 74.4521,
-      "falsas": 0.466
-     },
-     "igual_falsas": {
-      "perdidos": 0.0,
-      "tardios": 0.0,
-      "minutos": 66.7808,
-      "falsas": 0.3607,
-      "factor": 1.2
-     },
-     "minutos_ganados": 3.0822,
-     "minutos_ganados_ic90": [
-      1.5959,
-      4.6522
-     ],
-     "minutos_ganados_igual_falsas": -4.589,
-     "minutos_ganados_igual_falsas_ic90": [
-      -6.9355,
-      -0.5674
-     ]
-    },
-    "Bellavista": {
-     "n": 84,
-     "antes": {
-      "perdidos": 0.0952,
-      "tardios": 0.1071,
-      "minutos": 28.869,
-      "falsas": 0.4279
-     },
-     "despues": {
-      "perdidos": 0.0238,
-      "tardios": 0.1548,
-      "minutos": 29.7619,
-      "falsas": 0.4736
-     },
-     "igual_falsas": {
-      "perdidos": 0.0238,
-      "tardios": 0.2381,
-      "minutos": 26.7857,
-      "falsas": 0.4279,
-      "factor": 1.1
-     },
-     "minutos_ganados": 0.8929,
-     "minutos_ganados_ic90": [
-      0.5108,
-      1.5408
-     ],
-     "minutos_ganados_igual_falsas": -2.0833,
-     "minutos_ganados_igual_falsas_ic90": [
-      -5.1824,
-      -1.4899
-     ]
-    }
-   },
    "tormentas_celdas": {
     "La Cascada": {
      "n": 37,
      "antes": {
-      "perdidos": 0.2703,
+      "perdidos": 0.2432,
       "tardios": 0.027,
-      "minutos": 73.3784,
+      "minutos": 75.6757,
       "falsas": 0.1187
      },
      "despues": {
       "perdidos": 0.0541,
       "tardios": 0.0,
-      "minutos": 114.3243,
+      "minutos": 115.2703,
       "falsas": 0.2237
      },
      "igual_falsas": {
-      "perdidos": 0.2432,
+      "perdidos": 0.2703,
       "tardios": 0.0,
-      "minutos": 77.5676,
-      "falsas": 0.1187,
-      "factor": 1.3
+      "minutos": 70.2703,
+      "falsas": 0.1096,
+      "factor": 1.4
      },
-     "minutos_ganados": 40.9459,
+     "minutos_ganados": 39.5946,
      "minutos_ganados_ic90": [
-      26.5271,
-      57.3241
+      25.5241,
+      55.6384
      ],
-     "minutos_ganados_igual_falsas": 4.1892,
+     "minutos_ganados_igual_falsas": -5.4054,
      "minutos_ganados_igual_falsas_ic90": [
-      -20.8288,
-      18.9892
+      -27.4525,
+      14.2621
      ]
     },
     "Tomás de Berlanga": {
@@ -1441,19 +1035,19 @@
      "igual_falsas": {
       "perdidos": 0.0,
       "tardios": 0.0,
-      "minutos": 68.8462,
-      "falsas": 0.1728,
-      "factor": 1.3
+      "minutos": 65.7692,
+      "falsas": 0.1605,
+      "factor": 1.4
      },
      "minutos_ganados": 14.6154,
      "minutos_ganados_ic90": [
       7.475,
       23.9087
      ],
-     "minutos_ganados_igual_falsas": 6.9231,
+     "minutos_ganados_igual_falsas": 3.8462,
      "minutos_ganados_igual_falsas_ic90": [
-      -3.8944,
-      15.0179
+      -4.05,
+      14.0737
      ]
     },
     "Bellavista": {
@@ -1491,246 +1085,127 @@
    }
   },
   "Reparar Cerro Crocker": {
-   "perdidos_igual_falsas_pct": [
-    51.0269,
-    45.0308
-   ],
-   "perdidos_igual_reduce_pct": [
-    11.751,
-    3.8765,
-    15.0622
-   ],
    "varianza_pct": [
-    15.9433,
-    9.5662,
-    29.9052
+    16.0203,
+    9.6146,
+    32.93
    ],
    "perdidos_reduce_pct": [
-    22.1527,
-    15.3196,
-    24.7476
+    20.1562,
+    9.369,
+    30.8827
    ],
-   "perdidos_antes_pct": 51.0269,
-   "perdidos_despues_pct": 39.7231,
+   "perdidos_igual_reduce_pct": [
+    10.7264,
+    3.4156,
+    21.473
+   ],
+   "varianza_total_falta_pct": [
+    35.7657,
+    30.0359
+   ],
+   "varianza_total_quita_puntos": 5.7298,
+   "perdidos_antes_pct": 47.7615,
+   "perdidos_despues_pct": 38.1346,
+   "perdidos_igual_falsas_pct": [
+    47.7615,
+    42.6385
+   ],
+   "perdidos_despues_ic90": [
+    30.1873,
+    55.1548
+   ],
+   "perdidos_igual_ic90": [
+    34.2977,
+    59.2557
+   ],
    "perdidos_por_ventana_pct": {
     "1 h": [
-     78.0308,
-     64.2769
+     75.2462,
+     63.9846
     ],
     "3 h": [
-     54.4923,
-     44.9846
+     51.8462,
+     43.0923
     ],
     "6 h": [
-     43.8308,
-     33.0462
+     41.1538,
+     31.0
     ],
     "24 h": [
-     27.7538,
-     16.5846
+     22.8,
+     14.4615
     ]
    },
    "perdidos_por_cuenca_pct": {
     "La Cascada": [
-     44.9,
-     34.85
+     39.25,
+     32.05
     ],
     "Bellavista": [
-     52.4,
-     34.2
+     53.4,
+     34.8
     ],
     "Tomás de Berlanga": [
-     55.2,
-     42.65
+     49.7,
+     39.7
     ],
     "El Bosque y Miramar": [
-     55.45,
-     45.4
+     49.9,
+     42.55
     ],
     "Occidente": [
-     56.45,
-     44.35
+     54.15,
+     44.25
     ],
     "Santa Rosa": [
-     43.75,
-     33.5
+     46.2,
+     36.4
     ],
     "Las Acacias (Puerto Ayora)": [
-     32.1,
-     30.0
+     26.25,
+     24.65
     ],
     "El Cascajo": [
-     70.25,
-     59.5
-    ]
-   },
-   "varianza_por_cuenca_pct": {
-    "La Cascada": [
-     30.9461,
-     27.6394
-    ],
-    "Bellavista": [
-     43.0679,
-     30.9186
-    ],
-    "Tomás de Berlanga": [
-     36.418,
-     30.4188
-    ],
-    "El Bosque y Miramar": [
-     32.8255,
-     27.9405
-    ],
-    "Occidente": [
-     26.4116,
-     21.1853
-    ],
-    "Santa Rosa": [
-     45.8186,
-     35.4647
-    ],
-    "Las Acacias (Puerto Ayora)": [
-     18.0958,
-     18.0742
-    ],
-    "El Cascajo": [
-     63.5309,
-     59.9762
+     70.55,
+     60.2
     ]
    },
    "avisos_sin_lluvia_en_la_cuenca_pct": [
-    49.9371,
-    49.0722
+    51.1998,
+    50.4044
    ],
-   "tormentas_todas": {
-    "La Cascada": {
-     "n": 150,
-     "antes": {
-      "perdidos": 0.0667,
-      "tardios": 0.0067,
-      "minutos": 88.5333,
-      "falsas": 0.2886
-     },
-     "despues": {
-      "perdidos": 0.02,
-      "tardios": 0.0067,
-      "minutos": 96.1667,
-      "falsas": 0.3629
-     },
-     "igual_falsas": {
-      "perdidos": 0.08,
-      "tardios": 0.0,
-      "minutos": 76.6333,
-      "falsas": 0.2457,
-      "factor": 1.2
-     },
-     "minutos_ganados": 7.6333,
-     "minutos_ganados_ic90": [
-      3.8148,
-      12.9034
-     ],
-     "minutos_ganados_igual_falsas": -11.9,
-     "minutos_ganados_igual_falsas_ic90": [
-      -15.0089,
-      -0.373
-     ]
-    },
-    "Tomás de Berlanga": {
-     "n": 73,
-     "antes": {
-      "perdidos": 0.0137,
-      "tardios": 0.0,
-      "minutos": 71.3699,
-      "falsas": 0.3981
-     },
-     "despues": {
-      "perdidos": 0.0,
-      "tardios": 0.0,
-      "minutos": 73.0822,
-      "falsas": 0.4707
-     },
-     "igual_falsas": {
-      "perdidos": 0.0137,
-      "tardios": 0.0,
-      "minutos": 63.7671,
-      "falsas": 0.3607,
-      "factor": 1.2
-     },
-     "minutos_ganados": 1.7123,
-     "minutos_ganados_ic90": [
-      0.4025,
-      3.2865
-     ],
-     "minutos_ganados_igual_falsas": -7.6027,
-     "minutos_ganados_igual_falsas_ic90": [
-      -9.9349,
-      -2.1825
-     ]
-    },
-    "Bellavista": {
-     "n": 84,
-     "antes": {
-      "perdidos": 0.0952,
-      "tardios": 0.1071,
-      "minutos": 28.869,
-      "falsas": 0.4279
-     },
-     "despues": {
-      "perdidos": 0.0357,
-      "tardios": 0.0833,
-      "minutos": 30.5952,
-      "falsas": 0.5168
-     },
-     "igual_falsas": {
-      "perdidos": 0.0595,
-      "tardios": 0.2262,
-      "minutos": 24.881,
-      "falsas": 0.4207,
-      "factor": 1.2
-     },
-     "minutos_ganados": 1.7262,
-     "minutos_ganados_ic90": [
-      0.8135,
-      2.8764
-     ],
-     "minutos_ganados_igual_falsas": -3.9881,
-     "minutos_ganados_igual_falsas_ic90": [
-      -6.6364,
-      -2.398
-     ]
-    }
-   },
    "tormentas_celdas": {
     "La Cascada": {
      "n": 37,
      "antes": {
-      "perdidos": 0.2703,
+      "perdidos": 0.2432,
       "tardios": 0.027,
-      "minutos": 73.3784,
+      "minutos": 75.6757,
       "falsas": 0.1187
      },
      "despues": {
       "perdidos": 0.0811,
       "tardios": 0.027,
-      "minutos": 102.2973,
+      "minutos": 103.6486,
       "falsas": 0.2283
      },
      "igual_falsas": {
-      "perdidos": 0.4054,
+      "perdidos": 0.3514,
       "tardios": 0.027,
-      "minutos": 57.2973,
-      "falsas": 0.105,
+      "minutos": 60.1351,
+      "falsas": 0.1096,
       "factor": 1.3
      },
-     "minutos_ganados": 28.9189,
+     "minutos_ganados": 27.973,
      "minutos_ganados_ic90": [
-      13.7065,
-      46.5929
+      13.0933,
+      45.7309
      ],
-     "minutos_ganados_igual_falsas": -16.0811,
+     "minutos_ganados_igual_falsas": -15.5405,
      "minutos_ganados_igual_falsas_ic90": [
-      -33.7859,
-      3.8818
+      -35.5218,
+      3.081
      ]
     },
     "Tomás de Berlanga": {
@@ -1750,8 +1225,8 @@
      "igual_falsas": {
       "perdidos": 0.1538,
       "tardios": 0.0,
-      "minutos": 46.1538,
-      "falsas": 0.144,
+      "minutos": 46.5385,
+      "falsas": 0.1564,
       "factor": 1.3
      },
      "minutos_ganados": 8.0769,
@@ -1759,10 +1234,10 @@
       0.5588,
       18.4442
      ],
-     "minutos_ganados_igual_falsas": -15.7692,
+     "minutos_ganados_igual_falsas": -15.3846,
      "minutos_ganados_igual_falsas_ic90": [
-      -33.1354,
-      3.359
+      -33.4375,
+      1.5668
      ]
     },
     "Bellavista": {
@@ -1800,246 +1275,127 @@
    }
   },
   "Estabilizar El Manzanillo": {
-   "perdidos_igual_falsas_pct": [
-    51.0269,
-    50.8577
-   ],
-   "perdidos_igual_reduce_pct": [
-    0.3316,
-    -1.8715,
-    3.5723
-   ],
    "varianza_pct": [
-    1.9244,
-    0.4124,
-    4.8875
+    1.9393,
+    0.3683,
+    5.6069
    ],
    "perdidos_reduce_pct": [
-    14.5851,
-    11.9427,
-    19.6997
+    14.0924,
+    9.009,
+    19.6258
    ],
-   "perdidos_antes_pct": 51.0269,
-   "perdidos_despues_pct": 43.5846,
+   "perdidos_igual_reduce_pct": [
+    -0.5798,
+    -1.6952,
+    4.7456
+   ],
+   "varianza_total_falta_pct": [
+    35.7657,
+    35.0721
+   ],
+   "varianza_total_quita_puntos": 0.6936,
+   "perdidos_antes_pct": 47.7615,
+   "perdidos_despues_pct": 41.0308,
+   "perdidos_igual_falsas_pct": [
+    47.7615,
+    48.0385
+   ],
+   "perdidos_despues_ic90": [
+    33.6845,
+    54.7165
+   ],
+   "perdidos_igual_ic90": [
+    39.9753,
+    60.9728
+   ],
    "perdidos_por_ventana_pct": {
     "1 h": [
-     78.0308,
-     73.4154
+     75.2462,
+     70.6769
     ],
     "3 h": [
-     54.4923,
-     45.7077
+     51.8462,
+     43.1692
     ],
     "6 h": [
-     43.8308,
-     34.6769
+     41.1538,
+     32.7692
     ],
     "24 h": [
-     27.7538,
-     20.5385
+     22.8,
+     17.5077
     ]
    },
    "perdidos_por_cuenca_pct": {
     "La Cascada": [
-     44.9,
-     37.1
+     39.25,
+     32.65
     ],
     "Bellavista": [
-     52.4,
-     46.45
+     53.4,
+     47.35
     ],
     "Tomás de Berlanga": [
-     55.2,
-     46.5
+     49.7,
+     42.3
     ],
     "El Bosque y Miramar": [
-     55.45,
-     45.7
+     49.9,
+     41.2
     ],
     "Occidente": [
-     56.45,
-     45.75
+     54.15,
+     43.95
     ],
     "Santa Rosa": [
-     43.75,
-     40.0
+     46.2,
+     42.55
     ],
     "Las Acacias (Puerto Ayora)": [
-     32.1,
-     27.1
+     26.25,
+     22.1
     ],
     "El Cascajo": [
-     70.25,
+     70.55,
      65.15
     ]
    },
-   "varianza_por_cuenca_pct": {
-    "La Cascada": [
-     30.9461,
-     30.1531
-    ],
-    "Bellavista": [
-     43.0679,
-     42.8979
-    ],
-    "Tomás de Berlanga": [
-     36.418,
-     35.5978
-    ],
-    "El Bosque y Miramar": [
-     32.8255,
-     31.7157
-    ],
-    "Occidente": [
-     26.4116,
-     25.4738
-    ],
-    "Santa Rosa": [
-     45.8186,
-     45.7602
-    ],
-    "Las Acacias (Puerto Ayora)": [
-     18.0958,
-     16.662
-    ],
-    "El Cascajo": [
-     63.5309,
-     63.4695
-    ]
-   },
    "avisos_sin_lluvia_en_la_cuenca_pct": [
-    49.9371,
-    53.9028
+    51.1998,
+    54.4215
    ],
-   "tormentas_todas": {
-    "La Cascada": {
-     "n": 150,
-     "antes": {
-      "perdidos": 0.0667,
-      "tardios": 0.0067,
-      "minutos": 88.5333,
-      "falsas": 0.2886
-     },
-     "despues": {
-      "perdidos": 0.0667,
-      "tardios": 0.0,
-      "minutos": 91.3,
-      "falsas": 0.3143
-     },
-     "igual_falsas": {
-      "perdidos": 0.08,
-      "tardios": 0.0067,
-      "minutos": 83.6,
-      "falsas": 0.2657,
-      "factor": 1.1
-     },
-     "minutos_ganados": 2.7667,
-     "minutos_ganados_ic90": [
-      1.0402,
-      4.0869
-     ],
-     "minutos_ganados_igual_falsas": -4.9333,
-     "minutos_ganados_igual_falsas_ic90": [
-      -7.8,
-      -2.8164
-     ]
-    },
-    "Tomás de Berlanga": {
-     "n": 73,
-     "antes": {
-      "perdidos": 0.0137,
-      "tardios": 0.0,
-      "minutos": 71.3699,
-      "falsas": 0.3981
-     },
-     "despues": {
-      "perdidos": 0.0137,
-      "tardios": 0.0,
-      "minutos": 73.2192,
-      "falsas": 0.4192
-     },
-     "igual_falsas": {
-      "perdidos": 0.0137,
-      "tardios": 0.0,
-      "minutos": 68.9041,
-      "falsas": 0.3747,
-      "factor": 1.1
-     },
-     "minutos_ganados": 1.8493,
-     "minutos_ganados_ic90": [
-      1.0128,
-      2.6923
-     ],
-     "minutos_ganados_igual_falsas": -2.4658,
-     "minutos_ganados_igual_falsas_ic90": [
-      -3.6408,
-      -1.2824
-     ]
-    },
-    "Bellavista": {
-     "n": 84,
-     "antes": {
-      "perdidos": 0.0952,
-      "tardios": 0.1071,
-      "minutos": 28.869,
-      "falsas": 0.4279
-     },
-     "despues": {
-      "perdidos": 0.0952,
-      "tardios": 0.1071,
-      "minutos": 29.0476,
-      "falsas": 0.4327
-     },
-     "igual_falsas": {
-      "perdidos": 0.1071,
-      "tardios": 0.1905,
-      "minutos": 26.0714,
-      "falsas": 0.3942,
-      "factor": 1.1
-     },
-     "minutos_ganados": 0.1786,
-     "minutos_ganados_ic90": [
-      0.0526,
-      0.3411
-     ],
-     "minutos_ganados_igual_falsas": -2.7976,
-     "minutos_ganados_igual_falsas_ic90": [
-      -3.2953,
-      0.1693
-     ]
-    }
-   },
    "tormentas_celdas": {
     "La Cascada": {
      "n": 37,
      "antes": {
-      "perdidos": 0.2703,
+      "perdidos": 0.2432,
       "tardios": 0.027,
-      "minutos": 73.3784,
+      "minutos": 75.6757,
       "falsas": 0.1187
      },
      "despues": {
-      "perdidos": 0.2703,
+      "perdidos": 0.2432,
       "tardios": 0.0,
-      "minutos": 81.4865,
+      "minutos": 83.6486,
       "falsas": 0.1598
      },
      "igual_falsas": {
-      "perdidos": 0.3784,
+      "perdidos": 0.3514,
       "tardios": 0.0,
-      "minutos": 59.7297,
-      "falsas": 0.105,
+      "minutos": 62.5676,
+      "falsas": 0.1142,
       "factor": 1.2
      },
-     "minutos_ganados": 8.1081,
+     "minutos_ganados": 7.973,
      "minutos_ganados_ic90": [
       1.6667,
-      16.7522
+      16.4147
      ],
-     "minutos_ganados_igual_falsas": -13.6486,
+     "minutos_ganados_igual_falsas": -13.1081,
      "minutos_ganados_igual_falsas_ic90": [
-      -27.0429,
-      1.1036
+      -28.2897,
+      -4.6021
      ]
     },
     "Tomás de Berlanga": {
@@ -2057,21 +1413,21 @@
       "falsas": 0.2099
      },
      "igual_falsas": {
-      "perdidos": 0.0769,
+      "perdidos": 0.1538,
       "tardios": 0.0,
-      "minutos": 65.7692,
-      "falsas": 0.1728,
-      "factor": 1.1
+      "minutos": 59.6154,
+      "falsas": 0.1605,
+      "factor": 1.2
      },
      "minutos_ganados": 7.6923,
      "minutos_ganados_ic90": [
       3.6364,
       12.1468
      ],
-     "minutos_ganados_igual_falsas": 3.8462,
+     "minutos_ganados_igual_falsas": -2.3077,
      "minutos_ganados_igual_falsas_ic90": [
-      -9.0737,
-      7.1918
+      -13.224,
+      4.0709
      ]
     },
     "Bellavista": {
@@ -2108,247 +1464,508 @@
     }
    }
   },
-  "Asegurar la estación del INAMHI (M0191)": {
-   "perdidos_igual_falsas_pct": [
-    51.0269,
-    51.1231
-   ],
-   "perdidos_igual_reduce_pct": [
-    -0.1884,
-    -1.4638,
-    1.4529
-   ],
+  "Terminar la estación en instalación": {
    "varianza_pct": [
-    1.3503,
-    0.7568,
-    2.3912
+    29.0086,
+    19.243,
+    36.6419
    ],
    "perdidos_reduce_pct": [
-    6.1581,
-    4.9792,
-    7.8152
+    30.6249,
+    21.5865,
+    33.7916
    ],
-   "perdidos_antes_pct": 51.0269,
-   "perdidos_despues_pct": 47.8846,
+   "perdidos_igual_reduce_pct": [
+    15.7513,
+    9.3626,
+    18.8058
+   ],
+   "varianza_total_falta_pct": [
+    35.7657,
+    25.3905
+   ],
+   "varianza_total_quita_puntos": 10.3751,
+   "perdidos_antes_pct": 47.7615,
+   "perdidos_despues_pct": 33.1346,
+   "perdidos_igual_falsas_pct": [
+    47.7615,
+    40.2385
+   ],
+   "perdidos_despues_ic90": [
+    27.6404,
+    49.0552
+   ],
+   "perdidos_igual_ic90": [
+    34.5563,
+    55.8593
+   ],
    "perdidos_por_ventana_pct": {
     "1 h": [
-     78.0308,
-     74.6769
+     75.2462,
+     60.7385
     ],
     "3 h": [
-     54.4923,
-     51.5077
+     51.8462,
+     32.8615
     ],
     "6 h": [
-     43.8308,
-     39.9538
+     41.1538,
+     24.8769
     ],
     "24 h": [
-     27.7538,
-     25.4
+     22.8,
+     14.0615
     ]
    },
    "perdidos_por_cuenca_pct": {
     "La Cascada": [
-     44.9,
-     39.5
+     39.25,
+     25.55
     ],
     "Bellavista": [
-     52.4,
-     52.4
+     53.4,
+     36.2
     ],
     "Tomás de Berlanga": [
-     55.2,
-     50.85
+     49.7,
+     33.75
     ],
     "El Bosque y Miramar": [
-     55.45,
-     51.6
+     49.9,
+     37.05
     ],
     "Occidente": [
-     56.45,
-     53.65
+     54.15,
+     42.6
     ],
     "Santa Rosa": [
-     43.75,
-     43.75
+     46.2,
+     41.1
     ],
     "Las Acacias (Puerto Ayora)": [
-     32.1,
-     26.65
+     26.25,
+     22.65
     ],
     "El Cascajo": [
-     70.25,
-     70.25
-    ]
-   },
-   "varianza_por_cuenca_pct": {
-    "La Cascada": [
-     30.9461,
-     29.9418
-    ],
-    "Bellavista": [
-     43.0679,
-     42.8013
-    ],
-    "Tomás de Berlanga": [
-     36.418,
-     35.9747
-    ],
-    "El Bosque y Miramar": [
-     32.8255,
-     32.562
-    ],
-    "Occidente": [
-     26.4116,
-     26.3298
-    ],
-    "Santa Rosa": [
-     45.8186,
-     45.8136
-    ],
-    "Las Acacias (Puerto Ayora)": [
-     18.0958,
-     17.6841
-    ],
-    "El Cascajo": [
-     63.5309,
-     62.6249
+     70.55,
+     33.75
     ]
    },
    "avisos_sin_lluvia_en_la_cuenca_pct": [
-    49.9371,
-    51.1775
+    51.1998,
+    51.1509
    ],
-   "tormentas_todas": {
-    "La Cascada": {
-     "n": 150,
-     "antes": {
-      "perdidos": 0.0667,
-      "tardios": 0.0067,
-      "minutos": 88.5333,
-      "falsas": 0.2886
-     },
-     "despues": {
-      "perdidos": 0.06,
-      "tardios": 0.0067,
-      "minutos": 89.1,
-      "falsas": 0.2886
-     },
-     "igual_falsas": {
-      "perdidos": 0.06,
-      "tardios": 0.0067,
-      "minutos": 89.1,
-      "falsas": 0.2886,
-      "factor": 1.0
-     },
-     "minutos_ganados": 0.5667,
-     "minutos_ganados_ic90": [
-      0.2172,
-      1.0016
-     ],
-     "minutos_ganados_igual_falsas": 0.5667,
-     "minutos_ganados_igual_falsas_ic90": [
-      0.2172,
-      1.0016
-     ]
-    },
-    "Tomás de Berlanga": {
-     "n": 73,
-     "antes": {
-      "perdidos": 0.0137,
-      "tardios": 0.0,
-      "minutos": 71.3699,
-      "falsas": 0.3981
-     },
-     "despues": {
-      "perdidos": 0.0137,
-      "tardios": 0.0,
-      "minutos": 71.3699,
-      "falsas": 0.3981
-     },
-     "igual_falsas": {
-      "perdidos": 0.0137,
-      "tardios": 0.0,
-      "minutos": 71.3699,
-      "falsas": 0.3981,
-      "factor": 1.0
-     },
-     "minutos_ganados": 0.0,
-     "minutos_ganados_ic90": [
-      0.0,
-      0.0
-     ],
-     "minutos_ganados_igual_falsas": 0.0,
-     "minutos_ganados_igual_falsas_ic90": [
-      0.0,
-      0.0
-     ]
-    },
-    "Bellavista": {
-     "n": 84,
-     "antes": {
-      "perdidos": 0.0952,
-      "tardios": 0.1071,
-      "minutos": 28.869,
-      "falsas": 0.4279
-     },
-     "despues": {
-      "perdidos": 0.0952,
-      "tardios": 0.1071,
-      "minutos": 28.869,
-      "falsas": 0.4279
-     },
-     "igual_falsas": {
-      "perdidos": 0.0952,
-      "tardios": 0.1071,
-      "minutos": 28.869,
-      "falsas": 0.4279,
-      "factor": 1.0
-     },
-     "minutos_ganados": 0.0,
-     "minutos_ganados_ic90": [
-      0.0,
-      0.0
-     ],
-     "minutos_ganados_igual_falsas": 0.0,
-     "minutos_ganados_igual_falsas_ic90": [
-      0.0,
-      0.0
-     ]
-    }
-   },
    "tormentas_celdas": {
     "La Cascada": {
      "n": 37,
      "antes": {
+      "perdidos": 0.2432,
+      "tardios": 0.027,
+      "minutos": 75.6757,
+      "falsas": 0.1187
+     },
+     "despues": {
+      "perdidos": 0.0811,
+      "tardios": 0.027,
+      "minutos": 102.1622,
+      "falsas": 0.2877
+     },
+     "igual_falsas": {
+      "perdidos": 0.4865,
+      "tardios": 0.0,
+      "minutos": 54.3243,
+      "falsas": 0.0913,
+      "factor": 1.6
+     },
+     "minutos_ganados": 26.4865,
+     "minutos_ganados_ic90": [
+      12.2452,
+      43.4429
+     ],
+     "minutos_ganados_igual_falsas": -21.3514,
+     "minutos_ganados_igual_falsas_ic90": [
+      -45.5414,
+      7.4181
+     ]
+    },
+    "Tomás de Berlanga": {
+     "n": 13,
+     "antes": {
+      "perdidos": 0.0769,
+      "tardios": 0.0,
+      "minutos": 61.9231,
+      "falsas": 0.1728
+     },
+     "despues": {
+      "perdidos": 0.0,
+      "tardios": 0.0,
+      "minutos": 65.3846,
+      "falsas": 0.3457
+     },
+     "igual_falsas": {
+      "perdidos": 0.4615,
+      "tardios": 0.0,
+      "minutos": 21.5385,
+      "falsas": 0.1728,
+      "factor": 1.5
+     },
+     "minutos_ganados": 3.4615,
+     "minutos_ganados_ic90": [
+      0.2794,
+      8.8889
+     ],
+     "minutos_ganados_igual_falsas": -40.3846,
+     "minutos_ganados_igual_falsas_ic90": [
+      -58.5125,
+      -22.9833
+     ]
+    },
+    "Bellavista": {
+     "n": 20,
+     "antes": {
+      "perdidos": 0.4,
+      "tardios": 0.15,
+      "minutos": 19.75,
+      "falsas": 0.2076
+     },
+     "despues": {
+      "perdidos": 0.3,
+      "tardios": 0.1,
+      "minutos": 23.0,
+      "falsas": 0.3686
+     },
+     "igual_falsas": {
+      "perdidos": 0.4,
+      "tardios": 0.15,
+      "minutos": 15.5,
+      "falsas": 0.1949,
+      "factor": 1.4
+     },
+     "minutos_ganados": 3.25,
+     "minutos_ganados_ic90": [
+      0.8317,
+      6.3194
+     ],
+     "minutos_ganados_igual_falsas": -4.25,
+     "minutos_ganados_igual_falsas_ic90": [
+      -8.9479,
+      0.8417
+     ]
+    }
+   }
+  },
+  "Todas las anteriores": {
+   "varianza_pct": [
+    52.8309,
+    40.9055,
+    63.998
+   ],
+   "perdidos_reduce_pct": [
+    67.7887,
+    56.0804,
+    72.9725
+   ],
+   "perdidos_igual_reduce_pct": [
+    39.2173,
+    29.4468,
+    43.9712
+   ],
+   "varianza_total_falta_pct": [
+    35.7657,
+    16.8704
+   ],
+   "varianza_total_quita_puntos": 18.8953,
+   "perdidos_antes_pct": 47.7615,
+   "perdidos_despues_pct": 15.3846,
+   "perdidos_igual_falsas_pct": [
+    47.7615,
+    29.0308
+   ],
+   "perdidos_despues_ic90": [
+    11.5112,
+    26.6937
+   ],
+   "perdidos_igual_ic90": [
+    24.475,
+    45.8114
+   ],
+   "perdidos_por_ventana_pct": {
+    "1 h": [
+     75.2462,
+     32.0308
+    ],
+    "3 h": [
+     51.8462,
+     13.7077
+    ],
+    "6 h": [
+     41.1538,
+     10.4
+    ],
+    "24 h": [
+     22.8,
+     5.4
+    ]
+   },
+   "perdidos_por_cuenca_pct": {
+    "La Cascada": [
+     39.25,
+     8.6
+    ],
+    "Bellavista": [
+     53.4,
+     17.45
+    ],
+    "Tomás de Berlanga": [
+     49.7,
+     13.35
+    ],
+    "El Bosque y Miramar": [
+     49.9,
+     14.2
+    ],
+    "Occidente": [
+     54.15,
+     18.7
+    ],
+    "Santa Rosa": [
+     46.2,
+     31.6
+    ],
+    "Las Acacias (Puerto Ayora)": [
+     26.25,
+     6.9
+    ],
+    "El Cascajo": [
+     70.55,
+     27.0
+    ]
+   },
+   "avisos_sin_lluvia_en_la_cuenca_pct": [
+    51.1998,
+    50.8911
+   ],
+   "tormentas_celdas": {
+    "La Cascada": {
+     "n": 37,
+     "antes": {
+      "perdidos": 0.2432,
+      "tardios": 0.027,
+      "minutos": 75.6757,
+      "falsas": 0.1187
+     },
+     "despues": {
+      "perdidos": 0.0,
+      "tardios": 0.0,
+      "minutos": 128.3784,
+      "falsas": 0.4247
+     },
+     "igual_falsas": {
+      "perdidos": 0.2973,
+      "tardios": 0.0,
+      "minutos": 76.6216,
+      "falsas": 0.1187,
+      "factor": 1.7
+     },
+     "minutos_ganados": 52.7027,
+     "minutos_ganados_ic90": [
+      34.8591,
+      70.4714
+     ],
+     "minutos_ganados_igual_falsas": 0.9459,
+     "minutos_ganados_igual_falsas_ic90": [
+      -20.0214,
+      23.8361
+     ]
+    },
+    "Tomás de Berlanga": {
+     "n": 13,
+     "antes": {
+      "perdidos": 0.0769,
+      "tardios": 0.0,
+      "minutos": 61.9231,
+      "falsas": 0.1728
+     },
+     "despues": {
+      "perdidos": 0.0,
+      "tardios": 0.0,
+      "minutos": 79.2308,
+      "falsas": 0.4815
+     },
+     "igual_falsas": {
+      "perdidos": 0.0,
+      "tardios": 0.0,
+      "minutos": 59.6154,
+      "falsas": 0.1687,
+      "factor": 1.7
+     },
+     "minutos_ganados": 17.3077,
+     "minutos_ganados_ic90": [
+      10.0,
+      26.5844
+     ],
+     "minutos_ganados_igual_falsas": -2.3077,
+     "minutos_ganados_igual_falsas_ic90": [
+      -12.5288,
+      7.674
+     ]
+    },
+    "Bellavista": {
+     "n": 20,
+     "antes": {
+      "perdidos": 0.4,
+      "tardios": 0.15,
+      "minutos": 19.75,
+      "falsas": 0.2076
+     },
+     "despues": {
+      "perdidos": 0.05,
+      "tardios": 0.1,
+      "minutos": 28.75,
+      "falsas": 0.4661
+     },
+     "igual_falsas": {
+      "perdidos": 0.15,
+      "tardios": 0.5,
+      "minutos": 13.0,
+      "falsas": 0.1737,
+      "factor": 1.7
+     },
+     "minutos_ganados": 9.0,
+     "minutos_ganados_ic90": [
+      5.2065,
+      13.5714
+     ],
+     "minutos_ganados_igual_falsas": -6.75,
+     "minutos_ganados_igual_falsas_ic90": [
+      -11.5833,
+      0.5263
+     ]
+    }
+   }
+  },
+  "Si falla la estación del INAMHI (M0191)": {
+   "varianza_pct": [
+    -1.3688,
+    -2.3831,
+    -0.6707
+   ],
+   "perdidos_reduce_pct": [
+    -7.5052,
+    -9.1496,
+    -4.5357
+   ],
+   "perdidos_igual_reduce_pct": [
+    -7.5052,
+    -9.1496,
+    -4.5357
+   ],
+   "varianza_total_falta_pct": [
+    35.7657,
+    36.2552
+   ],
+   "varianza_total_quita_puntos": -0.4895,
+   "perdidos_antes_pct": 47.7615,
+   "perdidos_despues_pct": 51.3462,
+   "perdidos_igual_falsas_pct": [
+    47.7615,
+    51.3462
+   ],
+   "perdidos_despues_ic90": [
+    44.5988,
+    64.0179
+   ],
+   "perdidos_igual_ic90": [
+    44.5988,
+    64.0179
+   ],
+   "perdidos_por_ventana_pct": {
+    "1 h": [
+     75.2462,
+     78.0923
+    ],
+    "3 h": [
+     51.8462,
+     54.8923
+    ],
+    "6 h": [
+     41.1538,
+     45.9846
+    ],
+    "24 h": [
+     22.8,
+     26.4154
+    ]
+   },
+   "perdidos_por_cuenca_pct": {
+    "La Cascada": [
+     39.25,
+     45.75
+    ],
+    "Bellavista": [
+     53.4,
+     53.4
+    ],
+    "Tomás de Berlanga": [
+     49.7,
+     54.35
+    ],
+    "El Bosque y Miramar": [
+     49.9,
+     54.2
+    ],
+    "Occidente": [
+     54.15,
+     57.3
+    ],
+    "Santa Rosa": [
+     46.2,
+     46.2
+    ],
+    "Las Acacias (Puerto Ayora)": [
+     26.25,
+     32.3
+    ],
+    "El Cascajo": [
+     70.55,
+     70.55
+    ]
+   },
+   "avisos_sin_lluvia_en_la_cuenca_pct": [
+    51.1998,
+    49.8402
+   ],
+   "tormentas_celdas": {
+    "La Cascada": {
+     "n": 37,
+     "antes": {
+      "perdidos": 0.2432,
+      "tardios": 0.027,
+      "minutos": 75.6757,
+      "falsas": 0.1187
+     },
+     "despues": {
       "perdidos": 0.2703,
       "tardios": 0.027,
       "minutos": 73.3784,
       "falsas": 0.1187
      },
-     "despues": {
-      "perdidos": 0.2432,
-      "tardios": 0.027,
-      "minutos": 75.6757,
-      "falsas": 0.1187
-     },
      "igual_falsas": {
-      "perdidos": 0.2432,
+      "perdidos": 0.2703,
       "tardios": 0.027,
-      "minutos": 75.6757,
+      "minutos": 73.3784,
       "falsas": 0.1187,
       "factor": 1.0
      },
-     "minutos_ganados": 2.2973,
+     "minutos_ganados": -2.2973,
      "minutos_ganados_ic90": [
-      0.9722,
-      4.1129
+      -4.1129,
+      -0.9722
      ],
-     "minutos_ganados_igual_falsas": 2.2973,
+     "minutos_ganados_igual_falsas": -2.2973,
      "minutos_ganados_igual_falsas_ic90": [
-      0.9722,
-      4.1129
+      -4.1129,
+      -0.9722
      ]
     },
     "Tomás de Berlanga": {
@@ -2416,661 +2033,68 @@
      ]
     }
    }
-  },
-  "Terminar Pikaia": {
-   "perdidos_igual_falsas_pct": [
-    51.0269,
-    43.0538
-   ],
-   "perdidos_igual_reduce_pct": [
-    15.6252,
-    10.1534,
-    17.0631
-   ],
-   "varianza_pct": [
-    29.2994,
-    19.2742,
-    33.3425
-   ],
-   "perdidos_reduce_pct": [
-    31.7781,
-    25.3984,
-    35.9282
-   ],
-   "perdidos_antes_pct": 51.0269,
-   "perdidos_despues_pct": 34.8115,
-   "perdidos_por_ventana_pct": {
-    "1 h": [
-     78.0308,
-     63.2308
-    ],
-    "3 h": [
-     54.4923,
-     35.6308
-    ],
-    "6 h": [
-     43.8308,
-     25.3846
-    ],
-    "24 h": [
-     27.7538,
-     15.0
-    ]
-   },
-   "perdidos_por_cuenca_pct": {
-    "La Cascada": [
-     44.9,
-     28.15
-    ],
-    "Bellavista": [
-     52.4,
-     35.0
-    ],
-    "Tomás de Berlanga": [
-     55.2,
-     36.8
-    ],
-    "El Bosque y Miramar": [
-     55.45,
-     40.0
-    ],
-    "Occidente": [
-     56.45,
-     42.4
-    ],
-    "Santa Rosa": [
-     43.75,
-     39.15
-    ],
-    "Las Acacias (Puerto Ayora)": [
-     32.1,
-     27.7
-    ],
-    "El Cascajo": [
-     70.25,
-     35.25
-    ]
-   },
-   "varianza_por_cuenca_pct": {
-    "La Cascada": [
-     30.9461,
-     22.157
-    ],
-    "Bellavista": [
-     43.0679,
-     27.9009
-    ],
-    "Tomás de Berlanga": [
-     36.418,
-     25.6076
-    ],
-    "El Bosque y Miramar": [
-     32.8255,
-     25.0345
-    ],
-    "Occidente": [
-     26.4116,
-     21.6609
-    ],
-    "Santa Rosa": [
-     45.8186,
-     43.4451
-    ],
-    "Las Acacias (Puerto Ayora)": [
-     18.0958,
-     17.6527
-    ],
-    "El Cascajo": [
-     63.5309,
-     26.9087
-    ]
-   },
-   "avisos_sin_lluvia_en_la_cuenca_pct": [
-    49.9371,
-    50.3328
-   ],
-   "tormentas_todas": {
-    "La Cascada": {
-     "n": 150,
-     "antes": {
-      "perdidos": 0.0667,
-      "tardios": 0.0067,
-      "minutos": 88.5333,
-      "falsas": 0.2886
-     },
-     "despues": {
-      "perdidos": 0.0267,
-      "tardios": 0.0067,
-      "minutos": 97.6333,
-      "falsas": 0.4114
-     },
-     "igual_falsas": {
-      "perdidos": 0.1,
-      "tardios": 0.0,
-      "minutos": 74.1333,
-      "falsas": 0.2714,
-      "factor": 1.3
-     },
-     "minutos_ganados": 9.1,
-     "minutos_ganados_ic90": [
-      5.7081,
-      14.0229
-     ],
-     "minutos_ganados_igual_falsas": -14.4,
-     "minutos_ganados_igual_falsas_ic90": [
-      -23.2613,
-      -2.928
-     ]
-    },
-    "Tomás de Berlanga": {
-     "n": 73,
-     "antes": {
-      "perdidos": 0.0137,
-      "tardios": 0.0,
-      "minutos": 71.3699,
-      "falsas": 0.3981
-     },
-     "despues": {
-      "perdidos": 0.0,
-      "tardios": 0.0,
-      "minutos": 73.4932,
-      "falsas": 0.5105
-     },
-     "igual_falsas": {
-      "perdidos": 0.0411,
-      "tardios": 0.0,
-      "minutos": 58.6301,
-      "falsas": 0.3817,
-      "factor": 1.3
-     },
-     "minutos_ganados": 2.1233,
-     "minutos_ganados_ic90": [
-      1.1436,
-      3.2037
-     ],
-     "minutos_ganados_igual_falsas": -12.7397,
-     "minutos_ganados_igual_falsas_ic90": [
-      -18.7474,
-      -8.0285
-     ]
-    },
-    "Bellavista": {
-     "n": 84,
-     "antes": {
-      "perdidos": 0.0952,
-      "tardios": 0.1071,
-      "minutos": 28.869,
-      "falsas": 0.4279
-     },
-     "despues": {
-      "perdidos": 0.0714,
-      "tardios": 0.0952,
-      "minutos": 29.7024,
-      "falsas": 0.5192
-     },
-     "igual_falsas": {
-      "perdidos": 0.1071,
-      "tardios": 0.2262,
-      "minutos": 22.0833,
-      "falsas": 0.3846,
-      "factor": 1.3
-     },
-     "minutos_ganados": 0.8333,
-     "minutos_ganados_ic90": [
-      0.2345,
-      1.5996
-     ],
-     "minutos_ganados_igual_falsas": -6.7857,
-     "minutos_ganados_igual_falsas_ic90": [
-      -7.5322,
-      -3.3964
-     ]
-    }
-   },
-   "tormentas_celdas": {
-    "La Cascada": {
-     "n": 37,
-     "antes": {
-      "perdidos": 0.2703,
-      "tardios": 0.027,
-      "minutos": 73.3784,
-      "falsas": 0.1187
-     },
-     "despues": {
-      "perdidos": 0.1081,
-      "tardios": 0.027,
-      "minutos": 100.4054,
-      "falsas": 0.2877
-     },
-     "igual_falsas": {
-      "perdidos": 0.4324,
-      "tardios": 0.0,
-      "minutos": 58.2432,
-      "falsas": 0.1187,
-      "factor": 1.5
-     },
-     "minutos_ganados": 27.027,
-     "minutos_ganados_ic90": [
-      12.8734,
-      43.7273
-     ],
-     "minutos_ganados_igual_falsas": -15.1351,
-     "minutos_ganados_igual_falsas_ic90": [
-      -45.0303,
-      9.8173
-     ]
-    },
-    "Tomás de Berlanga": {
-     "n": 13,
-     "antes": {
-      "perdidos": 0.0769,
-      "tardios": 0.0,
-      "minutos": 61.9231,
-      "falsas": 0.1728
-     },
-     "despues": {
-      "perdidos": 0.0,
-      "tardios": 0.0,
-      "minutos": 65.3846,
-      "falsas": 0.3457
-     },
-     "igual_falsas": {
-      "perdidos": 0.4615,
-      "tardios": 0.0,
-      "minutos": 21.5385,
-      "falsas": 0.1687,
-      "factor": 1.5
-     },
-     "minutos_ganados": 3.4615,
-     "minutos_ganados_ic90": [
-      0.2794,
-      8.8889
-     ],
-     "minutos_ganados_igual_falsas": -40.3846,
-     "minutos_ganados_igual_falsas_ic90": [
-      -58.7569,
-      -21.9769
-     ]
-    },
-    "Bellavista": {
-     "n": 20,
-     "antes": {
-      "perdidos": 0.4,
-      "tardios": 0.15,
-      "minutos": 19.75,
-      "falsas": 0.2076
-     },
-     "despues": {
-      "perdidos": 0.3,
-      "tardios": 0.1,
-      "minutos": 23.0,
-      "falsas": 0.3686
-     },
-     "igual_falsas": {
-      "perdidos": 0.4,
-      "tardios": 0.15,
-      "minutos": 15.5,
-      "falsas": 0.1949,
-      "factor": 1.4
-     },
-     "minutos_ganados": 3.25,
-     "minutos_ganados_ic90": [
-      0.8317,
-      6.3194
-     ],
-     "minutos_ganados_igual_falsas": -4.25,
-     "minutos_ganados_igual_falsas_ic90": [
-      -8.9479,
-      0.8417
-     ]
-    }
-   }
-  },
-  "Todas las anteriores": {
-   "perdidos_igual_falsas_pct": [
-    51.0269,
-    33.3962
-   ],
-   "perdidos_igual_reduce_pct": [
-    34.5519,
-    28.8473,
-    36.3529
-   ],
-   "varianza_pct": [
-    53.4678,
-    42.8664,
-    61.4142
-   ],
-   "perdidos_reduce_pct": [
-    74.3273,
-    68.3203,
-    76.2577
-   ],
-   "perdidos_antes_pct": 51.0269,
-   "perdidos_despues_pct": 13.1,
-   "perdidos_por_ventana_pct": {
-    "1 h": [
-     78.0308,
-     27.8923
-    ],
-    "3 h": [
-     54.4923,
-     12.6154
-    ],
-    "6 h": [
-     43.8308,
-     7.9385
-    ],
-    "24 h": [
-     27.7538,
-     3.9538
-    ]
-   },
-   "perdidos_por_cuenca_pct": {
-    "La Cascada": [
-     44.9,
-     6.55
-    ],
-    "Bellavista": [
-     52.4,
-     15.55
-    ],
-    "Tomás de Berlanga": [
-     55.2,
-     12.0
-    ],
-    "El Bosque y Miramar": [
-     55.45,
-     11.25
-    ],
-    "Occidente": [
-     56.45,
-     13.75
-    ],
-    "Santa Rosa": [
-     43.75,
-     27.3
-    ],
-    "Las Acacias (Puerto Ayora)": [
-     32.1,
-     6.1
-    ],
-    "El Cascajo": [
-     70.25,
-     25.9
-    ]
-   },
-   "varianza_por_cuenca_pct": {
-    "La Cascada": [
-     30.9461,
-     12.624
-    ],
-    "Bellavista": [
-     43.0679,
-     19.2637
-    ],
-    "Tomás de Berlanga": [
-     36.418,
-     14.7452
-    ],
-    "El Bosque y Miramar": [
-     32.8255,
-     14.0022
-    ],
-    "Occidente": [
-     26.4116,
-     14.83
-    ],
-    "Santa Rosa": [
-     45.8186,
-     35.0366
-    ],
-    "Las Acacias (Puerto Ayora)": [
-     18.0958,
-     10.0486
-    ],
-    "El Cascajo": [
-     63.5309,
-     25.5054
-    ]
-   },
-   "avisos_sin_lluvia_en_la_cuenca_pct": [
-    49.9371,
-    53.8655
-   ],
-   "tormentas_todas": {
-    "La Cascada": {
-     "n": 150,
-     "antes": {
-      "perdidos": 0.0667,
-      "tardios": 0.0067,
-      "minutos": 88.5333,
-      "falsas": 0.2886
-     },
-     "despues": {
-      "perdidos": 0.0,
-      "tardios": 0.0,
-      "minutos": 105.1333,
-      "falsas": 0.4971
-     },
-     "igual_falsas": {
-      "perdidos": 0.0667,
-      "tardios": 0.0,
-      "minutos": 76.4333,
-      "falsas": 0.2743,
-      "factor": 1.4
-     },
-     "minutos_ganados": 16.6,
-     "minutos_ganados_ic90": [
-      11.801,
-      22.2613
-     ],
-     "minutos_ganados_igual_falsas": -12.1,
-     "minutos_ganados_igual_falsas_ic90": [
-      -23.0608,
-      -4.8733
-     ]
-    },
-    "Tomás de Berlanga": {
-     "n": 73,
-     "antes": {
-      "perdidos": 0.0137,
-      "tardios": 0.0,
-      "minutos": 71.3699,
-      "falsas": 0.3981
-     },
-     "despues": {
-      "perdidos": 0.0,
-      "tardios": 0.0,
-      "minutos": 76.5753,
-      "falsas": 0.5878
-     },
-     "igual_falsas": {
-      "perdidos": 0.0,
-      "tardios": 0.0,
-      "minutos": 62.6027,
-      "falsas": 0.3934,
-      "factor": 1.4
-     },
-     "minutos_ganados": 5.2055,
-     "minutos_ganados_ic90": [
-      3.4,
-      6.7953
-     ],
-     "minutos_ganados_igual_falsas": -8.7671,
-     "minutos_ganados_igual_falsas_ic90": [
-      -15.942,
-      -6.6655
-     ]
-    },
-    "Bellavista": {
-     "n": 84,
-     "antes": {
-      "perdidos": 0.0952,
-      "tardios": 0.1071,
-      "minutos": 28.869,
-      "falsas": 0.4279
-     },
-     "despues": {
-      "perdidos": 0.0119,
-      "tardios": 0.0952,
-      "minutos": 31.369,
-      "falsas": 0.5769
-     },
-     "igual_falsas": {
-      "perdidos": 0.0357,
-      "tardios": 0.3452,
-      "minutos": 20.8929,
-      "falsas": 0.4038,
-      "factor": 1.4
-     },
-     "minutos_ganados": 2.5,
-     "minutos_ganados_ic90": [
-      1.594,
-      3.7548
-     ],
-     "minutos_ganados_igual_falsas": -7.9762,
-     "minutos_ganados_igual_falsas_ic90": [
-      -10.6017,
-      -4.1482
-     ]
-    }
-   },
-   "tormentas_celdas": {
-    "La Cascada": {
-     "n": 37,
-     "antes": {
-      "perdidos": 0.2703,
-      "tardios": 0.027,
-      "minutos": 73.3784,
-      "falsas": 0.1187
-     },
-     "despues": {
-      "perdidos": 0.0,
-      "tardios": 0.0,
-      "minutos": 130.8108,
-      "falsas": 0.4247
-     },
-     "igual_falsas": {
-      "perdidos": 0.2973,
-      "tardios": 0.0,
-      "minutos": 77.4324,
-      "falsas": 0.1187,
-      "factor": 1.7
-     },
-     "minutos_ganados": 57.4324,
-     "minutos_ganados_ic90": [
-      39.3744,
-      75.0
-     ],
-     "minutos_ganados_igual_falsas": 4.0541,
-     "minutos_ganados_igual_falsas_ic90": [
-      -16.9555,
-      25.8954
-     ]
-    },
-    "Tomás de Berlanga": {
-     "n": 13,
-     "antes": {
-      "perdidos": 0.0769,
-      "tardios": 0.0,
-      "minutos": 61.9231,
-      "falsas": 0.1728
-     },
-     "despues": {
-      "perdidos": 0.0,
-      "tardios": 0.0,
-      "minutos": 82.6923,
-      "falsas": 0.4815
-     },
-     "igual_falsas": {
-      "perdidos": 0.0,
-      "tardios": 0.0,
-      "minutos": 61.9231,
-      "falsas": 0.1687,
-      "factor": 1.7
-     },
-     "minutos_ganados": 20.7692,
-     "minutos_ganados_ic90": [
-      14.2,
-      28.8944
-     ],
-     "minutos_ganados_igual_falsas": 0.0,
-     "minutos_ganados_igual_falsas_ic90": [
-      -10.5945,
-      8.5974
-     ]
-    },
-    "Bellavista": {
-     "n": 20,
-     "antes": {
-      "perdidos": 0.4,
-      "tardios": 0.15,
-      "minutos": 19.75,
-      "falsas": 0.2076
-     },
-     "despues": {
-      "perdidos": 0.05,
-      "tardios": 0.1,
-      "minutos": 29.25,
-      "falsas": 0.4661
-     },
-     "igual_falsas": {
-      "perdidos": 0.15,
-      "tardios": 0.5,
-      "minutos": 14.0,
-      "falsas": 0.1737,
-      "factor": 1.7
-     },
-     "minutos_ganados": 9.5,
-     "minutos_ganados_ic90": [
-      5.8311,
-      13.9138
-     ],
-     "minutos_ganados_igual_falsas": -5.75,
-     "minutos_ganados_igual_falsas_ic90": [
-      -10.0139,
-      1.0056
-     ]
-    }
-   }
   }
  },
  "latencia": {
   "0": {
-   "La Cascada": 80.0,
+   "La Cascada": 81.8919,
    "Tomás de Berlanga": 71.5385,
    "Bellavista": 19.75
   },
   "5": {
-   "La Cascada": 76.3514,
+   "La Cascada": 78.2432,
    "Tomás de Berlanga": 66.5385,
    "Bellavista": 16.75
   },
   "10": {
-   "La Cascada": 72.7027,
+   "La Cascada": 74.5946,
    "Tomás de Berlanga": 61.5385,
    "Bellavista": 14.25
   },
   "15": {
-   "La Cascada": 69.1892,
+   "La Cascada": 70.9459,
    "Tomás de Berlanga": 56.5385,
    "Bellavista": 12.0
   },
   "30": {
-   "La Cascada": 58.7838,
+   "La Cascada": 60.2703,
    "Tomás de Berlanga": 41.5385,
    "Bellavista": 6.75
   },
   "60": {
-   "La Cascada": 38.6486,
+   "La Cascada": 40.1351,
    "Tomás de Berlanga": 13.4615,
    "Bellavista": 0.5
+  }
+ },
+ "evento_14_15_nov": {
+  "maximos_mm": {
+   "Santa Rosa": {
+    "1 h": 25.8,
+    "3 h": 53.9,
+    "24 h": 128.3,
+    "72 h": 233.5
+   },
+   "Miconia": {
+    "1 h": 51.3,
+    "3 h": 100.3,
+    "24 h": 221.0,
+    "72 h": 369.8
+   }
+  },
+  "primera_alto_24h_o_menos": "12-Nov 10:35",
+  "primera_72h_200mm": {
+   "Santa Rosa": "14-Nov 10:45",
+   "Miconia": "14-Nov 05:45"
   }
  },
  "eventos_reales": {
   "30-oct": {
    "regla vigente": {
+    "hora": "30-Oct 15:45",
+    "horas_antes": 5.58
+   },
+   "vigente y WeatherLink": {
     "hora": "30-Oct 15:45",
     "horas_antes": 5.58
    },
@@ -3109,6 +2133,10 @@
   },
   "21-nov": {
    "regla vigente": {
+    "hora": "21-Nov 02:25",
+    "horas_antes": 1.93
+   },
+   "vigente y WeatherLink": {
     "hora": "21-Nov 02:25",
     "horas_antes": 1.93
    },
@@ -3151,6 +2179,10 @@
    "episodios": 17,
    "llegan_a_alto": 6
   },
+  "vigente y WeatherLink": {
+   "episodios": 17,
+   "llegan_a_alto": 6
+  },
   "+ Miconia y EPMAPASC": {
    "episodios": 17,
    "llegan_a_alto": 9
@@ -3186,9 +2218,9 @@
  },
  "comprobaciones": {
   "dif_maxima_con_script_45_pp": 0.1,
-  "sitios_comparados": 34,
+  "sitios_comparados": 33,
   "correlacion_3h_medida_media": 0.6344,
-  "correlacion_3h_simulada_media": 0.5515,
+  "correlacion_3h_simulada_media": 0.5499,
   "pares": 32,
   "1 h ≥30 mm en Miconia: también en Santa Rosa (medido)": [
    4,
@@ -3202,118 +2234,172 @@
    1,
    7
   ],
-  "1 h ≥30 mm en Miconia: también en Santa Rosa (simulado, %)": 23.7848,
-  "1 h ≥30 mm en Miconia: también en Evolución (simulado, %)": 2.7829
+  "1 h ≥30 mm en Miconia: también en Santa Rosa (simulado, %)": 24.8602,
+  "1 h ≥30 mm en Miconia: también en Evolución (simulado, %)": 3.6526
  },
  "fallos": {
   "vigente": {
    "sin fallo": {
-    "varianza_sin_explicar_pct": 36.2552,
-    "perdidos_pct": 51.0269
+    "varianza_sin_explicar_pct": 35.7657,
+    "perdidos_pct": 47.7615
    },
    "sin Evolución": {
-    "varianza_sin_explicar_pct": 36.3217,
-    "perdidos_pct": 55.0462
+    "varianza_sin_explicar_pct": 35.7834,
+    "perdidos_pct": 49.8808
    },
    "sin Casa Marina": {
-    "varianza_sin_explicar_pct": 36.4089,
-    "perdidos_pct": 54.9885
+    "varianza_sin_explicar_pct": 35.7886,
+    "perdidos_pct": 49.2577
    },
    "sin EPMAPASC": {
-    "varianza_sin_explicar_pct": 37.3736,
-    "perdidos_pct": 51.0269
+    "varianza_sin_explicar_pct": 36.6454,
+    "perdidos_pct": 47.7615
    },
    "sin Miconia": {
-    "varianza_sin_explicar_pct": 44.7832,
-    "perdidos_pct": 55.7462
+    "varianza_sin_explicar_pct": 44.1905,
+    "perdidos_pct": 52.1385
    },
    "sin Santa Rosa": {
-    "varianza_sin_explicar_pct": 37.1178,
-    "perdidos_pct": 60.2231
+    "varianza_sin_explicar_pct": 36.6301,
+    "perdidos_pct": 56.5
    },
    "sin Militar": {
-    "varianza_sin_explicar_pct": 36.9117,
-    "perdidos_pct": 51.0269
+    "varianza_sin_explicar_pct": 36.3868,
+    "perdidos_pct": 47.7615
+   },
+   "sin INAMHI M0191": {
+    "varianza_sin_explicar_pct": 36.2552,
+    "perdidos_pct": 51.3462
    },
    "apagón rural del 30-oct": {
-    "varianza_sin_explicar_pct": 37.1178,
-    "perdidos_pct": 60.2231
+    "varianza_sin_explicar_pct": 36.6301,
+    "perdidos_pct": 56.5
    }
   },
   "i": {
    "sin fallo": {
-    "varianza_sin_explicar_pct": 36.2552,
-    "perdidos_pct": 42.0577
+    "varianza_sin_explicar_pct": 35.7657,
+    "perdidos_pct": 40.7038
    },
    "sin Evolución": {
-    "varianza_sin_explicar_pct": 36.3217,
-    "perdidos_pct": 43.2962
+    "varianza_sin_explicar_pct": 35.7834,
+    "perdidos_pct": 41.6462
    },
    "sin Casa Marina": {
-    "varianza_sin_explicar_pct": 36.4089,
-    "perdidos_pct": 43.6154
+    "varianza_sin_explicar_pct": 35.7886,
+    "perdidos_pct": 41.4308
    },
    "sin EPMAPASC": {
-    "varianza_sin_explicar_pct": 37.3736,
-    "perdidos_pct": 44.8731
+    "varianza_sin_explicar_pct": 36.6454,
+    "perdidos_pct": 42.7269
    },
    "sin Miconia": {
-    "varianza_sin_explicar_pct": 44.7832,
-    "perdidos_pct": 52.2192
+    "varianza_sin_explicar_pct": 44.1905,
+    "perdidos_pct": 49.7385
    },
    "sin Santa Rosa": {
-    "varianza_sin_explicar_pct": 37.1178,
-    "perdidos_pct": 47.1115
+    "varianza_sin_explicar_pct": 36.6301,
+    "perdidos_pct": 46.0923
    },
    "sin Militar": {
-    "varianza_sin_explicar_pct": 36.9117,
-    "perdidos_pct": 42.0577
+    "varianza_sin_explicar_pct": 36.3868,
+    "perdidos_pct": 40.7038
+   },
+   "sin INAMHI M0191": {
+    "varianza_sin_explicar_pct": 36.2552,
+    "perdidos_pct": 42.9
    },
    "apagón rural del 30-oct": {
-    "varianza_sin_explicar_pct": 37.1178,
-    "perdidos_pct": 47.1115
+    "varianza_sin_explicar_pct": 36.6301,
+    "perdidos_pct": 46.0923
+   }
+  },
+  "g": {
+   "sin fallo": {
+    "varianza_sin_explicar_pct": 27.7934,
+    "perdidos_pct": 27.5538
+   },
+   "sin Evolución": {
+    "varianza_sin_explicar_pct": 27.803,
+    "perdidos_pct": 27.8615
+   },
+   "sin Casa Marina": {
+    "varianza_sin_explicar_pct": 27.8042,
+    "perdidos_pct": 28.0731
+   },
+   "sin EPMAPASC": {
+    "varianza_sin_explicar_pct": 28.0606,
+    "perdidos_pct": 28.5308
+   },
+   "sin Miconia": {
+    "varianza_sin_explicar_pct": 32.2959,
+    "perdidos_pct": 32.4385
+   },
+   "sin Santa Rosa": {
+    "varianza_sin_explicar_pct": 28.4296,
+    "perdidos_pct": 30.8808
+   },
+   "sin Militar": {
+    "varianza_sin_explicar_pct": 28.195,
+    "perdidos_pct": 27.5538
+   },
+   "sin INAMHI M0191": {
+    "varianza_sin_explicar_pct": 28.0445,
+    "perdidos_pct": 28.6
+   },
+   "sin Los Guayabillos": {
+    "varianza_sin_explicar_pct": 35.7657,
+    "perdidos_pct": 40.7038
+   },
+   "apagón rural del 30-oct": {
+    "varianza_sin_explicar_pct": 36.6301,
+    "perdidos_pct": 46.0923
    }
   },
   "ii": {
    "sin fallo": {
-    "varianza_sin_explicar_pct": 19.8373,
-    "perdidos_pct": 18.5154
+    "varianza_sin_explicar_pct": 19.7089,
+    "perdidos_pct": 19.0115
    },
    "sin Evolución": {
-    "varianza_sin_explicar_pct": 19.86,
-    "perdidos_pct": 18.8962
+    "varianza_sin_explicar_pct": 19.7186,
+    "perdidos_pct": 19.2269
    },
    "sin Casa Marina": {
-    "varianza_sin_explicar_pct": 19.8835,
-    "perdidos_pct": 18.9577
+    "varianza_sin_explicar_pct": 19.7188,
+    "perdidos_pct": 19.3692
    },
    "sin EPMAPASC": {
-    "varianza_sin_explicar_pct": 20.1541,
-    "perdidos_pct": 19.6269
+    "varianza_sin_explicar_pct": 19.976,
+    "perdidos_pct": 19.8077
    },
    "sin Miconia": {
-    "varianza_sin_explicar_pct": 22.5078,
-    "perdidos_pct": 21.9962
+    "varianza_sin_explicar_pct": 22.3823,
+    "perdidos_pct": 22.2577
    },
    "sin Santa Rosa": {
-    "varianza_sin_explicar_pct": 20.4134,
-    "perdidos_pct": 20.3846
+    "varianza_sin_explicar_pct": 20.286,
+    "perdidos_pct": 21.0923
    },
    "sin Militar": {
-    "varianza_sin_explicar_pct": 19.8694,
-    "perdidos_pct": 18.5154
+    "varianza_sin_explicar_pct": 19.7395,
+    "perdidos_pct": 19.0115
+   },
+   "sin INAMHI M0191": {
+    "varianza_sin_explicar_pct": 19.8373,
+    "perdidos_pct": 19.6077
    },
    "sin Los Guayabillos": {
-    "varianza_sin_explicar_pct": 25.6327,
-    "perdidos_pct": 28.9
+    "varianza_sin_explicar_pct": 25.3905,
+    "perdidos_pct": 28.25
    },
-   "sin pikaia": {
-    "varianza_sin_explicar_pct": 28.0445,
-    "perdidos_pct": 27.35
+   "sin la estación en instalación": {
+    "varianza_sin_explicar_pct": 27.7934,
+    "perdidos_pct": 27.5538
    },
    "apagón rural del 30-oct": {
-    "varianza_sin_explicar_pct": 26.3449,
-    "perdidos_pct": 31.8654
+    "varianza_sin_explicar_pct": 26.1047,
+    "perdidos_pct": 31.5346
    }
   }
  }

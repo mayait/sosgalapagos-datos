@@ -49,7 +49,7 @@ C.EST, C.TXT, C.FIG = EST, TXT, EST / "figuras"; OUT = EST / "Estudio_pluviometr
 
 J = json.loads((LOC / "cifras_estudio.json").read_text()); R, citadas = J["cifras"], {}
 # cifras derivadas de las anteriores
-R["real.gana21"] = 60 * (R["real.21-nov.amp.h"] - R["real.21-nov.vig.h"]); R["real.dif"] = R["real.amp"] - R["real.vig"]; R["esc.S1.i.A.tb.igual_abs"] = abs(R["esc.S1.i.A.tb.igual"])
+R["real.gana21"] = 60 * (R["real.21-nov.amp.h"] - R["real.21-nov.vig.h"]); R["real.dif"] = R["real.amp"] - R["real.vig"]; R["txt.requisito"] = R["op.ML.ii.avi"] - R["op.T.ii.avi"]
 R["txt.guaya"] = next(f["properties"]["cota_m"] for f in json.loads((LOC / "capas/red_actual.geojson").read_text())["features"] if f["properties"]["id"] == "ierse_n_glps05")
 
 
@@ -63,7 +63,7 @@ def cifra(m):
 
 
 def anexo():
-    f = [q["properties"] for q in json.loads((LOC / "capas/candidatos_clasificados.geojson").read_text())["features"]]; o = ["cumple con evidencia", "probable", "sin verificar", "no cumple"]
+    f = [q["properties"] for q in json.loads((LOC / "capas/candidatos_clasificados.geojson").read_text())["features"]]; o = ["cumple con evidencia", "probable", "preguntar al Parque", "sin verificar", "no cumple"]
     f.sort(key=lambda p: (o.index(p["clase"]), -p["cota_m"])); return "\n".join(["| Sitio | Cota (m) | Zona | Electricidad | Internet | Clase |", "|---|---|---|---|---|---|"] + [f"| {p['nombre'].replace('|', '/')} | {p['cota_m']} | {p['zona']} | {p['energia']} | {p['internet']} | {p['clase']} |" for p in f])
 
 

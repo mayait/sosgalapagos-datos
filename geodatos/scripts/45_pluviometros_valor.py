@@ -12,7 +12,8 @@ Lo que interesa es la lluvia MEDIA de cada cuenca que drena a una zona inundable
     «frecuencia_top10» = fracción de repeticiones en que la celda queda en el 10 % mejor de la isla.
   - Validación cruzada: se predice cada estación sin ella y cada GRUPO de estaciones sin el grupo.
 Cotas: datos/dem_recortes/santa_cruz_dem.tif para todo. Celda de 500 m.
-Uso: .venv/bin/python -I scripts/45_pluviometros_valor.py [--sitios sitios_candidatos.geojson]
+Los sitios candidatos y la tabla por sitio son LOCALES (estudios/pluviometros/local/, fuera de git): llevan nombres y coordenadas de anfitriones.
+Uso: .venv/bin/python -I scripts/45_pluviometros_valor.py [--sitios otro_inventario.geojson]
 """
 import json
 import pathlib
@@ -73,12 +74,13 @@ def rho(Xa, Za, Xb, Zb, q):
 
 
 SX = {e: (np.array([E.x[e], E.y[e]]) / 1000, (E.z[e] if np.isfinite(E.z[e]) else 5) / 1000) for e in E.index}
-pk = T(-90.2793, -0.6455); SX["pikaia"] = (np.array(pk) / 1000, .437)           # Pikaia Lodge, en instalación (inventario de estaciones)
+LOC = P.EST / "local"; pk = next(f for f in json.loads((LOC / "entrada/estaciones_actuales.geojson").read_text())["features"] if f["properties"]["id"] == "en_instalacion")      # anfitrión: su nombre y su ubicación son locales
+SX["en_instalacion"] = (np.array(T(*pk["geometry"]["coordinates"])) / 1000, pk["properties"]["altitud_dem_m"] / 1000)
 HOY = ["evolucion", "casa_marina", "epmapasc_espol", "M0191", "miconia", "n_glps09", "n_glps06"]
-REDES = {"hoy segura": HOY, "hoy + Los Guayabillos": HOY + ["n_glps05"], "hoy + Guayabillos + Pikaia": HOY + ["n_glps05", "pikaia"],
+REDES = {"hoy segura": HOY, "hoy + Los Guayabillos": HOY + ["n_glps05"], "hoy + Guayabillos + en instalación": HOY + ["n_glps05", "en_instalacion"],
          "30-oct (antes del corte)": ["evolucion", "epmapasc_espol", "M0191", "miconia", "n_glps09", "n_glps05", "n_glps06", "manzanillo_espol"],
          "21-nov": ["evolucion", "casa_marina", "epmapasc_espol", "pa_weatherlink", "miconia", "n_glps09", "n_glps06"],
-         "todo reparado + Pikaia": HOY + ["n_glps05", "n_glps01", "manzanillo_espol", "pikaia"]}
+         "todo reparado + en instalación": HOY + ["n_glps05", "n_glps01", "manzanillo_espol", "en_instalacion"]}
 
 
 class Campo:
@@ -171,7 +173,7 @@ F = np.zeros(len(GX)); FF = np.zeros(len(GX)); VB = []; BP = []
 for j, q in enumerate(rem[3]):
     k = Campo(tuple(q)).red(REDES[base]); VB.append(k.voi(W0)); FF += top(VB[-1]); w = rng.dirichlet(np.ones(len(NC))); v = k.voi(w); F += top(v); BP.append(v.argmax())
 VB = np.array(VB); capas["voi_p05"], capas["voi_p95"] = np.percentile(VB, [5, 95], axis=0); capas["frecuencia_top10"] = F / len(rem[3]); capas["frecuencia_top10_peso_base"] = FF / len(rem[3])
-for et, rn in (("voi_con_guayabillos", "hoy + Los Guayabillos"), ("voi_con_guayabillos_y_pikaia", "hoy + Guayabillos + Pikaia")):
+for et, rn in (("voi_con_guayabillos", "hoy + Los Guayabillos"), ("voi_con_guayabillos_y_en_instalacion", "hoy + Guayabillos + en instalación")):
     capas[et] = Campo(cen[3]).red(REDES[rn]).voi(W0)
 sal["metodos"] = {"mejor_celda": {n: med(v) | dict(valor=float(v.max())) for n, v in (("reducción de varianza", v0), ("información mutua con las cuencas", mb), ("información mutua con el campo (Krause)", mc), ("entropía (varianza de kriging)", K0.vg))},
                   "spearman_con_voi": {n: float(spearmanr(v0, v)[0]) for n, v in (("im_cuencas", mb), ("im_campo", mc), ("entropia", K0.vg))},
@@ -180,31 +182,32 @@ print(json.dumps(sal["metodos"], ensure_ascii=False, indent=1, default=float))
 sens = {}
 for n, (q, mu, w, red) in {"central 3 h": (cen[3], 0, W0, base), "1 h": (cen[1], 0, W0, base), "6 h": (cen[6], 0, W0, base), "sin altura": ((cen[3][0], cen[3][1], cen[3][2], 0.), 0, W0, base), "altura fuerte (κ=40)": ((cen[3][0], cen[3][1], cen[3][2], 40.), 0, W0, base),
                              "L ÷ 2": ((cen[3][0] / 2, *cen[3][1:]), 0, W0, base), "L × 2": ((cen[3][0] * 2, *cen[3][1:]), 0, W0, base), "media desconocida": (cen[3], 1, W0, base), "cuencas con el mismo peso": (cen[3], 0, np.ones(len(NC)) / len(NC), base),
-                             "solo La Cascada": (cen[3], 0, np.eye(len(NC))[0], base), "solo Bellavista": (cen[3], 0, np.eye(len(NC))[1], base), "red + Los Guayabillos": (cen[3], 0, W0, "hoy + Los Guayabillos"), "red + Guayabillos + Pikaia": (cen[3], 0, W0, "hoy + Guayabillos + Pikaia")}.items():
+                             "solo La Cascada": (cen[3], 0, np.eye(len(NC))[0], base), "solo Bellavista": (cen[3], 0, np.eye(len(NC))[1], base), "red + Los Guayabillos": (cen[3], 0, W0, "hoy + Los Guayabillos"), "red + Guayabillos + en instalación": (cen[3], 0, W0, "hoy + Guayabillos + en instalación")}.items():
     v = Campo(q, bool(mu)).red(REDES[red]).voi(w); sens[n] = med(v) | dict(voi_max=float(v.max()), spearman=float(spearmanr(v0, v)[0]), top10_comun=float((top(v0) & top(v)).sum() / top(v0).sum())); print(n, {a: round(b, 3) for a, b in sens[n].items()})
 sal["sensibilidad"] = sens
 
 # reparar frente a comprar: qué quita cada opción, con intervalo
 op = []
-ej = {"Los Guayabillos (vigilar que siga bien)": "n_glps05", "Cerro Crocker (reparar)": "n_glps01", "El Manzanillo (arreglar la transmisión)": "manzanillo_espol", "Pikaia (en instalación)": "pikaia", "Erna (recuperar)": "pa_weatherlink"}
+ej = {"Los Guayabillos (vigilar que siga bien)": "n_glps05", "Cerro Crocker (reparar)": "n_glps01", "El Manzanillo (arreglar la transmisión)": "manzanillo_espol", "Estación en instalación": "en_instalacion", "Erna (recuperar)": "pa_weatherlink"}
 vt = lambda C, est: np.diag(C.red(est).Sb) @ W0
 CB = [Campo(tuple(q)) for q in rem[3][:150]]; C0 = Campo(cen[3])
 def anota(n, est, tipo, ex=(), lon=None, lat=None, z=None, base_=HOY):
     otras = {}
-    for et, rn in (("voi_con_guayabillos", "hoy + Los Guayabillos"), ("voi_con_guayabillos_y_pikaia", "hoy + Guayabillos + Pikaia")):
+    for et, rn in (("voi_con_guayabillos", "hoy + Los Guayabillos"), ("voi_con_guayabillos_y_en_instalacion", "hoy + Guayabillos + en instalación")):
         B_ = REDES[rn]; nu_ = [e for e in est if e not in B_]; otras[et] = round(100 * (1 - (np.diag(C0.red(B_ + nu_, ex).Sb) @ W0) / vt(C0, B_)), 1) if nu_ or ex else 0.0
     a = 100 * (1 - (np.diag(C0.red(base_ + est, ex).Sb) @ W0) / vt(C0, base_)); b = [100 * (1 - (np.diag(k.red(base_ + est, ex).Sb) @ W0) / vt(k, base_)) for k in CB]
     op.append(dict(opcion=n, tipo=tipo, lon=lon, lat=lat, z_m=z, voi_pct=round(a, 1), ic90_lo=round(np.percentile(b, 5), 1), ic90_hi=round(np.percentile(b, 95), 1)) | otras)
 for n, e in ej.items(): lo, la = Ti(*(SX[e][0] * 1000)); anota(n, [e], "existente", lon=round(lo, 4), lat=round(la, 4), z=round(1000 * SX[e][1]))
 i = int(v0.argmax()); anota("mejor celda nueva", [], "nuevo", (i,), round(GLO[i], 4), round(GLA[i], 4), round(1000 * GZ[i]))
-cand = pathlib.Path(sys.argv[sys.argv.index("--sitios") + 1]) if "--sitios" in sys.argv else P.DATOS / "sitios_candidatos.geojson"
+cand = pathlib.Path(sys.argv[sys.argv.index("--sitios") + 1]) if "--sitios" in sys.argv else LOC / "entrada/inventario_1.geojson"
 for f in (json.loads(cand.read_text())["features"] if cand.exists() else []):
     p = f["properties"]; lo, la = f["geometry"]["coordinates"][:2]; SX["c_" + p["id"]] = (np.array(T(lo, la)) / 1000, p["altitud_dem_m"] / 1000); anota(p["nombre"], ["c_" + p["id"]], "candidato", lon=lo, lat=la, z=p["altitud_dem_m"])
-op = pd.DataFrame(op).sort_values("voi_pct", ascending=False); op.to_csv(P.DATOS / "valor_por_opcion.csv", index=False); print(op.head(30).to_string())
+op = pd.DataFrame(op).sort_values("voi_pct", ascending=False); op.to_csv(LOC / "valor_por_opcion.csv", index=False)      # local: lleva nombres y coordenadas de anfitriones
+print(op.head(30).to_string())
 
 # secuencia voraz: 1.º, 2.º, 3.º… pluviómetro nuevo
 sec = []
-for rn in ("hoy segura", "hoy + Los Guayabillos", "hoy + Guayabillos + Pikaia"):
+for rn in ("hoy segura", "hoy + Los Guayabillos", "hoy + Guayabillos + en instalación"):
     ex = []; v00 = np.diag(C0.red(REDES[rn]).Sb) @ W0; vb0 = [np.diag(k.red(REDES[rn]).Sb) @ W0 for k in CB[:80]]
     for paso in range(5):
         v = C0.red(REDES[rn], ex).voi(W0); i = int(v.argmax()); ex.append(i); ac = 100 * (1 - np.diag(C0.red(REDES[rn], ex).Sb) @ W0 / v00); b = [100 * (1 - np.diag(k.red(REDES[rn], ex).Sb) @ W0 / u) for k, u in zip(CB[:80], vb0)]
@@ -217,7 +220,7 @@ for n, v in capas.items(): G[n] = np.round(v, 4)
 G.to_csv(P.DATOS / "valor_informacion_malla_500m.csv", index=False)
 fe = []
 for (x, y), fila in zip(GX * 1000, G.to_dict("records")):
-    g = stransform(lambda a, b: tuple(np.round(v, 5) for v in Ti(a, b)), box(x - 250, y - 250, x + 250, y + 250)); fe.append(dict(type="Feature", geometry=mapping(g), properties={k: fila[k] for k in ("z_m", "voi_pct", "voi_p05", "voi_p95", "frecuencia_top10", "var_kriging", "voi_con_guayabillos", "voi_con_guayabillos_y_pikaia")}))
+    g = stransform(lambda a, b: tuple(np.round(v, 5) for v in Ti(a, b)), box(x - 250, y - 250, x + 250, y + 250)); fe.append(dict(type="Feature", geometry=mapping(g), properties={k: fila[k] for k in ("z_m", "voi_pct", "voi_p05", "voi_p95", "frecuencia_top10", "var_kriging", "voi_con_guayabillos", "voi_con_guayabillos_y_en_instalacion")}))
 (P.DATOS / "valor_informacion_malla_500m.geojson").write_text(json.dumps(dict(type="FeatureCollection", name="valor_informacion", nota="Índice relativo, no probabilidad: % de la varianza de la lluvia (3 h, episodios fuertes) media de las cuencas de interés que quitaría un pluviómetro en la celda con la red de hoy. Modelo propio de SOS Galápagos, no dato oficial.", features=fe), ensure_ascii=False))
 (P.DATOS / "cuencas_interes.geojson").write_text(json.dumps(dict(type="FeatureCollection", features=[dict(type="Feature", geometry=mapping(stransform(lambda a, b: tuple(np.round(v, 5) for v in Ti(a, b)), CU[k][0].simplify(15))), properties=dict(cuenca=k, area_km2=round(CU[k][0].area / 1e6, 2), peso=round(W0[i], 3))) for i, k in enumerate(NC)]), ensure_ascii=False))
 for n in ("voi_pct", "frecuencia_top10", "var_kriging"):

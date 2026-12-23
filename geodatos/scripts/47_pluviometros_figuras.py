@@ -26,6 +26,7 @@ plt.rcParams.update({"font.size": 10, "axes.edgecolor": "#c3c2b7", "axes.labelco
                      "savefig.bbox": "tight"})
 HOY = ["evolucion", "casa_marina", "epmapasc_espol", "M0191", "miconia", "n_glps09", "n_glps06"]
 E = estaciones()
+EI = next(f["geometry"]["coordinates"] for f in json.loads((DATOS.parent / "local/entrada/estaciones_actuales.geojson").read_text())["features"] if f["properties"]["id"] == "en_instalacion")
 cuencas = json.load(open(DATOS / "cuencas_interes.geojson"))["features"]
 
 
@@ -57,7 +58,7 @@ fig.tight_layout(); fig.savefig(FIG / "correlacion_distancia.png"); plt.close(fi
 m = pd.read_csv(DATOS / "valor_informacion_malla_500m.csv")
 fig, axs = plt.subplots(1, 2, figsize=(12.5, 7), sharey=True)
 for ax, (col, tit) in zip(axs, (("voi_pct", "Red que hoy mide con seguridad"),
-                                ("voi_con_guayabillos_y_pikaia", "Si además funcionan Los Guayabillos y Pikaia"))):
+                                ("voi_con_guayabillos_y_en_instalacion", "Si además funcionan Los Guayabillos y la estación en instalación"))):
     im = ax.scatter(m.lon, m.lat, c=m[col], s=21, marker="s", cmap=AZULES, vmin=0, vmax=45, linewidths=0)
     top = m[m[col] >= m[col].quantile(.95)]
     for f in cuencas:
@@ -65,8 +66,8 @@ for ax, (col, tit) in zip(axs, (("voi_pct", "Red que hoy mide con seguridad"),
             ax.plot(r[:, 0], r[:, 1], color=GRIS, lw=.7)
     red = HOY + (["n_glps05"] if "guayab" in col else [])
     ax.plot(E.lon[red], E.lat[red], "o", ms=8, color="#eb6834", mec="white", mew=1.5, label="Pluviómetro que se supone funcionando")
-    if "pikaia" in col:
-        ax.plot(-90.2793, -.6455, "o", ms=8, color="#eb6834", mec="white", mew=1.5)
+    if "en_instalacion" in col:
+        ax.plot(*EI, "o", ms=8, color="#eb6834", mec="white", mew=1.5)
     b = m.loc[m[col].idxmax()]
     ax.plot(b.lon, b.lat, "*", ms=17, color=TINTA, mec="white", mew=1.2, label="Mejor celda (la franja importa más que la celda)")
     ax.set(xlim=(-90.42, -90.23), ylim=(-.77, -.60), xlabel="Longitud", title=tit); ax.set_aspect(1)
@@ -82,7 +83,7 @@ e = e[e.horas == 3]
 o = e[e.red == "hoy segura"].sort_values("varianza_sin_explicar_pct").cuenca.tolist()
 fig, ax = plt.subplots(figsize=(8.5, 4.6))
 for k, (red, col, et) in enumerate((("hoy segura", "#0d366b", "Red de hoy"), ("hoy + Los Guayabillos", "#3987e5", "+ Los Guayabillos"),
-                                    ("hoy + Guayabillos + Pikaia", "#86b6ef", "+ Los Guayabillos + Pikaia"))):
+                                    ("hoy + Guayabillos + en instalación", "#86b6ef", "+ Los Guayabillos y la que se instala"))):
     q = e[e.red == red].set_index("cuenca").loc[o]
     y = np.arange(len(o)) + (1 - k) * .24
     ax.hlines(y, q.ic90_lo, q.ic90_hi, color=col, lw=2)

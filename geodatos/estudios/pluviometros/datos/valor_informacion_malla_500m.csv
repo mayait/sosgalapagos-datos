@@ -1,4 +1,4 @@
-lon,lat,z_m,voi_pct,var_kriging,im_cuencas,im_campo,voi_p05,voi_p95,frecuencia_top10,frecuencia_top10_peso_base,voi_con_guayabillos,voi_con_guayabillos_y_pikaia
+lon,lat,z_m,voi_pct,var_kriging,im_cuencas,im_campo,voi_p05,voi_p95,frecuencia_top10,frecuencia_top10_peso_base,voi_con_guayabillos,voi_con_guayabillos_y_en_instalacion
 -90.29816,-0.45412,1.0,0.022,0.4714,0.0004,0.5819,0.0053,0.2085,0.0,0.0,0.0222,0.0118
 -90.29367,-0.45412,7.0,0.0225,0.4583,0.0004,0.4467,0.0048,0.2166,0.0,0.0,0.0237,0.0112
 -90.28918,-0.45412,15.0,0.025,0.4489,0.0004,0.6368,0.0037,0.2337,0.0,0.0,0.0274,0.011

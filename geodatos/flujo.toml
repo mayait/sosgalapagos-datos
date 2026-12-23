@@ -402,10 +402,10 @@ manual = true
 codigo = ["pluviometros_comun.py"]
 nota = "Validación cruzada, error por cuenca e índice de valor de un pluviómetro nuevo (malla de 500 m y sitios candidatos)"
 entradas = ["datos/dem_recortes/santa_cruz_dem.tif", "estudios/pluviometros/cache/series_5min.pkl", "estudios/pluviometros/cache/clima_galapagos_todo.zip",
-            "estudios/pluviometros/datos/estructura.json", "estudios/pluviometros/datos/parametros_remuestreo.csv", "estudios/pluviometros/datos/sitios_candidatos.geojson",
+            "estudios/pluviometros/datos/estructura.json", "estudios/pluviometros/datos/parametros_remuestreo.csv", "estudios/pluviometros/local/entrada/inventario_1.geojson", "estudios/pluviometros/local/entrada/estaciones_actuales.geojson",
             "estudios/santa-cruz/datos/cuencas_puntos.geojson", "estudios/la-cascada/datos/cuenca_cascada.geojson", "capas/dem/cuencas_localidad.geojson"]
 salidas = ["estudios/pluviometros/datos/valor_informacion.json", "estudios/pluviometros/datos/validacion_cruzada.csv", "estudios/pluviometros/datos/error_por_cuenca.csv",
-           "estudios/pluviometros/datos/valor_por_opcion.csv", "estudios/pluviometros/datos/secuencia_nuevos.csv",
+           "estudios/pluviometros/local/valor_por_opcion.csv", "estudios/pluviometros/datos/secuencia_nuevos.csv",
            "estudios/pluviometros/datos/valor_informacion_malla_500m.csv", "estudios/pluviometros/datos/valor_informacion_malla_500m.geojson",
            "estudios/pluviometros/datos/cuencas_interes.geojson"]
 
@@ -425,7 +425,7 @@ codigo = ["pluviometros_comun.py"]
 nota = "Figuras del estudio de pluviómetros (locales)"
 entradas = ["estudios/pluviometros/datos/correlacion_pares.csv", "estudios/pluviometros/datos/estructura.json", "estudios/pluviometros/datos/valor_informacion_malla_500m.csv",
             "estudios/pluviometros/datos/error_por_cuenca.csv", "estudios/pluviometros/datos/eventos_estaciones.csv", "estudios/pluviometros/datos/cuencas_interes.geojson",
-            "estudios/pluviometros/datos/valor_informacion_gar_2km.csv"]
+            "estudios/pluviometros/datos/valor_informacion_gar_2km.csv", "estudios/pluviometros/local/entrada/estaciones_actuales.geojson"]
 salidas = ["estudios/pluviometros/figuras/correlacion_distancia.png", "estudios/pluviometros/figuras/valor_informacion.png", "estudios/pluviometros/figuras/error_por_cuenca.png",
            "estudios/pluviometros/figuras/eventos.png", "estudios/pluviometros/figuras/contraste_gar.png"]
 
@@ -441,13 +441,21 @@ salidas = ["estudios/pluviometros/local/capas/candidatos_clasificados.geojson", 
 script = "49_pluviometros_optimizacion.py"
 manual = true
 codigo = ["pluviometros_comun.py", "32_tormentas_sinteticas.py"]
-nota = "Elige sitios con dos criterios (varianza y avisos perdidos), compara con reparar lo que hay y prueba fallos. Tarda unos 8 min; no corre el modelo 2D"
+nota = "Elige sitios con dos criterios (varianza y avisos perdidos), compara con reparar lo que hay y prueba fallos. Tarda unos 13 min; no corre el modelo 2D"
 entradas = ["datos/dem_recortes/santa_cruz_dem.tif", "estudios/pluviometros/cache/series_5min.pkl", "estudios/pluviometros/local/capas/candidatos_clasificados.geojson", "estudios/pluviometros/local/entrada/estaciones_actuales.geojson",
             "estudios/pluviometros/datos/estructura.json", "estudios/pluviometros/datos/parametros_remuestreo.csv", "estudios/pluviometros/datos/correlacion_pares.csv",
-            "estudios/pluviometros/datos/cuencas_interes.geojson", "estudios/pluviometros/datos/valor_por_opcion.csv",
+            "estudios/pluviometros/datos/cuencas_interes.geojson", "estudios/pluviometros/local/valor_por_opcion.csv", "estudios/pluviometros/local/entrada/ajustes_recomendacion.json",
             "estudios/tormentas/datos/santa-cruz/catalogo_tormentas.csv", "estudios/tormentas/datos/santa-cruz/resultados_tormentas.csv"]
 salidas = ["estudios/pluviometros/local/optimizacion.json", "estudios/pluviometros/local/optimos_por_supuesto.csv", "estudios/pluviometros/local/frente_compromiso.csv",
-           "estudios/pluviometros/local/n_menos_1.csv", "estudios/pluviometros/datos/optimizacion_resumen.json", "estudios/pluviometros/datos/episodios_por_regla.csv"]
+           "estudios/pluviometros/datos/optimizacion_resumen.json", "estudios/pluviometros/datos/episodios_por_regla.csv"]
+
+[pasos.pluviometros_enlace]
+script = "52_pluviometros_enlace.py"
+manual = true
+codigo = ["pluviometros_comun.py"]
+nota = "Línea de vista desde la cabecera de Bellavista (opción autónoma) hasta los puntos con internet; perfil del relieve, sin árboles (local)"
+entradas = ["datos/dem_recortes/santa_cruz_dem.tif", "estudios/pluviometros/local/capas/candidatos_clasificados.geojson", "estudios/pluviometros/local/entrada/ajustes_recomendacion.json"]
+salidas = ["estudios/pluviometros/local/enlaces.json"]
 
 [pasos.pluviometros_productos]
 script = "50_pluviometros_productos.py"
@@ -456,7 +464,8 @@ codigo = ["pluviometros_comun.py"]
 nota = "Capas, figuras y cifras del estudio de pluviómetros (todo local)"
 entradas = ["datos/dem_recortes/santa_cruz_dem.tif", "estudios/pluviometros/local/entrada/*", "estudios/pluviometros/local/optimizacion.json", "estudios/pluviometros/local/capas/candidatos_clasificados.geojson", "estudios/pluviometros/local/entrada/estaciones_actuales.geojson",
             "estudios/pluviometros/datos/estructura.json", "estudios/pluviometros/datos/valor_informacion.json", "estudios/pluviometros/datos/error_por_cuenca.csv", "estudios/pluviometros/datos/eventos_estaciones.csv",
-            "estudios/pluviometros/datos/calidad_estaciones.csv", "estudios/pluviometros/datos/cuencas_interes.geojson", "estudios/pluviometros/datos/valor_informacion_malla_500m.csv", "estudios/pluviometros/datos/valor_informacion_malla_500m.geojson"]
+            "estudios/pluviometros/datos/calidad_estaciones.csv", "estudios/pluviometros/datos/cuencas_interes.geojson", "estudios/pluviometros/datos/valor_informacion_malla_500m.csv", "estudios/pluviometros/datos/valor_informacion_malla_500m.geojson",
+            "estudios/pluviometros/datos/validacion_cruzada.csv", "estudios/pluviometros/datos/correlacion_pares.csv", "estudios/pluviometros/local/enlaces.json"]
 salidas = ["estudios/pluviometros/local/cifras_estudio.json", "estudios/pluviometros/local/capas/red_actual.geojson", "estudios/pluviometros/local/capas/sitios_recomendados.geojson",
            "estudios/pluviometros/local/capas/opcion_autonoma.geojson", "estudios/pluviometros/local/capas/malla_valor_informacion.geojson", "estudios/pluviometros/local/capas/cuencas_error_actual.geojson",
            "estudios/pluviometros/figuras/mapa_*.png", "estudios/pluviometros/figuras/compromiso.png", "estudios/pluviometros/figuras/acciones.png", "estudios/pluviometros/figuras/rendimiento.png", "estudios/pluviometros/figuras/fallos.png", "estudios/pluviometros/figuras/eventos_reales.png"]
