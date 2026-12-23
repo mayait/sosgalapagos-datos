@@ -308,7 +308,7 @@ def main():
         if p["tema"] == "ultima_salida": assert "a pie" in q, q          # el 47 ya da las dos cifras, a pie y en auto
         if p["tema"] == "refugio":
             rf = next(x for x in s.R if x["id"] == p["id_ref"]); q = q.replace("sin_agua_en_los_datos: comprobar en campo", "sin agua observada en el sitio").replace("el_modelo_lo_inunda", "el modelo lo inunda").replace("sin_techo", "sin techo").replace("fuera_del_modelo", "fuera del modelo")
-        f.append((g, dict(prioridad=p["prioridad"], tema=TEMA.get(p["tema"], p["tema"].replace("_", " ")), lugar=limpio(p["lugar"]) if p["tema"] == "refugio" else lugar(p["lugar"]), comprobar=p["comprobar"], por_que=q, id_ref=p["id_ref"])))
+        f.append((g, dict(prioridad=p["prioridad"], tema=TEMA.get(p["tema"], p["tema"].replace("_", " ")), lugar=limpio(p["lugar"]) if p["tema"] == "refugio" else lugar(p["lugar"]), comprobar=p["comprobar"], por_que=q.replace("hay antecedente de 1982-83", "hay un testimonio de inundación en el sector en 1983, con ubicación aproximada") if q else q, id_ref=p["id_ref"])))
     escribir("verificacion_campo", f, "Qué hay que ir a comprobar. Prioridad 1: cambia una conclusión del estudio.")
     # resumen de lo que añade este script, para que el informe lo lea de un archivo
     cl = lambda c, q=lambda p: True: round(sum(p["longitud_m"] for _, p in CL if p["clase"] == c and q(p)) / 1000, 1); mz = Counter()
