@@ -119,8 +119,8 @@ for m_, v in O["latencia"].items(): R[f"lat.{m_}.lc"], R[f"lat.{m_}.be"], R[f"la
 for ev, v in O["eventos_reales"].items():
     for a, n in (("vig", "regla vigente"), ("amp", "+ Miconia y EPMAPASC"), ("sinsr", "ampliada sin Santa Rosa"), ("sinmic", "ampliada sin Miconia")): R[f"real.{ev}.{a}.hora"], R[f"real.{ev}.{a}.h"] = v[n]["hora"].split(" ")[1], v[n]["horas_antes"]
 nv = O["evento_14_15_nov"]; R.update({"nov.mic24": nv["maximos_mm"]["Miconia"]["24 h"], "nov.mic72": nv["maximos_mm"]["Miconia"]["72 h"], "nov.sr24": nv["maximos_mm"]["Santa Rosa"]["24 h"], "nov.sr72": nv["maximos_mm"]["Santa Rosa"]["72 h"], "nov.mic_hora": nv["primera_72h_200mm"]["Miconia"].split(" ")[1]})
-for n, a, b in (("costa", ("Evolución", "Casa Marina", "EPMAPASC", "INAMHI M0191", "Erna"), None), ("dentro", ("Miconia", "Santa Rosa", "Los Guayabillos"), None)):      # validación por estación: ventanas de 3 h con 60 mm o más
-    q = pd.read_csv(P.DATOS / "validacion_cruzada.csv"); q = q[(q.horas == 3) & (q.esquema == "una estación") & q.estacion.isin(a)]; R[f"vc.{n}_n"], R[f"vc.{n}_visto"] = int(q.n_alto.sum()), int(q.alto_visto.sum())
+q = pd.read_csv(P.DATOS / "validacion_cruzada.csv"); q = q[(q.horas == 3) & (q.esquema == "una estación")]; tierra = q.estacion.isin(["Miconia", "Santa Rosa", "Los Guayabillos"])      # validación por estación: ventanas de 3 h con 60 mm o más
+for n, s in (("costa", ~tierra), ("dentro", tierra)): R[f"vc.{n}_n"], R[f"vc.{n}_visto"] = int(q[s].n_alto.sum()), int(q[s].alto_visto.sum())
 EN = leer(LOC / "enlaces.json"); FI = json.loads((P.DATOS / "estructura.json").read_text())["sensibilidad"]; k_ = next(k for k in FI if "Manzanillo" in k and "3 h" in k); R["km.3_sin_manz"] = FI[k_]["km_r05"]; k0 = EST["fuerte_3h"]; R["kappa"], R["kappa_lo"], R["kappa_hi"] = k0["kappa"], *k0["kappa_ic90"]
 PC = pd.read_csv(P.DATOS / "correlacion_pares.csv"); PC = PC[(PC.clase == "fuerte") & (PC.horas == 3)]; R["pares.2_9"], R["pares.2_4"] = int(PC.dist_km.between(2.01, 9).sum()), int(PC.dist_km.between(2.01, 4).sum()); R["pares.ms"] = float(PC[((PC.a == "Miconia") & (PC.b == "Santa Rosa")) | ((PC.b == "Miconia") & (PC.a == "Santa Rosa"))].r_raiz.iloc[0])
 R["real.n"] = O["episodios_reales"]["regla vigente"]["episodios"]; R["real.vig"] = O["episodios_reales"]["regla vigente"]["llegan_a_alto"]; R["real.amp"] = O["episodios_reales"]["+ Miconia y EPMAPASC"]["llegan_a_alto"]
@@ -236,7 +236,7 @@ fig.legend([plt.Line2D([], [], marker="s", color=NEGRO, ms=8, mec="white"), plt.
 KN = [(1, "T"), (2, "T_CAM"), (3, "T_JP_CAM"), (4, "S4"), (5, "S5"), (8, "S8")]; KM_ = [(1, "EST"), (2, "T_EST"), (3, "T_CAM_EST")]; fig, axs = plt.subplots(1, 3, figsize=(12, 4), sharey=True)
 for ax, r_, t in zip(axs, ("i", "g", "ii"), ("Red de hoy", "Con Los Guayabillos", "Con Los Guayabillos y " + A_["etiqueta_en_instalacion"])):
     ax.grid(axis="y", color=REJA, lw=.7); b0 = O["base"][r_]["perdidos_pct"]
-    for K_, col, mk, n in ((KM_, NEGRO, "^", "El primero en el estacionamiento de Media Luna (fuera del requisito)"), (KN, ROJO, "o", "Solo sitios con servicios probables")):
+    for K_, col, mk, n in ((KM_, NEGRO, "^", A_["leyenda_fuera"]), (KN, ROJO, "o", "Solo sitios con servicios probables")):
         x = [0] + [k for k, _ in K_]; y = [b0] + [OP[a][r_]["perdidos_igual_falsas_pct"][1] for _, a in K_]; ax.plot(x, y, color=col, lw=2, marker=mk, ms=8, mec="white", label=n)
         for k in ((0, 1, 2, 3, 8) if col == ROJO else (1, 3)): ax.annotate(coma(y[x.index(k)]), (k, y[x.index(k)]), (0, 9 if col == ROJO else -15), textcoords="offset points", ha="center", fontsize=8.5)
     ax.set_title(t); ax.set(xlabel="Pluviómetros nuevos", xticks=[0, 1, 2, 3, 4, 5, 8], ylim=(0, 48))
