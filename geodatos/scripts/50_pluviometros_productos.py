@@ -107,6 +107,10 @@ for k, v in O["fallos"].items():
     if "apagón rural y los nuevos sin batería" in x: R[f"fal.{s}.sinbat"] = x["apagón rural y los nuevos sin batería"]
 OP = pd.read_csv(LOC / "optimos_por_supuesto.csv"); OP = OP[(OP.lista == "con servicios") & (OP.equipos == 1)]; s1 = O["escalera"]["con servicios"]["1"]["sitios"][0]
 for q, n in (("avisos perdidos", "avi"), ("varianza", "var")): R[f"uno.gana.{n}"] = int((OP[OP.criterio == q].sitios == s1).sum()); R["uno.casos"] = int((OP.criterio == q).sum())
+# contraste con dos equipos: el par que más veces gana a igual tasa de falsas alarmas (3 pesos × 2 redes, correlación central)
+c2 = [q for q in O["contraste_igual_falsas"] if q["equipos"] == 2]; par = pd.Series([q["mejor"] for q in c2]).mode()[0]; R.update({"par.veces": sum(q["mejor"] == par for q in c2), "par.casos": len(c2)})
+for q in c2:
+    if q["peso"] == "A" and q["mejor"] == par: R[f"par.{q['red']}.ig"] = q["mejor_reduce_pct"]
 q = O["recomendado_3"]; R.update({"trio.veces": q["veces_mejor"], "trio.casos": q["casos"], "celdas": O["celdas_total"]})
 for r in ("i", "ii"): R[f"trio.{r}.supA"], R[f"trio.{r}.supB"] = q["pct_supuestos_por_red"][r]
 esc3 = O["escalera"]["con servicios"]["3"]; R["trio.regla"] = esc3["nivel"]; pon("regla3.i", O["escalones"]["con servicios|3"]["i"]["A"]); pon("regla3.ii", O["escalones"]["con servicios|3"]["ii"]["A"])
