@@ -80,7 +80,7 @@ python3 -I clima/replicar/nivel.py --desde 2026-11-20T12:00Z --hasta 2026-11-22T
 python3 -I clima/replicar/nivel.py --comparar     # contra lo que publicó la página (nivel_zona.csv)
 ```
 
-Imprime los cambios de nivel por zona. Con `--salida`, escribe todas las pasadas cada 5 min, con R1h, R3h, R24h, R72h, P5d, el factor de humedad y las estaciones válidas. La regla está explicada en la cabecera del script y en [`docs/umbrales-la-cascada.md`](docs/umbrales-la-cascada.md).
+Imprime los cambios de nivel por zona. Con `--salida`, escribe todas las pasadas cada 5 min, con R1h, R3h, R6h, R24h, R72h, P5d, el factor de humedad y las estaciones válidas. La regla está explicada en la cabecera del script y en [`docs/umbrales-la-cascada.md`](docs/umbrales-la-cascada.md).
 
 **Resultados de referencia** (ZIP del 23-nov-2026):
 

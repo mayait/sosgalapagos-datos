@@ -1,0 +1,40 @@
+{
+ "estado": "propuesta, NO vigente",
+ "fecha": "2026-12-23",
+ "advertencia": "Umbrales preliminares y no oficiales de SOS Galápagos. No son una alerta oficial.",
+ "que_es": "Umbrales de lluvia acumulada en 6 horas (R6h) para añadir a los de 1, 3, 24 y 72 h, que no cambian. La regla sigue siendo «basta superar uno».",
+ "conclusion": "R6h es casi redundante con las ventanas vigentes: en los dos desbordamientos de La Cascada adelanta 5 y 0 minutos el nivel «muy alto» y nada el «alto» ni el «medio». Adoptarla casi no cuesta falsas alarmas y casi no aporta aviso.",
+ "nota_incertidumbre": "incertidumbre_mm: percentiles 10 y 90 al remuestrear las 500 tormentas (con las dos redes de estaciones en Santa Cruz). No incluye el error del modelo 2D ni el de los pluviómetros. En «muy alto» de San Cristóbal se amplía hasta 1,5 × alto.",
+ "umbrales_r6h": {
+  "la-cascada": {"medio": 45, "alto": 75, "muy alto": 110},
+  "santa-cruz-alta": {"medio": 45, "alto": 75, "muy alto": 110},
+  "san-cristobal": {"medio": 50, "alto": 145, "muy alto": 210}
+ },
+ "detalle": {
+  "la-cascada": {
+   "calibrada_con_eventos": false,
+   "rango_util": {"medio": [30, 50], "alto": [60, 100], "muy alto": [90, 150]},
+   "incertidumbre_mm": {"medio": [40, 45], "alto": [70, 85], "muy alto": [105, 135]},
+   "justificacion": "Medio y alto: el valor más bajo que añade como mucho 1 punto de falsas alarmas en 500 tormentas sintéticas, igual con la red de estaciones del estudio y con la de hoy. Muy alto: el criterio da 110 con la red del estudio y 120 con la de hoy; se toma 110, que con la red de hoy añade 1,1 puntos de falsas alarmas y 4 de detección. La elección de 110 y no 120 es de criterio experto."
+  },
+  "santa-cruz-alta": {
+   "calibrada_con_eventos": false,
+   "rango_util": {"medio": [30, 50], "alto": [60, 100], "muy alto": [90, 150]},
+   "incertidumbre_mm": {"medio": [40, 45], "alto": [70, 85], "muy alto": [105, 120]},
+   "justificacion": "Mismo criterio con las estaciones de hoy (Santa Rosa y Miconia): 45, 75 y 110. El punto del modelo (Bellavista) se inunda con chubascos cortos: ninguna ventana larga lo anticipa bien. R72h sigue siendo la ventana de saturación."
+  },
+  "san-cristobal": {
+   "calibrada_con_eventos": false,
+   "rango_util": {"medio": [35, 70], "alto": [95, 190], "muy alto": [140, 280]},
+   "incertidumbre_mm": {"medio": [50, 55], "alto": [130, 160], "muy alto": [160, 215]},
+   "justificacion": "Medio y alto: el mismo criterio (50 y 145), que coincide con la lluvia de 6 h igual de rara que los umbrales vigentes de 3 y 24 h (50–53 y 141–146 mm). Alto queda por encima de lo medido en los eventos de nivel medio. Muy alto: igual rareza (204–212 mm) y 1,5 × alto; el criterio del modelo daría 170, pero se apoya en muy pocas tormentas. La pérdida del suelo no está calibrada en San Cristóbal."
+  }
+ },
+ "como_llevarlo_a_la_plataforma": [
+  "clima/nivel.py: añadir (\"R6h\", 6) a VENTANAS. Sin eso, un R6h en el JSON se ignora sin avisar.",
+  "umbrales_inundacion.json: «la-cascada» usa los umbrales generales (niveles[].si_alguno); «santa-cruz-alta» y «san-cristobal» tienen «umbrales» propios y necesitan su R6h dentro de cada zona.",
+  "La rebaja por suelo húmedo (×0,8) se aplica también a R6h, salvo en San Cristóbal (ajuste_humedad: false).",
+  "cobertura_ventanas no cambia (1 y 3 h): un corte de transmisión hace que R6h se quede corta, nunca larga."
+ ],
+ "sustento": ["geodatos/estudios/tormentas/datos/*/umbral_6h.json", "clima/eventos/evaluacion_r6h/", "clima/docs/umbrales-la-cascada.md"]
+}
