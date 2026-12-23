@@ -6,7 +6,8 @@
   "fuente es una lista. Los chats, sus audios y los reportes curados del repositorio cuentan como una sola fuente.",
   "lat, lon y precision_m son null cuando el lugar no se pudo ubicar.",
   "duracion_h es null cuando no se halló la duración; dos valores son un rango entre fuentes.",
-  "fecha puede ser un día, un mes, un año, un rango separado por / o null."
+  "fecha puede ser un día, un mes, un año, un rango separado por / o null.",
+  "Los ids no son correlativos: algunos hechos no se publican y otros se describen sin detalle para proteger a las personas."
  ],
  "hechos": [
   {
@@ -187,11 +188,11 @@
    "id": "h013",
    "tipo": "via_cerrada",
    "fecha": "2024-02-17",
-   "lugar": "Vía a Guayabillos",
-   "lat": -0.7002,
-   "lon": -90.3427,
-   "precision_m": 600,
-   "descripcion": "Un deslizamiento en la vía dejó incomunicada a una familia, que fue llevada a un refugio. Coordenada: centro aproximado de Guayabillos.",
+   "lugar": "Parte alta de Santa Cruz",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Un deslizamiento en una vía de la parte alta dejó viviendas incomunicadas.",
    "fuente": [
     "https://www.primicias.ec/noticias/sociedad/galapagos-familia-evacuada-lluvias-santa-cruz"
    ],
@@ -280,7 +281,7 @@
    "lat": null,
    "lon": null,
    "precision_m": null,
-   "descripcion": "Destruida en varios tramos. Se anunció paso controlado desde las 15:00, hora de Galápagos; el 1-nov seguía con paso controlado. No hallé la hora de cierre.",
+   "descripcion": "Destruida en varios tramos. Se anunció paso controlado desde las 15:00, hora de Galápagos; el 1-nov seguía con paso controlado. Sin hora de cierre en las fuentes.",
    "fuente": [
     "https://www.eldiario.ec/ambiente/emergencia-en-galapagos-danos-electricos-habilitacion-vial-y-retorno-de-vuelos-en-baltra-31102026/",
     "https://www.primicias.ec/sociedad/emergencia-galapagos-inundaciones-santa-cruz-lluvias-elnino-coe-136203/"
@@ -355,7 +356,7 @@
    "lat": null,
    "lon": null,
    "precision_m": null,
-   "descripcion": "El Ministerio de Ambiente informó de 216 personas rescatadas. No pude comprobar la fecha de la publicación; por el contenido sería del episodio del 31-oct.",
+   "descripcion": "El Ministerio de Ambiente informó de 216 personas rescatadas. Fecha de la publicación sin comprobar; por el contenido sería del episodio del 31-oct.",
    "fuente": [
     "https://x.com/EcuadorMAE/status/2120595665642242365"
    ],
@@ -380,11 +381,11 @@
    "id": "h026",
    "tipo": "via_cerrada",
    "fecha": "2026-10-31",
-   "lugar": "Acceso de siete familias, Tomás de Berlanga",
-   "lat": -0.706844,
-   "lon": -90.321156,
-   "precision_m": 30,
-   "descripcion": "Quedó cortado el único acceso de siete familias.",
+   "lugar": "Sector Tomás de Berlanga",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Quedó cortado el único acceso de varias viviendas.",
    "fuente": [
     "informe comunitario de Tomás de Berlanga, recorrido del 2026-11-10, en sosgalapagos-datos, geodatos/estudios/santa-cruz/datos/observaciones_campo_tomas_de_berlanga.geojson"
    ],
@@ -486,7 +487,7 @@
    "lat": -0.71333,
    "lon": -90.325905,
    "precision_m": 150,
-   "descripcion": "Interrumpida por erosión; parte alta incomunicada y vehículos atrapados. Curva Brava se restableció pasadas las 18:00. No hallé la hora de cierre. Hora según la prensa, huso sin confirmar.",
+   "descripcion": "Interrumpida por erosión; parte alta incomunicada y vehículos atrapados. Curva Brava se restableció pasadas las 18:00. Sin hora de cierre en las fuentes. Hora según la prensa, huso sin confirmar.",
    "fuente": [
     "https://www.primicias.ec/sociedad/lluvias-santa-cruz-galapagos-inundaciones-evacuacion-137162/",
     "https://www.vistazo.com/actualidad/2026-11-14-fuertes-lluvias-santa-cruz-galapagos-coe-evacuar-albergues-KB11321128",
@@ -870,7 +871,7 @@
    "lat": -0.73516,
    "lon": -90.31149,
    "precision_m": 60,
-   "descripcion": "A las 12:32 aún no se podía entrar por esta calle, con agua a las rodillas. Se indicaba otro acceso, por el fondo, «por la cruz», que no pude ubicar.",
+   "descripcion": "A las 12:32 aún no se podía entrar por esta calle, con agua a las rodillas. Se indicaba otro acceso, por el fondo, «por la cruz», sin ubicar.",
    "fuente": [
     "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
    ],
@@ -1050,20 +1051,6 @@
    "confianza": "baja"
   },
   {
-   "id": "h072",
-   "tipo": "bloqueo",
-   "fecha": null,
-   "lugar": "Calle no identificada",
-   "lat": null,
-   "lon": null,
-   "precision_m": null,
-   "descripcion": "Botes o equipos de rescate bloqueados por vehículos estacionados. Recuerdo del equipo, no confirmado en ninguna fuente: no aparece en los chats, los audios transcritos ni la prensa. No usar como dato.",
-   "fuente": [
-    "recuerdo del equipo"
-   ],
-   "confianza": "baja"
-  },
-  {
    "id": "h073",
    "tipo": "inundacion",
    "fecha": "2026-11-30",
@@ -1071,7 +1058,7 @@
    "lat": null,
    "lon": null,
    "precision_m": null,
-   "descripcion": "Aviso de desborde. No pude ubicarla.",
+   "descripcion": "Aviso de desborde. Sin ubicar.",
    "fuente": [
     "grupo de WhatsApp comunitario, 2026-11-30"
    ],
@@ -1136,7 +1123,7 @@
    "lat": null,
    "lon": null,
    "precision_m": null,
-   "descripcion": "Lista del COE Nacional, con capacidad total de 1.000 personas. El Comercio habla de seis sitios ese mismo día, sin que cuadre con la lista. No hallé capacidad por refugio.",
+   "descripcion": "Lista del COE Nacional, con capacidad total de 1.000 personas. El Comercio habla de seis sitios ese mismo día, sin que cuadre con la lista. Sin capacidad por refugio en las fuentes.",
    "fuente": [
     "https://www.primicias.ec/sociedad/galapagos-santa-cruz-sitios-seguros-refugios-lluvias-inundaciones-elnino-136189/",
     "https://www.primicias.ec/sociedad/emergencia-galapagos-inundaciones-santa-cruz-lluvias-elnino-coe-136203/",
@@ -1183,34 +1170,6 @@
     22,
     221
    ]
-  },
-  {
-   "id": "h080",
-   "tipo": "refugio",
-   "fecha": "2026-11-24",
-   "lugar": "UE Miguel Ángel Cazares, Puerto Ayora",
-   "lat": -0.73846,
-   "lon": -90.31817,
-   "precision_m": 60,
-   "descripcion": "Se advirtió de que podría inundarse la zona de detrás y de que los colchones eran inadecuados.",
-   "fuente": [
-    "grupo de WhatsApp comunitario, 2026-11-24"
-   ],
-   "confianza": "media"
-  },
-  {
-   "id": "h081",
-   "tipo": "refugio",
-   "fecha": "2026-12-09",
-   "lugar": "UE Miguel Ángel Cazares, Puerto Ayora",
-   "lat": -0.73846,
-   "lon": -90.31817,
-   "precision_m": 60,
-   "descripcion": "El COE reconoció problemas de convivencia, víveres, seguridad y atención médica, y pidió un experto y un reglamento. Conocido solo por chat.",
-   "fuente": [
-    "grupo de WhatsApp comunitario, 2026-12-09"
-   ],
-   "confianza": "media"
   },
   {
    "id": "h082",
@@ -1260,7 +1219,7 @@
    "lat": -0.65174,
    "lon": -90.40728,
    "precision_m": 80,
-   "descripcion": "Designado el 31-oct, el 14-nov y el 21-nov. No hallé ocupación registrada.",
+   "descripcion": "Designado el 31-oct, el 14-nov y el 21-nov. Sin ocupación registrada.",
    "fuente": [
     "https://www.primicias.ec/sociedad/galapagos-santa-cruz-sitios-seguros-refugios-lluvias-inundaciones-elnino-136189/",
     "https://www.vistazo.com/actualidad/2026-11-14-fuertes-lluvias-santa-cruz-galapagos-coe-evacuar-albergues-KB11321128"
@@ -1271,11 +1230,11 @@
    "id": "h085",
    "tipo": "refugio",
    "fecha": "2026-11-23",
-   "lugar": "Hotel Tortuga Bay, Tomás de Berlanga",
-   "lat": -0.7086,
-   "lon": -90.318,
-   "precision_m": 150,
-   "descripcion": "Refugio informal de unas 20 familias, que pidieron su reconocimiento.",
+   "lugar": "Sector Tomás de Berlanga",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Hubo un refugio informal en el sector, cuyo reconocimiento se pidió.",
    "fuente": [
     "grupo de WhatsApp comunitario, 2026-11-23"
    ],
@@ -1318,7 +1277,7 @@
    "lat": null,
    "lon": null,
    "precision_m": null,
-   "descripcion": "Plan de contingencia municipal actualizado. Zonas propensas a acumular agua: Alborada, Acacias, El Bosque y la calle que rodea el Malecón. Sin alcantarillado pluvial. No hallé el documento.",
+   "descripcion": "Plan de contingencia municipal actualizado. Zonas propensas a acumular agua: Alborada, Acacias, El Bosque y la calle que rodea el Malecón. Sin alcantarillado pluvial. Documento no localizado.",
    "fuente": [
     "https://www.eluniverso.com/noticias/ecuador/planes-de-contingencia-en-galapagos-por-las-lluvias-nota/"
    ],
@@ -1332,7 +1291,7 @@
    "lat": null,
    "lon": null,
    "precision_m": null,
-   "descripcion": "Estudio de la CAF: peligro alto en avenidas Padre Julio Herrera, Baltra, Charles Darwin, Enrique Fuentes e Islas Plaza, calles Petrel y José Joaquín de Olmedo, y tramos de Las Orquídeas y La Cascada; más de 6,5 km de vías expuestas. Citado a través de Bitácora: no abrí el estudio.",
+   "descripcion": "Estudio de la CAF: peligro alto en avenidas Padre Julio Herrera, Baltra, Charles Darwin, Enrique Fuentes e Islas Plaza, calles Petrel y José Joaquín de Olmedo, y tramos de Las Orquídeas y La Cascada; más de 6,5 km de vías expuestas. Citado a través de Bitácora: estudio original sin consultar.",
    "fuente": [
     "https://www.bitacoraec.com/post/los-desastres-no-son-naturales-santa-cruz-en-gal%C3%A1pagos-fue-advertida"
    ],
@@ -1402,7 +1361,7 @@
    "lat": null,
    "lon": null,
    "precision_m": null,
-   "descripcion": "Resolución SNGR-447-2026: emergencia nacional por 90 días. Conocida solo por chat; no abrí el documento.",
+   "descripcion": "Resolución SNGR-447-2026: emergencia nacional por 90 días. Conocida solo por chat; documento sin consultar.",
    "fuente": [
     "grupo de WhatsApp comunitario, diciembre de 2026"
    ],
@@ -1456,10 +1415,10 @@
    "tipo": "inundacion",
    "fecha": "2026-11-21",
    "lugar": "Los Arrayanes, Puerto Ayora",
-   "lat": -0.73636,
-   "lon": -90.3102,
-   "precision_m": 100,
-   "descripcion": "Casa inundada con niñas dentro a las 06:38; muro caído a las 07:17; casas llenándose de agua a las 07:44.",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Agua dentro de casas y un muro caído en las primeras horas de la mañana.",
    "fuente": [
     "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
    ],
@@ -1534,21 +1493,6 @@
     "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
    ],
    "confianza": "media"
-  },
-  {
-   "id": "h104",
-   "tipo": "via_cerrada",
-   "fecha": "2026-11-21",
-   "lugar": "Vía a Baltra, sector del pozo profundo",
-   "lat": -0.7036,
-   "lon": -90.3257,
-   "precision_m": 300,
-   "descripcion": "Agua frente a las casas a las 05:08. A las 05:31 no se podía entrar a apagar las bombas del pozo. Coordenada por confirmar.",
-   "fuente": [
-    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
-   ],
-   "confianza": "media",
-   "duracion_h": null
   },
   {
    "id": "h105",

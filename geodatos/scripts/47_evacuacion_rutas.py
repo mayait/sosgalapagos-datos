@@ -56,7 +56,7 @@ ACCESO_VIV_M = {"pie": 1e9, "pie_vulnerable": 1e9, "liviano": 150, "emergencia":
 ISLA_MIN = 30                        # personas: por debajo, el trozo de red cuenta como fragmento
 # Cierres que cuentan los reportes del 21-nov y que la base no cierra del todo (dejaba «posible», o un rodeo que contradice el relato).
 # Criterio único: todo reporte ubicado del 21-nov que diga «no hay paso», «no hay salida», «calle cortada» o «aislado» cierra las vías a la distancia de su
-# precisión (60-160 m). No se cierran los que no se pueden ubicar (h061, accesos a Cázares; h104, pozo profundo, ±300 m). Fuentes de cada uno en RELATO_FUENTES.
+# precisión (60-160 m). No se cierran los que no se pueden ubicar (h061, accesos a Cázares; un acceso junto al pozo profundo, ±300 m). Fuentes de cada uno en RELATO_FUENTES.
 # Punto y radio en metros; r = reporte curado, h = datos/hechos_historicos.json.
 CORTES_RELATO = {
     "Curva Brava": (-90.325905, -0.71333, 160),        # r21, h051: sin paso de 05:42 a 11:02 (ECU 911: 08:20 a 12:10). Incluye el lazo residencial sobre la misma encañada
@@ -78,6 +78,7 @@ SIN_UBICAR = [dict(reporte="r26", lugar="Divino Niño", que="la encañada baja c
               dict(reporte="r29", lugar="sector de la cabeza de Darwin, La Cascada", que="primera planta tapada desde las 04:47; pedidos de rescate hasta las 14:14", efecto="no cierra nada nuevo: las calles de La Cascada ya están cerradas; alarga la duración"),
               dict(reporte="r44", lugar="vía a El Cascajo, encañada de Las Monjas", que="se desborda junto a la vía, 09:40 a 11:08", efecto="no cierra nada: sin coordenada; anotado en RF-18 y RF-37")]
 ANTECEDENTE_COLISEO = "En 1982-83 se inundó el sector del actual Coliseo y hubo que sacar a nado a un residente (recopilación de Neon, confianza alta, ±1500 m, pero nombra el sitio). La ortofoto de 2026 muestra lodo y charcos junto a la cancha (HU-051)"
+NO_ASIGNAR = {"RF-01", "RF-02"}      # el modelo los inunda: ninguna vivienda se asigna a ellos en viviendas_rutas.geojson, tampoco en seco ni con lo observado
 NO_CONFIRMADO = {"RF-02"}            # el modelo lo inunda y hay antecedentes: no cuenta como candidato hasta comprobar cota y marcas
 M2_PERSONA = 3.5                     # m² techados por persona (Esfera): plazas orientativas por huella, sin descontar muros ni otros usos
 CAPACIDAD_OFICIAL = [dict(plazas=1000, sitios="RF-03, RF-06, RF-01, RF-07 y RF-05 juntos (lista de cinco del COE, 31-oct)", fuente="h077"), dict(plazas=500, sitios="RF-02 y RF-03 juntos", fuente="h076")]
@@ -98,7 +99,7 @@ DURACION = dict(lectura="Los escenarios son el máximo: no dicen cuánto dura el
     dict(lugar="El Bosque", fecha="2026-11-21", desde="05:27", hasta="08:03", horas=2.6, fuente="r24, h055"), dict(lugar="La Unión: unas 100 personas sin acceso de autos", fecha="2026-11-21", desde="05:49", hasta="después de las 18:10", horas=">12", fuente="r12, h060; el inicio es la hora en que el agua llega a la cancha"),
     dict(lugar="Ignacio Hernández", fecha="2026-11-21", desde="06:29", hasta="después de las 12:32", horas=">6", fuente="r10, h059"), dict(lugar="Calle Miconia, tapada por una palizada", fecha="2026-11-23", desde="21-nov", hasta="después del 23-nov a las 11:31", horas=">48", fuente="h062")])
 BLOQUEOS = dict(documentados=["calles y pasajes angostos de La Cascada (h023)", "escombros y palizadas: calle Miconia y pasaje 5, 23-nov (h062, h063)", "maquinaria que no cabía en los pasajes, 24-nov (h064)", "autos hundidos y señales dentro de La Cascada, 31-oct (crónica de Bitácora Ambiental)"],
-    no_confirmado="Botes bloqueados por vehículos estacionados: es un recuerdo del equipo (h072, confianza baja), sin ninguna fuente. No entra en el modelo ni justifica la clase b, que se apoya en el ancho y el giro que pide un remolque.")
+    no_confirmado="Botes bloqueados por vehículos estacionados: es un recuerdo del equipo (confianza baja), sin ninguna fuente. No entra en el modelo ni justifica la clase b, que se apoya en el ancho y el giro que pide un remolque.")
 PEDIDOS = ["ECU 911: cámaras y registro de llamadas del 30-31 de octubre y del 21 de noviembre (calles, horas, bloqueos)", "Bomberos, Armada y Parque Nacional: partes con las rutas reales de los botes, los puntos de botadura y las horas",
     "COE cantonal y Distrito de Educación: capacidad por refugio, llaves, y cuál de las dos sedes del Colegio Nacional Galápagos se abrió el 31-oct", "GAD: plan de contingencia de 2026, ordenanza de estacionamiento y anchos de calle"]
 HOSPITAL = (-90.313807, -0.747136)
@@ -307,8 +308,8 @@ def main():
 
     # recorrido por vivienda: calles, metros sin modelo y con agua posible; y personas por tramo
     sinm = np.array([t["h"]["m_dominio"] != "dentro" for t in T]); dud = (opo & ~osi) | np.array([(t["h"]["sus_hand"] or 0) == 3 for t in T]); flujo = {}
-    def asignar(e, m, detalle):
-        S, d, nod = SOL[e, m]; mn = d.min(0); k1 = d.argmin(0); f = np.zeros(red.nT); nT_ = np.isfinite(mn); info = [None] * red.nV
+    def asignar(e, m, detalle, sin=()):
+        S, d, nod = SOL[e, m]; d = np.where([[idr[i] in sin] for i in S["refs"]], np.inf, d) if sin else d; mn = d.min(0); k1 = d.argmin(0); f = np.zeros(red.nT); nT_ = np.isfinite(mn); info = [None] * red.nV
         orden = {}
         for k in np.unique(k1[nT_]):
             c = np.zeros(red.nN); vs = np.flatnonzero(nT_ & (k1 == k)); np.add.at(c, nod[k, vs], pob[vs]); Dk, Pk = S["D"][k], S["P"][k]; o = np.argsort(Dk[:red.nN]); o = o[np.isfinite(Dk[o])]
@@ -325,11 +326,15 @@ def main():
                 L = a[2]; L = (((no, L[0][1] + red.w[i]),) + L[1:]) if L and L[0][0] == no else ((no, red.w[i]),) + L
                 acu[n] = (a[0] + red.w[i] * sinm[i], a[1] + red.w[i] * dud[i], L[:14])
             for v in vs: info[v] = acu[nod[k, v]]
-        flujo[e, m] = f
+        if not sin: flujo[e, m] = f          # los flujos (tramos críticos, calles libres) siguen contando a todos los candidatos del escenario
         return mn, k1, info
     for e in PRINCIPALES:
         for m in MODOS:
-            det = m == "pie" and e in ("obs_21nov", "plan"); mn, k1, info = asignar(e, m, det); S, d, _ = SOL[e, m]; c = f"{e}_{m}"; us = S["refs"]; cer = cerrados(e, m)[red.vt[m]]; lej = red.vd[m] > ACCESO_VIV_M[m]
+            det = m == "pie" and e in ("obs_21nov", "plan"); mn, k1, info = asignar(e, m, det); S, d, _ = SOL[e, m]; c = f"{e}_{m}"; us = S["refs"]
+            if m == "pie" and any(idr[i] in NO_ASIGNAR for i in us):
+                antes = np.isfinite(mn); mn, k1, info = asignar(e, m, det, NO_ASIGNAR); d = np.where([[idr[i] in NO_ASIGNAR] for i in us], np.inf, d)
+                assert (antes == np.isfinite(mn)).all(), f"{e}: hay viviendas que solo llegan a un sitio que el modelo inunda"
+            cer = cerrados(e, m)[red.vt[m]]; lej = red.vd[m] > ACCESO_VIV_M[m]
             d2 = d.copy()
             for j, i in enumerate(us):   # el segundo refugio no puede ser el mismo edificio
                 mismo = [np.flatnonzero(k1 == jj) for jj, ii in enumerate(us) if ii == i or MISMO_EDIFICIO.get(idr[ii]) == idr[i] or MISMO_EDIFICIO.get(idr[i]) == idr[ii]]
@@ -746,10 +751,10 @@ def main():
     escribir("indicios_rescate.geojson", ind, "Zonas donde alguna fuente sitúa botes o kayaks. No son rutas: ninguna fuente dice por qué calles entraron. No dibujarlas como línea.")
 
     # ------------------------------------------------ salidas
-    escribir("viviendas_rutas.geojson", [(v["g"], p) for v, p in zip(V, VP)], "Un punto por vivienda (SNGR). <escenario>_<modo>_estado: con_refugio, calle_cortada (el tramo de su puerta está cortado), encerrada (su isla no tiene refugio), lejos_de_via_apta. Tiempo a pie a 0,75 m/s. ultima_salida_min: minutos respecto al momento en que el modelo ya cortó la mitad de las calles de La Cascada; negativo = hay que salir antes. Es orden relativo, no hora de reloj.")
+    escribir("viviendas_rutas.geojson", [(v["g"], p) for v, p in zip(V, VP)], "Un punto por vivienda (SNGR). <escenario>_<modo>_estado: con_refugio, calle_cortada (el tramo de su puerta está cortado), encerrada (su isla no tiene refugio), lejos_de_via_apta. Tiempo a pie a 0,75 m/s. ultima_salida_min: minutos respecto al momento en que el modelo ya cortó la mitad de las calles de La Cascada; negativo = hay que salir antes. Es orden relativo, no hora de reloj. Nadie se asigna a RF-01 ni a RF-02: no usar hasta comprobar.")
     escribir("rutas_tramos.geojson", [(red.gs[i], dict(id_tramo=idt[i], calle=T[i]["nombre"], tipo=T[i]["tipo"], barrio=tbar[i], longitud_m=T[i]["longitud_m"], **{f"personas_{e}_pie": int(round(flujo[e, "pie"][i])) for e in PRINCIPALES}, **{f"personas_{e}_liviano": int(round(flujo[e, "liviano"][i])) for e in ("seco", "obs_21nov", "plan")},
              abierta_plan_pie=bool(ab_pie[i]), abierta_estres_pie=bool(ab_est[i]), sin_modelo=bool(sinm[i]), evidencia_de_agua=evidencia(i), corte_b_central_min=int(round((hor["b_central"][i] - np.median(hor["b_central"][(tbar == "LA CASCADA") & np.isfinite(hor["b_central"])])) * 60)) if np.isfinite(hor["b_central"][i]) else None)) for i in range(red.nT) if max(flujo[e, "pie"][i] for e in PRINCIPALES) >= 1 or max(flujo[e, "liviano"][i] for e in ("seco", "obs_21nov", "plan")) >= 1],
-             "Rutas de todas las viviendas sumadas por tramo: cuántas personas pasan camino a su refugio más cercano, por escenario. corte_b_central_min: cuándo se corta a pie, en minutos relativos (ver viviendas_rutas).")
+             "Rutas de todas las viviendas sumadas por tramo: cuántas personas pasan camino a su refugio más cercano, por escenario. corte_b_central_min: cuándo se corta a pie, en minutos relativos (ver viviendas_rutas). En seco y obs_21nov incluye los caminos hacia RF-01 y RF-02, que no deben usarse hasta comprobar.")
     escribir("islas.geojson", isl_f, "Zonas que quedan unidas entre sí y separadas del resto al cerrar los tramos, por escenario y modo; 1 = la de más gente. Solo islas de 30 personas o más. El borde es un margen de 34 m alrededor de las calles abiertas.")
     escribir("barreras.geojson", bar_f, "Grupos de tramos cortados que separan dos o más islas del mismo escenario y modo.")
     escribir("tramos_criticos.geojson", crit, "Por cuadra: personas que pierden todo refugio (aisla_*) y kilómetros-persona añadidos si esa cuadra se corta, además de lo ya cortado en el escenario. Usar los campos por modo (a_pie_*, en_auto_*, aisla_*): personas_sin_refugio_si_se_corta_con_agua, _seco, _max y paso_unico_solo_con_agua son el mayor de los modos, se conservan por compatibilidad y no deben citarse sin decir el modo. *_hospital: personas que pierden la conexión de un vehículo de emergencia con el hospital.")

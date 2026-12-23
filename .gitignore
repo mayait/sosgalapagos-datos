@@ -60,3 +60,6 @@ reportes/publicar/
 
 # Caché de 09_nino_historico.py --diario (se regenera)
 clima/datos/nino/.cache_oisst/
+
+# Hechos retirados de los estudios por privacidad: solo en local
+geodatos/estudios/*/datos/hechos_no_publicables.json

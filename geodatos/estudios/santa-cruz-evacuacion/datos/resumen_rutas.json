@@ -1330,7 +1330,7 @@
    "maquinaria que no cabía en los pasajes, 24-nov (h064)",
    "autos hundidos y señales dentro de La Cascada, 31-oct (crónica de Bitácora Ambiental)"
   ],
-  "no_confirmado": "Botes bloqueados por vehículos estacionados: es un recuerdo del equipo (h072, confianza baja), sin ninguna fuente. No entra en el modelo ni justifica la clase b, que se apoya en el ancho y el giro que pide un remolque."
+  "no_confirmado": "Botes bloqueados por vehículos estacionados: es un recuerdo del equipo (confianza baja), sin ninguna fuente. No entra en el modelo ni justifica la clase b, que se apoya en el ancho y el giro que pide un remolque."
  },
  "pedidos_de_informacion": [
   "ECU 911: cámaras y registro de llamadas del 30-31 de octubre y del 21 de noviembre (calles, horas, bloqueos)",
@@ -2898,9 +2898,9 @@
     "obs_pie": 0,
     "plan_auto": 1206,
     "obs_auto": 0,
-    "tramos": "T04286 T04287",
+    "tramos": "T04729",
     "n_cuadras": 2,
-    "cuadra_peor": "w189095503/1",
+    "cuadra_peor": "w239686860/6",
     "centro": [
      -90.32222,
      -0.74046
@@ -3231,29 +3231,6 @@
     ]
    },
    {
-    "calle": "Calle C",
-    "barrio": "ESCALESIA",
-    "valor": 85,
-    "m": 608,
-    "evidencia": "observado + modelo 3/3",
-    "corta": true,
-    "a_pie": 0,
-    "en_auto": 0,
-    "a_pie_seco": 85,
-    "en_auto_seco": 85,
-    "plan_pie": 0,
-    "obs_pie": 0,
-    "plan_auto": 0,
-    "obs_auto": 0,
-    "tramos": "T00050 T00051 T00052 T00053",
-    "n_cuadras": 4,
-    "cuadra_peor": "w45033536/1",
-    "centro": [
-     -90.31286,
-     -0.73366
-    ]
-   },
-   {
     "calle": "Pasaje 1",
     "barrio": "LAS ORQUIDEAS",
     "valor": 85,
@@ -3274,6 +3251,29 @@
     "centro": [
      -90.31466,
      -0.73457
+    ]
+   },
+   {
+    "calle": "Calle C",
+    "barrio": "ESCALESIA",
+    "valor": 85,
+    "m": 608,
+    "evidencia": "observado + modelo 3/3",
+    "corta": true,
+    "a_pie": 0,
+    "en_auto": 0,
+    "a_pie_seco": 85,
+    "en_auto_seco": 85,
+    "plan_pie": 0,
+    "obs_pie": 0,
+    "plan_auto": 0,
+    "obs_auto": 0,
+    "tramos": "T00050 T00051 T00052 T00053",
+    "n_cuadras": 4,
+    "cuadra_peor": "w45033536/1",
+    "centro": [
+     -90.31286,
+     -0.73366
     ]
    },
    {
@@ -3463,29 +3463,6 @@
     ]
    },
    {
-    "calle": "Calle C",
-    "barrio": "ESCALESIA",
-    "valor": 85,
-    "m": 608,
-    "evidencia": "observado + modelo 3/3",
-    "corta": true,
-    "a_pie": 0,
-    "en_auto": 0,
-    "a_pie_seco": 85,
-    "en_auto_seco": 85,
-    "plan_pie": 0,
-    "obs_pie": 0,
-    "plan_auto": 0,
-    "obs_auto": 0,
-    "tramos": "T00050 T00051 T00052 T00053",
-    "n_cuadras": 4,
-    "cuadra_peor": "w45033536/1",
-    "centro": [
-     -90.31286,
-     -0.73366
-    ]
-   },
-   {
     "calle": "Pasaje 1",
     "barrio": "LAS ORQUIDEAS",
     "valor": 85,
@@ -3506,6 +3483,29 @@
     "centro": [
      -90.31466,
      -0.73457
+    ]
+   },
+   {
+    "calle": "Calle C",
+    "barrio": "ESCALESIA",
+    "valor": 85,
+    "m": 608,
+    "evidencia": "observado + modelo 3/3",
+    "corta": true,
+    "a_pie": 0,
+    "en_auto": 0,
+    "a_pie_seco": 85,
+    "en_auto_seco": 85,
+    "plan_pie": 0,
+    "obs_pie": 0,
+    "plan_auto": 0,
+    "obs_auto": 0,
+    "tramos": "T00050 T00051 T00052 T00053",
+    "n_cuadras": 4,
+    "cuadra_peor": "w45033536/1",
+    "centro": [
+     -90.31286,
+     -0.73366
     ]
    },
    {
