@@ -44,6 +44,9 @@ DT_B = 300.0                     # bloque de lluvia y de series: 5 min
 H_IMPACTO = 0.30                 # calado que se considera «inundación» en un punto clave
 MIN_AVISO_S = 900                # una alerta sirve si llega al menos 15 min antes que el agua
 VENTANAS_H = (1, 3, 6, 24)
+CLAVES_R = tuple(f"R{v}h" for v in VENTANAS_H)
+INF = float("inf")               # umbral «sin ventana»: la regla vigente (v0.2) no usa R6h
+COSTO_R6H = 0.01                 # R6h: el umbral más bajo que añade como mucho 1 punto de falsas alarmas (POFD) a las otras ventanas
 
 # ---------------------------------------------------------------- estaciones (lat, lon, cota m), de clima/recolector
 ESTACIONES = {
@@ -622,7 +625,7 @@ def analizar(isla):
 
 
 def premax_por_tormenta(isla, zn, zc, cat, nm_st, xs, ys, cz, est_sel, pesos):
-    """Para cada tormenta: R1h, R3h, R24h de la zona (máximo ponderado entre sus estaciones) hasta 15 min antes de la llegada
+    """Para cada tormenta: R1h, R3h, R6h y R24h de la zona (máximo ponderado entre sus estaciones) hasta 15 min antes de la llegada
     del agua (si se inunda) o en toda la corrida (si no), la llegada y el instante en que cada ventana cruza un umbral."""
     out = []
     for p in cat:
@@ -631,25 +634,54 @@ def premax_por_tormenta(isla, zn, zc, cat, nm_st, xs, ys, cz, est_sel, pesos):
         r = np.load(f, allow_pickle=True); serie = r["serie"]; pts = list(r["puntos"]); nb = serie.shape[0]
         idx = [nm_st.index(s) for s in est_sel]
         ll = lluvia_puntos(p, xs[idx], ys[idx], cz[idx], nb) * np.array(pesos)[None, :]
-        V = ventanas(ll); Rz = {v: V[v].max(axis=1) for v in (1, 3, 24)}
+        V = ventanas(ll); Rz = {v: V[v].max(axis=1) for v in VENTANAS_H}
         s = serie[:, pts.index(zc["punto"])]
         imp = bool((s >= H_IMPACTO).any())
         k_arr = int(np.argmax(s >= H_IMPACTO)) if imp else nb - 1
         k_lim = k_arr - int(MIN_AVISO_S / DT_B) if imp else nb - 1
-        pm = [float(Rz[v][:max(k_lim, 0) + 1].max()) if k_lim >= 0 else 0.0 for v in (1, 3, 24)]
+        pm = [float(Rz[v][:max(k_lim, 0) + 1].max()) if k_lim >= 0 else 0.0 for v in VENTANAS_H]
         out.append(dict(id=p["id"], imp=imp, k_arr=k_arr, pm=pm, Rz=Rz, P5d=p["P5d_mm"], hmax=float(s.max())))
     return out
 
 
 def evaluar(T_, pm, imp, wet, k_wet):
-    """T_: (m, 3) umbrales; pm: (n, 3); devuelve POD y POFD de cada combinación (regla «basta superar uno»)."""
+    """T_: (m, 4) umbrales de 1, 3, 6 y 24 h (INF = ventana sin usar); pm: (n, 4); devuelve POD y POFD de cada combinación (regla «basta superar uno»)."""
     esc = np.where(wet, k_wet, 1.0)[:, None]
     trig = np.zeros((T_.shape[0], pm.shape[0]), bool)
-    for v in range(3):
+    for v in range(T_.shape[1]):
         trig |= pm[None, :, v] >= T_[:, None, v] * esc[None, :, 0]
     pod = (trig & imp[None, :]).sum(1) / max(imp.sum(), 1)
     pofd = (trig & ~imp[None, :]).sum(1) / max((~imp).sum(), 1)
     return pod, pofd
+
+
+def con6(u, r6=INF):
+    """(R1h, R3h, R24h) → (R1h, R3h, R6h, R24h)."""
+    return np.array([u[0], u[1], r6, u[2]], float)
+
+
+def dic_umbrales(th):
+    """Umbrales como diccionario, sin las ventanas que no se usan."""
+    return {k: float(x) for k, x in zip(CLAVES_R, th) if np.isfinite(x)}
+
+
+def rango_util_6h(th):
+    """Con «basta superar uno», R6h solo añade avisos si U3h < U6h < mín(U24h, 2·U3h): por debajo anula a R3h; con U6h ≥ 2·U3h
+    una de las dos mitades de 3 h ya pasó U3h, y con U6h ≥ U24h ya saltó R24h."""
+    return float(th[1]), float(min(th[3], 2 * th[1]))
+
+
+def elegir_6h(th, pm, imp, wet, kw, costo=COSTO_R6H):
+    """R6h condicionado a los umbrales de las otras ventanas: el más bajo del rango útil (múltiplos de 5 mm) que añade ≤ `costo` de POFD.
+    Si ninguno cumple, el tope del rango, donde ya no cambia nada."""
+    u3, tope = rango_util_6h(th)
+    g6 = np.arange(math.floor(u3 / 5) * 5 + 5, tope, 5.0)
+    p0, f0 = evaluar(th[None, :], pm, imp, wet, kw)
+    if len(g6):
+        TT = np.repeat(th[None, :], len(g6), axis=0); TT[:, 2] = g6
+        _, f = evaluar(TT, pm, imp, wet, kw); ok = np.flatnonzero(f - f0[0] <= costo + 1e-9)
+        if len(ok): return float(g6[ok[0]])
+    return tope
 
 
 def umbrales_zona(isla, zn, zc, filas, cat, d, nm_st, xs, ys, cz):
@@ -659,14 +691,15 @@ def umbrales_zona(isla, zn, zc, filas, cat, d, nm_st, xs, ys, cz):
     wet = P5 > 53
     g1 = np.arange(5, 101, 2.5); g3 = np.arange(10, 201, 5); g24 = np.arange(20, 351, 10)
     TT = np.array(np.meshgrid(g1, g3, g24, indexing="ij")).reshape(3, -1).T
+    TT = np.c_[TT[:, 0], TT[:, 1], np.full(len(TT), INF), TT[:, 2]]      # 1.º se optimizan 1, 3 y 24 h; R6h se elige después, condicionado
     res = {}
     # regla v0.2 tal cual (umbrales y factor 0,8 con suelo húmedo)
     V02 = {"medio": (15, 30, 50), "alto": (30, 60, 100), "muy alto": (45, 90, 150)}
     ev02 = {}
     for nv, th in V02.items():
-        pod, pofd = evaluar(np.array([th], float), pm, imp, wet, 0.8)
+        pod, pofd = evaluar(con6(th)[None, :], pm, imp, wet, 0.8)
         ev02[nv] = dict(umbrales=dict(zip(("R1h", "R3h", "R24h"), th)), POD=round(float(pod[0]), 3), POFD=round(float(pofd[0]), 3),
-                        anticipacion_mediana_min=anticipacion(D_, np.array(th, float), 0.8))
+                        anticipacion_mediana_min=anticipacion(D_, con6(th), 0.8))
     # búsqueda: primero el factor de suelo húmedo con la regla «alto» óptima; luego cada nivel
     mejor = None
     for kw in (1.0, 0.9, 0.8, 0.7, 0.6):
@@ -682,8 +715,11 @@ def umbrales_zona(isla, zn, zc, filas, cat, d, nm_st, xs, ys, cz):
     th["medio"] = np.minimum(th["medio"], th["alto"]); th["muy alto"] = np.maximum(th["muy alto"], th["alto"])
     prop = {}
     for nv in ("medio", "alto", "muy alto"):
+        q1, q2 = evaluar(th[nv][None, :], pm, imp, wet, kw)               # sin R6h
+        sin6 = dict(POD=round(float(q1[0]), 3), POFD=round(float(q2[0]), 3), anticipacion_mediana_min=anticipacion(D_, th[nv], kw))
+        th[nv][2] = max(elegir_6h(th[nv], pm, imp, wet, kw), *(th[a][2] for a in list(prop)), 0.0)
         p1, p2 = evaluar(th[nv][None, :], pm, imp, wet, kw)
-        prop[nv] = dict(umbrales=dict(zip(("R1h", "R3h", "R24h"), [float(x) for x in th[nv]])), POD=round(float(p1[0]), 3), POFD=round(float(p2[0]), 3),
+        prop[nv] = dict(umbrales=dic_umbrales(th[nv]), sin_R6h=sin6, rango_util_R6h=list(rango_util_6h(th[nv])), POD=round(float(p1[0]), 3), POFD=round(float(p2[0]), 3),
                         anticipacion_mediana_min=anticipacion(D_, th[nv], kw))
     # incertidumbre del umbral «alto»: remuestreo
     rng = np.random.default_rng(7); boots = []
@@ -692,19 +728,24 @@ def umbrales_zona(isla, zn, zc, filas, cat, d, nm_st, xs, ys, cz):
         ii = rng.integers(0, len(imp), len(imp))
         a, b = evaluar(sub, pm[ii], imp[ii], wet[ii], kw); boots.append(sub[int(np.argmax(a - b))])
     boots = np.array(boots)
-    rango = {k: [float(np.percentile(boots[:, i], 10)), float(np.percentile(boots[:, i], 90))] for i, k in enumerate(("R1h", "R3h", "R24h"))}
+    rango = {k: [float(np.percentile(boots[:, i], 10)), float(np.percentile(boots[:, i], 90))] for i, k in enumerate(CLAVES_R) if k != "R6h"}
+    b6 = []                                                              # R6h de «alto», con las otras ventanas fijas
+    for _ in range(300):
+        ii = rng.integers(0, len(imp), len(imp)); b6.append(elegir_6h(th["alto"], pm[ii], imp[ii], wet[ii], kw))
+    rango["R6h"] = [float(np.percentile(b6, 10)), float(np.percentile(b6, 90))]
+    auc_v = {k: round(auc(pm[:, i], imp), 3) for i, k in enumerate(CLAVES_R)}    # ¿qué ventana separa mejor, vista hasta 15 min antes del agua?
     # ¿qué estación sola predice mejor? (AUC del R3h previo a la llegada)
     auc_est = {}
     for s in nm_st:
         D1 = premax_por_tormenta(isla, zn, zc, cat, nm_st, xs, ys, cz, [s], [1.0])
         auc_est[s] = round(auc(np.array([x["pm"][1] for x in D1]), np.array([x["imp"] for x in D1])), 3)
-    out_pm = [dict(id=x["id"], inunda=x["imp"], hmax=round(x["hmax"], 3), R1h=round(x["pm"][0], 1), R3h=round(x["pm"][1], 1), R24h=round(x["pm"][2], 1),
+    out_pm = [dict(id=x["id"], inunda=x["imp"], hmax=round(x["hmax"], 3), R1h=round(x["pm"][0], 1), R3h=round(x["pm"][1], 1), R6h=round(x["pm"][2], 1), R24h=round(x["pm"][3], 1),
                    P5d=x["P5d"], llegada_min=int((x["k_arr"] + 1) * DT_B / 60) if x["imp"] else None) for x in D_]
     od = EST / "datos" / isla
     with open(od / f"previo_llegada_{slug(zn)}.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(out_pm[0])); w.writeheader(); [w.writerow(r) for r in out_pm]
     resumen = dict(punto=zc["punto"], estaciones=dict(zip(est, pes)), n=int(len(imp)), inundan=int(imp.sum()),
-                   regla_v02=ev02, propuesta=prop, factor_suelo_humedo=kw, rango_alto_p10_p90=rango, auc_R3h_por_estacion=auc_est)
+                   regla_v02=ev02, propuesta=prop, factor_suelo_humedo=kw, rango_alto_p10_p90=rango, auc_por_ventana=auc_v, auc_R3h_por_estacion=auc_est)
     regla = dict(zona=zn, isla=isla, estaciones=[[s, w] for s, w in zip(est, pes)], niveles={nv: prop[nv]["umbrales"] for nv in prop},
                  factor_suelo_humedo=dict(P5d_min_mm=53, factor=kw),
                  nota="Propuesta derivada de tormentas sintéticas y el modelo 2D propio (no oficial). Validar con inundaciones históricas antes de usar.")
@@ -718,7 +759,7 @@ def anticipacion(D_, th, kw):
         if not x["imp"]: continue
         f = kw if x["P5d"] > 53 else 1.0
         cr = np.zeros(len(x["Rz"][1]), bool)
-        for v, t_ in zip((1, 3, 24), th): cr |= x["Rz"][v] >= t_ * f
+        for v, t_ in zip(VENTANAS_H, th): cr |= x["Rz"][v] >= t_ * f
         if cr.any():
             k = int(np.argmax(cr))
             if k <= x["k_arr"]: out.append((x["k_arr"] - k) * DT_B / 60)

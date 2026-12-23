@@ -15,7 +15,7 @@
   24
  ],
  "h_impacto_m": 0.3,
- "segundos_por_corrida_mediana": 3.1,
+ "segundos_por_corrida_mediana": 7.45,
  "zonas": {
   "Barrio Frío (desembocadura)": {
    "punto": "barrio_frio_desembocadura",
@@ -65,30 +65,60 @@
      "umbrales": {
       "R1h": 22.5,
       "R3h": 50.0,
+      "R6h": 80.0,
       "R24h": 260.0
      },
+     "sin_R6h": {
+      "POD": 0.954,
+      "POFD": 0.519,
+      "anticipacion_mediana_min": 35.0
+     },
+     "rango_util_R6h": [
+      50.0,
+      100.0
+     ],
      "POD": 0.954,
-     "POFD": 0.519,
+     "POFD": 0.524,
      "anticipacion_mediana_min": 35.0
     },
     "alto": {
      "umbrales": {
       "R1h": 25.0,
       "R3h": 70.0,
+      "R6h": 115.0,
       "R24h": 270.0
      },
+     "sin_R6h": {
+      "POD": 0.915,
+      "POFD": 0.406,
+      "anticipacion_mediana_min": 30.0
+     },
+     "rango_util_R6h": [
+      70.0,
+      140.0
+     ],
      "POD": 0.915,
-     "POFD": 0.406,
+     "POFD": 0.415,
      "anticipacion_mediana_min": 30.0
     },
     "muy alto": {
      "umbrales": {
       "R1h": 62.5,
       "R3h": 105.0,
+      "R6h": 160.0,
       "R24h": 280.0
      },
+     "sin_R6h": {
+      "POD": 0.098,
+      "POFD": 0.049,
+      "anticipacion_mediana_min": 15.0
+     },
+     "rango_util_R6h": [
+      105.0,
+      210.0
+     ],
      "POD": 0.098,
-     "POFD": 0.049,
+     "POFD": 0.058,
      "anticipacion_mediana_min": 15.0
     }
    },
@@ -105,7 +135,17 @@
     "R24h": [
      260.0,
      290.0
+    ],
+    "R6h": [
+     100.0,
+     115.0
     ]
+   },
+   "auc_por_ventana": {
+    "R1h": 0.76,
+    "R3h": 0.62,
+    "R6h": 0.534,
+    "R24h": 0.494
    },
    "auc_R3h_por_estacion": {
     "El Junco": 0.617,
@@ -163,30 +203,60 @@
      "umbrales": {
       "R1h": 45.0,
       "R3h": 55.0,
+      "R6h": 90.0,
       "R24h": 290.0
      },
+     "sin_R6h": {
+      "POD": 0.959,
+      "POFD": 0.418,
+      "anticipacion_mediana_min": 35.0
+     },
+     "rango_util_R6h": [
+      55.0,
+      110.0
+     ],
      "POD": 0.959,
-     "POFD": 0.418,
+     "POFD": 0.427,
      "anticipacion_mediana_min": 35.0
     },
     "alto": {
      "umbrales": {
       "R1h": 45.0,
       "R3h": 125.0,
+      "R6h": 190.0,
       "R24h": 320.0
      },
+     "sin_R6h": {
+      "POD": 0.811,
+      "POFD": 0.19,
+      "anticipacion_mediana_min": 30.0
+     },
+     "rango_util_R6h": [
+      125.0,
+      250.0
+     ],
      "POD": 0.811,
-     "POFD": 0.19,
+     "POFD": 0.2,
      "anticipacion_mediana_min": 30.0
     },
     "muy alto": {
      "umbrales": {
       "R1h": 70.0,
       "R3h": 135.0,
+      "R6h": 200.0,
       "R24h": 320.0
      },
+     "sin_R6h": {
+      "POD": 0.311,
+      "POFD": 0.049,
+      "anticipacion_mediana_min": 20.0
+     },
+     "rango_util_R6h": [
+      135.0,
+      270.0
+     ],
      "POD": 0.311,
-     "POFD": 0.049,
+     "POFD": 0.056,
      "anticipacion_mediana_min": 20.0
     }
    },
@@ -203,7 +273,17 @@
     "R24h": [
      240.0,
      330.0
+    ],
+    "R6h": [
+     170.0,
+     180.0
     ]
+   },
+   "auc_por_ventana": {
+    "R1h": 0.883,
+    "R3h": 0.781,
+    "R6h": 0.689,
+    "R24h": 0.641
    },
    "auc_R3h_por_estacion": {
     "El Junco": 0.743,
@@ -261,30 +341,60 @@
      "umbrales": {
       "R1h": 22.5,
       "R3h": 65.0,
+      "R6h": 120.0,
       "R24h": 270.0
      },
+     "sin_R6h": {
+      "POD": 0.971,
+      "POFD": 0.565,
+      "anticipacion_mediana_min": 32.0
+     },
+     "rango_util_R6h": [
+      65.0,
+      130.0
+     ],
      "POD": 0.971,
-     "POFD": 0.565,
+     "POFD": 0.574,
      "anticipacion_mediana_min": 32.0
     },
     "alto": {
      "umbrales": {
       "R1h": 35.0,
       "R3h": 100.0,
+      "R6h": 170.0,
       "R24h": 280.0
      },
+     "sin_R6h": {
+      "POD": 0.882,
+      "POFD": 0.308,
+      "anticipacion_mediana_min": 20.0
+     },
+     "rango_util_R6h": [
+      100.0,
+      200.0
+     ],
      "POD": 0.882,
-     "POFD": 0.308,
+     "POFD": 0.31,
      "anticipacion_mediana_min": 20.0
     },
     "muy alto": {
      "umbrales": {
       "R1h": 60.0,
       "R3h": 135.0,
+      "R6h": 195.0,
       "R24h": 320.0
      },
+     "sin_R6h": {
+      "POD": 0.029,
+      "POFD": 0.049,
+      "anticipacion_mediana_min": 5.0
+     },
+     "rango_util_R6h": [
+      135.0,
+      270.0
+     ],
      "POD": 0.029,
-     "POFD": 0.049,
+     "POFD": 0.058,
      "anticipacion_mediana_min": 5.0
     }
    },
@@ -301,7 +411,17 @@
     "R24h": [
      290.0,
      330.0
+    ],
+    "R6h": [
+     160.0,
+     170.0
     ]
+   },
+   "auc_por_ventana": {
+    "R1h": 0.799,
+    "R3h": 0.537,
+    "R6h": 0.44,
+    "R24h": 0.403
    },
    "auc_R3h_por_estacion": {
     "El Junco": 0.583,

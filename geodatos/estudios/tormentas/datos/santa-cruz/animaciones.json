@@ -16,8 +16,8 @@
   "descripcion": "128 mm en 4.2 h en el núcleo; núcleo de 3.8 km sobre la parte alta; suelo húmedo (P5d 90 mm); el suelo traga 18 mm/h",
   "inunda": false,
   "llegada_h": null,
-  "nivel_max": "bajo",
-  "alto_h": null
+  "nivel_max": "muy alto",
+  "alto_h": 1.17
  },
  {
   "id": 14,
@@ -27,6 +27,6 @@
   "inunda": false,
   "llegada_h": null,
   "nivel_max": "muy alto",
-  "alto_h": 3.75
+  "alto_h": 3.92
  }
 ]

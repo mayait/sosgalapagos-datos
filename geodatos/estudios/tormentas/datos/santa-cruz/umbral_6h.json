@@ -1,0 +1,888 @@
+{
+ "aviso": "Modelo propio (tormentas sintéticas y 2D de 30 m), no dato oficial.",
+ "umbrales_vigentes": {
+  "medio": {
+   "R1h": 15,
+   "R3h": 30,
+   "R24h": 50
+  },
+  "alto": {
+   "R1h": 30,
+   "R3h": 60,
+   "R24h": 100
+  },
+  "muy alto": {
+   "R1h": 45,
+   "R3h": 90,
+   "R24h": 150
+  }
+ },
+ "factor_suelo_humedo": 0.8,
+ "criterio": "R6h más bajo (múltiplos de 5 mm) que añade ≤ 1 punto de falsas alarmas a los umbrales vigentes de 1, 3 y 24 h",
+ "lote_6h": {
+  "n": 150,
+  "duracion_h": 6.0,
+  "T_anios": [
+   2.0,
+   100.0
+  ],
+  "idf_del_nucleo": "Los Guayabillos"
+ },
+ "zonas": {
+  "la-cascada": {
+   "red del script 32": {
+    "estaciones": [
+     [
+      "Los Guayabillos",
+      1.0
+     ],
+     [
+      "Santa Rosa",
+      0.75
+     ],
+     [
+      "INAMHI Puerto Ayora",
+      1.0
+     ],
+     [
+      "Erna (Puerto Ayora)",
+      1.0
+     ]
+    ],
+    "n": 500,
+    "inundan": 149,
+    "lote_6h_inundan": 47,
+    "auc_por_ventana": {
+     "R1h": 0.923,
+     "R3h": 0.936,
+     "R6h": 0.871,
+     "R24h": 0.827
+    },
+    "niveles": {
+     "medio": {
+      "rango_util": [
+       30.0,
+       50.0
+      ],
+      "R6h": 45.0,
+      "sin_efecto": false,
+      "remuestreo_p10_p90": [
+       40.0,
+       45.0
+      ],
+      "con_costo": {
+       "0.5 puntos": 45.0,
+       "2 puntos": 40.0
+      },
+      "interpolacion_log": 35.6,
+      "base500": {
+       "sin_R6h": {
+        "POD": 1.0,
+        "POFD": 0.718,
+        "aviso_min": 135.0
+       },
+       "con_R6h": {
+        "POD": 1.0,
+        "POFD": 0.718,
+        "aviso_min": 135.0
+       },
+       "tormentas_que_inundan": 149,
+       "con_aviso_adelantado": 0,
+       "adelanto_mediano_de_esas_min": 0.0
+      },
+      "lote_6h": {
+       "sin_R6h": {
+        "POD": 1.0,
+        "POFD": 0.738,
+        "aviso_min": 125.0
+       },
+       "con_R6h": {
+        "POD": 1.0,
+        "POFD": 0.748,
+        "aviso_min": 125.0
+       },
+       "tormentas_que_inundan": 47,
+       "con_aviso_adelantado": 0,
+       "adelanto_mediano_de_esas_min": 0.0
+      }
+     },
+     "alto": {
+      "rango_util": [
+       60.0,
+       100.0
+      ],
+      "R6h": 75.0,
+      "sin_efecto": false,
+      "remuestreo_p10_p90": [
+       70.0,
+       80.0
+      ],
+      "con_costo": {
+       "0.5 puntos": 80.0,
+       "2 puntos": 70.0
+      },
+      "interpolacion_log": 71.1,
+      "base500": {
+       "sin_R6h": {
+        "POD": 0.973,
+        "POFD": 0.356,
+        "aviso_min": 100.0
+       },
+       "con_R6h": {
+        "POD": 0.98,
+        "POFD": 0.362,
+        "aviso_min": 100.0
+       },
+       "tormentas_que_inundan": 149,
+       "con_aviso_adelantado": 8,
+       "adelanto_mediano_de_esas_min": 62.5
+      },
+      "lote_6h": {
+       "sin_R6h": {
+        "POD": 1.0,
+        "POFD": 0.379,
+        "aviso_min": 90.0
+       },
+       "con_R6h": {
+        "POD": 1.0,
+        "POFD": 0.408,
+        "aviso_min": 90.0
+       },
+       "tormentas_que_inundan": 47,
+       "con_aviso_adelantado": 0,
+       "adelanto_mediano_de_esas_min": 0.0
+      }
+     },
+     "muy alto": {
+      "rango_util": [
+       90.0,
+       150.0
+      ],
+      "R6h": 110.0,
+      "sin_efecto": false,
+      "remuestreo_p10_p90": [
+       105.0,
+       135.0
+      ],
+      "con_costo": {
+       "0.5 puntos": 135.0,
+       "2 puntos": 105.0
+      },
+      "interpolacion_log": 106.7,
+      "base500": {
+       "sin_R6h": {
+        "POD": 0.839,
+        "POFD": 0.148,
+        "aviso_min": 55.0
+       },
+       "con_R6h": {
+        "POD": 0.866,
+        "POFD": 0.157,
+        "aviso_min": 65.0
+       },
+       "tormentas_que_inundan": 149,
+       "con_aviso_adelantado": 17,
+       "adelanto_mediano_de_esas_min": 40.0
+      },
+      "lote_6h": {
+       "sin_R6h": {
+        "POD": 0.83,
+        "POFD": 0.068,
+        "aviso_min": 65.0
+       },
+       "con_R6h": {
+        "POD": 0.83,
+        "POFD": 0.117,
+        "aviso_min": 65.0
+       },
+       "tormentas_que_inundan": 47,
+       "con_aviso_adelantado": 0,
+       "adelanto_mediano_de_esas_min": 0.0
+      }
+     }
+    },
+    "validacion_cruzada": {
+     "PSS_fuera_de_muestra": {
+      "1+3+24 h": 0.774,
+      "1+3+6+24 h": 0.759,
+      "1+6+24 h": 0.752
+     },
+     "diferencia_por_anadir_6h": {
+      "media": -0.0144,
+      "p10": -0.0277,
+      "p90": 0.0
+     }
+    }
+   },
+   "red de hoy": {
+    "estaciones": [
+     [
+      "Santa Rosa",
+      0.75
+     ],
+     [
+      "INAMHI Puerto Ayora",
+      1.0
+     ],
+     [
+      "Erna (Puerto Ayora)",
+      1.0
+     ],
+     [
+      "Evolución",
+      1.0
+     ],
+     [
+      "Casa Marina",
+      1.0
+     ]
+    ],
+    "n": 500,
+    "inundan": 149,
+    "lote_6h_inundan": 47,
+    "auc_por_ventana": {
+     "R1h": 0.909,
+     "R3h": 0.918,
+     "R6h": 0.857,
+     "R24h": 0.813
+    },
+    "niveles": {
+     "medio": {
+      "rango_util": [
+       30.0,
+       50.0
+      ],
+      "R6h": 45.0,
+      "sin_efecto": false,
+      "remuestreo_p10_p90": [
+       40.0,
+       45.0
+      ],
+      "con_costo": {
+       "0.5 puntos": 45.0,
+       "2 puntos": 40.0
+      },
+      "interpolacion_log": 35.6,
+      "base500": {
+       "sin_R6h": {
+        "POD": 0.987,
+        "POFD": 0.627,
+        "aviso_min": 125.0
+       },
+       "con_R6h": {
+        "POD": 0.987,
+        "POFD": 0.627,
+        "aviso_min": 125.0
+       },
+       "tormentas_que_inundan": 149,
+       "con_aviso_adelantado": 1,
+       "adelanto_mediano_de_esas_min": 30.0
+      },
+      "lote_6h": {
+       "sin_R6h": {
+        "POD": 1.0,
+        "POFD": 0.67,
+        "aviso_min": 120.0
+       },
+       "con_R6h": {
+        "POD": 1.0,
+        "POFD": 0.67,
+        "aviso_min": 120.0
+       },
+       "tormentas_que_inundan": 47,
+       "con_aviso_adelantado": 0,
+       "adelanto_mediano_de_esas_min": 0.0
+      }
+     },
+     "alto": {
+      "rango_util": [
+       60.0,
+       100.0
+      ],
+      "R6h": 75.0,
+      "sin_efecto": false,
+      "remuestreo_p10_p90": [
+       70.0,
+       85.0
+      ],
+      "con_costo": {
+       "0.5 puntos": 85.0,
+       "2 puntos": 65.0
+      },
+      "interpolacion_log": 71.1,
+      "base500": {
+       "sin_R6h": {
+        "POD": 0.919,
+        "POFD": 0.296,
+        "aviso_min": 90.0
+       },
+       "con_R6h": {
+        "POD": 0.919,
+        "POFD": 0.305,
+        "aviso_min": 92.0
+       },
+       "tormentas_que_inundan": 149,
+       "con_aviso_adelantado": 7,
+       "adelanto_mediano_de_esas_min": 55.0
+      },
+      "lote_6h": {
+       "sin_R6h": {
+        "POD": 0.957,
+        "POFD": 0.32,
+        "aviso_min": 85.0
+       },
+       "con_R6h": {
+        "POD": 0.957,
+        "POFD": 0.35,
+        "aviso_min": 85.0
+       },
+       "tormentas_que_inundan": 47,
+       "con_aviso_adelantado": 0,
+       "adelanto_mediano_de_esas_min": 0.0
+      }
+     },
+     "muy alto": {
+      "rango_util": [
+       90.0,
+       150.0
+      ],
+      "R6h": 120.0,
+      "sin_efecto": false,
+      "remuestreo_p10_p90": [
+       105.0,
+       120.0
+      ],
+      "con_costo": {
+       "0.5 puntos": 120.0,
+       "2 puntos": 105.0
+      },
+      "interpolacion_log": 106.7,
+      "base500": {
+       "sin_R6h": {
+        "POD": 0.725,
+        "POFD": 0.123,
+        "aviso_min": 50.0
+       },
+       "con_R6h": {
+        "POD": 0.738,
+        "POFD": 0.125,
+        "aviso_min": 52.0
+       },
+       "tormentas_que_inundan": 149,
+       "con_aviso_adelantado": 7,
+       "adelanto_mediano_de_esas_min": 35.0
+      },
+      "lote_6h": {
+       "sin_R6h": {
+        "POD": 0.766,
+        "POFD": 0.068,
+        "aviso_min": 60.0
+       },
+       "con_R6h": {
+        "POD": 0.766,
+        "POFD": 0.097,
+        "aviso_min": 60.0
+       },
+       "tormentas_que_inundan": 47,
+       "con_aviso_adelantado": 0,
+       "adelanto_mediano_de_esas_min": 0.0
+      }
+     }
+    },
+    "validacion_cruzada": {
+     "PSS_fuera_de_muestra": {
+      "1+3+24 h": 0.653,
+      "1+3+6+24 h": 0.648,
+      "1+6+24 h": 0.604
+     },
+     "diferencia_por_anadir_6h": {
+      "media": -0.0045,
+      "p10": -0.0088,
+      "p90": 0.003
+     }
+    }
+   },
+   "igual_rareza_por_pluviometro": {
+    "Los Guayabillos": {
+     "medio": {
+      "T_R3h": 1.3,
+      "T_R24h": 1.3,
+      "R6h": 35.6
+     },
+     "alto": {
+      "T_R3h": 2.8,
+      "T_R24h": 2.7,
+      "R6h": 71.3
+     },
+     "muy alto": {
+      "T_R3h": 8.1,
+      "T_R24h": 7.3,
+      "R6h": 106.9
+     }
+    },
+    "Santa Rosa": {
+     "medio": {
+      "T_R3h": 1.5,
+      "T_R24h": 1.6,
+      "R6h": 38.0
+     },
+     "alto": {
+      "T_R3h": 4.9,
+      "T_R24h": 5.1,
+      "R6h": 75.9
+     },
+     "muy alto": {
+      "T_R3h": 20.4,
+      "T_R24h": 22.3,
+      "R6h": 113.9
+     }
+    },
+    "INAMHI Puerto Ayora": {
+     "medio": {
+      "T_R3h": 1.9,
+      "T_R24h": 1.5,
+      "R6h": 32.0
+     },
+     "alto": {
+      "T_R3h": 7.2,
+      "T_R24h": 3.5,
+      "R6h": 63.7
+     },
+     "muy alto": {
+      "T_R3h": 33.1,
+      "T_R24h": 10.0,
+      "R6h": 95.3
+     }
+    },
+    "Erna (Puerto Ayora)": {
+     "medio": {
+      "T_R3h": 1.9,
+      "T_R24h": 1.5,
+      "R6h": 32.0
+     },
+     "alto": {
+      "T_R3h": 7.2,
+      "T_R24h": 3.5,
+      "R6h": 63.7
+     },
+     "muy alto": {
+      "T_R3h": 33.1,
+      "T_R24h": 10.0,
+      "R6h": 95.3
+     }
+    }
+   }
+  },
+  "santa-cruz-alta": {
+   "red del script 32": {
+    "estaciones": [
+     [
+      "Los Guayabillos",
+      1.0
+     ],
+     [
+      "Santa Rosa",
+      1.0
+     ],
+     [
+      "Cerro Crocker",
+      1.0
+     ]
+    ],
+    "n": 500,
+    "inundan": 81,
+    "lote_6h_inundan": 21,
+    "auc_por_ventana": {
+     "R1h": 0.789,
+     "R3h": 0.515,
+     "R6h": 0.426,
+     "R24h": 0.394
+    },
+    "niveles": {
+     "medio": {
+      "rango_util": [
+       30.0,
+       50.0
+      ],
+      "R6h": 40.0,
+      "sin_efecto": false,
+      "remuestreo_p10_p90": [
+       40.0,
+       45.0
+      ],
+      "con_costo": {
+       "0.5 puntos": 45.0,
+       "2 puntos": 35.0
+      },
+      "interpolacion_log": 35.6,
+      "base500": {
+       "sin_R6h": {
+        "POD": 0.988,
+        "POFD": 0.826,
+        "aviso_min": 35.0
+       },
+       "con_R6h": {
+        "POD": 0.988,
+        "POFD": 0.833,
+        "aviso_min": 35.0
+       },
+       "tormentas_que_inundan": 81,
+       "con_aviso_adelantado": 0,
+       "adelanto_mediano_de_esas_min": 0.0
+      },
+      "lote_6h": {
+       "sin_R6h": {
+        "POD": 1.0,
+        "POFD": 0.86,
+        "aviso_min": 65.0
+       },
+       "con_R6h": {
+        "POD": 1.0,
+        "POFD": 0.884,
+        "aviso_min": 65.0
+       },
+       "tormentas_que_inundan": 21,
+       "con_aviso_adelantado": 0,
+       "adelanto_mediano_de_esas_min": 0.0
+      }
+     },
+     "alto": {
+      "rango_util": [
+       60.0,
+       100.0
+      ],
+      "R6h": 80.0,
+      "sin_efecto": false,
+      "remuestreo_p10_p90": [
+       70.0,
+       85.0
+      ],
+      "con_costo": {
+       "0.5 puntos": 85.0,
+       "2 puntos": 70.0
+      },
+      "interpolacion_log": 71.1,
+      "base500": {
+       "sin_R6h": {
+        "POD": 0.889,
+        "POFD": 0.53,
+        "aviso_min": 25.0
+       },
+       "con_R6h": {
+        "POD": 0.889,
+        "POFD": 0.537,
+        "aviso_min": 25.0
+       },
+       "tormentas_que_inundan": 81,
+       "con_aviso_adelantado": 0,
+       "adelanto_mediano_de_esas_min": 0.0
+      },
+      "lote_6h": {
+       "sin_R6h": {
+        "POD": 1.0,
+        "POFD": 0.589,
+        "aviso_min": 45.0
+       },
+       "con_R6h": {
+        "POD": 1.0,
+        "POFD": 0.62,
+        "aviso_min": 45.0
+       },
+       "tormentas_que_inundan": 21,
+       "con_aviso_adelantado": 0,
+       "adelanto_mediano_de_esas_min": 0.0
+      }
+     },
+     "muy alto": {
+      "rango_util": [
+       90.0,
+       150.0
+      ],
+      "R6h": 115.0,
+      "sin_efecto": false,
+      "remuestreo_p10_p90": [
+       105.0,
+       120.0
+      ],
+      "con_costo": {
+       "0.5 puntos": 120.0,
+       "2 puntos": 105.0
+      },
+      "interpolacion_log": 106.7,
+      "base500": {
+       "sin_R6h": {
+        "POD": 0.556,
+        "POFD": 0.325,
+        "aviso_min": 15.0
+       },
+       "con_R6h": {
+        "POD": 0.556,
+        "POFD": 0.332,
+        "aviso_min": 15.0
+       },
+       "tormentas_que_inundan": 81,
+       "con_aviso_adelantado": 0,
+       "adelanto_mediano_de_esas_min": 0.0
+      },
+      "lote_6h": {
+       "sin_R6h": {
+        "POD": 1.0,
+        "POFD": 0.264,
+        "aviso_min": 25.0
+       },
+       "con_R6h": {
+        "POD": 1.0,
+        "POFD": 0.302,
+        "aviso_min": 25.0
+       },
+       "tormentas_que_inundan": 21,
+       "con_aviso_adelantado": 0,
+       "adelanto_mediano_de_esas_min": 0.0
+      }
+     }
+    },
+    "validacion_cruzada": {
+     "PSS_fuera_de_muestra": {
+      "1+3+24 h": 0.459,
+      "1+3+6+24 h": 0.459,
+      "1+6+24 h": 0.456
+     },
+     "diferencia_por_anadir_6h": {
+      "media": 0.0,
+      "p10": 0.0,
+      "p90": 0.0
+     }
+    }
+   },
+   "red de hoy": {
+    "estaciones": [
+     [
+      "Santa Rosa",
+      1.0
+     ],
+     [
+      "Miconia",
+      1.0
+     ]
+    ],
+    "n": 500,
+    "inundan": 81,
+    "lote_6h_inundan": 21,
+    "auc_por_ventana": {
+     "R1h": 0.799,
+     "R3h": 0.57,
+     "R6h": 0.484,
+     "R24h": 0.446
+    },
+    "niveles": {
+     "medio": {
+      "rango_util": [
+       30.0,
+       50.0
+      ],
+      "R6h": 45.0,
+      "sin_efecto": false,
+      "remuestreo_p10_p90": [
+       40.0,
+       45.0
+      ],
+      "con_costo": {
+       "0.5 puntos": 45.0,
+       "2 puntos": 40.0
+      },
+      "interpolacion_log": 35.6,
+      "base500": {
+       "sin_R6h": {
+        "POD": 0.938,
+        "POFD": 0.735,
+        "aviso_min": 35.0
+       },
+       "con_R6h": {
+        "POD": 0.938,
+        "POFD": 0.735,
+        "aviso_min": 35.0
+       },
+       "tormentas_que_inundan": 81,
+       "con_aviso_adelantado": 0,
+       "adelanto_mediano_de_esas_min": 0.0
+      },
+      "lote_6h": {
+       "sin_R6h": {
+        "POD": 1.0,
+        "POFD": 0.775,
+        "aviso_min": 65.0
+       },
+       "con_R6h": {
+        "POD": 1.0,
+        "POFD": 0.775,
+        "aviso_min": 65.0
+       },
+       "tormentas_que_inundan": 21,
+       "con_aviso_adelantado": 0,
+       "adelanto_mediano_de_esas_min": 0.0
+      }
+     },
+     "alto": {
+      "rango_util": [
+       60.0,
+       100.0
+      ],
+      "R6h": 75.0,
+      "sin_efecto": false,
+      "remuestreo_p10_p90": [
+       70.0,
+       80.0
+      ],
+      "con_costo": {
+       "0.5 puntos": 80.0,
+       "2 puntos": 70.0
+      },
+      "interpolacion_log": 71.1,
+      "base500": {
+       "sin_R6h": {
+        "POD": 0.815,
+        "POFD": 0.425,
+        "aviso_min": 25.0
+       },
+       "con_R6h": {
+        "POD": 0.815,
+        "POFD": 0.432,
+        "aviso_min": 25.0
+       },
+       "tormentas_que_inundan": 81,
+       "con_aviso_adelantado": 0,
+       "adelanto_mediano_de_esas_min": 0.0
+      },
+      "lote_6h": {
+       "sin_R6h": {
+        "POD": 1.0,
+        "POFD": 0.465,
+        "aviso_min": 45.0
+       },
+       "con_R6h": {
+        "POD": 1.0,
+        "POFD": 0.496,
+        "aviso_min": 45.0
+       },
+       "tormentas_que_inundan": 21,
+       "con_aviso_adelantado": 0,
+       "adelanto_mediano_de_esas_min": 0.0
+      }
+     },
+     "muy alto": {
+      "rango_util": [
+       90.0,
+       150.0
+      ],
+      "R6h": 110.0,
+      "sin_efecto": false,
+      "remuestreo_p10_p90": [
+       105.0,
+       115.0
+      ],
+      "con_costo": {
+       "0.5 puntos": 115.0,
+       "2 puntos": 105.0
+      },
+      "interpolacion_log": 106.7,
+      "base500": {
+       "sin_R6h": {
+        "POD": 0.519,
+        "POFD": 0.246,
+        "aviso_min": 15.0
+       },
+       "con_R6h": {
+        "POD": 0.519,
+        "POFD": 0.255,
+        "aviso_min": 15.0
+       },
+       "tormentas_que_inundan": 81,
+       "con_aviso_adelantado": 0,
+       "adelanto_mediano_de_esas_min": 0.0
+      },
+      "lote_6h": {
+       "sin_R6h": {
+        "POD": 1.0,
+        "POFD": 0.209,
+        "aviso_min": 25.0
+       },
+       "con_R6h": {
+        "POD": 1.0,
+        "POFD": 0.24,
+        "aviso_min": 25.0
+       },
+       "tormentas_que_inundan": 21,
+       "con_aviso_adelantado": 0,
+       "adelanto_mediano_de_esas_min": 0.0
+      }
+     }
+    },
+    "validacion_cruzada": {
+     "PSS_fuera_de_muestra": {
+      "1+3+24 h": 0.475,
+      "1+3+6+24 h": 0.475,
+      "1+6+24 h": 0.475
+     },
+     "diferencia_por_anadir_6h": {
+      "media": 0.0,
+      "p10": 0.0,
+      "p90": 0.0
+     }
+    }
+   },
+   "igual_rareza_por_pluviometro": {
+    "Los Guayabillos": {
+     "medio": {
+      "T_R3h": 1.3,
+      "T_R24h": 1.3,
+      "R6h": 35.6
+     },
+     "alto": {
+      "T_R3h": 2.8,
+      "T_R24h": 2.7,
+      "R6h": 71.3
+     },
+     "muy alto": {
+      "T_R3h": 8.1,
+      "T_R24h": 7.3,
+      "R6h": 106.9
+     }
+    },
+    "Santa Rosa": {
+     "medio": {
+      "T_R3h": 1.3,
+      "T_R24h": 1.3,
+      "R6h": 38.0
+     },
+     "alto": {
+      "T_R3h": 2.6,
+      "T_R24h": 2.7,
+      "R6h": 75.9
+     },
+     "muy alto": {
+      "T_R3h": 6.9,
+      "T_R24h": 7.3,
+      "R6h": 113.9
+     }
+    },
+    "Cerro Crocker": {
+     "medio": {
+      "T_R3h": 1.3,
+      "T_R24h": 1.3,
+      "R6h": 37.2
+     },
+     "alto": {
+      "T_R3h": 3.2,
+      "T_R24h": 2.7,
+      "R6h": 74.5
+     },
+     "muy alto": {
+      "T_R3h": 9.9,
+      "T_R24h": 7.3,
+      "R6h": 111.6
+     }
+    }
+   }
+  }
+ }
+}

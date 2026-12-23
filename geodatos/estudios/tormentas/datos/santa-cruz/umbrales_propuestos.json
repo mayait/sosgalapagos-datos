@@ -22,24 +22,27 @@
   ],
   "niveles": {
    "medio": {
-    "R1h": 42.5,
-    "R3h": 60.0,
-    "R24h": 140.0
+    "R1h": 35.0,
+    "R3h": 55.0,
+    "R6h": 90.0,
+    "R24h": 150.0
    },
    "alto": {
-    "R1h": 52.5,
-    "R3h": 75.0,
-    "R24h": 190.0
+    "R1h": 47.5,
+    "R3h": 70.0,
+    "R6h": 120.0,
+    "R24h": 250.0
    },
    "muy alto": {
-    "R1h": 52.5,
-    "R3h": 85.0,
-    "R24h": 260.0
+    "R1h": 50.0,
+    "R3h": 80.0,
+    "R6h": 125.0,
+    "R24h": 250.0
    }
   },
   "factor_suelo_humedo": {
    "P5d_min_mm": 53,
-   "factor": 0.9
+   "factor": 1.0
   },
   "nota": "Propuesta derivada de tormentas sintéticas y el modelo 2D propio (no oficial). Validar con inundaciones históricas antes de usar."
  },
@@ -67,17 +70,20 @@
   "niveles": {
    "medio": {
     "R1h": 47.5,
-    "R3h": 95.0,
+    "R3h": 100.0,
+    "R6h": 170.0,
     "R24h": 300.0
    },
    "alto": {
     "R1h": 47.5,
     "R3h": 100.0,
+    "R6h": 170.0,
     "R24h": 300.0
    },
    "muy alto": {
-    "R1h": 55.0,
-    "R3h": 145.0,
+    "R1h": 57.5,
+    "R3h": 140.0,
+    "R6h": 205.0,
     "R24h": 340.0
    }
   },
@@ -108,22 +114,25 @@
    "medio": {
     "R1h": 27.5,
     "R3h": 80.0,
-    "R24h": 310.0
+    "R6h": 130.0,
+    "R24h": 280.0
    },
    "alto": {
-    "R1h": 30.0,
+    "R1h": 32.5,
     "R3h": 90.0,
-    "R24h": 310.0
+    "R6h": 155.0,
+    "R24h": 350.0
    },
    "muy alto": {
-    "R1h": 72.5,
-    "R3h": 185.0,
-    "R24h": 330.0
+    "R1h": 100.0,
+    "R3h": 200.0,
+    "R6h": 255.0,
+    "R24h": 350.0
    }
   },
   "factor_suelo_humedo": {
    "P5d_min_mm": 53,
-   "factor": 0.7
+   "factor": 0.6
   },
   "nota": "Propuesta derivada de tormentas sintéticas y el modelo 2D propio (no oficial). Validar con inundaciones históricas antes de usar."
  }

@@ -346,6 +346,22 @@ def modelo_idf():
     return dict(g=g, anios=anios, AM=AM, AM1d=AM1d, chequeo=chequeo, fcd=fcd, aj=aj, P=P, sesgo=sesgo)
 
 
+def modelo_guardado():
+    """Lo que hace falta para mm() y periodo(), leído de los datos versionados (razones de GAR y ajustes de la FCD): «tormentas» y
+    «figuras» no necesitan los días de GAR horario, que solo pide «analizar»."""
+    R = pd.read_csv(EST / "datos" / "razones_puntos.csv").set_index("punto")
+    res = json.loads((EST / "datos" / "resumen_idf.json").read_text())
+    P = puntos()
+    for nom, p in P.items():
+        r = R.loc[nom]
+        p.update(media_am1d=float(r.media_max_anual_1dia_mm), razon={d: float(r[f"razon_{d}h"]) for d in DURACIONES}, metodo=r.metodo)
+        p["ref"] = r.referencia
+    aj = {n: Ajuste(am.values) for n, am in fcd_max_anuales().items()}
+    for p in P.values():
+        p["media_am1d"] = aj[p["ref"]].media                     # sin redondear
+    return dict(anios=res["anios_gar"][:2], aj=aj, P=P)
+
+
 def mm(Mo, nom, d, T, dist="gumbel"):
     """Lluvia (mm) en d horas móviles con periodo de retorno T en el punto."""
     p = Mo["P"][nom]
@@ -489,7 +505,7 @@ def prob_anual(curva):
 
 def tormentas():
     m32 = cargar_m32()
-    Mo = modelo_idf()
+    Mo = modelo_guardado()
     od = EST / "datos"
     resumen = {}
     for isla in ("santa-cruz", "san-cristobal"):
@@ -564,6 +580,7 @@ def mapas_retorno(isla, TT, m32):
                 transform=d["tr"], nodata=np.nan, compress="deflate")
     with rasterio.open(EST / "datos" / f"probabilidad_anual_inundacion_{isla}.tif", "w", **prof) as f_:
         f_.write(anual, 1)
+    CACHE.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(CACHE / f"mapas_{isla}.npz", anual=anual,
                         **{f"banda_{lo}_{'inf' if np.isinf(hi) else hi}": v for (lo, hi), (v, _) in out.items()},
                         n=np.array([n for _, n in out.values()]))
@@ -679,7 +696,7 @@ def fig_metodo(Mo, ie):
     ax.set_ylim(0, 1.35)
     ax.set_xlabel("Duración")
     ax.set_ylabel("Lluvia en d horas / lluvia del día")
-    ax.set_title(f"2. Paso de 1 día a horas: reanálisis GAR horario ({Mo['anios'][0]}–{Mo['anios'][-1]})", fontsize=10)
+    ax.set_title(f"2. Paso de 1 día a horas: reanálisis GAR horario ({Mo['anios'][0]}–{Mo['anios'][1]})", fontsize=10)
     ax.legend(fontsize=7, frameon=False, loc="lower right")
     ax.grid(alpha=0.25)
     fig.suptitle("Cómo se arman las curvas IDF provisionales", fontsize=12)
@@ -801,7 +818,7 @@ def fig_mapas(isla, m32):
 
 def figuras():
     m32 = cargar_m32()
-    Mo = modelo_idf()
+    Mo = modelo_guardado()
     (EST / "figuras").mkdir(parents=True, exist_ok=True)
     oct30 = json.loads((EST / "datos" / "resumen_idf.json").read_text())["periodo_retorno_30oct"]
     ie = pd.read_csv(EST / "datos" / "ierse_dias_40mm.csv")
