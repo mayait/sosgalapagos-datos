@@ -1415,7 +1415,7 @@
    ],
    "spearman": 0.76,
    "p_exacta": 0.06,
-   "p_fuente": "auditoría, permutaciones con 7 barrios: no es significativo al 5 %",
+   "p_lectura": "todas las permutaciones, dos colas; por encima de 0,05 no se distingue del azar",
    "nota": "eventos distintos (30-oct modelado, 21-nov reportado); solo compara el orden"
   },
   "b_alto": {
@@ -2057,7 +2057,7 @@
   ],
   "capacidad": {
    "m2_por_persona": 3.5,
-   "lectura": "Plazas = huella del edificio / 3,5 m². No es capacidad comprobada y no descuenta muros ni otros usos",
+   "lectura": "Plazas = huella del edificio / 3,5 m². No es capacidad comprobada y puede fallar en los dos sentidos: no descuenta muros ni otros usos, y en RF-01 (74 plazas, 221 personas el 21-nov) y RF-03 (44 plazas, 65 personas el 31-oct) queda por debajo de la gente que durmió allí. Sirve para ver que faltan plazas, no para asignar",
    "cifras_oficiales": [
     {
      "plazas": 1000,
@@ -2262,13 +2262,16 @@
   "situacion": {
    "el_modelo_lo_inunda, pero funcionó en 2026": 1,
    "el_modelo_lo_inunda y hay antecedente de 1982-83": 1,
-   "sin_agua_en_los_datos": 17,
+   "agua_modelada_alrededor": 1,
    "sin_techo": 2,
+   "sin_agua_en_los_datos": 13,
    "fuera_del_modelo": 8,
    "agua_reportada, sede por confirmar": 2,
    "el_modelo_lo_inunda": 4,
    "agua_observada": 8,
-   "techo_por_confirmar": 1
+   "techo_por_confirmar": 1,
+   "el_modelo_lo_inunda_solo_en_b_alto": 2,
+   "agua_posible_cerca": 1
   },
   "islas_con_un_solo_candidato": {
    "RF-03": [
@@ -2523,7 +2526,7 @@
     "personas": 189,
     "viviendas": 66,
     "barrios": "GORDON WOLF (79); Bella Vista (fuera de barrios) (65); CENTRAL (Bellavista) (25); MICONIA (20)",
-    "motivo": "sin refugio confirmado: solo RF-26, que el modelo inunda",
+    "motivo": "sin refugio confirmado: solo RF-26, que el modelo inunda solo en b_alto",
     "solo_candidato_inundado": "RF-26",
     "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 8,
     "ejemplos_a_revisar": "E05359 E05497 E07964 E08351 E08447 E09666 E09950 E10000"
@@ -2642,7 +2645,7 @@
   "falta": "Iglesia Divino Niño (Bellavista): refugio desde el 1-nov (48 personas en el pico, SitRep 08), sin coordenada confiable"
  },
  "tramos_criticos": {
-  "cuadras": 327,
+  "cuadras": 331,
   "paso_unico_solo_con_agua_a_pie": 51,
   "paso_unico_solo_con_agua_en_auto": 116,
   "cuadras_de_50_o_mas_a_pie": 40,
@@ -2834,29 +2837,6 @@
    },
    {
     "calle": "(sin nombre)",
-    "barrio": null,
-    "valor": 88,
-    "m": 833,
-    "evidencia": "observado + modelo 3/3",
-    "corta": true,
-    "a_pie": 88,
-    "en_auto": 88,
-    "a_pie_seco": 88,
-    "en_auto_seco": 88,
-    "plan_pie": 2,
-    "obs_pie": 88,
-    "plan_auto": 2,
-    "obs_auto": 88,
-    "tramos": "T00152 T00153 T00154 T00155 T00156 T00157",
-    "n_cuadras": 5,
-    "cuadra_peor": "w45033555/9",
-    "centro": [
-     -90.31998,
-     -0.70882
-    ]
-   },
-   {
-    "calle": "(sin nombre)",
     "barrio": "LAS PALMAS",
     "valor": 88,
     "m": 1165,
@@ -2876,6 +2856,29 @@
     "centro": [
      -90.3233,
      -0.69877
+    ]
+   },
+   {
+    "calle": "(sin nombre)",
+    "barrio": null,
+    "valor": 88,
+    "m": 833,
+    "evidencia": "observado + modelo 3/3",
+    "corta": true,
+    "a_pie": 88,
+    "en_auto": 88,
+    "a_pie_seco": 88,
+    "en_auto_seco": 88,
+    "plan_pie": 2,
+    "obs_pie": 88,
+    "plan_auto": 2,
+    "obs_auto": 88,
+    "tramos": "T00152 T00153 T00154 T00155 T00156 T00157",
+    "n_cuadras": 5,
+    "cuadra_peor": "w45033555/9",
+    "centro": [
+     -90.31998,
+     -0.70882
     ]
    }
   ],
@@ -3056,9 +3059,9 @@
     "obs_pie": 0,
     "plan_auto": 202,
     "obs_auto": 0,
-    "tramos": "T03183",
+    "tramos": "T03184 T03185 T03186 T03187 T03188",
     "n_cuadras": 12,
-    "cuadra_peor": "w161849275/1",
+    "cuadra_peor": "w161849275/2",
     "centro": [
      -90.3213,
      -0.71013
@@ -3228,29 +3231,6 @@
     ]
    },
    {
-    "calle": "Pasaje 1",
-    "barrio": "LAS ORQUIDEAS",
-    "valor": 85,
-    "m": 353,
-    "evidencia": "observado + modelo 3/3",
-    "corta": true,
-    "a_pie": 0,
-    "en_auto": 0,
-    "a_pie_seco": 85,
-    "en_auto_seco": 85,
-    "plan_pie": 0,
-    "obs_pie": 0,
-    "plan_auto": 0,
-    "obs_auto": 0,
-    "tramos": "T00085 T00086 T00087 T00088",
-    "n_cuadras": 2,
-    "cuadra_peor": "w45033548/2",
-    "centro": [
-     -90.31466,
-     -0.73457
-    ]
-   },
-   {
     "calle": "Calle C",
     "barrio": "ESCALESIA",
     "valor": 85,
@@ -3271,6 +3251,29 @@
     "centro": [
      -90.31286,
      -0.73366
+    ]
+   },
+   {
+    "calle": "Pasaje 1",
+    "barrio": "LAS ORQUIDEAS",
+    "valor": 85,
+    "m": 353,
+    "evidencia": "observado + modelo 3/3",
+    "corta": true,
+    "a_pie": 0,
+    "en_auto": 0,
+    "a_pie_seco": 85,
+    "en_auto_seco": 85,
+    "plan_pie": 0,
+    "obs_pie": 0,
+    "plan_auto": 0,
+    "obs_auto": 0,
+    "tramos": "T00085 T00086 T00087 T00088",
+    "n_cuadras": 2,
+    "cuadra_peor": "w45033548/2",
+    "centro": [
+     -90.31466,
+     -0.73457
     ]
    },
    {
@@ -3460,29 +3463,6 @@
     ]
    },
    {
-    "calle": "Pasaje 1",
-    "barrio": "LAS ORQUIDEAS",
-    "valor": 85,
-    "m": 353,
-    "evidencia": "observado + modelo 3/3",
-    "corta": true,
-    "a_pie": 0,
-    "en_auto": 0,
-    "a_pie_seco": 85,
-    "en_auto_seco": 85,
-    "plan_pie": 0,
-    "obs_pie": 0,
-    "plan_auto": 0,
-    "obs_auto": 0,
-    "tramos": "T00085 T00086 T00087 T00088",
-    "n_cuadras": 2,
-    "cuadra_peor": "w45033548/2",
-    "centro": [
-     -90.31466,
-     -0.73457
-    ]
-   },
-   {
     "calle": "Calle C",
     "barrio": "ESCALESIA",
     "valor": 85,
@@ -3503,6 +3483,29 @@
     "centro": [
      -90.31286,
      -0.73366
+    ]
+   },
+   {
+    "calle": "Pasaje 1",
+    "barrio": "LAS ORQUIDEAS",
+    "valor": 85,
+    "m": 353,
+    "evidencia": "observado + modelo 3/3",
+    "corta": true,
+    "a_pie": 0,
+    "en_auto": 0,
+    "a_pie_seco": 85,
+    "en_auto_seco": 85,
+    "plan_pie": 0,
+    "obs_pie": 0,
+    "plan_auto": 0,
+    "obs_auto": 0,
+    "tramos": "T00085 T00086 T00087 T00088",
+    "n_cuadras": 2,
+    "cuadra_peor": "w45033548/2",
+    "centro": [
+     -90.31466,
+     -0.73457
     ]
    },
    {
@@ -3761,6 +3764,29 @@
     ]
    },
    {
+    "calle": "Genovesa",
+    "barrio": "MIRAFLORES",
+    "valor": 51,
+    "m": 66,
+    "evidencia": "susceptibilidad",
+    "corta": false,
+    "a_pie": 0,
+    "en_auto": 0,
+    "a_pie_seco": 0,
+    "en_auto_seco": 0,
+    "plan_pie": 0,
+    "obs_pie": 0,
+    "plan_auto": 0,
+    "obs_auto": 0,
+    "tramos": "T04652 T04653",
+    "n_cuadras": 1,
+    "cuadra_peor": "w239282028/1",
+    "centro": [
+     -90.317,
+     -0.74027
+    ]
+   },
+   {
     "calle": "(sin nombre)",
     "barrio": null,
     "valor": 46,
@@ -3781,29 +3807,6 @@
     "centro": [
      -90.3452,
      -0.69619
-    ]
-   },
-   {
-    "calle": "Lobo Marino",
-    "barrio": "LA ALBORADA",
-    "valor": 43,
-    "m": 239,
-    "evidencia": "sin evidencia de agua",
-    "corta": false,
-    "a_pie": 43,
-    "en_auto": 47,
-    "a_pie_seco": 43,
-    "en_auto_seco": 47,
-    "plan_pie": 43,
-    "obs_pie": 43,
-    "plan_auto": 47,
-    "obs_auto": 47,
-    "tramos": "T04737 T04738 T04739",
-    "n_cuadras": 2,
-    "cuadra_peor": "w239686864/1",
-    "centro": [
-     -90.31866,
-     -0.74291
     ]
    }
   ],
@@ -4060,30 +4063,15 @@
     "calle": "Troncal Insular",
     "barrio": null,
     "valor": 598,
-    "m": 6984,
+    "m": 6992,
     "evidencia": "sin modelo",
     "corta": false,
     "tramos": "T03852 T03853",
-    "n_cuadras": 28,
+    "n_cuadras": 29,
     "cuadra_peor": "w164559888/10",
     "centro": [
-     -90.38067,
-     -0.67473
-    ]
-   },
-   {
-    "calle": "Troncal Insular",
-    "barrio": null,
-    "valor": 449,
-    "m": 8,
-    "evidencia": "sin modelo",
-    "corta": false,
-    "tramos": "T06432",
-    "n_cuadras": 1,
-    "cuadra_peor": "w524398256/8",
-    "centro": [
-     -90.40228,
-     -0.65629
+     -90.3807,
+     -0.67471
     ]
    },
    {
@@ -4114,6 +4102,21 @@
     "centro": [
      -90.31033,
      -0.73516
+    ]
+   },
+   {
+    "calle": "Vía Playa El Garrapatero",
+    "barrio": null,
+    "valor": 100,
+    "m": 1410,
+    "evidencia": "susceptibilidad",
+    "corta": false,
+    "tramos": "T01033 T01034 T01035",
+    "n_cuadras": 7,
+    "cuadra_peor": "w55412337/3",
+    "centro": [
+     -90.27138,
+     -0.6696
     ]
    }
   ],
@@ -4287,9 +4290,9 @@
     "obs_pie": 0,
     "plan_auto": 202,
     "obs_auto": 0,
-    "tramos": "T03183",
+    "tramos": "T03184 T03185 T03186 T03187 T03188",
     "n_cuadras": 6,
-    "cuadra_peor": "w161849275/1",
+    "cuadra_peor": "w161849275/2",
     "centro": [
      -90.32126,
      -0.70968
@@ -4427,9 +4430,9 @@
     "obs_pie": 0,
     "plan_auto": 202,
     "obs_auto": 0,
-    "tramos": "T03183",
+    "tramos": "T03184 T03185 T03186 T03187 T03188",
     "n_cuadras": 8,
-    "cuadra_peor": "w161849275/1",
+    "cuadra_peor": "w161849275/2",
     "centro": [
      -90.3223,
      -0.71083
@@ -5327,8 +5330,8 @@
   "P1 cruce_decisivo": 1,
   "P1 refugio": 10,
   "P2 refugio": 7,
-  "P1 ultima_salida": 12,
-  "P2 ultima_salida": 13,
+  "P1 ultima_salida": 27,
+  "P2 ultima_salida": 8,
   "P1 botadura": 3,
   "P2 observado_vs_modelo": 11,
   "P1 observado_vs_modelo": 1,
