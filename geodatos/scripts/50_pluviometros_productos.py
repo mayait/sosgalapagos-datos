@@ -51,14 +51,18 @@ guardar("red_actual", red, "Pluviómetros automáticos de Santa Cruz al 22-dic-2
 
 # ------------------------------------------------------------------ 2. sitios recomendados por escalón
 A_ = leer(LOC / "entrada/ajustes_recomendacion.json"); VERIF, ALT, CUB = A_["verificar"], A_["alternativas"], A_["cubre"]      # textos por sitio: locales, llevan anfitriones
-A0 = lambda l, k, r="i", w="A": O["escalones"][f"{LISTA[l]}|{k}"][r][w]
+# el tercer escalón recomendado es el trío del contraste a igual tasa de falsas alarmas (script 49); los demás salen de la escalera
+clave = lambda l, k: "recomendado|3" if (l, k) == ("S", 3) else f"{LISTA[l]}|{k}"
+A0 = lambda l, k, r="i", w="A": O["escalones"][clave(l, k)][r][w]
+ESCALON = lambda l, k: O["recomendado_3"] if (l, k) == ("S", 3) else O["escalera"][LISTA[l]][str(k)]
 rec = []
 for l in "ST":
-    orden = O["escalera"][LISTA[l]]["8"]["sitios"]
+    orden = list(O["escalera"][LISTA[l]]["8"]["sitios"])
+    if l == "S": orden = O["recomendado_3"]["sitios"] + [i for i in orden if i not in O["recomendado_3"]["sitios"]]
     for n, i in enumerate(orden, 1):
         k = next(k for k in KS if k >= n); q = O["individuales"][i]; c = C[i]["properties"]
-        rec.append(pto(*C[i]["geometry"]["coordinates"], dict(lista="recomendada (cumple o probable)" if l == "S" else "si se verifican los servicios", orden=n, entra_con=f"{k} equipos", id=i, anfitrion=c["nombre"], cota_m=c["cota_m"], zona=c["zona"], requisito=c["clase"], cubre=CUB[i],
-                   solo_varianza_pct=round(q["i"]["varianza_pct"][0], 1), solo_avisos_perdidos_reduce_pct=round(q["i"]["perdidos_reduce_pct"][0], 1), certeza_del_escalon=O["escalera"][LISTA[l]][str(k)]["nivel"], verificar=VERIF[i], alternativas=[C[a]["properties"]["nombre"] for a in ALT.get(i, [])])))
+        rec.append(pto(*C[i]["geometry"]["coordinates"], dict(lista="recomendada (cumple o probable)" if l == "S" else "si se verifican los servicios", orden=n, entra_con=f"{k} equipo" + ("s" if k > 1 else ""), recomendado="sí, tras la visita" if l == "S" and n <= 3 else ("no todavía: casi no mejora la alerta" if l == "S" else "solo si se comprueban electricidad e internet"), id=i, anfitrion=c["nombre"], cota_m=c["cota_m"], zona=c["zona"], requisito=c["clase"], cubre=CUB[i],
+                   solo_varianza_pct=round(q["i"]["varianza_pct"][0], 1), solo_avisos_perdidos_reduce_pct=round(q["i"]["perdidos_reduce_pct"][0], 1), solo_avisos_perdidos_reduce_igual_falsas_pct=round(q["i"]["perdidos_igual_reduce_pct"][0], 1), certeza_del_escalon=ESCALON(l, k)["nivel"] + " (frente a lo mejor de su lista, no por el valor del sitio)", verificar=VERIF[i], alternativas=[C[a]["properties"]["nombre"] for a in ALT.get(i, [])])))
 guardar("sitios_recomendados", rec, "Orden de instalación por escalón. Trabajo de gabinete: nadie ha visitado los sitios ni hablado con los anfitriones. Porcentajes: índices del modelo, no probabilidades.")
 m = O["individuales"]["media_luna"]; guardar("opcion_autonoma", [pto(*C["media_luna"]["geometry"]["coordinates"], dict(nombre="Media Luna", cota_m=C["media_luna"]["properties"]["cota_m"], requisito="no cumple: sin energía ni internet", opcion="autónoma solar + radioenlace, fuera del requisito",
         solo_varianza_pct=round(m["i"]["varianza_pct"][0], 1), solo_avisos_perdidos_reduce_pct=round(m["i"]["perdidos_reduce_pct"][0], 1)))], "Fuera del requisito de energía e internet. No forma parte de la recomendación.")
@@ -76,6 +80,7 @@ guardar("cuencas_error_actual", [dict(f, properties=dict(cuenca=n, area_km2=roun
 R = {}
 def pon(k, o):
     v, q = o["varianza_pct"], o["perdidos_reduce_pct"]; R.update({f"{k}.var": v[0], f"{k}.var_lo": v[1], f"{k}.var_hi": v[2], f"{k}.avi": q[0], f"{k}.avi_lo": q[1], f"{k}.avi_hi": q[2], f"{k}.antes": o["perdidos_antes_pct"], f"{k}.desp": o["perdidos_despues_pct"], f"{k}.lejos0": o["avisos_sin_lluvia_en_la_cuenca_pct"][0], f"{k}.lejos1": o["avisos_sin_lluvia_en_la_cuenca_pct"][1]})
+    g_ = o["perdidos_igual_reduce_pct"]; R.update({f"{k}.ig": g_[0], f"{k}.ig_lo": g_[1], f"{k}.ig_hi": g_[2], f"{k}.ig_desp": o["perdidos_igual_falsas_pct"][1]})
     for d, x in o["perdidos_por_ventana_pct"].items(): R[f"{k}.antes_{d[:-2]}h"], R[f"{k}.desp_{d[:-2]}h"] = x
     for z, s in (("La Cascada", "lc"), ("Bellavista", "be"), ("Tomás de Berlanga", "tb")):
         t = o["tormentas_celdas"][z]; h = t["igual_falsas"]; R.update({f"{k}.{s}.n": t["n"], f"{k}.{s}.min": t["minutos_ganados"], f"{k}.{s}.min_lo": t["minutos_ganados_ic90"][0], f"{k}.{s}.min_hi": t["minutos_ganados_ic90"][1], f"{k}.{s}.igual": t["minutos_ganados_igual_falsas"], f"{k}.{s}.igual_lo": t["minutos_ganados_igual_falsas_ic90"][0],
@@ -91,15 +96,20 @@ for l in "ST":
     for k in KS:
         for r in ("i", "ii"):
             for w in "ABC": pon(f"esc.{l}{k}.{r}.{w}", A0(l, k, r, w))
-        v = O["escalera"][LISTA[l]][str(k)]; R.update({f"esc.{l}{k}.nivel": v["nivel"], f"esc.{l}{k}.supA": v["pct_supuestos_a"], f"esc.{l}{k}.supB": v["pct_supuestos_b"], f"esc.{l}{k}.minA": 100 * v["ef_a_min"], f"esc.{l}{k}.minB": 100 * v["ef_b_min"]})
+        v = ESCALON(l, k); R.update({f"esc.{l}{k}.nivel": v["nivel"], f"esc.{l}{k}.supA": v["pct_supuestos_a"], f"esc.{l}{k}.supB": v["pct_supuestos_b"], f"esc.{l}{k}.minA": 100 * v["ef_a_min"], f"esc.{l}{k}.minB": 100 * v["ef_b_min"]})
 for i, v in O["individuales"].items():
     for r in v: pon(f"ind.{i}.{r}", v[r])
     c = C[i]["properties"]; R[f"sit.{i}.cota"] = c["cota_m"]; R[f"sit.{i}.nombre"] = c["nombre"]; R[f"sit.{i}.clase"] = c["clase"]
 N1 = {}
 for k, v in O["fallos"].items():
-    s = k if "|" not in k else "|".join([{"con servicios": "S", "todos": "T"}[k.split("|")[0]] + k.split("|")[1], k.split("|")[2]]); x = {a: b["perdidos_pct"] for a, b in v.items()}; uno = {a: b for a, b in x.items() if a != "sin fallo" and not a.startswith("apagón")}; pe = max(uno, key=uno.get)
+    s = k if "|" not in k else "|".join([{"con servicios": "S", "todos": "T", "recomendado": "R"}[k.split("|")[0]] + k.split("|")[1], k.split("|")[2]]); x = {a: b["perdidos_pct"] for a, b in v.items()}; uno = {a: b for a, b in x.items() if a != "sin fallo" and not a.startswith("apagón")}; pe = max(uno, key=uno.get)
     N1[s] = x; R.update({f"fal.{s}.sin": x["sin fallo"], f"fal.{s}.peor": uno[pe], f"fal.{s}.peor_cual": C[pe[6:]]["properties"]["nombre"] if pe.startswith("sin c:") else pe[4:].replace("pikaia", "Pikaia"), f"fal.{s}.apagon": x["apagón rural del 30-oct"], f"fal.{s}.var_sin": v["sin fallo"]["varianza_sin_explicar_pct"], f"fal.{s}.var_apagon": v["apagón rural del 30-oct"]["varianza_sin_explicar_pct"]})
     if "apagón rural y los nuevos sin batería" in x: R[f"fal.{s}.sinbat"] = x["apagón rural y los nuevos sin batería"]
+OP = pd.read_csv(LOC / "optimos_por_supuesto.csv"); OP = OP[(OP.lista == "con servicios") & (OP.equipos == 1)]; s1 = O["escalera"]["con servicios"]["1"]["sitios"][0]
+for q, n in (("avisos perdidos", "avi"), ("varianza", "var")): R[f"uno.gana.{n}"] = int((OP[OP.criterio == q].sitios == s1).sum()); R["uno.casos"] = int((OP.criterio == q).sum())
+q = O["recomendado_3"]; R.update({"trio.veces": q["veces_mejor"], "trio.casos": q["casos"], "celdas": O["celdas_total"]})
+for r in ("i", "ii"): R[f"trio.{r}.supA"], R[f"trio.{r}.supB"] = q["pct_supuestos_por_red"][r]
+esc3 = O["escalera"]["con servicios"]["3"]; R["trio.regla"] = esc3["nivel"]; pon("regla3.i", O["escalones"]["con servicios|3"]["i"]["A"]); pon("regla3.ii", O["escalones"]["con servicios|3"]["ii"]["A"])
 for m_, v in O["latencia"].items(): R[f"lat.{m_}.lc"], R[f"lat.{m_}.be"], R[f"lat.{m_}.tb"] = v["La Cascada"], v["Bellavista"], v["Tomás de Berlanga"]
 for ev, v in O["eventos_reales"].items():
     for a, n in (("vig", "regla vigente"), ("amp", "+ Miconia y EPMAPASC"), ("sinsr", "ampliada sin Santa Rosa"), ("sinmic", "ampliada sin Miconia")): R[f"real.{ev}.{a}.hora"], R[f"real.{ev}.{a}.h"] = v[n]["hora"].split(" ")[1], v[n]["horas_antes"]
@@ -182,40 +192,45 @@ cb = fig.colorbar(s_, ax=ax, shrink=.5, pad=.01); cb.set_label("Varianza de la l
 L = [plt.Line2D([], [], ls="", marker="o", ms=11, mfc=ROJO, mec="white"), plt.Line2D([], [], ls="", marker="o", ms=9, mfc="white", mec=ROJO), plt.Line2D([], [], ls="", marker="s", ms=9, mfc="white", mec=NEGRO), plt.Line2D([], [], ls="", marker="o", ms=6, mfc="#8a8a8a", mec="white")]
 ax.legend(L, ["Orden recomendado, 1 a 5", "6 a 8: aportan muy poco", A_["leyenda_zonas"], "Pluviómetro que mide hoy"], loc="upper center", bbox_to_anchor=(.5, -.01), ncol=2, fontsize=8, frameon=False); fig.savefig(P.FIG / "mapa_recomendacion.png"); plt.close(fig)
 
-# compromiso entre los dos criterios: cada sitio solo
-fig, axs = plt.subplots(1, 2, figsize=(11, 4.9), sharey=False)
-for ax, r, t in zip(axs, ("i", "ii"), ("Con la red que hoy mide con seguridad", "Si también miden Los Guayabillos y Pikaia")):
-    ax.grid(color=REJA, lw=.7)
-    for i, q in O["individuales"].items():
-        a, b = q[r]["varianza_pct"][0], q[r]["perdidos_reduce_pct"][0]; c = C[i]["properties"]["clase"]; ax.plot(a, b, "^" if i == "media_luna" else "o", ms=8, mfc=ROJO if c in ("cumple con evidencia", "probable") else ("white" if i == "media_luna" else "#8f8f8f"), mec=NEGRO if i == "media_luna" else "white", mew=1, zorder=4 if c != "sin verificar" else 3)
-    pp = A_["etiquetas_compromiso"][r]
-    for i, (dx, dy, ha, n) in pp.items(): etiqueta(ax, O["individuales"][i][r]["varianza_pct"][0], O["individuales"][i][r]["perdidos_reduce_pct"][0], n, dx, dy, ha, fs=7.8)
-    ax.set_title(t); ax.set(xlabel="Varianza que quita un equipo solo (%)", xlim=(-2, 46 if r == "i" else 33), ylim=(0, 60 if r == "i" else 50))
-axs[0].set_ylabel("Avisos perdidos que evita (%)")
-fig.legend([plt.Line2D([], [], ls="", marker="o", ms=8, mfc=ROJO, mec="white"), plt.Line2D([], [], ls="", marker="o", ms=8, mfc="#8f8f8f", mec="white"), plt.Line2D([], [], ls="", marker="^", ms=8, mfc="white", mec=NEGRO)], ["Con servicios (evidencia o probable)", "Servicios sin verificar", "No cumple el requisito"], loc="lower center", ncol=3, frameon=False, fontsize=9, bbox_to_anchor=(.5, -.06)); fig.tight_layout(); fig.savefig(P.FIG / "compromiso.png"); plt.close(fig)
+# compromiso entre los dos criterios: cada sitio solo, con el frente de los no dominados; y el frente con 1, 2 y 3 equipos
+def frente(p): return [q for q in sorted(p, reverse=True) if not any(o[0] >= q[0] and o[1] >= q[1] and o != q for o in p)]
+fig, axs = plt.subplots(1, 2, figsize=(11, 5)); ax = axs[0]; ax.grid(color=REJA, lw=.7); pts = {}
+for i, q in O["individuales"].items():
+    x, y = q["i"]["varianza_pct"][0], q["i"]["perdidos_reduce_pct"][0]; c = C[i]["properties"]["clase"]; s = "S" if c in ("cumple con evidencia", "probable") else ("N" if i == "media_luna" else "T"); pts.setdefault(s, []).append((x, y))
+    ax.plot(x, y, "^" if s == "N" else "o", ms=8, mfc={"S": ROJO, "N": "white", "T": "#8f8f8f"}[s], mec=NEGRO if s == "N" else "white", mew=1, zorder=4 if s == "S" else 3)
+fr = frente(pts["S"] + pts["T"]); ax.plot(*zip(*fr), color=NEGRO, lw=1.4, zorder=2)
+for i, (dx, dy, ha, n) in A_["etiquetas_compromiso"]["i"].items(): etiqueta(ax, O["individuales"][i]["i"]["varianza_pct"][0], O["individuales"][i]["i"]["perdidos_reduce_pct"][0], n, dx, dy, ha, fs=7.8)
+bal = O["individuales"]["aeropuerto_baltra"]["i"]["perdidos_reduce_pct"][0]; ax.axhline(bal, color=NEGRO, lw=1, ls=":"); ax.text(46, bal - 1, "un equipo en Baltra, que no mide estas cuencas", fontsize=7.5, ha="right", va="top", color=GRIS)
+ax.set_title("Un equipo nuevo, sitio por sitio"); ax.set(xlabel="Varianza que quita (%)", ylabel="Avisos perdidos que evita (%)", xlim=(-2, 47), ylim=(0, 60))
+FC = pd.read_csv(LOC / "frente_compromiso.csv"); FC = FC[(FC.red == "i") & (FC.peso == "A") & (FC.equipos <= 3)]; ax = axs[1]; ax.grid(color=REJA, lw=.7)
+for l, col, mk in (("con servicios", ROJO, "o"), ("todos", GRIS, "s")):
+    for k, g in FC[FC.lista == l].groupby("equipos"):
+        g = g.sort_values("reduce_varianza_pct"); ax.plot(g.reduce_varianza_pct, g.reduce_perdidos_pct, color=col, marker=mk, ms=8, mec="white", lw=1.6); f_ = g.iloc[-1]; ax.annotate(f"{k} equipo" + ("s" if k > 1 else ""), (f_.reduce_varianza_pct, f_.reduce_perdidos_pct), (9, -3), textcoords="offset points", fontsize=8.5)
+ax.set_title("El mejor compromiso posible con 1, 2 y 3 equipos"); ax.set(xlabel="Varianza que quita (%)", xlim=(30, 72), ylim=(38, 82))
+fig.legend([plt.Line2D([], [], ls="", marker="o", ms=8, mfc=ROJO, mec="white"), plt.Line2D([], [], ls="", marker="o", ms=8, mfc="#8f8f8f", mec="white"), plt.Line2D([], [], ls="", marker="^", ms=8, mfc="white", mec=NEGRO), plt.Line2D([], [], color=NEGRO, lw=1.4)], ["Con servicios (evidencia o probable)", "Todos o sin verificar", "No cumple el requisito", "Frente: ningún otro sitio gana en los dos"], loc="lower center", ncol=4, frameon=False, fontsize=8.5, bbox_to_anchor=(.5, -.05)); fig.tight_layout(); fig.savefig(P.FIG / "compromiso.png"); plt.close(fig)
 
 # acciones frente a un pluviómetro nuevo, todo desde la regla vigente
-fila = [("Todas las acciones juntas", O["acciones"][ACC["todas"]], 0), ("Los Guayabillos: confirmarla y devolverla", O["acciones"][ACC["guaya"]], 0), ("Pikaia: terminar la instalación", O["acciones"][ACC["pikaia"]], 0), ("Cerro Crocker: reparar", O["acciones"][ACC["crocker"]], 0), ("Miconia y EPMAPASC: añadirlas a la regla", O["acciones"][ACC["mic_epma"]], 0), ("El Manzanillo: estabilizar", O["acciones"][ACC["manza"]], 0), ("INAMHI M0191: asegurar", O["acciones"][ACC["m0191"]], 0)] + [(n, O["individuales"][i]["vigente"], 1) for n, i in A_["nuevos"]]
-fig, axs = plt.subplots(1, 2, figsize=(11, 4.6), sharey=True)
-for ax, c, t in zip(axs, ("varianza_pct", "perdidos_reduce_pct"), ("Varianza que quita (%)", "Avisos perdidos que evita (%)")):
+fila = [("Todas las acciones juntas", O["acciones"][ACC["todas"]], 0), ("Los Guayabillos: confirmarla y devolverla", O["acciones"][ACC["guaya"]], 0), ("Pikaia: terminar la instalación", O["acciones"][ACC["pikaia"]], 0), ("Cerro Crocker: reparar", O["acciones"][ACC["crocker"]], 0), ("Miconia y EPMAPASC: añadirlas a la regla", O["acciones"][ACC["mic_epma"]], 0), ("El Manzanillo: estabilizar", O["acciones"][ACC["manza"]], 0), ("INAMHI M0191: asegurar", O["acciones"][ACC["m0191"]], 0)] + [(n, O["individuales"][i]["vigente"], 1) for n, i in A_["nuevos"]] + [("Un equipo en Baltra (control: no aporta)", O["individuales"]["aeropuerto_baltra"]["vigente"], 1)]
+fig, axs = plt.subplots(1, 3, figsize=(12, 5), sharey=True)
+for ax, c, t in zip(axs, ("varianza_pct", "perdidos_reduce_pct", "perdidos_igual_reduce_pct"), ("Varianza que quita (%)", "Avisos perdidos que evita (%),\numbral vigente", "Avisos perdidos que evita (%),\na igual tasa de falsas alarmas")):
     ax.grid(axis="x", color=REJA, lw=.7)
     for y, (n, o, nue) in enumerate(fila[::-1]):
-        y += 0 if nue else .5; v, lo, hi = o[c]; col = ROJO if nue else NEGRO; ax.plot([lo, hi], [y, y], color=col, lw=2.2, alpha=.45, solid_capstyle="round"); ax.plot(v, y, "o" if nue else "s", ms=8, color=col, mec="white"); ax.text(max(v, hi) + 2, y, coma(v), va="center", fontsize=8.5)
-    ax.axhline(2.75, color="#bdbdbd", lw=.8, ls=":"); ax.set_title(t); ax.set_xlim(-2, 90); ax.set_yticks([y + (0 if q[2] else .5) for y, q in enumerate(fila[::-1])], [q[0] for q in fila[::-1]]); ax.tick_params(axis="y", length=0); ax.spines["left"].set_visible(False)
+        y += 0 if nue else .5; v, lo, hi = o[c]; col = ROJO if nue else NEGRO; ax.plot([lo, hi], [y, y], color=col, lw=2.2, alpha=.45, solid_capstyle="round"); ax.plot(v, y, "o" if nue else "s", ms=8, color=col, mec="white"); ax.text(max(v, hi) + 2, y, "0" if abs(v) < .5 else coma(v).replace("-", "−"), va="center", fontsize=8.5)
+    ax.axvline(0, color="#9a9a9a", lw=.8, zorder=0); ax.axhline(4.75, color="#bdbdbd", lw=.8, ls=":"); ax.set_title(t); ax.set_xlim(-20, 95); ax.set_yticks([y + (0 if q[2] else .5) for y, q in enumerate(fila[::-1])], [q[0] for q in fila[::-1]]); ax.tick_params(axis="y", length=0); ax.spines["left"].set_visible(False)
 fig.legend([plt.Line2D([], [], marker="s", color=NEGRO, ms=8, mec="white"), plt.Line2D([], [], marker="o", color=ROJO, ms=8, mec="white")], ["Acción con equipos que ya existen o están comprometidos", "Un pluviómetro nuevo"], loc="lower center", ncol=2, frameon=False, fontsize=9, bbox_to_anchor=(.55, -.06)); fig.tight_layout(); fig.savefig(P.FIG / "acciones.png"); plt.close(fig)
 
-# rendimiento por número de equipos
+# rendimiento por número de equipos: con el umbral vigente y a igual tasa de falsas alarmas
 fig, axs = plt.subplots(1, 2, figsize=(10.5, 4), sharey=True)
-for ax, r, t in zip(axs, ("i", "ii"), ("Con la red que hoy mide con seguridad", "Si también miden Los Guayabillos y Pikaia")):
+for ax, c, t in zip(axs, ("v", "ig"), ("Con el umbral vigente (más falsas alarmas)", "A igual tasa de falsas alarmas")):
     ax.grid(axis="y", color=REJA, lw=.7)
     for l, col, mk, n in (("S", ROJO, "o", "Sitios con servicios"), ("T", GRIS, "s", "Todos, si se verifican")):
-        x = (0,) + KS; y = [A0(l, 1, r)["perdidos_antes_pct"]] + [A0(l, k, r)["perdidos_despues_pct"] for k in KS]; ax.plot(x, y, color=col, lw=2, marker=mk, ms=8, mec="white", label=n)
-        for k in ((0, 1, 3, 8) if l == "S" else (3, 8)): ax.annotate(coma(y[x.index(k)]), (k, y[x.index(k)]), (0, 9 if l == "S" else -14), textcoords="offset points", ha="center", fontsize=8.5)
-    ax.set_title(t); ax.set(xlabel="Pluviómetros nuevos", xticks=(0,) + KS, ylim=(0, 48))
+        x = (0,) + KS; y = [A0(l, 1)["perdidos_antes_pct"]] + [A0(l, k)["perdidos_despues_pct"] if c == "v" else A0(l, k)["perdidos_igual_falsas_pct"][1] for k in KS]; ax.plot(x, y, color=col, lw=2, marker=mk, ms=8, mec="white", label=n)
+        for k in ((0, 1, 3, 8) if l == "S" else (3, 8)): ax.annotate(coma(y[x.index(k)]), (k, y[x.index(k)]), (0, 9 if l == "S" else -15), textcoords="offset points", ha="center", fontsize=8.5)
+    ax.set_title(t); ax.set(xlabel="Pluviómetros nuevos", xticks=(0,) + KS, ylim=(-3, 48))
 axs[0].set_ylabel("Avisos perdidos (%)"); axs[0].legend(frameon=False, fontsize=9); fig.tight_layout(); fig.savefig(P.FIG / "rendimiento.png"); plt.close(fig)
 
 # fallos
-fs_ = [("Regla vigente", "vigente"), ("Red segura, regla ampliada", "i"), ("+ 1 equipo nuevo", "S1|i"), ("+ 2 equipos nuevos", "S2|i"), ("+ 3 equipos nuevos", "S3|i"), ("Con Los Guayabillos y Pikaia", "ii"), ("Lo anterior + 1 equipo nuevo", "S1|ii"), ("Lo anterior + 3 equipos nuevos", "S3|ii")]
+fs_ = [("Regla vigente", "vigente"), ("Red segura, regla ampliada", "i"), ("+ 1 equipo nuevo", "S1|i"), ("+ 2 equipos nuevos", "S2|i"), ("+ 3 equipos nuevos", "R3|i"), ("Con Los Guayabillos y Pikaia", "ii"), ("Lo anterior + 1 equipo nuevo", "S1|ii"), ("Lo anterior + 3 equipos nuevos", "R3|ii")]
 fig, ax = plt.subplots(figsize=(9.5, 4.3)); ax.grid(axis="x", color=REJA, lw=.7)
 for y, (n, k) in enumerate(fs_[::-1]):
     a = [R[f"fal.{k}.sin"], R[f"fal.{k}.peor"], R.get(f"fal.{k}.sinbat", R[f"fal.{k}.apagon"])]; ax.plot([min(a), max(a)], [y, y], color="#d0d0d0", lw=2, zorder=1)

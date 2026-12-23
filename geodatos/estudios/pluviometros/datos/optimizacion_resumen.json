@@ -255,6 +255,15 @@
  ],
  "acciones": {
   "Añadir Miconia y EPMAPASC a la regla de La Cascada": {
+   "perdidos_igual_falsas_pct": [
+    51.0269,
+    46.2808
+   ],
+   "perdidos_igual_reduce_pct": [
+    9.3013,
+    6.9436,
+    10.6433
+   ],
    "varianza_pct": [
     0.0,
     0.0,
@@ -555,6 +564,15 @@
    }
   },
   "Añadir solo Miconia": {
+   "perdidos_igual_falsas_pct": [
+    51.0269,
+    46.8577
+   ],
+   "perdidos_igual_reduce_pct": [
+    8.1706,
+    5.9579,
+    10.3655
+   ],
    "varianza_pct": [
     0.0,
     0.0,
@@ -855,6 +873,15 @@
    }
   },
   "Añadir solo EPMAPASC": {
+   "perdidos_igual_falsas_pct": [
+    51.0269,
+    50.1654
+   ],
+   "perdidos_igual_reduce_pct": [
+    1.6884,
+    0.6765,
+    3.4149
+   ],
    "varianza_pct": [
     0.0,
     0.0,
@@ -1155,6 +1182,15 @@
    }
   },
   "Devolver Los Guayabillos a la regla": {
+   "perdidos_igual_falsas_pct": [
+    51.0269,
+    38.0885
+   ],
+   "perdidos_igual_reduce_pct": [
+    25.3561,
+    20.9048,
+    26.9717
+   ],
    "varianza_pct": [
     22.6469,
     21.7087,
@@ -1455,6 +1491,15 @@
    }
   },
   "Reparar Cerro Crocker": {
+   "perdidos_igual_falsas_pct": [
+    51.0269,
+    45.0308
+   ],
+   "perdidos_igual_reduce_pct": [
+    11.751,
+    3.8765,
+    15.0622
+   ],
    "varianza_pct": [
     15.9433,
     9.5662,
@@ -1755,6 +1800,15 @@
    }
   },
   "Estabilizar El Manzanillo": {
+   "perdidos_igual_falsas_pct": [
+    51.0269,
+    50.8577
+   ],
+   "perdidos_igual_reduce_pct": [
+    0.3316,
+    -1.8715,
+    3.5723
+   ],
    "varianza_pct": [
     1.9244,
     0.4124,
@@ -2055,6 +2109,15 @@
    }
   },
   "Asegurar la estación del INAMHI (M0191)": {
+   "perdidos_igual_falsas_pct": [
+    51.0269,
+    51.1231
+   ],
+   "perdidos_igual_reduce_pct": [
+    -0.1884,
+    -1.4638,
+    1.4529
+   ],
    "varianza_pct": [
     1.3503,
     0.7568,
@@ -2355,6 +2418,15 @@
    }
   },
   "Terminar Pikaia": {
+   "perdidos_igual_falsas_pct": [
+    51.0269,
+    43.0538
+   ],
+   "perdidos_igual_reduce_pct": [
+    15.6252,
+    10.1534,
+    17.0631
+   ],
    "varianza_pct": [
     29.2994,
     19.2742,
@@ -2655,6 +2727,15 @@
    }
   },
   "Todas las anteriores": {
+   "perdidos_igual_falsas_pct": [
+    51.0269,
+    33.3962
+   ],
+   "perdidos_igual_reduce_pct": [
+    34.5519,
+    28.8473,
+    36.3529
+   ],
    "varianza_pct": [
     53.4678,
     42.8664,
@@ -2957,34 +3038,34 @@
  },
  "latencia": {
   "0": {
-   "La Cascada": 90.2667,
-   "Tomás de Berlanga": 73.1507,
-   "Bellavista": 28.869
+   "La Cascada": 80.0,
+   "Tomás de Berlanga": 71.5385,
+   "Bellavista": 19.75
   },
   "5": {
-   "La Cascada": 85.8,
-   "Tomás de Berlanga": 68.1507,
-   "Bellavista": 24.3452
+   "La Cascada": 76.3514,
+   "Tomás de Berlanga": 66.5385,
+   "Bellavista": 16.75
   },
   "10": {
-   "La Cascada": 81.3333,
-   "Tomás de Berlanga": 63.1507,
-   "Bellavista": 19.9405
+   "La Cascada": 72.7027,
+   "Tomás de Berlanga": 61.5385,
+   "Bellavista": 14.25
   },
   "15": {
-   "La Cascada": 76.8667,
-   "Tomás de Berlanga": 58.1507,
-   "Bellavista": 15.9524
+   "La Cascada": 69.1892,
+   "Tomás de Berlanga": 56.5385,
+   "Bellavista": 12.0
   },
   "30": {
-   "La Cascada": 63.5333,
-   "Tomás de Berlanga": 43.1507,
-   "Bellavista": 8.5714
+   "La Cascada": 58.7838,
+   "Tomás de Berlanga": 41.5385,
+   "Bellavista": 6.75
   },
   "60": {
-   "La Cascada": 39.5,
-   "Tomás de Berlanga": 17.6027,
-   "Bellavista": 2.5
+   "La Cascada": 38.6486,
+   "Tomás de Berlanga": 13.4615,
+   "Bellavista": 0.5
   }
  },
  "eventos_reales": {

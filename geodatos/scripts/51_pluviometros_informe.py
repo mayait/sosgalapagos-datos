@@ -2,7 +2,7 @@
 # Licencia Apache 2.0 (ver LICENSE y NOTICE): puede reutilizarse dando crédito.
 """Estudio de pluviómetros (9): arma el PDF con los textos de estudios/pluviometros/texto/*.md (locales) y el formato del script 14.
 
-Ninguna cifra del estudio se escribe a mano: en el texto van marcadores {{clave}} o {{clave:decimales}} que se llenan desde local/cifras_estudio.json
+Ninguna cifra del estudio se escribe a mano: en el texto van marcadores {{clave}} o {{clave:decimales}} (con «+» delante, muestra el signo) que se llenan desde local/cifras_estudio.json
 (script 50). Si falta una clave, el script se detiene. Las cifras citadas, con su valor y su origen, quedan en local/resumen_estudio.json.
 Comprueba que el resumen ejecutivo ocupe una sola página y que «no oficial» aparezca una sola vez.
 
@@ -54,11 +54,11 @@ R["txt.guaya"] = next(f["properties"]["cota_m"] for f in json.loads((LOC / "capa
 
 
 def cifra(m):
-    k, _, f = m.group(1).partition(":")
+    k, _, f = m.group(1).partition(":"); mas_ = "+" in f; f = f.replace("+", "")
     if k not in R or R[k] is None: raise SystemExit(f"Falta la cifra «{k}»")
     v = R[k]
     if isinstance(v, str): s = v
-    else: s = f"{v + 1e-9 if v >= 0 else v - 1e-9:.{int(f or 0)}f}".replace(".", ",").replace("-", "−"); s = "0" if s == "−0" else s
+    else: s = f"{v + 1e-9 if v >= 0 else v - 1e-9:.{int(f or 0)}f}".replace(".", ",").replace("-", "−"); s = "0" if s == "−0" else s; s = "+" + s if mas_ and v > 0 and s != "0" else s
     citadas[k] = v; return s
 
 
@@ -67,7 +67,7 @@ def anexo():
     f.sort(key=lambda p: (o.index(p["clase"]), -p["cota_m"])); return "\n".join(["| Sitio | Cota (m) | Zona | Electricidad | Internet | Clase |", "|---|---|---|---|---|---|"] + [f"| {p['nombre'].replace('|', '/')} | {p['cota_m']} | {p['zona']} | {p['energia']} | {p['internet']} | {p['clase']} |" for p in f])
 
 
-textos = [re.sub(r"\{\{([^}]+)\}\}", cifra, p.read_text()).replace("[[CANDIDATOS]]", anexo()) for p in sorted(TXT.glob("*.md"))]
+textos = [re.sub(r"\{\{([^}]+)\}\}", cifra, p.read_text()).replace("[[CANDIDATOS]]", anexo()).replace(" %", "\u00a0%") for p in sorted(TXT.glob("*.md"))]
 meta = json.loads((TXT / "portada.json").read_text()); C.PIE_TXT = meta["pie"]
 assert (" ".join(textos) + json.dumps(meta, ensure_ascii=False)).lower().count("no oficial") == 1, "«no oficial» debe decirse una vez"
 for mal in ("albergue", "zona segura", "Erna"): assert mal not in " ".join(textos), mal

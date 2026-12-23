@@ -7,6 +7,7 @@
     b1. Avisos perdidos: campos de lluvia simulados con la correlación y las intensidades MEDIDAS (cópula gaussiana). De las ventanas en que la
         media de la cuenca pasa el umbral «alto» (30/60/100 mm en 1/3/24 h; en 6 h, 80 mm SUPUESTO: la regla vigente no tiene 6 h), qué parte no
         la ve ningún pluviómetro de la regla. Es un índice del modelo, no una probabilidad de inundación.
+        Se dan con el umbral vigente y también subiéndolo hasta no dar más falsas alarmas que la regla de partida.
     b2. Minutos de aviso: las 500 tormentas ya pasadas por el modelo 2D (script 32; aquí no se corre el 2D). Perdido = nunca avisa antes del agua;
         tardío = menos de 15 min. Un aviso perdido cuenta 0 min y ninguno cuenta más de 180. Como más equipos con «basta que uno pase» también dan
         más falsas alarmas, se compara a IGUAL tasa de falsas alarmas (un factor común sobre los umbrales).
@@ -149,6 +150,15 @@ class Aviso:
                     for c_ in range(1, K.shape[1]): m &= q[:, k[:, c_]]
                     out[i:i + 4000, a, b] = m.sum(0) / nn
         return out
+    def _m(s, S, D, b, regla):               # cuántas veces el umbral alcanza el pluviómetro que más marca
+        j = [IX[e] for e in regla[zona_b[b]]]; return (S[:, j] * np.array(list(regla[zona_b[b]].values()), "float32")).max(1) / ALTO[D]
+    def perdidos_igual(s, regla, ref):       # como `perdidos`, pero con el umbral subido hasta no dar más falsas alarmas que la regla `ref`
+        o = np.zeros((len(DUR), nb))         # falsa alarma: la regla pasa «alto» y la media de la cuenca no
+        for a, D in enumerate(DUR):
+            S, B = s.f[D]
+            for b in range(nb):
+                k = B[:, b] < ALTO[D]; n0 = int((s._m(S[k], D, b, ref) >= 1).sum()); m = np.sort(s._m(S[k], D, b, regla))[::-1]; mu = max(1., float(m[n0]) * (1 + 1e-6)) if n0 < len(m) else 1.; o[a, b] = (s._m(s.r[D, b], D, b, regla) < mu).mean()
+        return o
     def falsos(s, regla):                    # de los avisos, qué parte tiene la media de la cuenca bajo la mitad del umbral
         o = np.zeros((len(DUR), nb))
         for a, D in enumerate(DUR):
@@ -311,13 +321,14 @@ for l, s in rep.items():
 fz = pd.DataFrame(fz); print(fz.to_string()); sal["zonas_primer_equipo"] = fz.to_dict("records")
 
 # ------------------------------------------------------------------ intervalos por remuestreo de episodios, y tormentas remuestreadas
-NB = 60; VB = [Var(tuple(q)) for q in rem[3][:NB]]; AB = [Aviso({D: tuple(rem[D][i]) for D in DUR}, n=60000, tope=250) for i in range(NB)]; print("remuestreo listo", flush=True)
+NB = 60; VB = [Var(tuple(q)) for q in rem[3][:NB]]; AB = [Aviso({D: tuple(rem[D][i]) for D in DUR}, n=60000, tope=250, fals=True) for i in range(NB)]; print("remuestreo listo", flush=True)
 ref_i = PESOS["A"]
 
 
 def opcion(red0, reg0, red1, reg1, w="A"):
     """% que quita de lo que falta, en los dos criterios, con IC90; y tormentas a igual tasa de falsas alarmas que la regla de partida."""
     W = PESOS[w]; fa = lambda v: 100 * (1 - (v.queda(red1) @ W) / (v.queda(red0) @ W)); fb = lambda v: 100 * (1 - (v.perdidos(reg1).mean(0) @ W) / (v.perdidos(reg0).mean(0) @ W)); A_, B_ = [fa(v) for v in VB], [fb(v) for v in AB]; o = {}
+    fi = lambda v: (v.perdidos(reg0).mean(0) @ W, v.perdidos_igual(reg1, reg0).mean(0) @ W); pi0, pi1 = fi(AV["L central"]); o["perdidos_igual_falsas_pct"] = [100 * pi0, 100 * pi1]; o["perdidos_igual_reduce_pct"] = [100 * (1 - pi1 / pi0), *np.percentile([100 * (1 - b / a) for a, b in map(fi, AB)], [5, 95])]
     p0, p1 = AV["L central"].perdidos(reg0), AV["L central"].perdidos(reg1)
     o["varianza_pct"] = [fa(V["L central"]), *np.percentile(A_, [5, 95])]; o["perdidos_reduce_pct"] = [fb(AV["L central"]), *np.percentile(B_, [5, 95])]
     o["perdidos_antes_pct"], o["perdidos_despues_pct"] = 100 * p0.mean(0) @ W, 100 * p1.mean(0) @ W; o["perdidos_por_ventana_pct"] = {f"{D} h": [100 * p0[a] @ W, 100 * p1[a] @ W] for a, D in enumerate(DUR)}
@@ -349,7 +360,7 @@ ACC = {"Añadir Miconia y EPMAPASC a la regla de La Cascada": (SEG, AMP), "Añad
        "Asegurar la estación del INAMHI (M0191)": (SEG + ["M0191"], {"LC": VIG["LC"] | {"M0191": 1}, "AL": VIG["AL"]}), "Terminar Pikaia": (SEG + ["pikaia"], mas(VIG, "pikaia"))}
 tod = ["n_glps05", "n_glps01", "manzanillo_espol", "pikaia"]; ACC["Todas las anteriores"] = (SEG + tod + ["M0191"], {z: v | ({"M0191": 1} if z == "LC" else {}) for z, v in mas(AMP, *tod).items()})
 sal["acciones"] = {n: opcion(SEG, VIG, *q) for n, q in ACC.items()}
-def imprime(n, o): print(f"{n:60s} var {o['varianza_pct'][0]:5.1f} [{o['varianza_pct'][1]:.0f}–{o['varianza_pct'][2]:.0f}] | perd {o['perdidos_antes_pct']:.0f}→{o['perdidos_despues_pct']:.0f} quita {o['perdidos_reduce_pct'][0]:5.1f} [{o['perdidos_reduce_pct'][1]:.0f}–{o['perdidos_reduce_pct'][2]:.0f}] | celdas min(igual falsas) " + " ".join(f"{z[:4]} {q['minutos_ganados']:+.0f} ({q['minutos_ganados_igual_falsas']:+.0f})" for z, q in o["tormentas_celdas"].items()), flush=True)
+def imprime(n, o): print(f"{n:60s} var {o['varianza_pct'][0]:5.1f} [{o['varianza_pct'][1]:.0f}–{o['varianza_pct'][2]:.0f}] | perd {o['perdidos_antes_pct']:.0f}→{o['perdidos_despues_pct']:.0f} quita {o['perdidos_reduce_pct'][0]:5.1f} [{o['perdidos_reduce_pct'][1]:.0f}–{o['perdidos_reduce_pct'][2]:.0f}] | a igual falsas quita {o['perdidos_igual_reduce_pct'][0]:5.1f} [{o['perdidos_igual_reduce_pct'][1]:.0f}–{o['perdidos_igual_reduce_pct'][2]:.0f}] | celdas min(igual falsas) " + " ".join(f"{z[:4]} {q['minutos_ganados']:+.0f} ({q['minutos_ganados_igual_falsas']:+.0f})" for z, q in o["tormentas_celdas"].items()), flush=True)
 for n, o in sal["acciones"].items(): imprime(n, o)
 
 # un solo equipo nuevo en cada sitio, desde la regla VIGENTE (comparable con las acciones) y desde cada red con la regla ampliada
@@ -363,6 +374,20 @@ for l, q in ESC.items():
         es = ["c:" + i for i in v["sitios"]]; P_[f"{l}|{k}"] = {r: {w: opcion(RED[r], REGLA[r], RED[r] + es, mas(REGLA[r], *es), w) for w in PESOS} for r in RED}; imprime(f"{l} {k}", P_[f"{l}|{k}"]["i"]["A"])
 sal["escalones"] = P_
 
+# contraste: la misma elección si los avisos perdidos se cuentan a igual tasa de falsas alarmas (no entra en la regla de certeza, que se fijó antes)
+ig = []
+for k in (1, 2, 3):
+    for r in RED:
+        v = AV["L central"]; p0 = v.perdidos(REGLA[r]).mean(0); s = rep["con servicios"]; q = {S: v.perdidos_igual(mas(REGLA[r], *["c:" + i for i in S]), REGLA[r]).mean(0) for S in itertools.combinations(sorted(s), k)}
+        for w, W in PESOS.items():
+            f = {S: 100 * (1 - (x @ W) / (p0 @ W)) for S, x in q.items()}; m = max(f, key=f.get); e = tuple(sorted(ESC["con servicios"][k]["sitios"])); ig.append(dict(equipos=k, red=r, peso=w, mejor=" + ".join(m), mejor_reduce_pct=round(f[m], 1), escalera_reduce_pct=round(f[e], 1), puesto_escalera=1 + sum(x > f[e] + 1e-9 for x in f.values()), combinaciones=len(f)))
+sal["contraste_igual_falsas"] = ig; print(pd.DataFrame(ig).to_string())
+# el trío que más veces gana el contraste sustituye al tercer escalón (decisión POSTERIOR a los resultados: el informe lo dice); los demás escalones no cambian
+tr = pd.Series([q["mejor"] for q in ig if q["equipos"] == 3]).value_counts(); TRIO = tr.index[0].split(" + "); base2 = ESC["con servicios"][2]["sitios"]; assert set(base2) < set(TRIO); TRIO = base2 + [i for i in TRIO if i not in base2]
+e = eficiencias("con servicios", TRIO); es = ["c:" + i for i in TRIO]
+sal["recomendado_3"] = dict(sitios=TRIO, veces_mejor=int(tr.iloc[0]), casos=6, nivel=nivel(e), ef_a_min=e.ef_a.min(), ef_b_min=e.ef_b.min(), pct_supuestos_a=100 * (e.ef_a >= .9).mean(), pct_supuestos_b=100 * (e.ef_b >= .9).mean(), pct_supuestos_por_red={r: [100 * (g.ef_a >= .9).mean(), 100 * (g.ef_b >= .9).mean()] for r, g in e.groupby("red")})
+P_["recomendado|3"] = {r: {w: opcion(RED[r], REGLA[r], RED[r] + es, mas(REGLA[r], *es), w) for w in PESOS} for r in RED}; print(sal["recomendado_3"]); imprime("recomendado 3", P_["recomendado|3"]["i"]["A"])
+
 # ------------------------------------------------------------------ fallos: N−1 y el apagón rural del 30-oct
 def estado(red, regla, w="A"): return dict(varianza_sin_explicar_pct=100 * V["L central"].queda(red) @ PESOS[w], perdidos_pct=100 * AV["L central"].perdidos(regla).mean(0) @ PESOS[w])
 fal = {}; RUR = ["n_glps09", "n_glps05", "manzanillo_espol"]
@@ -374,6 +399,8 @@ for l, q in ESC.items():
         es = ["c:" + i for i in q[k]["sitios"]]
         for r in RED:
             f = fallos(RED[r] + es, mas(REGLA[r], *es)); f["apagón rural y los nuevos sin batería"] = estado([x for x in RED[r] if x not in RUR], sin(REGLA[r], *RUR)); fal[f"{l}|{k}|{r}"] = f
+for r in RED:
+    es = ["c:" + i for i in TRIO]; f = fallos(RED[r] + es, mas(REGLA[r], *es)); f["apagón rural y los nuevos sin batería"] = estado([x for x in RED[r] if x not in RUR], sin(REGLA[r], *RUR)); fal[f"recomendado|3|{r}"] = f
 # optimización N−1: ¿qué primer equipo es mejor si falla la estación que más duele?
 n1 = []
 for r in RED:
@@ -383,7 +410,7 @@ n1 = pd.DataFrame(n1).round(1); n1.to_csv(LOC / "n_menos_1.csv", index=False); p
 for k in ("vigente", "i", "ii"): print(k, {a: (round(b["varianza_sin_explicar_pct"]), round(b["perdidos_pct"])) for a, b in fal[k].items()})
 
 # latencia: lo que se pierde si el dato llega tarde (celdas, regla ampliada)
-sal["latencia"] = {str(m): {z: float(np.clip(TL[z][IN[z]] - TQ(AMP, z)[UNO][IN[z]] - m, 0, 180).mean()) for z in ZT} for m in (0, 5, 10, 15, 30, 60)}
+sal["celdas_total"] = int(CEL.sum()); sal["latencia"] = {str(m): {z: float(np.clip(TL[z][IN[z] & CEL] - TQ(AMP, z)[UNO][IN[z] & CEL] - m, 0, 180).mean()) for z in ZT} for m in (0, 5, 10, 15, 30, 60)}
 
 # ------------------------------------------------------------------ (b3) eventos reales
 G = lambda s: pd.Timestamp(s, tz="Etc/GMT+6").tz_convert("UTC"); hl = lambda t: (t - pd.Timedelta(hours=6)).strftime("%d-%b %H:%M"); Q = {D: P.ventanas(LL, COB, D, paso=10) for D in (1, 3, 24)}
