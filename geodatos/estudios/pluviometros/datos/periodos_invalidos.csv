@@ -1,0 +1,8 @@
+estacion,desde_utc,hasta_utc,motivo,en_lista_oficial
+n_glps01,2026-08-08T06:00,,deja de registrar: 9-ago a 19-oct suma <10 % de Santa Rosa (hasta el 7-ago medía lo mismo); 3–6-dic vuelve a ratos,False
+n_glps05,2026-10-11T06:00,2026-10-29T06:00,0–1 mm del 11 al 28-oct con Miconia y Santa Rosa en 60–100 mm/día (0 el 23-oct); vuelve a medir el 29-oct,False
+n_glps05,2026-10-31T06:00,2026-12-14T06:00,0 mm y luego lluvias imposibles (hasta 1 985 mm/día),True
+n_glps06,2026-04-24T00:00,2026-05-08T06:00,pruebas de instalación (12 mm en un registro el 7-may),False
+M0191,2026-11-20T00:00,2026-12-14T06:00,0 mm el 21-nov con 170–236 mm en las vecinas a <2 km; sin datos hasta el 3-dic y a ratos hasta el 14,False
+pa_weatherlink,2026-11-22T06:00,2026-12-01T06:00,0–8 mm/día del 23 al 26-nov con 42–100 mm en las vecinas a <1 km,False
+punta_estrada,2026-10-28T00:00,,"sensor háptico: mide 0,3 veces lo de sus vecinas a <600 m; sirve para ver si llueve, no cuánto",False

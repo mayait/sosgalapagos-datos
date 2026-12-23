@@ -60,3 +60,6 @@ reportes/publicar/
 
 # Caché de 09_nino_historico.py --diario (se regenera)
 clima/datos/nino/.cache_oisst/
+
+# Estudio de pluviómetros: ZIP del clima, series y lluvia de GAR (se regeneran con 42_pluviometros_series.py y 43_…)
+geodatos/estudios/pluviometros/cache/
