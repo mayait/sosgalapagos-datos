@@ -1,0 +1,478 @@
+{
+ "satelite": {
+  "la-cascada": {
+   "desde": "2026-11-04 15:00:00+00:00",
+   "hasta": "2026-12-22 07:50:00+00:00",
+   "episodios_fuertes": 8,
+   "activa_al_empezar": 3,
+   "activa_en_algun_momento": 4,
+   "adelanto_mediano_h": 3.3,
+   "pct_tiempo_en_vigilancia": 11.1,
+   "vigilancias": 18,
+   "vigilancias_sin_lluvia_fuerte": 13,
+   "detalle": [
+    {
+     "inicio": "2026-11-12T16:30Z",
+     "R3h": 23.1,
+     "activa_al_empezar": false,
+     "adelanto_h": null,
+     "activa_durante": false
+    },
+    {
+     "inicio": "2026-11-14T11:50Z",
+     "R3h": 42.4,
+     "activa_al_empezar": true,
+     "adelanto_h": 0.2,
+     "activa_durante": true
+    },
+    {
+     "inicio": "2026-11-21T08:20Z",
+     "R3h": 110.5,
+     "activa_al_empezar": true,
+     "adelanto_h": 3.3,
+     "activa_durante": true
+    },
+    {
+     "inicio": "2026-11-25T18:30Z",
+     "R3h": 51.6,
+     "activa_al_empezar": false,
+     "adelanto_h": null,
+     "activa_durante": false
+    },
+    {
+     "inicio": "2026-11-26T15:10Z",
+     "R3h": 16.5,
+     "activa_al_empezar": false,
+     "adelanto_h": null,
+     "activa_durante": false
+    },
+    {
+     "inicio": "2026-12-15T21:40Z",
+     "R3h": 35.3,
+     "activa_al_empezar": false,
+     "adelanto_h": null,
+     "activa_durante": false
+    },
+    {
+     "inicio": "2026-12-16T20:00Z",
+     "R3h": 53.0,
+     "activa_al_empezar": true,
+     "adelanto_h": 5.7,
+     "activa_durante": true
+    },
+    {
+     "inicio": "2026-12-19T03:20Z",
+     "R3h": 28.0,
+     "activa_al_empezar": false,
+     "adelanto_h": null,
+     "activa_durante": true
+    }
+   ]
+  },
+  "santa-cruz-alta": {
+   "desde": "2026-11-04 15:00:00+00:00",
+   "hasta": "2026-12-22 07:50:00+00:00",
+   "episodios_fuertes": 15,
+   "activa_al_empezar": 3,
+   "activa_en_algun_momento": 8,
+   "adelanto_mediano_h": 3.2,
+   "pct_tiempo_en_vigilancia": 12.3,
+   "vigilancias": 20,
+   "vigilancias_sin_lluvia_fuerte": 10,
+   "detalle": [
+    {
+     "inicio": "2026-11-11T21:20Z",
+     "R3h": 76.0,
+     "activa_al_empezar": false,
+     "adelanto_h": null,
+     "activa_durante": true
+    },
+    {
+     "inicio": "2026-11-12T15:50Z",
+     "R3h": 57.9,
+     "activa_al_empezar": false,
+     "adelanto_h": null,
+     "activa_durante": false
+    },
+    {
+     "inicio": "2026-11-14T11:00Z",
+     "R3h": 100.5,
+     "activa_al_empezar": false,
+     "adelanto_h": null,
+     "activa_durante": true
+    },
+    {
+     "inicio": "2026-11-17T18:30Z",
+     "R3h": 44.7,
+     "activa_al_empezar": false,
+     "adelanto_h": null,
+     "activa_durante": false
+    },
+    {
+     "inicio": "2026-11-19T19:20Z",
+     "R3h": 70.2,
+     "activa_al_empezar": false,
+     "adelanto_h": null,
+     "activa_durante": true
+    },
+    {
+     "inicio": "2026-11-21T07:20Z",
+     "R3h": 100.1,
+     "activa_al_empezar": true,
+     "adelanto_h": 2.5,
+     "activa_durante": true
+    },
+    {
+     "inicio": "2026-11-24T08:10Z",
+     "R3h": 51.6,
+     "activa_al_empezar": false,
+     "adelanto_h": null,
+     "activa_durante": true
+    },
+    {
+     "inicio": "2026-11-25T17:00Z",
+     "R3h": 45.2,
+     "activa_al_empezar": false,
+     "adelanto_h": null,
+     "activa_durante": false
+    },
+    {
+     "inicio": "2026-11-26T16:30Z",
+     "R3h": 18.8,
+     "activa_al_empezar": false,
+     "adelanto_h": null,
+     "activa_durante": false
+    },
+    {
+     "inicio": "2026-11-30T17:40Z",
+     "R3h": 53.9,
+     "activa_al_empezar": false,
+     "adelanto_h": null,
+     "activa_durante": true
+    },
+    {
+     "inicio": "2026-12-04T07:40Z",
+     "R3h": 33.8,
+     "activa_al_empezar": true,
+     "adelanto_h": 3.2,
+     "activa_durante": true
+    },
+    {
+     "inicio": "2026-12-06T13:50Z",
+     "R3h": 21.9,
+     "activa_al_empezar": false,
+     "adelanto_h": null,
+     "activa_durante": false
+    },
+    {
+     "inicio": "2026-12-15T17:00Z",
+     "R3h": 41.7,
+     "activa_al_empezar": false,
+     "adelanto_h": null,
+     "activa_durante": false
+    },
+    {
+     "inicio": "2026-12-16T19:00Z",
+     "R3h": 82.3,
+     "activa_al_empezar": true,
+     "adelanto_h": 4.8,
+     "activa_durante": true
+    },
+    {
+     "inicio": "2026-12-19T03:20Z",
+     "R3h": 34.8,
+     "activa_al_empezar": false,
+     "adelanto_h": null,
+     "activa_durante": false
+    }
+   ]
+  },
+  "por_estacion_3h": [
+   {
+    "estacion": "Miconia",
+    "n": 372,
+    "ventanas_ge10mm_3h": 48,
+    "con_topes_frios": 17,
+    "auc": 0.69,
+    "auc_ic90": [
+     0.63,
+     0.75
+    ]
+   },
+   {
+    "estacion": "Santa Rosa",
+    "n": 307,
+    "ventanas_ge10mm_3h": 24,
+    "con_topes_frios": 13,
+    "auc": 0.82,
+    "auc_ic90": [
+     0.73,
+     0.88
+    ]
+   },
+   {
+    "estacion": "Evolución",
+    "n": 380,
+    "ventanas_ge10mm_3h": 28,
+    "con_topes_frios": 16,
+    "auc": 0.75,
+    "auc_ic90": [
+     0.67,
+     0.83
+    ]
+   },
+   {
+    "estacion": "Casa Marina",
+    "n": 353,
+    "ventanas_ge10mm_3h": 27,
+    "con_topes_frios": 15,
+    "auc": 0.74,
+    "auc_ic90": [
+     0.66,
+     0.82
+    ]
+   },
+   {
+    "estacion": "EPMAPASC",
+    "n": 327,
+    "ventanas_ge10mm_3h": 27,
+    "con_topes_frios": 15,
+    "auc": 0.74,
+    "auc_ic90": [
+     0.66,
+     0.82
+    ]
+   },
+   {
+    "estacion": "INAMHI M0191",
+    "n": 185,
+    "ventanas_ge10mm_3h": 13,
+    "con_topes_frios": 6,
+    "auc": 0.7,
+    "auc_ic90": [
+     0.58,
+     0.82
+    ]
+   },
+   {
+    "estacion": "Erna",
+    "n": 195,
+    "ventanas_ge10mm_3h": 13,
+    "con_topes_frios": 9,
+    "auc": 0.8,
+    "auc_ic90": [
+     0.7,
+     0.92
+    ]
+   },
+   {
+    "estacion": "Los Guayabillos",
+    "n": 58,
+    "ventanas_ge10mm_3h": 8,
+    "con_topes_frios": 1,
+    "auc": 0.5,
+    "auc_ic90": [
+     0.42,
+     0.64
+    ]
+   }
+  ]
+ },
+ "pronostico": {
+  "publicado": {
+   "santa-rosa, día +0": {
+    "dias": 30,
+    "dias_ge20": 14,
+    "prob_media": 0.45,
+    "frecuencia": 0.47,
+    "auc": 0.74,
+    "auc_ic90": [
+     0.5833,
+     0.8824
+    ],
+    "brier": 0.243,
+    "brier_clima": 0.249
+   },
+   "santa-rosa, día +1": {
+    "dias": 29,
+    "dias_ge20": 14,
+    "prob_media": 0.41,
+    "frecuencia": 0.48,
+    "auc": 0.71,
+    "auc_ic90": [
+     0.5441,
+     0.8636
+    ],
+    "brier": 0.238,
+    "brier_clima": 0.25
+   },
+   "santa-rosa, día +3": {
+    "dias": 27,
+    "dias_ge20": 12,
+    "prob_media": 0.41,
+    "frecuencia": 0.44,
+    "auc": 0.72,
+    "auc_ic90": [
+     0.5165,
+     0.8978
+    ],
+    "brier": 0.243,
+    "brier_clima": 0.247
+   },
+   "cascada-alta, día +0": {
+    "dias": 30,
+    "dias_ge20": 14,
+    "prob_media": 0.45,
+    "frecuencia": 0.47,
+    "auc": 0.74,
+    "auc_ic90": [
+     0.5792,
+     0.8824
+    ],
+    "brier": 0.222,
+    "brier_clima": 0.249
+   },
+   "cascada-alta, día +1": {
+    "dias": 29,
+    "dias_ge20": 14,
+    "prob_media": 0.4,
+    "frecuencia": 0.48,
+    "auc": 0.78,
+    "auc_ic90": [
+     0.6225,
+     0.9216
+    ],
+    "brier": 0.228,
+    "brier_clima": 0.25
+   },
+   "cascada-alta, día +3": {
+    "dias": 27,
+    "dias_ge20": 12,
+    "prob_media": 0.39,
+    "frecuencia": 0.44,
+    "auc": 0.73,
+    "auc_ic90": [
+     0.5286,
+     0.9056
+    ],
+    "brier": 0.232,
+    "brier_clima": 0.247
+   },
+   "puerto-ayora, día +0": {
+    "dias": 25,
+    "dias_ge20": 8,
+    "prob_media": 0.1,
+    "frecuencia": 0.32,
+    "auc": 0.92,
+    "auc_ic90": [
+     0.8157,
+     1.0
+    ],
+    "brier": 0.22,
+    "brier_clima": 0.218
+   },
+   "puerto-ayora, día +1": {
+    "dias": 25,
+    "dias_ge20": 8,
+    "prob_media": 0.11,
+    "frecuencia": 0.32,
+    "auc": 0.91,
+    "auc_ic90": [
+     0.7982,
+     0.9937
+    ],
+    "brier": 0.225,
+    "brier_clima": 0.218
+   },
+   "puerto-ayora, día +3": {
+    "dias": 27,
+    "dias_ge20": 7,
+    "prob_media": 0.05,
+    "frecuencia": 0.26,
+    "auc": 0.89,
+    "auc_ic90": [
+     0.756,
+     0.9794
+    ],
+    "brier": 0.21,
+    "brier_clima": 0.192
+   }
+  },
+  "espacial_mediana": {
+   "0": {
+    "r_alta": 0.245,
+    "r_costa": 0.435,
+    "r_diferencia_alta_costa": 0.025,
+    "mm_modelo_sobre_medido": 0.25,
+    "r_entre_puntos_modelo": 0.755,
+    "r_entre_puntos_medida": 0.41
+   },
+   "1": {
+    "r_alta": 0.32,
+    "r_costa": 0.515,
+    "r_diferencia_alta_costa": 0.01,
+    "mm_modelo_sobre_medido": 0.24,
+    "r_entre_puntos_modelo": 0.835,
+    "r_entre_puntos_medida": 0.41
+   }
+  }
+ },
+ "gar": {
+  "anios": [
+   "1983",
+   "1998",
+   "2008",
+   "2019",
+   "2024"
+  ],
+  "dias_fuertes": 456,
+  "correlacion": {
+   "1-3 km": {
+    "r": 0.92,
+    "r_misma_altura": 0.92,
+    "r_desnivel_mayor_300m": null,
+    "r_este_oeste": 0.95,
+    "r_norte_sur": 0.93
+   },
+   "3-6 km": {
+    "r": 0.78,
+    "r_misma_altura": 0.8,
+    "r_desnivel_mayor_300m": 0.7,
+    "r_este_oeste": 0.84,
+    "r_norte_sur": 0.73
+   },
+   "6-9 km": {
+    "r": 0.63,
+    "r_misma_altura": 0.68,
+    "r_desnivel_mayor_300m": 0.56,
+    "r_este_oeste": 0.68,
+    "r_norte_sur": 0.58
+   },
+   "9-13 km": {
+    "r": 0.46,
+    "r_misma_altura": 0.54,
+    "r_desnivel_mayor_300m": 0.4,
+    "r_este_oeste": 0.5,
+    "r_norte_sur": 0.38
+   },
+   "13-18 km": {
+    "r": 0.32,
+    "r_misma_altura": 0.4,
+    "r_desnivel_mayor_300m": 0.25,
+    "r_este_oeste": 0.33,
+    "r_norte_sur": 0.21
+   }
+  },
+  "spearman_con_parametrico": 0.7026,
+  "top10_comun": 0.88,
+  "mejor": {
+   "lon": -90.328,
+   "lat": -0.666,
+   "z_gar_m": 521.996,
+   "voi_gar_pct": 59.528,
+   "frecuencia_top10": 1.0,
+   "voi_parametrico_pct": 35.302,
+   "voi_gar_con_guayabillos": 54.881
+  }
+ }
+}
