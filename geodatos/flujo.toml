@@ -471,6 +471,33 @@ salidas = ["estudios/santa-cruz-evacuacion/datos/resumen_rutas.json", "estudios/
            "estudios/santa-cruz-evacuacion/datos/rutas/zonas_navegables.geojson", "estudios/santa-cruz-evacuacion/datos/rutas/sensibilidad.csv",
            "estudios/santa-cruz-evacuacion/datos/rutas/verificacion_campo.geojson", "estudios/santa-cruz-evacuacion/datos/rutas/indicios_rescate.geojson"]
 
+[pasos.evacuacion_capas]
+script = "50_evacuacion_capas.py"
+nota = "Capas finales de refugios y evacuación de Santa Cruz, con campos en español (~1 min; no se publica)"
+codigo = ["scripts/46_evacuacion_base.py", "scripts/47_evacuacion_rutas.py"]
+entradas = ["estudios/santa-cruz-evacuacion/datos/red_vial.geojson", "estudios/santa-cruz-evacuacion/datos/peligro_tramos.csv", "estudios/santa-cruz-evacuacion/datos/refugios_candidatos.geojson",
+            "estudios/santa-cruz-evacuacion/datos/demanda_viviendas.geojson", "estudios/santa-cruz-evacuacion/datos/resumen.json", "estudios/santa-cruz-evacuacion/datos/resumen_rutas.json",
+            "estudios/santa-cruz-evacuacion/datos/rutas/*.geojson", "estudios/santa-cruz-evacuacion/datos/insumos/modelo2d_30oct_maximos.npz",
+            "capas/final/barrios.geojson", "capas/final/manzanas_inec.geojson"]
+salidas = ["estudios/santa-cruz-evacuacion/capas/*.geojson", "estudios/santa-cruz-evacuacion/capas/resumen_capas.json"]
+
+[pasos.evacuacion_atlas]
+script = "51_evacuacion_atlas.py"
+nota = "Láminas del atlas de evacuación de Santa Cruz (local, ~15 s; no se publica)"
+codigo = ["scripts/50_evacuacion_capas.py"]
+entradas = ["estudios/santa-cruz-evacuacion/capas/*.geojson", "estudios/santa-cruz-evacuacion/capas/resumen_capas.json", "estudios/santa-cruz-evacuacion/datos/resumen.json", "estudios/santa-cruz-evacuacion/datos/resumen_rutas.json",
+            "estudios/santa-cruz-evacuacion/datos/red_vial.geojson", "capas/final/barrios.geojson", "capas/dem/santa_cruz_susc_inundacion.geojson"]
+salidas = ["estudios/santa-cruz-evacuacion/figuras/atlas/*.png", "estudios/santa-cruz-evacuacion/figuras/cifras_atlas.json"]
+
+[pasos.evacuacion_informe]
+script = "52_evacuacion_informe.py"
+nota = "PDF del estudio de refugios y evacuación de Santa Cruz, con cada cifra leída de los JSON (texto y PDF locales; no se publica)"
+codigo = ["scripts/14_cascada_informe.py", "scripts/50_evacuacion_capas.py"]
+entradas = ["estudios/santa-cruz-evacuacion/texto/*", "estudios/santa-cruz-evacuacion/figuras/atlas/*.png", "estudios/santa-cruz-evacuacion/figuras/cifras_atlas.json", "estudios/santa-cruz-evacuacion/datos/resumen.json", "estudios/santa-cruz-evacuacion/datos/resumen_rutas.json",
+            "estudios/santa-cruz-evacuacion/datos/hechos_historicos.json", "estudios/santa-cruz-evacuacion/datos/rutas/refugios_evaluados.geojson", "estudios/santa-cruz-evacuacion/datos/rutas/sensibilidad.csv",
+            "estudios/santa-cruz-evacuacion/capas/resumen_capas.json"]
+salidas = ["estudios/santa-cruz-evacuacion/Informe_Santa_Cruz_refugios_y_evacuacion.pdf", "estudios/santa-cruz-evacuacion/resumen_informe.json"]
+
 [pasos.mapas]
 script = "10_publicar_web.py"
 nota = "Genera publicar/mapas con las capas de los estudios (no publica)"

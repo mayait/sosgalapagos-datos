@@ -1,0 +1,3170 @@
+{
+ "informe": "Informe_Santa_Cruz_refugios_y_evacuacion.pdf",
+ "fecha": "2026-12-23",
+ "nota": "Cada cifra del PDF y de las láminas, con el archivo (relativo a este directorio) y la ruta de donde se lee. Las cita el texto; no se escriben a mano.",
+ "texto": [
+  {
+   "donde": "00_resumen.md",
+   "valor": 7362,
+   "texto": "7 362",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/plan, pie/personas_sin_refugio"
+  },
+  {
+   "donde": "00_resumen.md",
+   "valor": 17233,
+   "texto": "17 233",
+   "archivo": "datos/resumen.json",
+   "ruta": "B:demanda/personas"
+  },
+  {
+   "donde": "00_resumen.md",
+   "valor": 3781,
+   "texto": "3 781",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_bajo, pie/personas_sin_refugio"
+  },
+  {
+   "donde": "00_resumen.md",
+   "valor": 8306,
+   "texto": "8 306",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/estres, pie/personas_sin_refugio"
+  },
+  {
+   "donde": "00_resumen.md",
+   "valor": 6000,
+   "texto": "6 000",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/plan, pie/personas_en_calle_cortada"
+  },
+  {
+   "donde": "00_resumen.md",
+   "valor": 1362,
+   "texto": "1 362",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/plan, pie/personas_encerradas_en_isla_sin_refugio"
+  },
+  {
+   "donde": "00_resumen.md",
+   "valor": 10157,
+   "texto": "10 157",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/plan, pie_vulnerable/personas_sin_refugio"
+  },
+  {
+   "donde": "00_resumen.md",
+   "valor": 0.15,
+   "texto": "0,15",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:modos/umbrales/pie_vulnerable/calado_m"
+  },
+  {
+   "donde": "00_resumen.md",
+   "valor": "1.000",
+   "archivo": "datos/hechos_historicos.json",
+   "ruta": [
+    "h077"
+   ]
+  },
+  {
+   "donde": "00_resumen.md",
+   "valor": 4345,
+   "texto": "4 345",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/hospital_en_seco/0/valor"
+  },
+  {
+   "donde": "00_resumen.md",
+   "valor": 6109,
+   "texto": "6 109",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramo_decisivo/por_escenario/b_central, pie/personas_sin_refugio_si_esta_cortado"
+  },
+  {
+   "donde": "00_resumen.md",
+   "valor": 4294,
+   "texto": "4 294",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramo_decisivo/por_escenario/b_central, pie/personas_sin_refugio_si_sigue_abierto"
+  },
+  {
+   "donde": "10_pregunta_datos_metodo.md",
+   "valor": 9.8,
+   "texto": "9,8",
+   "archivo": "datos/resumen.json",
+   "ruta": "B:peligro/observado_si/21nov/km"
+  },
+  {
+   "donde": "10_pregunta_datos_metodo.md",
+   "valor": 5.1,
+   "texto": "5,1",
+   "archivo": "capas/resumen_capas.json",
+   "ruta": "C:km_observados/2026-11-21, según reportes, calle sin precisar"
+  },
+  {
+   "donde": "10_pregunta_datos_metodo.md",
+   "valor": 17233,
+   "texto": "17 233",
+   "archivo": "datos/resumen.json",
+   "ruta": "B:demanda/personas"
+  },
+  {
+   "donde": "10_pregunta_datos_metodo.md",
+   "valor": 5392,
+   "texto": "5 392",
+   "archivo": "datos/resumen.json",
+   "ruta": "B:demanda/viviendas_sngr"
+  },
+  {
+   "donde": "10_pregunta_datos_metodo.md",
+   "valor": 15604,
+   "texto": "15 604",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:poblacion/contraste_manzanas_inec/personas"
+  },
+  {
+   "donde": "10_pregunta_datos_metodo.md",
+   "valor": 442.1,
+   "texto": "442,1",
+   "archivo": "datos/resumen.json",
+   "ruta": "B:red/por_isla/Santa Cruz/km"
+  },
+  {
+   "donde": "10_pregunta_datos_metodo.md",
+   "valor": 0.5,
+   "texto": "0,5",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:modos/umbrales/pie/calado_m"
+  },
+  {
+   "donde": "10_pregunta_datos_metodo.md",
+   "valor": 0.4,
+   "texto": "0,4",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:modos/umbrales/pie/hv_m2s"
+  },
+  {
+   "donde": "10_pregunta_datos_metodo.md",
+   "valor": 0.15,
+   "texto": "0,15",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:modos/umbrales/pie_vulnerable/calado_m"
+  },
+  {
+   "donde": "10_pregunta_datos_metodo.md",
+   "valor": 0.4,
+   "texto": "0,4",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:modos/umbrales/pie_vulnerable/hv_m2s"
+  },
+  {
+   "donde": "10_pregunta_datos_metodo.md",
+   "valor": 0.3,
+   "texto": "0,3",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:modos/umbrales/liviano/calado_m"
+  },
+  {
+   "donde": "10_pregunta_datos_metodo.md",
+   "valor": 0.3,
+   "texto": "0,3",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:modos/umbrales/liviano/hv_m2s"
+  },
+  {
+   "donde": "10_pregunta_datos_metodo.md",
+   "valor": 0.6,
+   "texto": "0,6",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:modos/umbrales/emergencia/calado_m"
+  },
+  {
+   "donde": "10_pregunta_datos_metodo.md",
+   "valor": 0.6,
+   "texto": "0,6",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:modos/umbrales/emergencia/hv_m2s"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 17233,
+   "texto": "17 233",
+   "archivo": "datos/resumen.json",
+   "ruta": "B:demanda/personas"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 3781,
+   "texto": "3 781",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_bajo, pie/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 3428,
+   "texto": "3 428",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_bajo, pie/personas_en_calle_cortada"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 353,
+   "texto": "353",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_bajo, pie/personas_encerradas_en_isla_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 6109,
+   "texto": "6 109",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_central, pie/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 4087,
+   "texto": "4 087",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_central, pie/personas_en_calle_cortada"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 2022,
+   "texto": "2 022",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_central, pie/personas_encerradas_en_isla_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 6572,
+   "texto": "6 572",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_alto, pie/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 4478,
+   "texto": "4 478",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_alto, pie/personas_en_calle_cortada"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 2094,
+   "texto": "2 094",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_alto, pie/personas_encerradas_en_isla_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 5390,
+   "texto": "5 390",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/obs_21nov, pie/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 4665,
+   "texto": "4 665",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/obs_21nov, pie/personas_en_calle_cortada"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 725,
+   "texto": "725",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/obs_21nov, pie/personas_encerradas_en_isla_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 7362,
+   "texto": "7 362",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/plan, pie/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 6000,
+   "texto": "6 000",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/plan, pie/personas_en_calle_cortada"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 1362,
+   "texto": "1 362",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/plan, pie/personas_encerradas_en_isla_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 8306,
+   "texto": "8 306",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/estres, pie/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 6604,
+   "texto": "6 604",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/estres, pie/personas_en_calle_cortada"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 1702,
+   "texto": "1 702",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/estres, pie/personas_encerradas_en_isla_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 6000,
+   "texto": "6 000",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/plan, pie/personas_en_calle_cortada"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 7362,
+   "texto": "7 362",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/plan, pie/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 7206,
+   "texto": "7 206",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/plan, pie/personas_sin_refugio_si_salen_por_el_extremo_seco"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 3781,
+   "texto": "3 781",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_bajo, pie/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 7885,
+   "texto": "7 885",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_bajo, pie_vulnerable/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 6597,
+   "texto": "6 597",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_bajo, liviano/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 3639,
+   "texto": "3 639",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_bajo, emergencia/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 6109,
+   "texto": "6 109",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_central, pie/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 10136,
+   "texto": "10 136",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_central, pie_vulnerable/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 7428,
+   "texto": "7 428",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_central, liviano/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 4264,
+   "texto": "4 264",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_central, emergencia/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 6572,
+   "texto": "6 572",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_alto, pie/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 10250,
+   "texto": "10 250",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_alto, pie_vulnerable/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 7701,
+   "texto": "7 701",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_alto, liviano/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 6253,
+   "texto": "6 253",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_alto, emergencia/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 5390,
+   "texto": "5 390",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/obs_21nov, pie/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 5390,
+   "texto": "5 390",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/obs_21nov, pie_vulnerable/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 5688,
+   "texto": "5 688",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/obs_21nov, liviano/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 5523,
+   "texto": "5 523",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/obs_21nov, emergencia/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 7362,
+   "texto": "7 362",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/plan, pie/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 10157,
+   "texto": "10 157",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/plan, pie_vulnerable/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 8534,
+   "texto": "8 534",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/plan, liviano/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 6567,
+   "texto": "6 567",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/plan, emergencia/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 8306,
+   "texto": "8 306",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/estres, pie/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 10387,
+   "texto": "10 387",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/estres, pie_vulnerable/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 9142,
+   "texto": "9 142",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/estres, liviano/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 8244,
+   "texto": "8 244",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/estres, emergencia/personas_sin_refugio"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 1776,
+   "texto": "1 776",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/islas_sin_candidato/escenario=b_central,solo_candidato_inundado=RF-02/personas"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": "LA UNION (862); LAS ORQUIDEAS (485); LA CASCADA (272); LOS CACTUS (87)",
+   "texto": "La Unión (862); Las Orquídeas (485); La Cascada (272); Los Cactus (87)",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/islas_sin_candidato/escenario=b_central,solo_candidato_inundado=RF-02/barrios"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 244,
+   "texto": "244",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/islas_sin_candidato/escenario=obs_21nov,isla=3/personas"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": "EL BOSQUE (237); Bella Vista (fuera de barrios) (3); MIRAMAR (3)",
+   "texto": "El Bosque (237); Bellavista, fuera de barrios (3); Miramar (3)",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/islas_sin_candidato/escenario=obs_21nov,isla=3/barrios"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 237,
+   "texto": "237",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/islas_sin_candidato/escenario=obs_21nov,isla=4/personas"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": "ESCALESIA (233); Puerto Ayora (fuera de barrios) (4)",
+   "texto": "Escalesia (233); Puerto Ayora (fuera de barrios) (4)",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/islas_sin_candidato/escenario=obs_21nov,isla=4/barrios"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 61,
+   "texto": "61",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/islas_sin_candidato/escenario=obs_21nov,isla=5/personas"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": "PELIKAN BAY (36); EL EDEN (25)",
+   "texto": "Pelican Bay (36); El Edén (25)",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/islas_sin_candidato/escenario=obs_21nov,isla=5/barrios"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 428,
+   "texto": "428",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/islas_sin_candidato/escenario=plan,isla=3/personas"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": "LA UNION (283); LOS CACTUS (87); MATAZARNOS (58)",
+   "texto": "La Unión (283); Los Cactus (87); Matazarnos (58)",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/islas_sin_candidato/escenario=plan,isla=3/barrios"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 346,
+   "texto": "346",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/islas_sin_candidato/escenario=plan,isla=5/personas"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": "LA UNION (268); LAS ORQUIDEAS (78)",
+   "texto": "La Unión (268); Las Orquídeas (78)",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/islas_sin_candidato/escenario=plan,isla=5/barrios"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 217,
+   "texto": "217",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/islas_sin_candidato/escenario=plan,isla=6/personas"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": "EL BOSQUE (210); Bella Vista (fuera de barrios) (3); MIRAMAR (3)",
+   "texto": "El Bosque (210); Bellavista, fuera de barrios (3); Miramar (3)",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/islas_sin_candidato/escenario=plan,isla=6/barrios"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 59,
+   "texto": "59",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/islas_sin_candidato/escenario=plan,isla=8/personas"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": "LOS ARRAYANES (59)",
+   "texto": "Los Arrayanes (59)",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/islas_sin_candidato/escenario=plan,isla=8/barrios"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 47,
+   "texto": "47",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramo_decisivo/longitud_m"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 0.92,
+   "texto": "0,92",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramo_decisivo/calado_b_central_m"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 6109,
+   "texto": "6 109",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramo_decisivo/por_escenario/b_central, pie/personas_sin_refugio_si_esta_cortado"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 4294,
+   "texto": "4 294",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramo_decisivo/por_escenario/b_central, pie/personas_sin_refugio_si_sigue_abierto"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 7362,
+   "texto": "7 362",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramo_decisivo/por_escenario/plan, pie/personas_sin_refugio_si_esta_cortado"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 6894,
+   "texto": "6 894",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramo_decisivo/por_escenario/plan, pie/personas_sin_refugio_si_sigue_abierto"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 562,
+   "texto": "562",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:dinamica/b_central/ruta_se_corta_antes_de_10_cm_en_la_vivienda/rango/0"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 2421,
+   "texto": "2 421",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:dinamica/b_central/ruta_se_corta_antes_de_10_cm_en_la_vivienda/rango/1"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 1947,
+   "texto": "1 947",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:dinamica/b_central/ruta_se_corta_antes_de_10_cm_en_la_vivienda/casos/hora temprana, sin RF-01 ni RF-02/aparte_la_casa_nunca_se_moja"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 22,
+   "texto": "22",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:robustez_a_pie/pruebas"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 2132,
+   "texto": "2 132",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:robustez_a_pie/sin_refugio_en_todas_las_pruebas"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 8385,
+   "texto": "8 385",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:robustez_a_pie/con_refugio_en_todas_las_pruebas"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 6670,
+   "texto": "6 670",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:robustez_a_pie/depende_del_escenario"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 4327,
+   "texto": "4 327",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:infiltracion/personas_sin_refugio/b_central_F35, pie"
+  },
+  {
+   "donde": "20_resultados.md",
+   "valor": 7719,
+   "texto": "7 719",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:infiltracion/personas_sin_refugio/b_central_F10, pie"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": 44,
+   "texto": "44",
+   "archivo": "capas/resumen_capas.json",
+   "ruta": "C:sitios_evaluados"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": 8,
+   "texto": "8",
+   "archivo": "capas/resumen_capas.json",
+   "ruta": "C:sitios_por_papel/no_proponer"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": 2,
+   "texto": "2",
+   "archivo": "capas/resumen_capas.json",
+   "ruta": "C:sitios_por_papel/solo_punto_de_encuentro"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": [
+    "RF-03",
+    "RF-05",
+    "RF-06",
+    "RF-07",
+    "RF-16",
+    "RF-26",
+    "RF-36"
+   ],
+   "texto": "7",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/conjunto_minimo"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": 320,
+   "texto": "320",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/numero_de_soluciones_del_mismo_tamano"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": [
+    "RF-03",
+    "RF-16",
+    "RF-26"
+   ],
+   "texto": "Casa de los Mormones, Unidad Educativa Tomás de Berlanga, Plaza de toros de Bellavista",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/siempre_presentes"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": [
+    "RF-03",
+    "RF-05",
+    "RF-06",
+    "RF-07",
+    "RF-16"
+   ],
+   "texto": "5",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/conjunto_minimo_sin_cierres_por_relato"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": "65",
+   "archivo": "datos/hechos_historicos.json",
+   "ruta": [
+    "h075"
+   ]
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": 0.11,
+   "texto": "0,11",
+   "archivo": "datos/rutas/refugios_evaluados.geojson",
+   "ruta": "F:RF-03/calado_b_central_en_huella_m"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": 0.46,
+   "texto": "0,46",
+   "archivo": "datos/rutas/refugios_evaluados.geojson",
+   "ruta": "F:RF-03/calado_b_alto_alrededor_m"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": [
+    "RF-08",
+    "RF-09",
+    "RF-15",
+    "RF-22",
+    "RF-23",
+    "RF-32",
+    "RF-39",
+    "RF-42",
+    "RF-43"
+   ],
+   "texto": "9",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/alternativas_equivalentes/RF-07"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": [
+    "RF-17"
+   ],
+   "texto": "Escuela Caupolicán Marín (Bellavista)",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/alternativas_equivalentes/RF-05"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": "13",
+   "archivo": "datos/hechos_historicos.json",
+   "ruta": [
+    "h082"
+   ]
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": "21",
+   "archivo": "datos/hechos_historicos.json",
+   "ruta": [
+    "h082"
+   ]
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": [
+    "RF-18",
+    "RF-19",
+    "RF-20",
+    "RF-30",
+    "RF-37",
+    "RF-38",
+    "RF-44"
+   ],
+   "texto": "7",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/alternativas_equivalentes/RF-06"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": [
+    "RF-31"
+   ],
+   "texto": "GAD Parroquial de Bellavista",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/alternativas_equivalentes/RF-36"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": 0.29,
+   "texto": "0,29",
+   "archivo": "datos/rutas/refugios_evaluados.geojson",
+   "ruta": "F:RF-36/calado_b_central_en_huella_m"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": 0.75,
+   "texto": "0,75",
+   "archivo": "datos/rutas/refugios_evaluados.geojson",
+   "ruta": "F:RF-02/calado_b_central_en_huella_m"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": 1776,
+   "texto": "1 776",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/islas_sin_candidato/escenario=b_central,solo_candidato_inundado=RF-02/personas"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": "221",
+   "archivo": "datos/hechos_historicos.json",
+   "ruta": [
+    "h079"
+   ]
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": "143",
+   "archivo": "bibliografía",
+   "ruta": [
+    "SitRep 05 SNGR"
+   ]
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": 0.87,
+   "texto": "0,87",
+   "archivo": "datos/rutas/refugios_evaluados.geojson",
+   "ruta": "F:RF-01/calado_b_central_en_huella_m"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": "1.000",
+   "archivo": "datos/hechos_historicos.json",
+   "ruta": [
+    "h077"
+   ]
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": 11125,
+   "texto": "11 125",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/capacidad/por_escenario/b_central, pie/personas_con_camino_a_un_candidato"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": 9872,
+   "texto": "9 872",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/capacidad/por_escenario/plan, pie/personas_con_camino_a_un_candidato"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": 3.5,
+   "texto": "3,5",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/capacidad/m2_por_persona"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": 2981,
+   "texto": "2 981",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/capacidad/por_escenario/b_central, pie/plazas_de_esos_candidatos"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": 63,
+   "texto": "63",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:rutas_de_tsunami_con_agua/agua_observada_21nov/de"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": 13,
+   "texto": "13",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:rutas_de_tsunami_con_agua/agua_observada_21nov/rutas_con_mas_de_20_m"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": 19,
+   "texto": "19",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:rutas_de_tsunami_con_agua/modelo_b_central_corta_a_pie/rutas_con_mas_de_20_m"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "José Joaquín de Olmedo",
+   "texto": "José Joaquín de Olmedo",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/0/calle"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "EL EDEN",
+   "texto": "El Edén",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/0/barrio"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 547,
+   "texto": "547",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/0/valor"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 547,
+   "texto": "547",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/0/en_auto"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "Avenida Galápagos",
+   "texto": "Av. Galápagos",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/1/calle"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "LA UNION",
+   "texto": "La Unión",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/1/barrio"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 357,
+   "texto": "357",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/1/valor"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 357,
+   "texto": "357",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/1/en_auto"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "Vía Occidental",
+   "texto": "Vía Occidental",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/2/calle"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": null,
+   "texto": "Fuera de barrios",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/2/barrio"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 275,
+   "texto": "275",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/2/valor"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 215,
+   "texto": "215",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/2/en_auto"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "Ignacio Hernández",
+   "texto": "Ignacio Hernández",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/3/calle"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "LA UNION",
+   "texto": "La Unión",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/3/barrio"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 249,
+   "texto": "249",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/3/valor"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 249,
+   "texto": "249",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/3/en_auto"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "José de Villamil",
+   "texto": "José de Villamil",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/4/calle"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "EL EDEN",
+   "texto": "El Edén",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/4/barrio"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 241,
+   "texto": "241",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/4/valor"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 241,
+   "texto": "241",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/4/en_auto"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "Scalesia",
+   "texto": "Scalesia",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/5/calle"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "LOS ARRAYANES",
+   "texto": "Los Arrayanes",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/5/barrio"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 166,
+   "texto": "166",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/5/valor"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 166,
+   "texto": "166",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_a_pie/5/en_auto"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "Avenida Baltra",
+   "texto": "Av. Baltra",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/0/calle"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "PAMPAS COLORADAS",
+   "texto": "Pampas Coloradas",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/0/barrio"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 1206,
+   "texto": "1 206",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/0/valor"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 0,
+   "texto": "0",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/0/a_pie"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "José Joaquín de Olmedo",
+   "texto": "José Joaquín de Olmedo",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/1/calle"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "EL EDEN",
+   "texto": "El Edén",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/1/barrio"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 547,
+   "texto": "547",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/1/valor"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 547,
+   "texto": "547",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/1/a_pie"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "Avenida Galápagos",
+   "texto": "Av. Galápagos",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/2/calle"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "LA UNION",
+   "texto": "La Unión",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/2/barrio"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 357,
+   "texto": "357",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/2/valor"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 357,
+   "texto": "357",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/2/a_pie"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "Troncal Insular",
+   "texto": "Troncal Insular",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/3/calle"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": null,
+   "texto": "Fuera de barrios",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/3/barrio"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 313,
+   "texto": "313",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/3/valor"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 20,
+   "texto": "20",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/3/a_pie"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "Ignacio Hernández",
+   "texto": "Ignacio Hernández",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/4/calle"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "LA UNION",
+   "texto": "La Unión",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/4/barrio"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 249,
+   "texto": "249",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/4/valor"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 249,
+   "texto": "249",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/4/a_pie"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "José de Villamil",
+   "texto": "José de Villamil",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/5/calle"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "EL EDEN",
+   "texto": "El Edén",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/5/barrio"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 241,
+   "texto": "241",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/5/valor"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 241,
+   "texto": "241",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/con_agua_en_auto/5/a_pie"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 40,
+   "texto": "40",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/cuadras_de_50_o_mas_a_pie"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 91,
+   "texto": "91",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/cuadras_de_50_o_mas_en_auto"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 4345,
+   "texto": "4 345",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramos_criticos/hospital_en_seco/0/valor"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 26.8,
+   "texto": "26,8",
+   "archivo": "capas/resumen_capas.json",
+   "ruta": "C:calles_libres_km/a/total"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 19.4,
+   "texto": "19,4",
+   "archivo": "capas/resumen_capas.json",
+   "ruta": "C:calles_libres_km/a/por_verificar"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 5.0,
+   "texto": "5,0",
+   "archivo": "capas/resumen_capas.json",
+   "ruta": "C:calles_libres_km/b/total"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 0.6,
+   "texto": "0,6",
+   "archivo": "capas/resumen_capas.json",
+   "ruta": "C:calles_libres_km/b/por_verificar"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 21.4,
+   "texto": "21,4",
+   "archivo": "capas/resumen_capas.json",
+   "ruta": "C:calles_libres_km/c/total"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 14.6,
+   "texto": "14,6",
+   "archivo": "capas/resumen_capas.json",
+   "ruta": "C:calles_libres_km/c/por_verificar"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 12.19,
+   "texto": "12,2",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:calles_libres/a/km_fuera_del_modelo"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 17.49,
+   "texto": "17,49",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:calles_libres/a/km_prioridad_1"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 7.63,
+   "texto": "7,63",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:calles_libres/a/km_prioridad_1_a_pie"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 9.85,
+   "texto": "9,85",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:calles_libres/a/km_prioridad_1_solo_en_auto"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 1.37,
+   "texto": "1,4",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:calles_libres/a/km_que_tambien_son_cauce"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 0.19,
+   "texto": "0,2",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:calles_libres/b/km_que_tambien_son_cauce"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 0.93,
+   "texto": "0,93",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:calles_libres/a/km_solo_a_pie_y_con_agua"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 5076,
+   "texto": "5 076",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:botes/zonas/0/personas"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "Piquero",
+   "texto": "Piquero",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:botes/puntos/0/calle_seca"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "LA UNION",
+   "texto": "La Unión",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:botes/puntos/0/barrio"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 2504,
+   "texto": "2 504",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:botes/puntos/0/personas_mas_cercanas"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 1519,
+   "texto": "1 519",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:botes/puntos/0/dist_desde_bomberos_m"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 1728,
+   "texto": "1 728",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:botes/puntos/0/dist_desde_muelle_m"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "Ignacio Hernández",
+   "texto": "Ignacio Hernández",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:botes/puntos/1/calle_seca"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "LA UNION",
+   "texto": "La Unión",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:botes/puntos/1/barrio"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 2197,
+   "texto": "2 197",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:botes/puntos/1/personas_mas_cercanas"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 2100,
+   "texto": "2 100",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:botes/puntos/1/dist_desde_bomberos_m"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 2309,
+   "texto": "2 309",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:botes/puntos/1/dist_desde_muelle_m"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "18 de Febrero",
+   "texto": "18 de Febrero",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:botes/puntos/2/calle_seca"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": "EL EDEN",
+   "texto": "El Edén",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:botes/puntos/2/barrio"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 374,
+   "texto": "374",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:botes/puntos/2/personas_mas_cercanas"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 1383,
+   "texto": "1 383",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:botes/puntos/2/dist_desde_bomberos_m"
+  },
+  {
+   "donde": "40_tramos_calles_botes.md",
+   "valor": 1019,
+   "texto": "1 019",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:botes/puntos/2/dist_desde_muelle_m"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": "Curva Brava",
+   "texto": "Curva Brava",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/0/lugar"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": "05:42",
+   "texto": "05:42",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/0/desde"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": "11:02",
+   "texto": "11:02",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/0/hasta"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": 5.3,
+   "texto": "5,3",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/0/horas"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": "Curva Brava",
+   "texto": "Curva Brava",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/1/lugar"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": "08:20",
+   "texto": "08:20",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/1/desde"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": "12:10",
+   "texto": "12:10",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/1/hasta"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": 3.8,
+   "texto": "3,8",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/1/horas"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": "El Bosque",
+   "texto": "El Bosque",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/2/lugar"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": "05:27",
+   "texto": "05:27",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/2/desde"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": "08:03",
+   "texto": "08:03",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/2/hasta"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": 2.6,
+   "texto": "2,6",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/2/horas"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": "La Unión: unas 100 personas sin acceso de autos",
+   "texto": "La Unión: unas 100 personas sin acceso de autos",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/3/lugar"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": "05:49",
+   "texto": "05:49",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/3/desde"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": "después de las 18:10",
+   "texto": "después de las 18:10",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/3/hasta"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": ">12",
+   "texto": ">12",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/3/horas"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": "Ignacio Hernández",
+   "texto": "Ignacio Hernández",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/4/lugar"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": "06:29",
+   "texto": "06:29",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/4/desde"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": "después de las 12:32",
+   "texto": "después de las 12:32",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/4/hasta"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": ">6",
+   "texto": ">6",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/4/horas"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": "Calle Miconia, tapada por una palizada",
+   "texto": "Calle Miconia, tapada por una palizada",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/5/lugar"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": "21-nov",
+   "texto": "21-nov",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/5/desde"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": "después del 23-nov a las 11:31",
+   "texto": "después del 23-nov a las 11:31",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/5/hasta"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": ">48",
+   "texto": ">48",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:duracion_observada/cierres/5/horas"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": 4264,
+   "texto": "4 264",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:escenarios/b_central, emergencia/personas_sin_refugio"
+  },
+  {
+   "donde": "50_duracion_limites.md",
+   "valor": 6119,
+   "texto": "6 119",
+   "archivo": "datos/rutas/sensibilidad.csv",
+   "ruta": "S:escenario=b_central,modo=emergencia,prueba=carga total h+v²/2g ≥ 0;6 con v ≤ 3/personas_sin_refugio"
+  },
+  {
+   "donde": "60_verificacion.md",
+   "valor": 6109,
+   "texto": "6 109",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramo_decisivo/por_escenario/b_central, pie/personas_sin_refugio_si_esta_cortado"
+  },
+  {
+   "donde": "60_verificacion.md",
+   "valor": 4294,
+   "texto": "4 294",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:tramo_decisivo/por_escenario/b_central, pie/personas_sin_refugio_si_sigue_abierto"
+  },
+  {
+   "donde": "60_verificacion.md",
+   "valor": 1776,
+   "texto": "1 776",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/islas_sin_candidato/escenario=b_central,solo_candidato_inundado=RF-02/personas"
+  }
+ ],
+ "laminas": [
+  {
+   "donde": "atlas/m01",
+   "que": "plan: personas_sin_refugio",
+   "valor": 7362,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "escenarios",
+    "plan, pie",
+    "personas_sin_refugio"
+   ]
+  },
+  {
+   "donde": "atlas/m01",
+   "que": "población",
+   "valor": 17233,
+   "archivo": "datos/resumen.json",
+   "ruta": [
+    "demanda",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/m01",
+   "que": "plan: personas_en_calle_cortada",
+   "valor": 6000,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "escenarios",
+    "plan, pie",
+    "personas_en_calle_cortada"
+   ]
+  },
+  {
+   "donde": "atlas/m01",
+   "que": "plan: personas_encerradas_en_isla_sin_refugio",
+   "valor": 1362,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "escenarios",
+    "plan, pie",
+    "personas_encerradas_en_isla_sin_refugio"
+   ]
+  },
+  {
+   "donde": "atlas/m01",
+   "que": "b_bajo: personas_sin_refugio",
+   "valor": 3781,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "escenarios",
+    "b_bajo, pie",
+    "personas_sin_refugio"
+   ]
+  },
+  {
+   "donde": "atlas/m01",
+   "que": "estres: personas_sin_refugio",
+   "valor": 8306,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "escenarios",
+    "estres, pie",
+    "personas_sin_refugio"
+   ]
+  },
+  {
+   "donde": "atlas/m04",
+   "que": "tramo P1: José Joaquín de Olmedo",
+   "valor": 547,
+   "archivo": "capas/tramos_criticos.geojson",
+   "ruta": [
+    "w45033588/1",
+    "personas_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/m04",
+   "que": "tramo P2: Avenida Galápagos",
+   "valor": 357,
+   "archivo": "capas/tramos_criticos.geojson",
+   "ruta": [
+    "w239157276/2",
+    "personas_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/m04",
+   "que": "tramo P3: Vía Occidental",
+   "valor": 275,
+   "archivo": "capas/tramos_criticos.geojson",
+   "ruta": [
+    "w68649803/22",
+    "personas_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/m04",
+   "que": "tramo P4: Ignacio Hernández",
+   "valor": 249,
+   "archivo": "capas/tramos_criticos.geojson",
+   "ruta": [
+    "w239137573/2",
+    "personas_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/m04",
+   "que": "tramo P5: José de Villamil",
+   "valor": 241,
+   "archivo": "capas/tramos_criticos.geojson",
+   "ruta": [
+    "w52735321/2",
+    "personas_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/m04",
+   "que": "tramo P6: Scalesia",
+   "valor": 166,
+   "archivo": "capas/tramos_criticos.geojson",
+   "ruta": [
+    "w166505486/1",
+    "personas_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/m04",
+   "que": "tramo A1: Avenida Baltra",
+   "valor": 1206,
+   "archivo": "capas/tramos_criticos.geojson",
+   "ruta": [
+    "w189095503/1",
+    "personas_en_auto"
+   ]
+  },
+  {
+   "donde": "atlas/m04",
+   "que": "tramo A2: José Joaquín de Olmedo",
+   "valor": 547,
+   "archivo": "capas/tramos_criticos.geojson",
+   "ruta": [
+    "w45033588/1",
+    "personas_en_auto"
+   ]
+  },
+  {
+   "donde": "atlas/m04",
+   "que": "tramo A3: Avenida Galápagos",
+   "valor": 357,
+   "archivo": "capas/tramos_criticos.geojson",
+   "ruta": [
+    "w239157276/2",
+    "personas_en_auto"
+   ]
+  },
+  {
+   "donde": "atlas/m04",
+   "que": "tramo A4: Troncal Insular",
+   "valor": 313,
+   "archivo": "capas/tramos_criticos.geojson",
+   "ruta": [
+    "w524398255/8",
+    "personas_en_auto"
+   ]
+  },
+  {
+   "donde": "atlas/m04",
+   "que": "tramo A5: Ignacio Hernández",
+   "valor": 249,
+   "archivo": "capas/tramos_criticos.geojson",
+   "ruta": [
+    "w239137573/2",
+    "personas_en_auto"
+   ]
+  },
+  {
+   "donde": "atlas/m04",
+   "que": "tramo A6: José de Villamil",
+   "valor": 241,
+   "archivo": "capas/tramos_criticos.geojson",
+   "ruta": [
+    "w52735321/2",
+    "personas_en_auto"
+   ]
+  },
+  {
+   "donde": "atlas/m04",
+   "que": "personas sin conexión con el hospital si se corta el corredor en seco",
+   "valor": 4345,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "tramos_criticos",
+    "hospital_en_seco",
+    0,
+    "valor"
+   ]
+  },
+  {
+   "donde": "atlas/m05",
+   "que": "clase a: km total",
+   "valor": 26.8,
+   "archivo": "capas/resumen_capas.json",
+   "ruta": [
+    "calles_libres_km",
+    "a",
+    "total"
+   ]
+  },
+  {
+   "donde": "atlas/m05",
+   "que": "clase a: km por_verificar",
+   "valor": 19.4,
+   "archivo": "capas/resumen_capas.json",
+   "ruta": [
+    "calles_libres_km",
+    "a",
+    "por_verificar"
+   ]
+  },
+  {
+   "donde": "atlas/m05",
+   "que": "clase b: km total",
+   "valor": 5.0,
+   "archivo": "capas/resumen_capas.json",
+   "ruta": [
+    "calles_libres_km",
+    "b",
+    "total"
+   ]
+  },
+  {
+   "donde": "atlas/m05",
+   "que": "clase b: km por_verificar",
+   "valor": 0.6,
+   "archivo": "capas/resumen_capas.json",
+   "ruta": [
+    "calles_libres_km",
+    "b",
+    "por_verificar"
+   ]
+  },
+  {
+   "donde": "atlas/m05",
+   "que": "clase c: km total",
+   "valor": 21.4,
+   "archivo": "capas/resumen_capas.json",
+   "ruta": [
+    "calles_libres_km",
+    "c",
+    "total"
+   ]
+  },
+  {
+   "donde": "atlas/m05",
+   "que": "clase c: km por_verificar",
+   "valor": 14.6,
+   "archivo": "capas/resumen_capas.json",
+   "ruta": [
+    "calles_libres_km",
+    "c",
+    "por_verificar"
+   ]
+  },
+  {
+   "donde": "atlas/m05",
+   "que": "km última salida y cauce",
+   "valor": 1.37,
+   "archivo": "capas/resumen_capas.json",
+   "ruta": [
+    "km_en_conflicto_con_calle_cauce",
+    "ultimas_salidas"
+   ]
+  },
+  {
+   "donde": "atlas/m05",
+   "que": "km botes y cauce",
+   "valor": 0.19,
+   "archivo": "capas/resumen_capas.json",
+   "ruta": [
+    "km_en_conflicto_con_calle_cauce",
+    "acceso_de_botes"
+   ]
+  },
+  {
+   "donde": "atlas/m06",
+   "que": "personas en la zona navegable",
+   "valor": 5076,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "botes",
+    "zonas",
+    0,
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/m06",
+   "que": "BOT-1A: personas más cercanas",
+   "valor": 2504,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "botes",
+    "puntos",
+    0,
+    "personas_mas_cercanas"
+   ]
+  },
+  {
+   "donde": "atlas/m06",
+   "que": "BOT-1B: personas más cercanas",
+   "valor": 2197,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "botes",
+    "puntos",
+    1,
+    "personas_mas_cercanas"
+   ]
+  },
+  {
+   "donde": "atlas/m06",
+   "que": "BOT-1C: personas más cercanas",
+   "valor": 374,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "botes",
+    "puntos",
+    2,
+    "personas_mas_cercanas"
+   ]
+  },
+  {
+   "donde": "atlas/m07",
+   "que": "sin_refugio_en_todas_las_pruebas",
+   "valor": 2132,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "robustez_a_pie",
+    "sin_refugio_en_todas_las_pruebas"
+   ]
+  },
+  {
+   "donde": "atlas/m07",
+   "que": "depende_del_escenario",
+   "valor": 6670,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "robustez_a_pie",
+    "depende_del_escenario"
+   ]
+  },
+  {
+   "donde": "atlas/m07",
+   "que": "con_refugio_en_todas_las_pruebas",
+   "valor": 8385,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "robustez_a_pie",
+    "con_refugio_en_todas_las_pruebas"
+   ]
+  },
+  {
+   "donde": "atlas/m07",
+   "que": "pruebas distintas",
+   "valor": 22,
+   "archivo": "capas/resumen_capas.json",
+   "ruta": [
+    "pruebas_a_pie",
+    "distintas"
+   ]
+  },
+  {
+   "donde": "atlas/g1",
+   "que": "población",
+   "valor": 17233,
+   "archivo": "datos/resumen.json",
+   "ruta": [
+    "demanda",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/g1",
+   "que": "estres: sin candidato a pie",
+   "valor": 8306,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "escenarios",
+    "estres, pie",
+    "personas_sin_refugio"
+   ]
+  },
+  {
+   "donde": "atlas/g1",
+   "que": "plan: sin candidato a pie",
+   "valor": 7362,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "escenarios",
+    "plan, pie",
+    "personas_sin_refugio"
+   ]
+  },
+  {
+   "donde": "graficos/g1",
+   "que": "plan: rango de sensibilidad a pie",
+   "valor": [
+    6005,
+    7979
+   ],
+   "archivo": "datos/rutas/sensibilidad.csv",
+   "ruta": [
+    "plan",
+    "pie",
+    "personas_sin_refugio"
+   ]
+  },
+  {
+   "donde": "atlas/g1",
+   "que": "obs_21nov: sin candidato a pie",
+   "valor": 5390,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "escenarios",
+    "obs_21nov, pie",
+    "personas_sin_refugio"
+   ]
+  },
+  {
+   "donde": "graficos/g1",
+   "que": "obs_21nov: rango de sensibilidad a pie",
+   "valor": [
+    4497,
+    5477
+   ],
+   "archivo": "datos/rutas/sensibilidad.csv",
+   "ruta": [
+    "obs_21nov",
+    "pie",
+    "personas_sin_refugio"
+   ]
+  },
+  {
+   "donde": "atlas/g1",
+   "que": "b_alto: sin candidato a pie",
+   "valor": 6572,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "escenarios",
+    "b_alto, pie",
+    "personas_sin_refugio"
+   ]
+  },
+  {
+   "donde": "graficos/g1",
+   "que": "b_alto: rango de sensibilidad a pie",
+   "valor": [
+    3691,
+    7416
+   ],
+   "archivo": "datos/rutas/sensibilidad.csv",
+   "ruta": [
+    "b_alto",
+    "pie",
+    "personas_sin_refugio"
+   ]
+  },
+  {
+   "donde": "atlas/g1",
+   "que": "b_central: sin candidato a pie",
+   "valor": 6109,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "escenarios",
+    "b_central, pie",
+    "personas_sin_refugio"
+   ]
+  },
+  {
+   "donde": "graficos/g1",
+   "que": "b_central: rango de sensibilidad a pie",
+   "valor": [
+    3368,
+    7100
+   ],
+   "archivo": "datos/rutas/sensibilidad.csv",
+   "ruta": [
+    "b_central",
+    "pie",
+    "personas_sin_refugio"
+   ]
+  },
+  {
+   "donde": "atlas/g1",
+   "que": "b_bajo: sin candidato a pie",
+   "valor": 3781,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "escenarios",
+    "b_bajo, pie",
+    "personas_sin_refugio"
+   ]
+  },
+  {
+   "donde": "graficos/g1",
+   "que": "b_bajo: rango de sensibilidad a pie",
+   "valor": [
+    2587,
+    6271
+   ],
+   "archivo": "datos/rutas/sensibilidad.csv",
+   "ruta": [
+    "b_bajo",
+    "pie",
+    "personas_sin_refugio"
+   ]
+  },
+  {
+   "donde": "graficos/g2",
+   "que": "orden de corte por barrio (solo el orden)",
+   "valor": [
+    "Las Acacias",
+    "Pampas Coloradas",
+    "El Mirador",
+    "La Cascada",
+    "Las Orquídeas",
+    "Los Cactus",
+    "Escalesia",
+    "Los Arrayanes",
+    "Matazarnos",
+    "La Unión",
+    "El Edén",
+    "Pelican Bay"
+   ],
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "dinamica",
+    "orden_de_corte_por_barrio_min_respecto_a_T0"
+   ]
+  },
+  {
+   "donde": "atlas/h1",
+   "que": "La Cascada: personas",
+   "valor": 1274,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "LA CASCADA",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/h1",
+   "que": "La Cascada: sin candidato alcanzable a pie en plan",
+   "valor": 1274,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "LA CASCADA",
+    "sin_refugio_plan_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h1",
+   "que": "La Cascada: ruta tipo antes_del_agua, minutos a pie",
+   "valor": 15,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "La Cascada",
+    "antes_del_agua",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h1",
+   "que": "Las Orquídeas: personas",
+   "valor": 1224,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "LAS ORQUIDEAS",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/h1",
+   "que": "Las Orquídeas: sin candidato alcanzable a pie en plan",
+   "valor": 1224,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "LAS ORQUIDEAS",
+    "sin_refugio_plan_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h1",
+   "que": "Las Orquídeas: ruta tipo antes_del_agua, minutos a pie",
+   "valor": 12,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Las Orquídeas",
+    "antes_del_agua",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h2",
+   "que": "La Unión: personas",
+   "valor": 963,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "LA UNION",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/h2",
+   "que": "La Unión: sin candidato alcanzable a pie en plan",
+   "valor": 963,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "LA UNION",
+    "sin_refugio_plan_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h2",
+   "que": "La Unión: ruta tipo antes_del_agua, minutos a pie",
+   "valor": 10,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "La Unión",
+    "antes_del_agua",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h2",
+   "que": "Los Cactus: personas",
+   "valor": 305,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "LOS CACTUS",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/h2",
+   "que": "Los Cactus: sin candidato alcanzable a pie en plan",
+   "valor": 305,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "LOS CACTUS",
+    "sin_refugio_plan_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h2",
+   "que": "Los Cactus: ruta tipo antes_del_agua, minutos a pie",
+   "valor": 5,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Los Cactus",
+    "antes_del_agua",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h3",
+   "que": "Escalesia: personas",
+   "valor": 817,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "ESCALESIA",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/h3",
+   "que": "Escalesia: sin candidato alcanzable a pie en plan",
+   "valor": 733,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "ESCALESIA",
+    "sin_refugio_plan_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h3",
+   "que": "Escalesia: ruta tipo antes_del_agua, minutos a pie",
+   "valor": 14,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Escalesia",
+    "antes_del_agua",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h3",
+   "que": "Escalesia: ruta tipo con_agua_plan, minutos a pie",
+   "valor": 16,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Escalesia",
+    "con_agua_plan",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h3",
+   "que": "Los Arrayanes: personas",
+   "valor": 532,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "LOS ARRAYANES",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/h3",
+   "que": "Los Arrayanes: sin candidato alcanzable a pie en plan",
+   "valor": 395,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "LOS ARRAYANES",
+    "sin_refugio_plan_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h3",
+   "que": "Los Arrayanes: ruta tipo antes_del_agua, minutos a pie",
+   "valor": 9,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Los Arrayanes",
+    "antes_del_agua",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h3",
+   "que": "Los Arrayanes: ruta tipo con_agua_plan, minutos a pie",
+   "valor": 13,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Los Arrayanes",
+    "con_agua_plan",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h4",
+   "que": "El Edén: personas",
+   "valor": 675,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "EL EDEN",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/h4",
+   "que": "El Edén: sin candidato alcanzable a pie en plan",
+   "valor": 433,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "EL EDEN",
+    "sin_refugio_plan_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h4",
+   "que": "El Edén: ruta tipo antes_del_agua, minutos a pie",
+   "valor": 3,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "El Edén",
+    "antes_del_agua",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h4",
+   "que": "El Edén: ruta tipo con_agua_plan, minutos a pie",
+   "valor": 3,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "El Edén",
+    "con_agua_plan",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h4",
+   "que": "Matazarnos: personas",
+   "valor": 649,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "MATAZARNOS",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/h4",
+   "que": "Matazarnos: sin candidato alcanzable a pie en plan",
+   "valor": 531,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "MATAZARNOS",
+    "sin_refugio_plan_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h4",
+   "que": "Matazarnos: ruta tipo antes_del_agua, minutos a pie",
+   "valor": 7,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Matazarnos",
+    "antes_del_agua",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h4",
+   "que": "Matazarnos: ruta tipo con_agua_plan, minutos a pie",
+   "valor": 4,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Matazarnos",
+    "con_agua_plan",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h4",
+   "que": "Pelican Bay: personas",
+   "valor": 365,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "PELIKAN BAY",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/h4",
+   "que": "Pelican Bay: sin candidato alcanzable a pie en plan",
+   "valor": 106,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "PELIKAN BAY",
+    "sin_refugio_plan_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h4",
+   "que": "Pelican Bay: ruta tipo antes_del_agua, minutos a pie",
+   "valor": 7,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Pelican Bay",
+    "antes_del_agua",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h4",
+   "que": "Pelican Bay: ruta tipo con_agua_plan, minutos a pie",
+   "valor": 6,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Pelican Bay",
+    "con_agua_plan",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h5",
+   "que": "El Mirador: personas",
+   "valor": 1238,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "EL MIRADOR",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/h5",
+   "que": "El Mirador: sin candidato alcanzable a pie en plan",
+   "valor": 81,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "EL MIRADOR",
+    "sin_refugio_plan_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h5",
+   "que": "El Mirador: ruta tipo antes_del_agua, minutos a pie",
+   "valor": 23,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "El Mirador",
+    "antes_del_agua",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h5",
+   "que": "El Mirador: ruta tipo con_agua_plan, minutos a pie",
+   "valor": 27,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "El Mirador",
+    "con_agua_plan",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h5",
+   "que": "Pampas Coloradas: personas",
+   "valor": 1180,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "PAMPAS COLORADAS",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/h5",
+   "que": "Pampas Coloradas: sin candidato alcanzable a pie en plan",
+   "valor": 0,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "PAMPAS COLORADAS",
+    "sin_refugio_plan_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h5",
+   "que": "Pampas Coloradas: ruta tipo antes_del_agua, minutos a pie",
+   "valor": 4,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Pampas Coloradas",
+    "antes_del_agua",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h5",
+   "que": "Pampas Coloradas: ruta tipo con_agua_plan, minutos a pie",
+   "valor": 3,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Pampas Coloradas",
+    "con_agua_plan",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h5",
+   "que": "Las Acacias: personas",
+   "valor": 568,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "LAS ACACIAS",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/h5",
+   "que": "Las Acacias: sin candidato alcanzable a pie en plan",
+   "valor": 81,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "LAS ACACIAS",
+    "sin_refugio_plan_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h5",
+   "que": "Las Acacias: ruta tipo antes_del_agua, minutos a pie",
+   "valor": 4,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Las Acacias",
+    "antes_del_agua",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h5",
+   "que": "Las Acacias: ruta tipo con_agua_plan, minutos a pie",
+   "valor": 4,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Las Acacias",
+    "con_agua_plan",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h6",
+   "que": "El Bosque: personas",
+   "valor": 264,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "EL BOSQUE",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/h6",
+   "que": "El Bosque: sin candidato alcanzable a pie en plan",
+   "valor": 261,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "EL BOSQUE",
+    "sin_refugio_plan_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h6",
+   "que": "El Bosque: ruta tipo antes_del_agua, minutos a pie",
+   "valor": 31,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "El Bosque",
+    "antes_del_agua",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h6",
+   "que": "El Bosque: ruta tipo con_agua_plan, minutos a pie",
+   "valor": 28,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "El Bosque",
+    "con_agua_plan",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h6",
+   "que": "Miramar: personas",
+   "valor": 642,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "MIRAMAR",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/h6",
+   "que": "Miramar: sin candidato alcanzable a pie en plan",
+   "valor": 300,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "MIRAMAR",
+    "sin_refugio_plan_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h6",
+   "que": "Miramar: ruta tipo antes_del_agua, minutos a pie",
+   "valor": 25,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Miramar",
+    "antes_del_agua",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h6",
+   "que": "Miramar: ruta tipo con_agua_plan, minutos a pie",
+   "valor": 29,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Miramar",
+    "con_agua_plan",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h6",
+   "que": "Parque Ecológico Artesanal: personas",
+   "valor": 41,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "PARQUE ECOLOGICO ARTESANAL",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/h6",
+   "que": "Parque Ecológico Artesanal: sin candidato alcanzable a pie en plan",
+   "valor": 27,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "PARQUE ECOLOGICO ARTESANAL",
+    "sin_refugio_plan_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h6",
+   "que": "Parque Ecológico Artesanal: ruta tipo antes_del_agua, minutos a pie",
+   "valor": 41,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Parque Ecológico Artesanal",
+    "antes_del_agua",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h6",
+   "que": "Parque Ecológico Artesanal: ruta tipo con_agua_plan, minutos a pie",
+   "valor": 62,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Parque Ecológico Artesanal",
+    "con_agua_plan",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h6",
+   "que": "Tomás de Berlanga: personas",
+   "valor": 147,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "TOMAS DE BERLANGA",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/h6",
+   "que": "Tomás de Berlanga: sin candidato alcanzable a pie en plan",
+   "valor": 20,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "TOMAS DE BERLANGA",
+    "sin_refugio_plan_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h6",
+   "que": "Tomás de Berlanga: ruta tipo antes_del_agua, minutos a pie",
+   "valor": 18,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Tomás de Berlanga",
+    "antes_del_agua",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h6",
+   "que": "Tomás de Berlanga: ruta tipo con_agua_plan, minutos a pie",
+   "valor": 16,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Tomás de Berlanga",
+    "con_agua_plan",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h7",
+   "que": "Central (Bellavista): personas",
+   "valor": 271,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "CENTRAL (Bellavista)",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/h7",
+   "que": "Central (Bellavista): sin candidato alcanzable a pie en plan",
+   "valor": 74,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "CENTRAL (Bellavista)",
+    "sin_refugio_plan_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h7",
+   "que": "Central (Bellavista): ruta tipo antes_del_agua, minutos a pie",
+   "valor": 2,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Central (Bellavista)",
+    "antes_del_agua",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h7",
+   "que": "Central (Bellavista): ruta tipo con_agua_plan, minutos a pie",
+   "valor": 2,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Central (Bellavista)",
+    "con_agua_plan",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h7",
+   "que": "Gordon Wolf: personas",
+   "valor": 127,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "GORDON WOLF",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/h7",
+   "que": "Gordon Wolf: sin candidato alcanzable a pie en plan",
+   "valor": 48,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "GORDON WOLF",
+    "sin_refugio_plan_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h7",
+   "que": "Gordon Wolf: ruta tipo antes_del_agua, minutos a pie",
+   "valor": 9,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Gordon Wolf",
+    "antes_del_agua",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h7",
+   "que": "Gordon Wolf: ruta tipo con_agua_plan, minutos a pie",
+   "valor": 10,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Gordon Wolf",
+    "con_agua_plan",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h7",
+   "que": "Miconia: personas",
+   "valor": 341,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "MICONIA",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/h7",
+   "que": "Miconia: sin candidato alcanzable a pie en plan",
+   "valor": 56,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "MICONIA",
+    "sin_refugio_plan_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h7",
+   "que": "Miconia: ruta tipo antes_del_agua, minutos a pie",
+   "valor": 7,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Miconia",
+    "antes_del_agua",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h7",
+   "que": "Miconia: ruta tipo con_agua_plan, minutos a pie",
+   "valor": 7,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Miconia",
+    "con_agua_plan",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h7",
+   "que": "Las Palmas: personas",
+   "valor": 224,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "LAS PALMAS",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/h7",
+   "que": "Las Palmas: sin candidato alcanzable a pie en plan",
+   "valor": 0,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "LAS PALMAS",
+    "sin_refugio_plan_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h7",
+   "que": "Las Palmas: ruta tipo antes_del_agua, minutos a pie",
+   "valor": 2,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Las Palmas",
+    "antes_del_agua",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h7",
+   "que": "Las Palmas: ruta tipo con_agua_plan, minutos a pie",
+   "valor": 2,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "Las Palmas",
+    "con_agua_plan",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h7",
+   "que": "13 de Junio: personas",
+   "valor": 182,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "13 DE JUNIO",
+    "personas"
+   ]
+  },
+  {
+   "donde": "atlas/h7",
+   "que": "13 de Junio: sin candidato alcanzable a pie en plan",
+   "valor": 0,
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": [
+    "por_barrio",
+    "13 DE JUNIO",
+    "sin_refugio_plan_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h7",
+   "que": "13 de Junio: ruta tipo antes_del_agua, minutos a pie",
+   "valor": 4,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "13 de Junio",
+    "antes_del_agua",
+    "minutos_a_pie"
+   ]
+  },
+  {
+   "donde": "atlas/h7",
+   "que": "13 de Junio: ruta tipo con_agua_plan, minutos a pie",
+   "valor": 3,
+   "archivo": "capas/rutas_tipo_por_barrio.geojson",
+   "ruta": [
+    "13 de Junio",
+    "con_agua_plan",
+    "minutos_a_pie"
+   ]
+  }
+ ]
+}
