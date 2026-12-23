@@ -364,6 +364,7 @@ entradas = ["@dem_sc", "@dem_scb", "capas/final/barrios.geojson", "capas/final/q
 salidas = ["estudios/santa-cruz/figuras/3d_*.png", "estudios/san-cristobal/figuras/3d_*.png"]
 
 # ------------------------------------------------------------------ dónde poner los próximos pluviómetros (Santa Cruz)
+# Manuales: leen una caché local que no se versiona. Orden: 42 --descargar, 43, 44, 45, 46, 47.
 [pasos.pluviometros_series]
 script = "42_pluviometros_series.py"
 codigo = ["pluviometros_comun.py"]
@@ -377,6 +378,7 @@ salidas = ["estudios/pluviometros/cache/series_5min.pkl", "estudios/pluviometros
 
 [pasos.pluviometros_estructura]
 script = "43_pluviometros_estructura.py"
+manual = true
 codigo = ["pluviometros_comun.py"]
 nota = "Correlación de la lluvia con la distancia y la altura (1, 3, 6 y 24 h), con remuestreo por episodios"
 entradas = ["datos/dem_recortes/santa_cruz_dem.tif", "estudios/pluviometros/cache/series_5min.pkl", "estudios/pluviometros/cache/clima_galapagos_todo.zip"]
@@ -386,6 +388,7 @@ salidas = ["estudios/pluviometros/datos/estructura.json", "estudios/pluviometros
 
 [pasos.pluviometros_eventos]
 script = "44_pluviometros_eventos.py"
+manual = true
 codigo = ["pluviometros_comun.py", "32_tormentas_sinteticas.py"]
 nota = "30-oct y 21-nov: qué estación avisó y con cuánto adelanto; aviso por sitio con las tormentas sintéticas"
 entradas = ["datos/dem_recortes/santa_cruz_dem.tif", "estudios/pluviometros/cache/series_5min.pkl", "estudios/pluviometros/cache/clima_galapagos_todo.zip",
@@ -395,6 +398,7 @@ salidas = ["estudios/pluviometros/datos/eventos.json", "estudios/pluviometros/da
 
 [pasos.pluviometros_valor]
 script = "45_pluviometros_valor.py"
+manual = true
 codigo = ["pluviometros_comun.py"]
 nota = "Validación cruzada, error por cuenca e índice de valor de un pluviómetro nuevo (malla de 500 m y sitios candidatos)"
 entradas = ["datos/dem_recortes/santa_cruz_dem.tif", "estudios/pluviometros/cache/series_5min.pkl", "estudios/pluviometros/cache/clima_galapagos_todo.zip",
@@ -407,6 +411,7 @@ salidas = ["estudios/pluviometros/datos/valor_informacion.json", "estudios/pluvi
 
 [pasos.pluviometros_covariables]
 script = "46_pluviometros_covariables.py"
+manual = true
 codigo = ["pluviometros_comun.py"]
 nota = "Qué aportan el satélite, el pronóstico y la lluvia simulada (GAR; si no está en caché, se salta)"
 entradas = ["datos/dem_recortes/santa_cruz_dem.tif", "estudios/pluviometros/cache/series_5min.pkl", "estudios/pluviometros/cache/clima_galapagos_todo.zip",
@@ -415,6 +420,7 @@ salidas = ["estudios/pluviometros/datos/covariables.json", "estudios/pluviometro
 
 [pasos.pluviometros_figuras]
 script = "47_pluviometros_figuras.py"
+manual = true
 codigo = ["pluviometros_comun.py"]
 nota = "Figuras del estudio de pluviómetros (locales)"
 entradas = ["estudios/pluviometros/datos/correlacion_pares.csv", "estudios/pluviometros/datos/estructura.json", "estudios/pluviometros/datos/valor_informacion_malla_500m.csv",
