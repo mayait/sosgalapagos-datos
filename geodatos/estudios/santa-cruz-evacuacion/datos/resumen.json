@@ -5,6 +5,26 @@
   "km": 555.5,
   "tramos_vehiculares": 9309,
   "km_vehiculares": 400.3,
+  "por_isla": {
+   "Santa Cruz": {
+    "tramos": 10122,
+    "km": 442.1,
+    "tramos_vehiculares": 7530,
+    "km_vehiculares": 324.8,
+    "km_dentro_del_modelo": 166.2,
+    "km_fuera_del_modelo": 274.4,
+    "km_vehiculares_fuera_del_modelo": 181.9
+   },
+   "Baltra": {
+    "tramos": 2677,
+    "km": 113.4,
+    "tramos_vehiculares": 1779,
+    "km_vehiculares": 75.5,
+    "km_dentro_del_modelo": 0.0,
+    "km_fuera_del_modelo": 113.4,
+    "km_vehiculares_fuera_del_modelo": 75.5
+   }
+  },
   "km_igm": 9.1,
   "vias_osm": 1411,
   "km_por_tipo": {
@@ -451,10 +471,9 @@
   "total": 44,
   "semaforo": {
    "agua_modelada_verificar": 7,
-   "revisar": 21,
+   "revisar": 23,
    "sin_modelo": 6,
-   "agua_observada": 8,
-   "sin_objecion_en_los_datos": 2
+   "agua_observada": 8
   },
   "expuesto_observado": {
    "sin_reporte": 32,
@@ -471,12 +490,18 @@
   "aislados_de_sus_vecinos": {
    "b_central": 27,
    "b_alto": 28,
-   "obs_21nov": 9
+   "obs_21nov": 9,
+   "obs_21nov_o_posible": 10,
+   "obs_30oct_2nov": 0,
+   "obs_30oct_2nov_o_posible": 1
   },
   "puerta_cortada": {
    "b_central": 12,
    "b_alto": 14,
-   "obs_21nov": 7
+   "obs_21nov": 7,
+   "obs_21nov_o_posible": 9,
+   "obs_30oct_2nov": 0,
+   "obs_30oct_2nov_o_posible": 0
   },
   "con_capacidad": 1
  },
@@ -501,7 +526,13 @@
     "personas_sin_refugio_b_alto_liviano": 16,
     "personas_sin_refugio_b_alto_emergencia": 16,
     "personas_sin_refugio_obs_21nov_pie": 19,
-    "personas_sin_refugio_obs_21nov_liviano": 16
+    "personas_sin_refugio_obs_21nov_liviano": 16,
+    "personas_sin_refugio_obs_21nov_o_posible_pie": 19,
+    "personas_sin_refugio_obs_21nov_o_posible_liviano": 16,
+    "personas_sin_refugio_obs_30oct_2nov_pie": 19,
+    "personas_sin_refugio_obs_30oct_2nov_liviano": 16,
+    "personas_sin_refugio_obs_30oct_2nov_o_posible_pie": 19,
+    "personas_sin_refugio_obs_30oct_2nov_o_posible_liviano": 16
    },
    "(fuera de barrios) Bella Vista": {
     "viviendas": 762,
@@ -515,7 +546,13 @@
     "personas_sin_refugio_b_alto_liviano": 438,
     "personas_sin_refugio_b_alto_emergencia": 263,
     "personas_sin_refugio_obs_21nov_pie": 35,
-    "personas_sin_refugio_obs_21nov_liviano": 37
+    "personas_sin_refugio_obs_21nov_liviano": 37,
+    "personas_sin_refugio_obs_21nov_o_posible_pie": 94,
+    "personas_sin_refugio_obs_21nov_o_posible_liviano": 97,
+    "personas_sin_refugio_obs_30oct_2nov_pie": 97,
+    "personas_sin_refugio_obs_30oct_2nov_liviano": 98,
+    "personas_sin_refugio_obs_30oct_2nov_o_posible_pie": 149,
+    "personas_sin_refugio_obs_30oct_2nov_o_posible_liviano": 159
    },
    "(fuera de barrios) Puerto Ayora": {
     "viviendas": 9,
@@ -529,7 +566,13 @@
     "personas_sin_refugio_b_alto_liviano": 35,
     "personas_sin_refugio_b_alto_emergencia": 35,
     "personas_sin_refugio_obs_21nov_pie": 35,
-    "personas_sin_refugio_obs_21nov_liviano": 35
+    "personas_sin_refugio_obs_21nov_liviano": 35,
+    "personas_sin_refugio_obs_21nov_o_posible_pie": 35,
+    "personas_sin_refugio_obs_21nov_o_posible_liviano": 35,
+    "personas_sin_refugio_obs_30oct_2nov_pie": 1,
+    "personas_sin_refugio_obs_30oct_2nov_liviano": 1,
+    "personas_sin_refugio_obs_30oct_2nov_o_posible_pie": 1,
+    "personas_sin_refugio_obs_30oct_2nov_o_posible_liviano": 1
    },
    "(fuera de barrios) sin parroquia": {
     "viviendas": 0,
@@ -543,7 +586,13 @@
     "personas_sin_refugio_b_alto_liviano": 0,
     "personas_sin_refugio_b_alto_emergencia": 0,
     "personas_sin_refugio_obs_21nov_pie": 0,
-    "personas_sin_refugio_obs_21nov_liviano": 0
+    "personas_sin_refugio_obs_21nov_liviano": 0,
+    "personas_sin_refugio_obs_21nov_o_posible_pie": 0,
+    "personas_sin_refugio_obs_21nov_o_posible_liviano": 0,
+    "personas_sin_refugio_obs_30oct_2nov_pie": 0,
+    "personas_sin_refugio_obs_30oct_2nov_liviano": 0,
+    "personas_sin_refugio_obs_30oct_2nov_o_posible_pie": 0,
+    "personas_sin_refugio_obs_30oct_2nov_o_posible_liviano": 0
    }
   },
   "viviendas_a_mas_de_100m_de_la_red": 134
@@ -555,13 +604,28 @@
   "b_alto, pie": 6253,
   "b_alto, liviano": 7469,
   "b_alto, emergencia": 5794,
-  "obs_21nov, pie": 4127,
-  "obs_21nov, liviano": 4126
+  "obs_21nov, pie": 4046,
+  "obs_21nov, liviano": 4045,
+  "obs_21nov_o_posible, pie": 5402,
+  "obs_21nov_o_posible, liviano": 5403,
+  "obs_30oct_2nov, pie": 143,
+  "obs_30oct_2nov, liviano": 142,
+  "obs_30oct_2nov_o_posible, pie": 529,
+  "obs_30oct_2nov_o_posible, liviano": 572
+ },
+ "idem, sin descartar sitios que solo inunda el modelo": {
+  "b_central, pie": 5740,
+  "b_central, liviano": 6607,
+  "b_central, emergencia": 3572,
+  "b_alto, pie": 6236,
+  "b_alto, liviano": 7447,
+  "b_alto, emergencia": 5771
  },
  "puerto_ayora_bellavista": {
   "red completa": {
    "unidos": true,
    "km": 6.75,
+   "km_sin_modelo": 0.0,
    "por": {
     "Avenida Padre Julio Herrera · primary": 5.42,
     "Avenida Baltra · primary": 1.01,
@@ -574,6 +638,7 @@
   "sin Curva Brava": {
    "unidos": true,
    "km": 6.92,
+   "km_sin_modelo": 0.0,
    "por": {
     "Avenida Padre Julio Herrera · primary": 5.26,
     "Avenida Baltra · primary": 1.01,
@@ -586,6 +651,7 @@
   "sin camino viejo (alcantarilla, btb-pc1)": {
    "unidos": true,
    "km": 6.75,
+   "km_sin_modelo": 0.0,
    "por": {
     "Avenida Padre Julio Herrera · primary": 5.42,
     "Avenida Baltra · primary": 1.01,
@@ -598,6 +664,7 @@
   "sin Curva Brava ni camino viejo": {
    "unidos": true,
    "km": 6.92,
+   "km_sin_modelo": 0.0,
    "por": {
     "Avenida Padre Julio Herrera · primary": 5.26,
     "Avenida Baltra · primary": 1.01,
@@ -610,6 +677,7 @@
   "cortes observados el 21-nov (solo «si»)": {
    "unidos": true,
    "km": 6.92,
+   "km_sin_modelo": 0.0,
    "por": {
     "Avenida Padre Julio Herrera · primary": 5.26,
     "Avenida Baltra · primary": 1.01,
@@ -622,6 +690,7 @@
   "cortes observados el 21-nov («si» y «posible»)": {
    "unidos": true,
    "km": 9.52,
+   "km_sin_modelo": 0.18,
    "por": {
     "(sin nombre) · residential": 3.99,
     "Avenida Padre Julio Herrera · primary": 3.09,
@@ -631,12 +700,39 @@
     "Avenida de los Mecánicos · residential": 0.22
    }
   },
+  "cortes observados el 30-oct o el 2-nov («si»)": {
+   "unidos": true,
+   "km": 6.75,
+   "km_sin_modelo": 0.0,
+   "por": {
+    "Avenida Padre Julio Herrera · primary": 5.42,
+    "Avenida Baltra · primary": 1.01,
+    "Avenida Baltra · tertiary": 0.11,
+    "10 de Marzo · residential": 0.08,
+    "(sin nombre) · residential": 0.07,
+    "Vía Playa El Garrapatero · secondary": 0.04
+   }
+  },
+  "cortes observados el 30-oct o el 2-nov («si» y «posible»)": {
+   "unidos": true,
+   "km": 8.92,
+   "km_sin_modelo": 0.18,
+   "por": {
+    "(sin nombre) · residential": 3.43,
+    "Avenida Padre Julio Herrera · primary": 2.78,
+    "Avenida Baltra · primary": 1.01,
+    "(sin nombre) · unclassified": 0.43,
+    "Troncal Insular · primary": 0.41,
+    "Avenida 29 de Noviembre · residential": 0.27
+   }
+  },
   "modelo b_central, liviano": {
    "unidos": false
   },
   "modelo b_central, emergencia": {
    "unidos": true,
    "km": 24.37,
+   "km_sin_modelo": 7.34,
    "por": {
     "(sin nombre) · track": 10.37,
     "Vía Occidental · tertiary": 4.18,

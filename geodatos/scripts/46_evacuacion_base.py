@@ -424,11 +424,14 @@ def main():
     print("peligro listo", flush=True)
 
     # ---- escenarios de cierre (solo comprobación de conexión; las rutas las calcula la fase siguiente)
+    si, sp = ("si",), ("si", "posible"); f1, f2 = ("obs_30oct", "obs_2nov"), ("obs_21nov",)
+    OBS = {"obs_21nov": (f2, si), "obs_21nov_o_posible": (f2, sp), "obs_30oct_2nov": (f1, si), "obs_30oct_2nov_o_posible": (f1, sp)}
     def cerr(k, modo):
-        if k == "obs_21nov": return frozenset(i for i, a in por.items() if a["h"]["obs_21nov"] == "si")
+        if k in OBS: return frozenset(i for i, a in por.items() if any(a["h"][c] in OBS[k][1] for c in OBS[k][0]))
         return frozenset(i for i, a in por.items() if a["h"][f"m_{k}_corte_{modo}"] == 1)
     CASOS = {("b_central", "pie"): "pie", ("b_central", "liviano"): "veh", ("b_central", "emergencia"): "veh", ("b_alto", "pie"): "pie", ("b_alto", "liviano"): "veh",
-             ("b_alto", "emergencia"): "veh", ("obs_21nov", "pie"): "pie", ("obs_21nov", "liviano"): "veh"}
+             ("b_alto", "emergencia"): "veh", } | {(k, modo): m for k in OBS for modo, m in (("pie", "pie"), ("liviano", "veh"))}; KS = ["b_central", "b_alto", *OBS]
+    firme = [a["g"] for a in ar if "si" in (a["h"]["obs_21nov"], a["h"]["obs_30oct"], a["h"]["obs_2nov"])]; tfirme = STRtree(firme)
     comp = {}
     for (k, modo), m in CASOS.items():
         c = cerr(k, modo)
@@ -465,20 +468,24 @@ def main():
             P[f"pct_vecinos_conectados_{k}_{modo}"] = r(100 * vpob[cerca_ & aqui].sum() / max(vpob[cerca_].sum(), 1e-9), 0)
         exp_o = "si" if "si" in (o0["obs_21nov"], o0["obs_30oct"], o0["obs_2nov"]) else "entorno" if "si" in (o["obs_21nov"], o["obs_30oct"], o["obs_2nov"]) else "posible" if "posible" in (o["obs_21nov"], o["obs_30oct"], o["obs_2nov"], o["obs_ortofotos"]) else "sin_reporte"
         exp_m = "sin_modelo" if mm["m_dominio"] == "fuera" else "si" if (m0["m_b_central_h_m"] or 0) >= .3 else "entorno" if mm["m_b_central_h_m"] >= .3 else "solo_b_alto" if mm["m_b_alto_h_m"] >= .3 else "no"
+        P["dist_calle_con_agua_observada_m"] = r(firme[tfirme.nearest(pt)].distance(pt), 0)
         P["m_b_central_h_en_huella_m"] = m0["m_b_central_h_m"]
-        ac = [k for k in ("b_central", "b_alto", "obs_21nov") if P[f"pct_vecinos_conectados_{k}_liviano"] < 50]
+        ac = [k for k in KS if P[f"pct_vecinos_conectados_{k}_liviano"] < 50]
         P["expuesto_observado"] = exp_o; P["expuesto_modelado"] = exp_m; P["aislado_de_sus_vecinos_en"] = " ".join(ac) or None
-        P["puerta_cortada_en"] = " ".join(k for k in ("b_central", "b_alto", "obs_21nov") if comp[(k, "liviano")][1][comp[(k, "liviano")][0][nod["veh"][0]]] < 50) or None
+        P["puerta_cortada_en"] = " ".join(k for k in KS if comp[(k, "liviano")][1][comp[(k, "liviano")][0][nod["veh"][0]]] < 50) or None
         # el agua modelada sola no descarta un sitio: el modelo llena hoyos del relieve, y dos sitios que marca funcionaron como refugio
         P["contradiccion"] = ("el modelo lo inunda, pero funcionó como refugio" + ("; hay evidencia posible de agua" if exp_o == "posible" else " y no hay reporte de agua en el sitio")) if exp_m == "si" and exp_o != "si" and q["estado"] == "usado_2026" else None
-        P["semaforo"] = "agua_observada" if exp_o == "si" else "agua_modelada_verificar" if exp_m == "si" else "revisar" if exp_o in ("posible", "entorno") or exp_m in ("solo_b_alto", "entorno") or ac or su["sus_hand"] == 3 or q["techado"] != "si" or q["posicion"] == "dudosa" else "sin_objecion_en_los_datos" if exp_m != "sin_modelo" else "sin_modelo"
+        P["semaforo"] = "agua_observada" if exp_o == "si" else "agua_modelada_verificar" if exp_m == "si" else "revisar" if exp_o in ("posible", "entorno") or exp_m in ("solo_b_alto", "entorno") or ac or P["puerta_cortada_en"] or P["zona_tsunami"] or P["dist_calle_con_agua_observada_m"] <= 200 or su["sus_hand"] == 3 or q["techado"] != "si" or q["posicion"] == "dudosa" else "sin_objecion_en_los_datos" if exp_m != "sin_modelo" else "sin_modelo"
         P["fuentes"] = "; ".join(q["fuentes"]); P["nota"] = q["nota"]; ref.append((pt, P))
     escribir("refugios_candidatos.geojson", ref, {"nota": "Candidatos, no habilitados: la habilitación la decide el COE. semaforo es un cribado con los datos disponibles, no una inspección. pct_vecinos_conectados: de la población a 1,5 km o menos en línea recta, el % que sigue unido a la puerta del sitio si se cierran los tramos cortados. aislado_de_sus_vecinos_en: ese % baja de 50 en auto liviano. puerta_cortada_en: desde la puerta se llega en auto a menos de 50 personas. expuesto = en la huella; entorno = solo a 15 m o menos."})
 
     # ---- demanda
     # preliminar: hogares cuyo trozo de red no tiene ningún candidato techado y sin agua en su huella (no mira distancia ni capacidad)
-    util = [p for _, p in ref if not p["semaforo"].startswith("agua_") and p["techado"] == "si" and p["posicion"] != "dudosa"]
-    ok_ = {q: {comp[q][0][p["nodo_pie" if m == "pie" else "nodo_vehiculo"]] for p in util} for q, m in CASOS.items()}
+    # los cierres observados solo descartan sitios con agua observada; los del modelo descartan además los que el modelo inunda
+    util = [p for _, p in ref if p["semaforo"] != "agua_observada" and p["techado"] == "si" and p["posicion"] != "dudosa"]
+    llega = lambda q, m, us: {comp[q][0][p["nodo_pie" if m == "pie" else "nodo_vehiculo"]] for p in us}
+    ok_ = {q: llega(q, m, util if q[0] in OBS else [p for p in util if p["expuesto_modelado"] != "si"]) for q, m in CASOS.items()}
+    sin_descarte = {f"{q[0]}, {q[1]}": round(vpob[~np.isin(vcc[q], list(llega(q, m, util)))].sum()) for q, m in CASOS.items() if q[0] not in OBS}
     dem = []; bar = defaultdict(lambda: defaultdict(float))
     secs = leer("capas/final/sectores_inec.geojson"); ts_ = STRtree([g for g, _ in secs])
     for i, (g, p) in enumerate(viv):
@@ -498,7 +505,7 @@ def main():
     escribir("edificaciones.geojson", edf)
     kb = ["viviendas", "personas", "edificaciones", "personas_agua_30cm_b_central"] + [f"personas_sin_refugio_{k}_{m}" for k, m in CASOS]
     gb = {p["nombre"]: g for g, p in barrios}
-    escribir("demanda_barrios.geojson", [(gb[n], {"barrio": n} | {k: round(bar[n][k]) for k in kb}) for n in gb], {"nota": "personas_sin_refugio (preliminar): al cerrar los tramos cortados, su trozo de red no tiene ningún candidato techado sin agua en su huella. No mira distancia ni capacidad."})
+    escribir("demanda_barrios.geojson", [(gb[n], {"barrio": n} | {k: round(bar[n][k]) for k in kb}) for n in gb], {"nota": "personas_sin_refugio (preliminar): al cerrar los tramos cortados, su trozo de red no tiene ningún candidato techado y útil (obs_: sin agua observada en su huella; b_: tampoco modelada). No mira distancia ni capacidad."})
     fuera = {n: {k: round(v[k]) for k in kb} for n, v in bar.items() if n not in gb}
 
     # ---- cruces
@@ -545,23 +552,26 @@ def main():
         ruta = nx.shortest_path(G, *q, weight="w"); H = nx.Graph()
         for u, v, d in G.edges(data=True):
             if not H.has_edge(u, v) or d["w"] < H[u][v]["w"]: H.add_edge(u, v, **d)
-        km = Counter()
+        km = Counter(); fuera_km = sum(H[u][v]["w"] for u, v in zip(ruta, ruta[1:]) if por[H[u][v]["id"]]["h"]["m_dominio"] != "dentro") / 1000
         for u, v in zip(ruta, ruta[1:]): km[(por[H[u][v]["id"]]["p"]["nombre"] or "(sin nombre)") + " · " + por[H[u][v]["id"]]["p"]["tipo"]] += H[u][v]["w"] / 1000
-        return {"unidos": True, "km": round(sum(km.values()), 2), "por": {k: round(v, 2) for k, v in km.most_common(6)}}
+        return {"unidos": True, "km": round(sum(km.values()), 2), "km_sin_modelo": round(fuera_km, 2), "por": {k: round(v, 2) for k, v in km.most_common(6)}}
     def alrededor(lon, lat, m): p = Point(_a.transform(lon, lat)); return {i for i, a in por.items() if a["g"].distance(p) <= m}
     cb = alrededor(-90.32591, -0.71333, 40); cv = alrededor(-90.32197, -0.70631, 40)
     prueba = {"red completa": une(set()), "sin Curva Brava": une(cb), "sin camino viejo (alcantarilla, btb-pc1)": une(cv), "sin Curva Brava ni camino viejo": une(cb | cv),
               "cortes observados el 21-nov (solo «si»)": une(comp[("obs_21nov", "liviano")][2]),
-              "cortes observados el 21-nov («si» y «posible»)": une({i for i, a in por.items() if a["h"]["obs_21nov"] != "sin_reporte"})} | {f"modelo {k}, {m}": une(comp[(k, m)][2]) for k, m in CASOS if m != "pie" and k != "obs_21nov"}
+              "cortes observados el 21-nov («si» y «posible»)": une(comp[("obs_21nov_o_posible", "liviano")][2]), "cortes observados el 30-oct o el 2-nov («si»)": une(comp[("obs_30oct_2nov", "liviano")][2]),
+              "cortes observados el 30-oct o el 2-nov («si» y «posible»)": une(comp[("obs_30oct_2nov_o_posible", "liviano")][2])} | {f"modelo {k}, {m}": une(comp[(k, m)][2]) for k, m in CASOS if m != "pie" and k not in OBS}
 
     # ---- salidas de la red y resumen
+    for a in ar: a["p"]["isla"] = "Baltra" if _b.transform(*a["g"].centroid.coords[0])[1] > -0.4875 else "Santa Cruz"   # el canal de Itabaca
     escribir("red_vial.geojson", [(a["g"], a["p"]) for a in ar], {"fuente": "© colaboradores de OpenStreetMap (ODbL 1.0) e IGM 1:25 000", "fecha_osm": fecha_osm, "union": "peligro_tramos.csv se une por id", "sentido": "directo = solo de u a v; inverso = solo de v a u"})
     escribir_csv("peligro_tramos.csv", pel)
     escribir_csv("topologia_revision.csv", [dict(caso=a, via=b, otra_via=c, distancia_m=d, detalle=e, accion=f, lon=r(_b.transform(g.x, g.y)[0], 6), lat=r(_b.transform(g.x, g.y)[1], 6)) for a, b, c, d, e, f, g in rev])
     km = lambda f: round(sum(a["g"].length for a in ar if f(a)) / 1000, 1); nt = lambda f: sum(1 for a in ar if f(a)); veh = lambda a: a["p"]["apto_vehiculo"] != "no"
     dom = lambda a: a["h"]["m_dominio"] != "fuera"
     res = {"fecha_osm": fecha_osm,
-        "red": {"tramos": len(ar), "km": km(lambda a: True), "tramos_vehiculares": nt(veh), "km_vehiculares": km(veh), "km_igm": km(lambda a: a["p"]["fuente"].startswith("IGM")), "vias_osm": len({a["p"]["id_via"].split("/")[0] for a in ar if a["p"]["fuente"] == "OSM"}),
+        "red": {"tramos": len(ar), "km": km(lambda a: True), "tramos_vehiculares": nt(veh), "km_vehiculares": km(veh), "por_isla": {i: dict(tramos=nt(lambda a: a["p"]["isla"] == i), km=km(lambda a: a["p"]["isla"] == i), tramos_vehiculares=nt(lambda a: veh(a) and a["p"]["isla"] == i), km_vehiculares=km(lambda a: veh(a) and a["p"]["isla"] == i),
+                    km_dentro_del_modelo=km(lambda a: a["p"]["isla"] == i and a["h"]["m_dominio"] == "dentro"), km_fuera_del_modelo=km(lambda a: a["p"]["isla"] == i and a["h"]["m_dominio"] == "fuera"), km_vehiculares_fuera_del_modelo=km(lambda a: veh(a) and a["p"]["isla"] == i and a["h"]["m_dominio"] == "fuera")) for i in ("Santa Cruz", "Baltra")}, "km_igm": km(lambda a: a["p"]["fuente"].startswith("IGM")), "vias_osm": len({a["p"]["id_via"].split("/")[0] for a in ar if a["p"]["fuente"] == "OSM"}),
                 "km_por_tipo": {t: km(lambda a: a["p"]["tipo"] == t) for t in sorted({a["p"]["tipo"] for a in ar})}, "revision": dict(Counter(f"{x[0]}: {x[5]}" for x in rev)),
                 "componentes": {m: [dict(n=i, km=round(sum(a["g"].length for a in ar if a["p"][f"componente_{m}"] == i) / 1000, 1), centro=[round(v, 4) for v in _b.transform(*unary_union([a["g"] for a in ar if a["p"][f"componente_{m}"] == i]).centroid.coords[0])]) for i in range(1, min(8, max(comps[m].values())) + 1)] for m in comps},
                 "n_componentes": {m: max(comps[m].values()) for m in comps}, "ancho_origen_vehiculares": dict(Counter(a["p"]["ancho_origen"] for a in ar if veh(a))), "sentido_vehiculares": dict(Counter(f"{a['p']['sentido']} ({a['p']['sentido_origen']})" for a in ar if veh(a))),
@@ -576,10 +586,11 @@ def main():
                 "contraste_foto_21nov_por_tramo (eventos distintos)": foto,
                 "susceptibilidad_hand_km": {str(k): km(lambda a: a["h"]["sus_hand"] == k) for k in range(4)}, "corre_canada_gad_km": km(lambda a: a["h"]["sus_corre_canada_gad"] == 1), "areas_clasificadas": O.areas},
         "cruces": {"total": len(cru), "nuevos_drenaje_usfq": n, "criticidad": dict(Counter(p["criticidad"] for _, p in cru)), "observado": dict(Counter(p["observado"] for _, p in cru)), "sin_tramo_a_30m": sum(p["id_tramo"] is None for _, p in cru)},
-        "refugios": {"total": len(ref), "semaforo": dict(Counter(p["semaforo"] for _, p in ref)), "expuesto_observado": dict(Counter(p["expuesto_observado"] for _, p in ref)), "expuesto_modelado": dict(Counter(p["expuesto_modelado"] for _, p in ref)), "aislados_de_sus_vecinos": {k: sum(k in (p["aislado_de_sus_vecinos_en"] or "").split() for _, p in ref) for k in ("b_central", "b_alto", "obs_21nov")},
-                     "puerta_cortada": {k: sum(k in (p["puerta_cortada_en"] or "").split() for _, p in ref) for k in ("b_central", "b_alto", "obs_21nov")}, "con_capacidad": sum(p["capacidad_personas"] is not None for _, p in ref)},
+        "refugios": {"total": len(ref), "semaforo": dict(Counter(p["semaforo"] for _, p in ref)), "expuesto_observado": dict(Counter(p["expuesto_observado"] for _, p in ref)), "expuesto_modelado": dict(Counter(p["expuesto_modelado"] for _, p in ref)), "aislados_de_sus_vecinos": {k: sum(k in (p["aislado_de_sus_vecinos_en"] or "").split() for _, p in ref) for k in KS},
+                     "puerta_cortada": {k: sum(k in (p["puerta_cortada_en"] or "").split() for _, p in ref) for k in KS}, "con_capacidad": sum(p["capacidad_personas"] is not None for _, p in ref)},
         "demanda": {"viviendas_sngr": len(viv), "personas": round(totp), "edificaciones": len(ed), "por_fuente": dict(Counter(p["fuente"] for _, p in ed)), "fuera_de_barrios": fuera, "viviendas_a_mas_de_100m_de_la_red": sum(d > 100 for _, d, _ in anc["pie"])},
         "personas_sin_refugio_alcanzable_preliminar": {f"{k}, {m}": round(sum(v[f"personas_sin_refugio_{k}_{m}"] for v in bar.values())) for k, m in CASOS},
+        "idem, sin descartar sitios que solo inunda el modelo": sin_descarte,
         "puerto_ayora_bellavista": prueba, "umbrales_h_hv_v": UMBRAL}
     (SAL / "resumen.json").write_text(json.dumps(res, ensure_ascii=False, indent=1)); print(json.dumps(res, ensure_ascii=False, indent=1))
 
