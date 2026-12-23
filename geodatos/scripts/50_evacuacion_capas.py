@@ -31,6 +31,20 @@ ESCENARIOS = {"b_central": "Modelo 2D del 30-oct, caso central", "b_alto": "Mode
 NO_CONFIRMADO = getattr(R47, "NO_CONFIRMADO", {"RF-02"})          # coliseo: el modelo lo inunda y hay antecedentes; no se manda a nadie allí
 SEDE_DUDOSA = getattr(R47, "AGUA_SEDE_POR_CONFIRMAR", {"RF-10": "", "RF-11": ""})   # agua en «el Colegio San Francisco», sin saber en cuál sede
 DEPENDE_ESTADIO = ("RF-26", "RF-36")     # resumen_rutas.json, refugios.lectura_del_conjunto_minimo
+# Regla única: todo sitio que el modelo inunda lleva «no usar hasta comprobar», también el que funcionó en 2026
+AVISO_SITIO = "Es el sitio que el estudio propone comprobar en la zona, no un refugio abierto. No sabemos cuántas personas caben ni si tiene llaves. Confirme con el COE antes de salir."
+AVISO_CAZARES = "Colegio Cazares: refugio oficial en 2026, pero el modelo lo inunda y el 21-nov sus accesos tuvieron agua. Vaya solo si el COE confirma que está abierto y que se puede llegar. Otro destino: por confirmar con el COE."
+AVISO_AGUA = "Si ya hay agua en la calle, no la cruce. Llame al 911 y siga al COE. Este estudio no evaluó si es seguro quedarse en un piso alto."
+OBJECION = {   # lo que hay que saber de cada sitio y no sale de los datos de agua; fuentes: SitRep 05 y 08 de la SNGR, hechos_historicos.json (h011)
+    "RF-01": "Funcionó en 2026, pero el modelo lo inunda y el 21-nov se avisó de agua en las vías para llegar",
+    "RF-03": "Se puede llegar, pero queda aislada con la calle cortada: necesita agua, comida y atención médica propias",
+    "RF-05": "Confirmar techo, paredes y ubicación exacta",
+    "RF-07": "Dos sedes llevan ese nombre: confirmar cuál se abrió en 2026. La que está junto al hospital queda en zona de tsunami",
+    "RF-16": "El parte de la SNGR del 2-dic cita desbordes en este sector el 21-nov. Comprobar si llegaron al colegio o a su acceso",
+    "RF-17": "Tuvo agua acumulada en abril de 2023",
+    "RF-26": "Es un techo sin paredes. Solo hace falta si se confirma que el paso del estadio se corta",
+    "RF-36": "Solo hace falta si se confirma que el paso del estadio se corta"}
+AVISO_BOTE_B = "Ignacio Hernández estuvo cerrada el 21-nov y el parte del 2-dic la incluye en la zona del hundimiento. El punto B no debe usarse hasta comprobar el tramo"
 MODO = {"pie": "a pie", "liviano": "en auto", "emergencia": "vehículo de emergencia"}
 CLASE = {"a_ultima_salida_o_corredor": "a", "b_acceso_de_botes": "b", "c_calle_cauce": "c"}
 CLASE_TXT = {"a": "Última salida o corredor a un candidato", "b": "Acceso de botes con remolque", "c": "Calle por donde baja el agua"}
@@ -56,11 +70,10 @@ def lugar(t):
 
 def refugio_rol(p, minimo):
     if p["agua_observada"] == "si": return "no_proponer"
-    if p["id"] in NO_CONFIRMADO: return "no_usar_hasta_comprobar"
     if p["id"] in SEDE_DUDOSA: return "agua_reportada_sede_por_confirmar"
+    if p["id"] in NO_CONFIRMADO or p["agua_modelada"] == "si": return "no_usar_hasta_comprobar"
     if p["techado"] == "no": return "solo_punto_de_encuentro"
-    if p["id"] in minimo: return "depende_del_cierre_del_estadio" if p["id"] in DEPENDE_ESTADIO else "uno_por_zona"
-    if p["id"] in R47.USO_2026: return "usado_en_2026"
+    if p["id"] in minimo: return "uno_por_zona"
     return "otro_candidato"
 
 
@@ -122,27 +135,37 @@ class Estado:
             print(f"cierres {e}, a pie: {km:.2f} km (resumen: {ref})")
 
     def destinos(s, viv):
-        """Antes del agua y con lo observado: el 47 cuenta el coliseo entre los candidatos; aquí se quita y se vuelve a asignar con su misma red."""
-        red = s.red; idr = [q["id"] for q in s.R]; pob = red.pob; s.flujo = {}
-        us = [i for i, q in enumerate(s.R) if (q["expuesto_modelado"] != "si" or q["estado"] in ("usado_2026", "oficial") or q["id"] in R47.USO_2026) and (q["techado"] == "si" or q["id"] in R47.TECHADO_DECLARADO) and q["posicion"] != "dudosa" and q["expuesto_observado"] != "si" and q["id"] not in SEDE_DUDOSA and q["id"] not in NO_CONFIRMADO]
-        s.candidatos = [idr[i] for i in us]; dup = R47.MISMO_EDIFICIO; ed = np.array([dup.get(idr[i], idr[i]) for i in us])
-        for e, cer in (("seco", np.zeros(red.nT, bool)), ("obs_21nov", s.obs21)):
-            S = red.resolver("pie", cer, us); d, nod = red.viviendas("pie", S); mn = d.min(0); k1 = d.argmin(0); ok = np.isfinite(mn); f = np.zeros(red.nT); d2 = np.where(ed[:, None] == ed[k1][None, :], np.inf, d); k2 = d2.argmin(0)
+        """Destino = el sitio propuesto más cercano (uno por zona), no el candidato más cercano: así nadie sale mandado a un sitio que el estudio objeta o no propone.
+        Llegan las mismas personas que contando todos los candidatos. Sin agua no hacen falta los dos sitios que dependen del cierre del estadio, y a la Casa de los Mormones,
+        que queda aislada, solo van los barrios donde al menos una de cada diez personas queda, en planificación, dentro de su misma zona."""
+        red = s.red; idr = [q["id"] for q in s.R]; pob = red.pob; s.flujo = {}; mi = s.res["refugios"]["conjunto_minimo"]; caz = idr.index("RF-01"); suyos = np.ones(red.nV, bool)
+        for e, cer in (("plan", s.plan), ("obs_21nov", s.obs21), ("seco", np.zeros(red.nT, bool))):
+            us = [idr.index(i) for i in mi if e != "seco" or i not in DEPENDE_ESTADIO]; S = red.resolver("pie", cer, us); d, nod = red.viviendas("pie", S); mo = [idr[i] for i in us].index("RF-03")
+            if e == "seco": d = d.copy(); d[mo, ~suyos] = np.inf
+            mn = d.min(0); k1 = d.argmin(0); ok = np.isfinite(mn); f = np.zeros(red.nT); fu = np.zeros(red.nV, bool)
             for k in np.unique(k1[ok]):
-                vs = np.flatnonzero(ok & (k1 == k)); c = np.zeros(red.nN); np.add.at(c, nod[k, vs], pob[vs]); D, P = S["D"][k], S["P"][k]; o = np.argsort(D[:red.nN]); o = o[np.isfinite(D[o])]
+                vs = np.flatnonzero(ok & (k1 == k)); c = np.zeros(red.nN); np.add.at(c, nod[k, vs], pob[vs]); D, P = S["D"][k], S["P"][k]; o = np.argsort(D[:red.nN]); o = o[np.isfinite(D[o])]; sm = np.zeros(red.nN, bool)
+                for n in o:
+                    if 0 <= P[n] < red.nN: sm[n] = sm[P[n]] or s.fuera[S["tr"][P[n], n]]
+                fu[vs] = sm[nod[k, vs]]
                 for n in o[::-1]:
                     q = P[n]
                     if 0 <= q < red.nN and c[n]: f[S["tr"][q, n]] += c[n]; c[q] += c[n]
                 np.add.at(f, red.vt["pie"][vs], pob[vs] * .5)
-            s.flujo[e] = f
-            for v, p in enumerate(viv): p[f"{e}_pie_refugio"] = idr[us[k1[v]]] if ok[v] else None; p[f"{e}_pie_refugio_2"] = idr[us[k2[v]]] if np.isfinite(d2[k2[v], v]) else None; p[f"{e}_pie_estado"] = "con_refugio" if ok[v] else "calle_cortada" if cer[red.vt["pie"][v]] else "encerrada"
+            s.flujo[e] = f; llegan = int(round(pob[ok].sum())); ref = s.res["escenarios"][f"{e}, pie"]["personas_sin_refugio"]; assert abs(pob.sum() - llegan - ref) <= 1, f"{e}: llegan {llegan}, y el resumen deja a {ref} sin camino"
+            if e == "plan": bv = np.array([p["barrio"] or "" for p in viv]); bm = {b for b in set(bv) - {""} if pob[(bv == b) & ok & (k1 == mo)].sum() >= .1 * pob[bv == b].sum()}; suyos = np.array([p["barrio"] in bm for p in viv]); s.barrios_mormones = sorted(barrio(b) for b in bm); s.ruta_sin_modelo = int(round(pob[ok & fu].sum()))
+            for v, p in enumerate(viv): p[f"{e}_pie_refugio"] = idr[us[k1[v]]] if ok[v] else None; p[f"{e}_pie_m"] = float(mn[v]) if ok[v] else None
+        # dónde es el Cazares el sitio más cercano, o el segundo: ahí la gente irá por costumbre y hay que advertirlo
+        otros = [i for i, q in enumerate(s.R) if q["techado"] == "si" and q["posicion"] != "dudosa" and q["expuesto_observado"] != "si" and q["expuesto_modelado"] != "si" and q["id"] not in SEDE_DUDOSA]
+        d = red.viviendas("pie", red.resolver("pie", np.zeros(red.nT, bool), [caz] + otros))[0]; cerca = np.isfinite(d[0]) & ((d[1:] < d[0]).sum(0) <= 1)
+        for v, p in enumerate(viv): p["cazares_cerca"] = bool(cerca[v])
 
     def origen(s, i):
         return "agua observada en la calle" if s.agua[i] else "cierre según reportes, calle sin precisar" if s.relato[i] else "solo el modelo" if s.mod["b_central"][i] else None
 
 
 def rutas_tipo(s, viv):
-    """Ruta de la vivienda central de cada barrio a su candidato más frecuente, antes del agua (seco) y con agua (plan)."""
+    """Ruta de la vivienda central de cada barrio al sitio propuesto más frecuente, antes del agua (seco) y con agua (plan). Sin minutos si sirve a menos de la mitad del barrio."""
     red = s.red; idr = [q["id"] for q in s.R]; nom = {q["id"]: limpio(q["nombre"]) for q in s.R}; por = defaultdict(list); cero = np.zeros(red.nT, bool); out = []
     for v, p in enumerate(viv): por[p["barrio"]].append(v)
     for e, cer in (("seco", cero), ("plan", s.plan)):
@@ -170,8 +193,8 @@ def rutas_tipo(s, viv):
                 co = list(red.gs[i].coords); co = co if red.eu[i] == n else co[::-1]; pts += co if not pts else co[1:]; n = red.ev[i] if red.eu[i] == n else red.eu[i]
             if len(pts) < 2: v_ = s.V[v0]["g"]; r2 = s.R[idr.index(r_)]["g"]; pts = [(v_.x, v_.y), (r2.x, r2.y)]; L2 = L2 or ["en la misma calle"]      # vive en la calle del candidato
             ac = sum(red.w[i] for i in ix if s.plan[i]); tot = sum(red.w[i] for i in ix); dm = float(d[k, v0]); tp = sum(viv[v]["personas"] for v in vs)
-            out.append((shapely.LineString(pts).simplify(1), dict(barrio=barrio(b), momento="antes_del_agua" if e == "seco" else "con_agua_plan", candidato=r_, candidato_nombre=nom[r_], personas_del_barrio=int(round(tp)), personas_con_este_candidato=int(round(w)),
-                        distancia_m=int(round(dm, -1)), minutos_a_pie=int(math.ceil(dm / R47.V_GRUPO / 60)), calles=" → ".join(L2[:8]), metros_que_se_cortan_en_plan=int(ac), pct_que_se_corta_en_plan=int(round(100 * ac / tot)) if tot else 0)))
+            out.append((shapely.LineString(pts).simplify(1), dict(barrio=barrio(b), momento="antes_del_agua" if e == "seco" else "con_agua_plan", sitio_propuesto=r_, sitio_nombre=nom[r_], personas_del_barrio=int(round(tp)), personas_con_este_sitio=int(round(w)),
+                        distancia_m=int(round(dm, -1)), minutos_a_pie=int(math.ceil(dm / R47.V_GRUPO / 60)) if w >= tp / 2 else None, calles=" → ".join(L2[:8]), metros_que_se_cortan_en_plan=int(ac), pct_que_se_corta_en_plan=int(round(100 * ac / tot)) if tot else 0)))
     return out
 
 
@@ -182,7 +205,7 @@ def main():
     # 1. refugios
     f = []
     for g, p in entidades("refugios_evaluados"):
-        f.append((g, dict(id=p["id"], nombre=limpio(p["nombre"]), barrio=barrio(p["barrio"]), papel=refugio_rol(p, minimo), evidencia_de_agua=evidencia_refugio(p), lo_inunda_el_modelo={"si": "si", "solo_b_alto": "solo en el caso alto", "entorno": "alrededor", "no": "no", "sin_modelo": "sin modelo"}[p["agua_modelada"]],
+        f.append((g, dict(id=p["id"], nombre=limpio(p["nombre"]), barrio=barrio(p["barrio"]), papel=refugio_rol(p, minimo), objecion=OBJECION.get(p["id"]), mismo_edificio_que=R47.MISMO_EDIFICIO.get(p["id"]), evidencia_de_agua=evidencia_refugio(p), lo_inunda_el_modelo={"si": "si", "solo_b_alto": "solo en el caso alto", "entorno": "alrededor", "no": "no", "sin_modelo": "sin modelo"}[p["agua_modelada"]],
                           techado=p["techado"], capacidad_segun_registro=p["capacidad_verificada"], uso_en_2026=p["uso_en_2026"], en_zona_de_tsunami=p["zona_tsunami"], escenarios_con_acceso=p["escenarios_con_acceso_a_200_personas"],
                           personas_que_lo_tienen_mas_cerca_en_plan=p.get("plan_es_el_mas_cercano_para"), comprobar_en_campo=p["comprobar_en_campo"], fuentes=p["fuentes"])))
     RF = f; escribir("refugios_evaluados", f, "44 sitios evaluados como posible refugio. Ninguno queda declarado apto: el campo «papel» dice qué propone el estudio y «comprobar_en_campo», qué falta.")
@@ -200,18 +223,17 @@ def main():
     escribir("zonas_sin_refugio", f, "Islas a pie de 30 personas o más donde no hay ningún candidato, ni contando los que el modelo inunda. Ahí hace falta buscar un sitio nuevo o salir antes. El número de edificios es una lista para ir a mirar, no una propuesta.")
 
     # 4. rutas, sumadas por cuadra
-    via = {t["id"]: t["id_via"] for t in s.T}; ix = {t["id"]: i for i, t in enumerate(s.T)}; gr = defaultdict(list); fp = np.zeros(red.nT)
-    for g, p in entidades("rutas_tramos"): fp[ix[p["id_tramo"]]] = p["personas_plan_pie"] or 0
+    via = {t["id"]: t["id_via"] for t in s.T}; ix = {t["id"]: i for i, t in enumerate(s.T)}; gr = defaultdict(list); fp = s.flujo["plan"]
     for i in np.flatnonzero(np.maximum.reduce([fp, s.flujo["seco"], s.flujo["obs_21nov"]]) >= 5):
         t = s.T[i]; gr[t["id_via"], s.origen(i) if s.plan[i] else "", bool(s.fuera[i])].append((red.gs[i], dict(calle=t["nombre"], barrio=s.tbar[i], seco=s.flujo["seco"][i], plan=fp[i], obs=s.flujo["obs_21nov"][i])))
     f = []
     for (v, o, fu), z in gr.items():
         m = lambda k: int(round(max(p[k] for _, p in z))); f.append((shapely.line_merge(shapely.union_all([g for g, _ in z])).simplify(1.5), dict(calle=z[0][1]["calle"] or "(sin nombre)", barrio=casco(z[0][1]["barrio"]), personas_antes_del_agua=m("seco"), personas_plan=m("plan"), personas_obs_21nov=m("obs"),
                                                               se_corta_en_plan="si" if o else "no", por_que_se_corta=o or None, modelo="sin modelo: no se sabe" if fu else "dentro del modelo")))
-    escribir("rutas_a_refugio", f, "Caminos a pie al candidato más cercano, sumados por cuadra: cuántas personas pasarían antes del agua y en cada escenario. Es el camino más corto en la red, no una ruta señalizada ni probada.")
+    escribir("rutas_a_refugio", f, "Caminos a pie al sitio propuesto más cercano, sumados por cuadra: cuántas personas pasarían antes del agua y cuántas tendrían ese camino abierto en cada escenario. No es una indicación de caminar con agua. Es el camino más corto en la red, no una ruta señalizada ni probada.")
 
     # 5. rutas tipo por barrio
-    escribir("rutas_tipo_por_barrio", rutas_tipo(s, viv), "Un ejemplo por barrio: de su vivienda central al candidato que más gente tiene cerca, antes del agua y con agua (plan). Tiempo a 0,75 m/s, paso de un grupo con niños o adultos mayores.")
+    escribir("rutas_tipo_por_barrio", rutas_tipo(s, viv), "Un ejemplo por barrio: de su vivienda central al sitio propuesto que más gente del barrio tiene cerca, antes del agua y el que sigue conectado en planificación. Ningún sitio es un refugio abierto, y con agua en la calle no hay que cruzarla. Sin minutos cuando el ejemplo sirve a menos de la mitad del barrio. Tiempo a 0,75 m/s, paso de un grupo con niños o adultos mayores.")
 
     # 6. acceso por manzana (sin datos de viviendas sueltas)
     man = [(g, p) for g, p in B46.leer("capas/final/manzanas_inec.geojson")]; t = STRtree([g for g, _ in man]); pt = np.array([v["g"] for v in s.V]); j, d = t.query_nearest(pt, return_distance=True, all_matches=False); m_ = defaultdict(list)
@@ -222,10 +244,10 @@ def main():
         w = np.array([viv[v]["personas"] for v in vs]); tot = w.sum(); den += tot; pc = lambda c: int(round(100 * w[np.array(c)].sum() / tot)); mas = lambda c: (lambda q: q.most_common(1)[0][0] if q else None)(Counter({x: sum(viv[v]["personas"] for v in vs if viv[v][c] == x) for x in {viv[v][c] for v in vs} if x}))
         est = {x: pc([viv[v]["plan_pie_estado"] == x for v in vs]) for x in ("con_refugio", "calle_cortada", "encerrada")}; ce = {x: pc([viv[v]["certeza_pie"] == x for v in vs]) for x in ("sin_refugio_en_todas_las_pruebas", "con_refugio_en_todas_las_pruebas")}
         lec = "con candidato alcanzable en plan" if est["con_refugio"] >= 50 else "su propia calle se corta: hay que salir antes" if est["calle_cortada"] >= est["encerrada"] else "queda aislada sin candidato: hace falta un sitio nuevo"
-        a, a2, pl = mas("seco_pie_refugio"), mas("seco_pie_refugio_2"), mas("plan_pie_refugio")
-        f.append((man[k][0].simplify(1), dict(barrio=casco(mas("barrio")), personas=int(round(tot)), en_plan=lec, pct_con_candidato_en_plan=est["con_refugio"], pct_calle_cortada_en_plan=est["calle_cortada"], pct_aislada_en_plan=est["encerrada"], antes_del_agua_ir_a=f"{a} {nombre[a]}" if a else None, antes_del_agua_alternativa=f"{a2} {nombre[a2]}" if a2 else None,
-                                              con_agua_plan_ir_a=f"{pl} {nombre[pl]}" if pl and est["con_refugio"] else None, certeza="sin candidato en todas las pruebas" if ce["sin_refugio_en_todas_las_pruebas"] >= 50 else "con candidato en todas las pruebas" if ce["con_refugio_en_todas_las_pruebas"] >= 50 else "depende del escenario")))
-    MZ = f; escribir("acceso_por_manzana", f, "Respuesta por manzana a «desde mi casa, ¿a qué candidato puedo ir?»: antes del agua y en el escenario de planificación. Las viviendas a más de 100 m de una manzana del INEC (zona rural) no están.", "Manzanas: INEC (información pública). Resultado: ODbL 1.0")
+        a, pl = mas("seco_pie_refugio"), mas("plan_pie_refugio"); cz = pc([viv[v]["cazares_cerca"] for v in vs]) >= 50
+        f.append((man[k][0].simplify(1), dict(barrio=casco(mas("barrio")), personas=int(round(tot)), en_plan=lec, pct_con_candidato_en_plan=est["con_refugio"], pct_calle_cortada_en_plan=est["calle_cortada"], pct_aislada_en_plan=est["encerrada"], sitio_propuesto_antes_del_agua=f"{a} {nombre[a]}" if a else None, aviso=(AVISO_SITIO + (f" {OBJECION[a]}." if a in OBJECION else "")) if a else None, aviso_cazares=AVISO_CAZARES if cz else None,
+                                              sitio_conectado_en_plan=f"{pl} {nombre[pl]}" if pl and est["con_refugio"] >= 50 else None, si_ya_hay_agua=AVISO_AGUA, certeza="sin candidato en todas las pruebas" if ce["sin_refugio_en_todas_las_pruebas"] >= 50 else "con candidato en todas las pruebas" if ce["con_refugio_en_todas_las_pruebas"] >= 50 else "depende del escenario")))
+    MZ = f; escribir("acceso_por_manzana", f, "Por manzana: el sitio propuesto para la zona antes del agua, y si en el escenario de planificación queda algún camino. «sitio_conectado_en_plan» describe el cálculo, no manda a caminar con agua. Leer siempre los avisos. Las viviendas a más de 100 m de una manzana del INEC (zona rural) no están.", "Manzanas: INEC (información pública). Resultado: ODbL 1.0")
 
     # 7. tramos críticos y corredor
     f = []; av = np.array([(t["nombre"] or "") == "Avenida Padre Julio Herrera" and b is None for t, b in zip(s.T, s.tbar)]) & red.apto["emergencia"]; hs = s.res["tramos_criticos"]["hospital_en_seco"][0]
@@ -255,7 +277,7 @@ def main():
     CL = f; escribir("calles_libres", f, "Calles que conviene mantener sin estacionamiento, en tres clases que se cuentan por separado (un tramo puede estar en dos). La clase b se justifica por el ancho y el giro que pide un remolque.")
 
     # 9. botes
-    escribir("botadura_botes", [(g, dict(id=p["id"], calle_seca=p["calle_seca"], calle_con_agua=p["calle_con_agua"], barrio=barrio(p["barrio"]), personas_mas_cercanas=p["personas_mas_cercanas"], agua="observada" if p["agua_observada"] else "solo modelada", conexion_con_la_rampa_del_parque="cortada en plan" if p["dist_desde_png_m"] is None else f"{p['dist_desde_png_m']} m",
+    escribir("botadura_botes", [(g, dict(id=p["id"], calle_seca=p["calle_seca"], calle_con_agua=p["calle_con_agua"], barrio=barrio(p["barrio"]), personas_mas_cercanas=p["personas_mas_cercanas"], advertencia=AVISO_BOTE_B if p["id"].endswith("B") else None, se_alcanza_en_estres="si" if p["id"] in s.res["botes"]["bases_por_escenario"]["estres"]["puntos_que_alcanza"]["MUELLE"] else "no", agua="observada" if p["agua_observada"] else "solo modelada", conexion_con_la_rampa_del_parque="cortada en plan" if p["dist_desde_png_m"] is None else f"{p['dist_desde_png_m']} m",
                                           distancia_desde_bomberos_m=p["dist_desde_bomberos_m"], distancia_desde_el_muelle_m=p["dist_desde_muelle_m"], comprobar_en_campo=p["comprobar_en_campo"])) for g, p in entidades("botadura_botes")], "Última esquina a la que llega un vehículo de emergencia en el escenario de planificación, junto a una calle con agua navegable. Con menos agua, el borde está más adentro. Sin prueba con remolque.")
     escribir("zonas_navegables", [(g.simplify(4), dict(zona=p["zona"], personas=p["personas"], viviendas=p["viviendas"], barrios_y_viviendas=lugar(p["barrios"]), criterio=f"{str(R47.BOTE_H).replace('.', ',')} m de agua o más en el caso central, o inundación observada el 21-nov")) for g, p in entidades("zonas_navegables")], "Zona donde podría flotar un bote inflable cargado. Es el máximo, no un momento.")
     escribir("indicios_rescate", [(g, dict(fecha=p["fecha"], medio=p["medio"], lugar=p["lugar"], confianza=p["confianza"], lectura=p["lectura"], fuente=p["fuente"])) for g, p in entidades("indicios_rescate")], "Zonas donde alguna fuente sitúa botes o kayaks en 2026. No son rutas: ninguna fuente dice por qué calles entraron.", "CC BY 4.0")
@@ -291,9 +313,12 @@ def main():
     # resumen de lo que añade este script, para que el informe lo lea de un archivo
     cl = lambda c, q=lambda p: True: round(sum(p["longitud_m"] for _, p in CL if p["clase"] == c and q(p)) / 1000, 1); mz = Counter()
     for _, p in MZ: mz[p["en_plan"]] += 1
+    pf = np.array([not any(ok[tuple(c)] for c in M.celdas([(v["g"].x, v["g"].y)])[0]) for v in s.V])
+    zp = [p["personas"] for _, p in entidades("zonas_sin_refugio") if p["escenario"] == "plan" and p["personas"] >= 50]; enc = s.res["escenarios"]["plan, pie"]["personas_encerradas_en_isla_sin_refugio"]
     obs = Counter(); [obs.update({(p["fecha"], p["certeza"]): p["longitud_m"]}) for _, p in CI]
     out = dict(nota="Cuentas de las capas finales (50_evacuacion_capas.py). Todo lo demás sale de resumen.json y resumen_rutas.json.", sitios_evaluados=len(RF), sitios_por_papel=dict(Counter(p["papel"] for _, p in RF)), uno_por_zona=sorted(p["id"] for _, p in RF if p["papel"] == "uno_por_zona"),
-               personas_en_el_mapa_por_manzana=int(round(den)), manzanas=dict(mz), manzanas_total=len(MZ), cuadras_criticas_de_50_personas_o_mas=dict(total=len(TC) - 1, a_pie=len(og["pie"]), en_auto=len(og["liviano"])), km_en_conflicto_con_calle_cauce=dict(ultimas_salidas=choque["a"], acceso_de_botes=choque["b"]), calles_libres_km={c: dict(total=cl(c), por_verificar=cl(c, lambda p: p["estado"] == "por verificar"), ancho_supuesto=cl(c, lambda p: "ancho supuesto" in (p["por_verificar"] or "")), solo_modelo=cl(c, lambda p: "solo lo ve el modelo" in (p["por_verificar"] or ""))) for c in "abc"},
+               personas_que_viven_fuera_del_modelo=int(round(red.pob[pf].sum())), personas_con_ruta_en_plan_por_tramos_sin_modelo=s.ruta_sin_modelo, personas_aisladas_en_plan=dict(en_zonas_de_50_o_mas=sum(zp), en_zonas_de_menos_de_50=enc - sum(zp)),
+               personas_por_sitio_antes_del_agua={i: int(round(sum(p["personas"] for p in viv if p["seco_pie_refugio"] == i))) for i in sorted(minimo)}, plazas_orientativas={q["id"]: q["plazas_orientativas"] for _, q in entidades("refugios_evaluados") if q["id"] in minimo}, personas_en_el_mapa_por_manzana=int(round(den)), manzanas=dict(mz), manzanas_total=len(MZ), cuadras_criticas_de_50_personas_o_mas=dict(total=len(TC) - 1, a_pie=len(og["pie"]), en_auto=len(og["liviano"])), km_en_conflicto_con_calle_cauce=dict(ultimas_salidas=choque["a"], acceso_de_botes=choque["b"]), calles_libres_km={c: dict(total=cl(c), por_verificar=cl(c, lambda p: p["estado"] == "por verificar"), ancho_supuesto=cl(c, lambda p: "ancho supuesto" in (p["por_verificar"] or "")), solo_modelo=cl(c, lambda p: "solo lo ve el modelo" in (p["por_verificar"] or ""))) for c in "abc"},
                km_observados={f"{a}, {b}": round(v / 1000, 1) for (a, b), v in sorted(obs.items())}, pruebas_a_pie=dict(total=s.res["robustez_a_pie"]["pruebas"], distintas=s.res["robustez_a_pie"]["pruebas"] - (4 if s.res["robustez_a_pie"]["pruebas"] == 26 else 0)))
     (SAL / "resumen_capas.json").write_text(json.dumps(out, ensure_ascii=False, indent=1)); print(json.dumps(out, ensure_ascii=False))
 

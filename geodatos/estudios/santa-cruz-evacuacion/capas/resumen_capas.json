@@ -2,22 +2,46 @@
  "nota": "Cuentas de las capas finales (50_evacuacion_capas.py). Todo lo demás sale de resumen.json y resumen_rutas.json.",
  "sitios_evaluados": 44,
  "sitios_por_papel": {
-  "usado_en_2026": 1,
-  "no_usar_hasta_comprobar": 1,
-  "uno_por_zona": 5,
+  "no_usar_hasta_comprobar": 6,
+  "uno_por_zona": 7,
   "solo_punto_de_encuentro": 2,
-  "otro_candidato": 23,
+  "otro_candidato": 19,
   "agua_reportada_sede_por_confirmar": 2,
-  "no_proponer": 8,
-  "depende_del_cierre_del_estadio": 2
+  "no_proponer": 8
  },
  "uno_por_zona": [
   "RF-03",
   "RF-05",
   "RF-06",
   "RF-07",
-  "RF-16"
+  "RF-16",
+  "RF-26",
+  "RF-36"
  ],
+ "personas_que_viven_fuera_del_modelo": 1303,
+ "personas_con_ruta_en_plan_por_tramos_sin_modelo": 1296,
+ "personas_aisladas_en_plan": {
+  "en_zonas_de_50_o_mas": 1050,
+  "en_zonas_de_menos_de_50": 312
+ },
+ "personas_por_sitio_antes_del_agua": {
+  "RF-03": 2025,
+  "RF-05": 2657,
+  "RF-06": 611,
+  "RF-07": 10681,
+  "RF-16": 1214,
+  "RF-26": 0,
+  "RF-36": 0
+ },
+ "plazas_orientativas": {
+  "RF-03": 44,
+  "RF-05": 38,
+  "RF-06": 278,
+  "RF-07": 231,
+  "RF-16": 39,
+  "RF-26": 346,
+  "RF-36": 104
+ },
  "personas_en_el_mapa_por_manzana": 15673,
  "manzanas": {
   "con candidato alcanzable en plan": 246,

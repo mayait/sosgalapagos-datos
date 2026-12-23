@@ -10,7 +10,7 @@ Ninguna cifra de resultados se escribe a mano: el texto lleva marcas y este scri
   {{R:a/b - R:c/d}}                                resta o suma de valores
   {{H:h077:1 000}}                                 cifra literal de hechos_historicos.json; se comprueba que ese hecho la dice
   {{L:clave:0,5 m}}                                cifra de la bibliografía: queda anotada con su referencia
-Formato tras «|»: c (a la centena), d1 (un decimal), b (barrio), l (lista de lugares), n (cuántos hay), calle, sitios (ids a nombres).
+Formato tras «|»: c (a la centena), d1 (un decimal), b (barrio), l (lista de lugares), n (cuántos hay), calle, sitios (ids a nombres), p (proporción a porcentaje), esc_pie y esc_auto (de qué escenario sale el peor caso de un tramo).
 En una lista, «clave=valor,clave=valor» elige el elemento.
 Escribe el PDF (local) y resumen_informe.json (clave, valor, archivo y ruta de cada cifra, también las dibujadas en el atlas).
 
@@ -46,6 +46,7 @@ def tabla(rows, cap=None):
     return f
 
 
+I_INLINE = I.inline; I.inline = lambda t: re.sub(r'(<link href="[^"]+") color="#1f4e79">(.*?)</link>', r'\1 color="#111111"><u>\2</u></link>', I_INLINE(t))     # enlaces en negro subrayado: el azul no es de la marca
 I_TABLA, I.tabla = I.tabla, tabla
 I.Linea.keepWithNext = 1
 for _k in ("h1", "h2", "h3"): I.S[_k].keepWithNext = 1
@@ -64,6 +65,8 @@ def buscar(ref):
 
 
 def fmt(v, f):
+    if f in ("esc_pie", "esc_auto"): k = f[4:]; return "Planificación" if v[f"plan_{k}"] >= v[f"obs_{k}"] else "Observado el 21-nov"
+    if f == "p": v = 100 * v
     if f == "b": return C50.barrio(v) or "Fuera de barrios"
     if f == "l": return C50.lugar(v)
     if f == "n": return str(len(v)) if isinstance(v, (list, dict)) else str(v)
@@ -87,7 +90,7 @@ def resolver(texto, archivo):
             if t.startswith("L:"): _, i, lit = t.split(":", 2); CIFRAS.append(dict(donde=archivo, valor=lit, archivo="bibliografía", ruta=[i])); return lit
             e, _, f = t.partition("|"); pz = re.split(r" ([-+]) ", e); v = buscar(pz[0])
             for op, x in zip(pz[1::2], pz[2::2]): v = v + buscar(x) if op == "+" else v - buscar(x)
-            CIFRAS.append(dict(donde=archivo, valor=v, texto=fmt(v, f), archivo=" y ".join(dict.fromkeys(ARCH[x[0]] for x in pz[::2])), ruta=e)); return fmt(v, f)
+            CIFRAS.append(dict(donde=archivo, valor=fmt(v, f) if f.startswith("esc_") else v, texto=fmt(v, f), archivo=" y ".join(dict.fromkeys(ARCH[x[0]] for x in pz[::2])), ruta=e)); return fmt(v, f)
         except (KeyError, ValueError, TypeError) as x: FALLOS.append(f"{archivo}: {x}"); return "¿?"
     r = re.sub(r"\{\{(.+?)\}\}", uno, texto)
     sueltos = [x for l in re.sub(r"\{\{.+?\}\}", "", texto).splitlines() if not l.startswith(("[[", "#")) and "http" not in l for x in re.findall(r"(?<![\w-])\d[\d ]*\d{3}(?!\d)", l)]
@@ -102,7 +105,8 @@ def lamina(arg):
     W, H = landscape(A4); from reportlab.lib.utils import ImageReader
     iw, ih = ImageReader(str(p)).getSize(); w = W - 1.0 * cm; h = w * ih / iw
     if h > H - 1.7 * cm: h = H - 1.7 * cm; w = h * iw / ih
-    I.NFIG[0] += 1; return [NextPageTemplate("lamina"), PageBreak(), Image(str(p), w, h), Paragraph(f"<b>Figura {I.NFIG[0]}.</b> {I.inline(pie.strip())}", I.ParagraphStyle("pl", parent=I.S["cap"], alignment=1, spaceAfter=0))]
+    k = f.strip(); n = f"{'Mapa' if k[0] == 'm' else 'Hoja'} {int(re.match(r'[mh](\d+)', k).group(1))}"     # las láminas se numeran como Mapa u Hoja; «Figura» queda para los gráficos del texto
+    return [NextPageTemplate("lamina"), PageBreak(), Image(str(p), w, h), Paragraph(f"<b>{n}.</b> {I.inline(pie.strip())}", I.ParagraphStyle("pl", parent=I.S["cap"], alignment=1, spaceAfter=0))]
 
 
 def componer(texto):
@@ -133,13 +137,13 @@ def main():
         q, a = componer(t)
         if ap: st += [NextPageTemplate("normal"), PageBreak()]
         st += q; ap = a
-        if n == 0: st += [PageBreak(), Paragraph("Contenido", I.ParagraphStyle("h1toc", parent=I.S["h1"])), I.Linea(I.CW), Spacer(1, 8), toc, PageBreak()]     # el resumen de una página va antes del índice
+        if n == 0: st += [PageBreak(), Paragraph("Contenido", I.ParagraphStyle("h1toc", parent=I.S["h1"])), I.Linea(I.CW), Spacer(1, 8), toc, Spacer(1, 14)]     # el resumen de una página va antes del índice
     if FALLOS: sys.exit("\n".join(FALLOS))
     doc.multiBuild(st); atl = json.loads((FIG / "cifras_atlas.json").read_text())
     lim = lambda q: q if not isinstance(q["valor"], float) else dict(q, valor=round(q["valor"], 3))
     (EST / "resumen_informe.json").write_text(json.dumps(dict(informe=OUT.name, fecha=meta["fecha"], nota="Cada cifra del PDF y de las láminas, con el archivo (relativo a este directorio) y la ruta de donde se lee. Las cita el texto; no se escriben a mano.", texto=[lim(c) for c in CIFRAS], laminas=[lim(c) for c in atl]), ensure_ascii=False, indent=1))
     from pypdf import PdfReader
-    R = PdfReader(str(OUT)); T = "\n".join(p.extract_text() for p in R.pages); T1 = re.sub(r"\s+", " ", T); print("PDF:", OUT, len(R.pages), "páginas,", I.NFIG[0], "figuras,", I.NTAB[0], "tablas,", len(CIFRAS), "cifras en el texto,", len(atl), "en las láminas")
+    R = PdfReader(str(OUT)); T = "\n".join(p.extract_text() for p in R.pages); T1 = re.sub(r"\s+", " ", T); print("PDF:", OUT, len(R.pages), "páginas,", I.NFIG[0], "gráficos,", sum(p.mediabox.width > p.mediabox.height for p in R.pages), "láminas,", I.NTAB[0], "tablas,", len(CIFRAS), "cifras en el texto,", len(atl), "en las láminas")
     for x in (r"\{\{", r"[Aa]lbergue", r"[Zz]onas? segur", r"no oficial", r"¿\?", r"b_central|obs_21nov|T0+\d"): print(f"  «{x}»:", [T1[max(m.start() - 45, 0):m.end() + 30] for m in re.finditer(x, T1)])
 
 
