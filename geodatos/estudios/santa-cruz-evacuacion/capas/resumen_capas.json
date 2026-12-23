@@ -1,0 +1,69 @@
+{
+ "nota": "Cuentas de las capas finales (50_evacuacion_capas.py). Todo lo demás sale de resumen.json y resumen_rutas.json.",
+ "sitios_evaluados": 44,
+ "sitios_por_papel": {
+  "usado_en_2026": 1,
+  "no_usar_hasta_comprobar": 1,
+  "uno_por_zona": 5,
+  "solo_punto_de_encuentro": 2,
+  "otro_candidato": 23,
+  "agua_reportada_sede_por_confirmar": 2,
+  "no_proponer": 8,
+  "depende_del_cierre_del_estadio": 2
+ },
+ "uno_por_zona": [
+  "RF-03",
+  "RF-05",
+  "RF-06",
+  "RF-07",
+  "RF-16"
+ ],
+ "personas_en_el_mapa_por_manzana": 15673,
+ "manzanas": {
+  "con candidato alcanzable en plan": 246,
+  "su propia calle se corta: hay que salir antes": 85,
+  "queda aislada sin candidato: hace falta un sitio nuevo": 23
+ },
+ "manzanas_total": 354,
+ "cuadras_criticas_de_50_personas_o_mas": {
+  "total": 93,
+  "a_pie": 40,
+  "en_auto": 91
+ },
+ "km_en_conflicto_con_calle_cauce": {
+  "ultimas_salidas": 1.37,
+  "acceso_de_botes": 0.19
+ },
+ "calles_libres_km": {
+  "a": {
+   "total": 26.8,
+   "por_verificar": 19.4,
+   "ancho_supuesto": 18.6,
+   "solo_modelo": 0.0
+  },
+  "b": {
+   "total": 5.0,
+   "por_verificar": 0.6,
+   "ancho_supuesto": 0.6,
+   "solo_modelo": 0.0
+  },
+  "c": {
+   "total": 21.4,
+   "por_verificar": 14.6,
+   "ancho_supuesto": 7.7,
+   "solo_modelo": 10.9
+  }
+ },
+ "km_observados": {
+  "2026-10-30, observado": 0.5,
+  "2026-10-30, posible": 2.1,
+  "2026-11-02, observado": 0.3,
+  "2026-11-21, observado": 9.7,
+  "2026-11-21, posible": 5.3,
+  "2026-11-21, según reportes, calle sin precisar": 5.1
+ },
+ "pruebas_a_pie": {
+  "total": 22,
+  "distintas": 22
+ }
+}
