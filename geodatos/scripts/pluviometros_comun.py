@@ -98,3 +98,20 @@ def escribir_json(nombre, obj):
         return o
     DATOS.mkdir(parents=True, exist_ok=True)
     (DATOS / nombre).write_text(json.dumps(lim(obj), ensure_ascii=False, indent=1) + "\n")
+
+
+def episodios_fuertes(LL, COB):
+    """Episodios de la red desde may-2026 en que alguna estación válida mide R1h ≥ 15 mm o R3h ≥ 30 mm («medio» de la regla).
+    Devuelve (serie horaria con la etiqueta del episodio, −1 fuera; tabla con inicio, fin y máximos)."""
+    h = ventanas(LL, COB, 1)
+    ep = episodios(h.max(axis=1))
+    R1, R3 = ventanas(LL, COB, 1, paso=10), ventanas(LL, COB, 3, paso=10)
+    filas, lab = [], pd.Series(-1, index=ep.index)
+    for k in range(ep.max() + 1):
+        t = ep.index[ep == k]; s = slice(t[0] - pd.Timedelta(hours=1), t[-1])
+        m1, m3 = R1[s].max(), R3[s].max()
+        if m1.max() >= 15 or m3.max() >= 30:
+            lab[t] = len(filas)
+            filas.append(dict(episodio=len(filas), inicio_utc=t[0] - pd.Timedelta(hours=1), fin_utc=t[-1], horas=len(t), estaciones=int((h[s].notna().mean() > .7).sum()),
+                              max_R1h=round(m1.max(), 1), donde_R1h=CORTO[m1.idxmax()], max_R3h=round(m3.max(), 1), donde_R3h=CORTO[m3.idxmax()]))
+    return lab, pd.DataFrame(filas)

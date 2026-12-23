@@ -1,0 +1,402 @@
+horas,clase,a,b,dist_km,dz_m,grupos,ventanas,episodios,r_raiz,r_lo90,r_hi90,r_spearman
+1,todas,INAMHI M0191,Casa Marina,1.22,2,costa sur / costa sur,185,19,0.857,0.811,0.895,0.826
+1,todas,INAMHI M0191,EPMAPASC,2.0,15,costa sur / costa sur,281,28,0.874,0.805,0.904,0.825
+1,todas,INAMHI M0191,Evolución,1.46,1,costa sur / costa sur,353,32,0.898,0.845,0.918,0.864
+1,todas,INAMHI M0191,El Manzanillo,12.22,167,costa sur / media sur,128,22,0.194,-0.206,0.358,0.19
+1,todas,INAMHI M0191,Miconia,11.83,418,alta sur / costa sur,353,32,0.195,-0.101,0.305,0.041
+1,todas,INAMHI M0191,Los Guayabillos,6.56,175,costa sur / media sur,91,8,0.292,0.131,0.415,0.469
+1,todas,INAMHI M0191,Militar,28.11,5,costa norte / costa sur,299,30,0.185,-0.051,0.289,0.182
+1,todas,INAMHI M0191,Santa Rosa,14.92,417,alta sur / costa sur,296,28,0.133,-0.058,0.263,0.07
+1,todas,INAMHI M0191,Erna,1.56,0,costa sur / costa sur,117,15,0.838,0.75,0.876,0.826
+1,todas,Casa Marina,EPMAPASC,0.98,13,costa sur / costa sur,365,29,0.933,0.891,0.958,0.903
+1,todas,Casa Marina,Evolución,0.24,1,costa sur / costa sur,388,31,0.954,0.923,0.973,0.915
+1,todas,Casa Marina,El Manzanillo,11.36,165,costa sur / media sur,104,17,0.089,-0.206,0.298,0.12
+1,todas,Casa Marina,Miconia,11.34,416,alta sur / costa sur,384,31,0.132,-0.13,0.297,-0.005
+1,todas,Casa Marina,Los Guayabillos,6.16,173,costa sur / media sur,68,6,0.269,0.074,0.371,0.439
+1,todas,Casa Marina,Militar,28.61,4,costa norte / costa sur,296,29,0.203,-0.005,0.394,0.183
+1,todas,Casa Marina,Santa Rosa,14.33,415,alta sur / costa sur,351,28,0.163,-0.114,0.297,0.034
+1,todas,Casa Marina,Erna,0.77,2,costa sur / costa sur,209,18,0.942,0.859,0.964,0.873
+1,todas,EPMAPASC,Evolución,0.84,14,costa sur / costa sur,540,61,0.952,0.926,0.966,0.92
+1,todas,EPMAPASC,El Manzanillo,10.37,152,costa sur / media sur,167,30,0.168,-0.12,0.305,0.128
+1,todas,EPMAPASC,Miconia,10.42,403,alta sur / costa sur,534,61,0.196,0.032,0.313,0.05
+1,todas,EPMAPASC,Los Guayabillos,5.29,160,costa sur / media sur,132,23,0.416,0.276,0.478,0.529
+1,todas,EPMAPASC,Militar,28.2,10,costa norte / costa sur,449,59,0.222,0.046,0.381,0.216
+1,todas,EPMAPASC,Santa Rosa,13.37,402,alta sur / costa sur,485,57,0.223,0.06,0.326,0.118
+1,todas,EPMAPASC,Erna,1.59,15,costa sur / costa sur,197,19,0.898,0.68,0.937,0.83
+1,todas,Evolución,El Manzanillo,11.19,166,costa sur / media sur,198,32,0.125,-0.077,0.256,0.099
+1,todas,Evolución,Miconia,11.25,417,alta sur / costa sur,758,83,0.206,0.019,0.325,0.0
+1,todas,Evolución,Cerro Crocker,11.64,839,costa sur / cumbre,263,48,-0.127,-0.306,0.064,-0.05
+1,todas,Evolución,Los Guayabillos,6.09,174,costa sur / media sur,616,101,0.253,0.096,0.375,0.286
+1,todas,Evolución,Militar,28.7,5,costa norte / costa sur,1037,147,0.261,0.084,0.381,0.235
+1,todas,Evolución,Santa Rosa,14.21,416,alta sur / costa sur,1038,145,0.158,-0.013,0.261,0.006
+1,todas,Evolución,Erna,0.78,1,costa sur / costa sur,221,21,0.941,0.846,0.964,0.904
+1,todas,El Manzanillo,Miconia,4.39,251,alta sur / media sur,198,32,0.538,0.256,0.66,0.419
+1,todas,El Manzanillo,Los Guayabillos,6.69,8,media sur / media sur,78,11,0.617,0.369,0.74,0.555
+1,todas,El Manzanillo,Militar,26.54,162,costa norte / media sur,157,30,0.203,-0.073,0.409,0.141
+1,todas,El Manzanillo,Santa Rosa,4.64,250,alta sur / media sur,197,32,0.403,-0.004,0.561,0.279
+1,todas,El Manzanillo,Erna,11.84,167,costa sur / media sur,49,10,0.217,0.027,0.29,0.162
+1,todas,Miconia,Los Guayabillos,5.28,243,alta sur / media sur,280,41,0.458,0.033,0.643,0.149
+1,todas,Miconia,Militar,22.23,413,alta sur / costa norte,664,81,0.249,0.105,0.348,0.206
+1,todas,Miconia,Santa Rosa,3.29,1,alta sur / alta sur,683,78,0.677,0.535,0.773,0.485
+1,todas,Miconia,Erna,12.01,418,alta sur / costa sur,223,21,0.254,-0.07,0.388,0.066
+1,todas,Cerro Crocker,Los Guayabillos,6.52,665,cumbre / media sur,244,44,-0.102,-0.262,0.081,-0.077
+1,todas,Cerro Crocker,Militar,17.6,835,costa norte / cumbre,262,47,0.103,0.008,0.169,0.098
+1,todas,Cerro Crocker,Santa Rosa,8.74,423,alta sur / cumbre,244,47,0.379,0.165,0.521,0.204
+1,todas,Los Guayabillos,Militar,24.12,170,costa norte / media sur,560,97,0.197,0.042,0.319,0.11
+1,todas,Los Guayabillos,Santa Rosa,8.44,242,alta sur / media sur,590,100,0.249,-0.147,0.462,-0.092
+1,todas,Militar,Santa Rosa,22.77,412,alta sur / costa norte,941,142,0.208,0.036,0.326,0.156
+1,todas,Militar,Erna,29.35,5,costa norte / costa sur,183,21,0.298,-0.007,0.447,0.289
+1,todas,Santa Rosa,Erna,14.95,417,alta sur / costa sur,186,18,0.205,-0.22,0.382,-0.052
+1,fuerte,INAMHI M0191,Casa Marina,1.22,2,costa sur / costa sur,122,8,0.883,0.845,0.929,0.86
+1,fuerte,INAMHI M0191,EPMAPASC,2.0,15,costa sur / costa sur,195,10,0.907,0.876,0.931,0.87
+1,fuerte,INAMHI M0191,Evolución,1.46,1,costa sur / costa sur,234,10,0.911,0.878,0.93,0.884
+1,fuerte,INAMHI M0191,El Manzanillo,12.22,167,costa sur / media sur,79,7,0.212,-0.163,0.517,0.245
+1,fuerte,INAMHI M0191,Miconia,11.83,418,alta sur / costa sur,234,10,0.192,-0.079,0.315,0.083
+1,fuerte,INAMHI M0191,Militar,28.11,5,costa norte / costa sur,181,8,0.148,-0.107,0.261,0.151
+1,fuerte,INAMHI M0191,Santa Rosa,14.92,417,alta sur / costa sur,195,10,0.061,-0.163,0.198,-0.017
+1,fuerte,INAMHI M0191,Erna,1.56,0,costa sur / costa sur,65,6,0.858,0.766,0.898,0.863
+1,fuerte,Casa Marina,EPMAPASC,0.98,13,costa sur / costa sur,277,14,0.941,0.906,0.962,0.922
+1,fuerte,Casa Marina,Evolución,0.24,1,costa sur / costa sur,288,14,0.961,0.93,0.978,0.928
+1,fuerte,Casa Marina,El Manzanillo,11.36,165,costa sur / media sur,70,9,0.134,-0.186,0.415,0.189
+1,fuerte,Casa Marina,Miconia,11.34,416,alta sur / costa sur,285,14,0.134,-0.145,0.304,0.016
+1,fuerte,Casa Marina,Militar,28.61,4,costa norte / costa sur,206,12,0.167,-0.083,0.357,0.138
+1,fuerte,Casa Marina,Santa Rosa,14.33,415,alta sur / costa sur,264,14,0.149,-0.113,0.31,0.047
+1,fuerte,Casa Marina,Erna,0.77,2,costa sur / costa sur,143,8,0.955,0.89,0.973,0.907
+1,fuerte,EPMAPASC,Evolución,0.84,14,costa sur / costa sur,365,17,0.959,0.942,0.971,0.943
+1,fuerte,EPMAPASC,El Manzanillo,10.37,152,costa sur / media sur,111,12,0.25,0.009,0.414,0.256
+1,fuerte,EPMAPASC,Miconia,10.42,403,alta sur / costa sur,361,17,0.185,0.009,0.321,0.079
+1,fuerte,EPMAPASC,Los Guayabillos,5.29,160,costa sur / media sur,70,5,0.334,0.21,0.419,0.5
+1,fuerte,EPMAPASC,Militar,28.2,10,costa norte / costa sur,283,15,0.175,-0.031,0.34,0.159
+1,fuerte,EPMAPASC,Santa Rosa,13.37,402,alta sur / costa sur,327,17,0.186,0.049,0.301,0.114
+1,fuerte,EPMAPASC,Erna,1.59,15,costa sur / costa sur,139,9,0.93,0.828,0.949,0.9
+1,fuerte,Evolución,El Manzanillo,11.19,166,costa sur / media sur,132,12,0.151,-0.075,0.294,0.161
+1,fuerte,Evolución,Miconia,11.25,417,alta sur / costa sur,459,18,0.205,-0.006,0.323,0.046
+1,fuerte,Evolución,Los Guayabillos,6.09,174,costa sur / media sur,144,8,0.171,0.001,0.289,0.27
+1,fuerte,Evolución,Militar,28.7,5,costa norte / costa sur,399,19,0.21,0.007,0.359,0.183
+1,fuerte,Evolución,Santa Rosa,14.21,416,alta sur / costa sur,437,21,0.137,-0.021,0.246,0.027
+1,fuerte,Evolución,Erna,0.78,1,costa sur / costa sur,148,9,0.962,0.919,0.976,0.944
+1,fuerte,El Manzanillo,Miconia,4.39,251,alta sur / media sur,132,12,0.641,0.411,0.726,0.533
+1,fuerte,El Manzanillo,Los Guayabillos,6.69,8,media sur / media sur,56,5,0.638,0.473,0.752,0.551
+1,fuerte,El Manzanillo,Militar,26.54,162,costa norte / media sur,92,10,0.228,-0.125,0.572,0.156
+1,fuerte,El Manzanillo,Santa Rosa,4.64,250,alta sur / media sur,132,12,0.47,-0.019,0.62,0.306
+1,fuerte,El Manzanillo,Erna,11.84,167,costa sur / media sur,34,5,0.293,0.159,0.462,0.296
+1,fuerte,Miconia,Los Guayabillos,5.28,243,alta sur / media sur,133,6,0.527,0.158,0.724,0.274
+1,fuerte,Miconia,Militar,22.23,413,alta sur / costa norte,375,16,0.224,0.06,0.325,0.217
+1,fuerte,Miconia,Santa Rosa,3.29,1,alta sur / alta sur,415,18,0.695,0.529,0.802,0.531
+1,fuerte,Miconia,Erna,12.01,418,alta sur / costa sur,150,9,0.251,-0.032,0.401,0.111
+1,fuerte,Los Guayabillos,Militar,24.12,170,costa norte / media sur,91,5,0.313,0.278,0.381,0.212
+1,fuerte,Los Guayabillos,Santa Rosa,8.44,242,alta sur / media sur,142,8,0.47,-0.03,0.669,0.111
+1,fuerte,Militar,Santa Rosa,22.77,412,alta sur / costa norte,353,19,0.184,-0.012,0.325,0.165
+1,fuerte,Militar,Erna,29.35,5,costa norte / costa sur,120,9,0.249,-0.053,0.416,0.248
+1,fuerte,Santa Rosa,Erna,14.95,417,alta sur / costa sur,128,9,0.185,-0.268,0.366,-0.034
+1,garua,EPMAPASC,Evolución,0.84,14,costa sur / costa sur,91,13,0.854,0.547,0.947,0.818
+1,garua,EPMAPASC,Miconia,10.42,403,alta sur / costa sur,90,13,0.134,0.051,0.273,0.137
+1,garua,EPMAPASC,Los Guayabillos,5.29,160,costa sur / media sur,91,13,0.013,-0.08,0.19,0.001
+1,garua,EPMAPASC,Militar,28.2,10,costa norte / costa sur,91,13,,,,
+1,garua,EPMAPASC,Santa Rosa,13.37,402,alta sur / costa sur,86,13,0.096,-0.008,0.265,0.121
+1,garua,Evolución,Miconia,11.25,417,alta sur / costa sur,213,27,-0.127,-0.417,0.018,-0.102
+1,garua,Evolución,Cerro Crocker,11.64,839,costa sur / cumbre,352,41,-0.049,-0.283,0.157,-0.053
+1,garua,Evolución,Los Guayabillos,6.09,174,costa sur / media sur,652,72,0.155,0.027,0.265,0.177
+1,garua,Evolución,Militar,28.7,5,costa norte / costa sur,676,74,0.084,-0.024,0.152,0.069
+1,garua,Evolución,Santa Rosa,14.21,416,alta sur / costa sur,631,73,-0.089,-0.278,0.031,-0.083
+1,garua,Miconia,Los Guayabillos,5.28,243,alta sur / media sur,205,27,-0.133,-0.364,0.054,-0.182
+1,garua,Miconia,Militar,22.23,413,alta sur / costa norte,214,27,,,,
+1,garua,Miconia,Santa Rosa,3.29,1,alta sur / alta sur,196,26,0.667,0.461,0.718,0.637
+1,garua,Cerro Crocker,Los Guayabillos,6.52,665,cumbre / media sur,340,39,0.112,-0.103,0.276,0.132
+1,garua,Cerro Crocker,Militar,17.6,835,costa norte / cumbre,353,41,0.153,0.038,0.213,0.127
+1,garua,Cerro Crocker,Santa Rosa,8.74,423,alta sur / cumbre,329,41,0.266,0.091,0.334,0.247
+1,garua,Los Guayabillos,Militar,24.12,170,costa norte / media sur,654,72,0.126,0.07,0.177,0.101
+1,garua,Los Guayabillos,Santa Rosa,8.44,242,alta sur / media sur,618,71,-0.016,-0.206,0.076,-0.045
+1,garua,Militar,Santa Rosa,22.77,412,alta sur / costa norte,633,73,0.11,0.061,0.153,0.092
+3,todas,INAMHI M0191,Casa Marina,1.22,2,costa sur / costa sur,95,20,0.886,0.829,0.927,0.852
+3,todas,INAMHI M0191,EPMAPASC,2.0,15,costa sur / costa sur,131,27,0.904,0.841,0.932,0.859
+3,todas,INAMHI M0191,Evolución,1.46,1,costa sur / costa sur,188,33,0.931,0.888,0.945,0.895
+3,todas,INAMHI M0191,El Manzanillo,12.22,167,costa sur / media sur,69,21,0.493,0.041,0.629,0.28
+3,todas,INAMHI M0191,Miconia,11.83,418,alta sur / costa sur,186,33,0.444,0.133,0.554,0.27
+3,todas,INAMHI M0191,Los Guayabillos,6.56,175,costa sur / media sur,45,9,0.521,0.433,0.633,0.647
+3,todas,INAMHI M0191,Militar,28.11,5,costa norte / costa sur,161,30,0.384,0.13,0.494,0.335
+3,todas,INAMHI M0191,Santa Rosa,14.92,417,alta sur / costa sur,156,28,0.381,0.127,0.512,0.238
+3,todas,INAMHI M0191,Erna,1.56,0,costa sur / costa sur,66,16,0.869,0.775,0.908,0.814
+3,todas,Casa Marina,EPMAPASC,0.98,13,costa sur / costa sur,188,29,0.961,0.929,0.975,0.93
+3,todas,Casa Marina,Evolución,0.24,1,costa sur / costa sur,207,32,0.976,0.947,0.988,0.941
+3,todas,Casa Marina,El Manzanillo,11.36,165,costa sur / media sur,54,16,0.475,0.161,0.676,0.467
+3,todas,Casa Marina,Miconia,11.34,416,alta sur / costa sur,199,31,0.338,0.078,0.502,0.227
+3,todas,Casa Marina,Los Guayabillos,6.16,173,costa sur / media sur,31,7,0.469,0.256,0.551,0.461
+3,todas,Casa Marina,Militar,28.61,4,costa norte / costa sur,154,28,0.466,0.155,0.616,0.36
+3,todas,Casa Marina,Santa Rosa,14.33,415,alta sur / costa sur,185,28,0.323,0.01,0.48,0.103
+3,todas,Casa Marina,Erna,0.77,2,costa sur / costa sur,109,19,0.953,0.875,0.974,0.877
+3,todas,EPMAPASC,Evolución,0.84,14,costa sur / costa sur,286,58,0.973,0.957,0.982,0.95
+3,todas,EPMAPASC,El Manzanillo,10.37,152,costa sur / media sur,84,27,0.579,0.287,0.707,0.479
+3,todas,EPMAPASC,Miconia,10.42,403,alta sur / costa sur,277,57,0.416,0.222,0.53,0.336
+3,todas,EPMAPASC,Los Guayabillos,5.29,160,costa sur / media sur,77,23,0.577,0.463,0.619,0.531
+3,todas,EPMAPASC,Militar,28.2,10,costa norte / costa sur,232,54,0.475,0.255,0.649,0.414
+3,todas,EPMAPASC,Santa Rosa,13.37,402,alta sur / costa sur,255,53,0.401,0.172,0.518,0.253
+3,todas,EPMAPASC,Erna,1.59,15,costa sur / costa sur,97,19,0.936,0.83,0.962,0.856
+3,todas,Evolución,El Manzanillo,11.19,166,costa sur / media sur,109,30,0.477,0.231,0.593,0.367
+3,todas,Evolución,Miconia,11.25,417,alta sur / costa sur,423,83,0.435,0.227,0.553,0.228
+3,todas,Evolución,Cerro Crocker,11.64,839,costa sur / cumbre,157,49,-0.066,-0.293,0.164,0.014
+3,todas,Evolución,Los Guayabillos,6.09,174,costa sur / media sur,389,101,0.445,0.296,0.523,0.376
+3,todas,Evolución,Militar,28.7,5,costa norte / costa sur,620,145,0.481,0.319,0.605,0.364
+3,todas,Evolución,Santa Rosa,14.21,416,alta sur / costa sur,623,143,0.324,0.139,0.433,0.098
+3,todas,Evolución,Erna,0.78,1,costa sur / costa sur,119,22,0.957,0.894,0.976,0.934
+3,todas,El Manzanillo,Miconia,4.39,251,alta sur / media sur,109,30,0.715,0.5,0.796,0.62
+3,todas,El Manzanillo,Los Guayabillos,6.69,8,media sur / media sur,42,12,0.806,0.683,0.889,0.77
+3,todas,El Manzanillo,Militar,26.54,162,costa norte / media sur,85,27,0.286,-0.096,0.41,0.154
+3,todas,El Manzanillo,Santa Rosa,4.64,250,alta sur / media sur,106,30,0.542,-0.001,0.722,0.294
+3,todas,El Manzanillo,Erna,11.84,167,costa sur / media sur,25,8,0.526,0.302,0.618,0.457
+3,todas,Miconia,Los Guayabillos,5.28,243,alta sur / media sur,163,42,0.58,0.206,0.74,0.271
+3,todas,Miconia,Militar,22.23,413,alta sur / costa norte,368,79,0.448,0.242,0.561,0.273
+3,todas,Miconia,Santa Rosa,3.29,1,alta sur / alta sur,380,77,0.77,0.643,0.851,0.609
+3,todas,Miconia,Erna,12.01,418,alta sur / costa sur,120,22,0.449,0.121,0.616,0.242
+3,todas,Cerro Crocker,Los Guayabillos,6.52,665,cumbre / media sur,147,45,0.09,-0.108,0.27,0.086
+3,todas,Cerro Crocker,Militar,17.6,835,costa norte / cumbre,156,48,0.102,-0.019,0.234,0.102
+3,todas,Cerro Crocker,Santa Rosa,8.74,423,alta sur / cumbre,146,47,0.605,0.444,0.7,0.525
+3,todas,Los Guayabillos,Militar,24.12,170,costa norte / media sur,362,97,0.284,0.076,0.439,0.157
+3,todas,Los Guayabillos,Santa Rosa,8.44,242,alta sur / media sur,374,99,0.397,0.048,0.573,0.097
+3,todas,Militar,Santa Rosa,22.77,412,alta sur / costa norte,566,138,0.329,0.131,0.461,0.204
+3,todas,Militar,Erna,29.35,5,costa norte / costa sur,92,21,0.577,0.126,0.731,0.422
+3,todas,Santa Rosa,Erna,14.95,417,alta sur / costa sur,95,17,0.361,-0.175,0.552,0.007
+3,fuerte,INAMHI M0191,Casa Marina,1.22,2,costa sur / costa sur,54,8,0.918,0.865,0.962,0.893
+3,fuerte,INAMHI M0191,EPMAPASC,2.0,15,costa sur / costa sur,79,10,0.926,0.896,0.946,0.873
+3,fuerte,INAMHI M0191,Evolución,1.46,1,costa sur / costa sur,106,10,0.943,0.923,0.951,0.917
+3,fuerte,INAMHI M0191,El Manzanillo,12.22,167,costa sur / media sur,36,7,0.522,0.054,0.669,0.359
+3,fuerte,INAMHI M0191,Miconia,11.83,418,alta sur / costa sur,104,10,0.404,0.049,0.533,0.29
+3,fuerte,INAMHI M0191,Militar,28.11,5,costa norte / costa sur,81,7,0.33,-0.0,0.477,0.307
+3,fuerte,INAMHI M0191,Santa Rosa,14.92,417,alta sur / costa sur,89,10,0.298,0.01,0.462,0.15
+3,fuerte,INAMHI M0191,Erna,1.56,0,costa sur / costa sur,29,6,0.899,0.82,0.931,0.907
+3,fuerte,Casa Marina,EPMAPASC,0.98,13,costa sur / costa sur,125,14,0.964,0.938,0.976,0.938
+3,fuerte,Casa Marina,Evolución,0.24,1,costa sur / costa sur,131,14,0.983,0.966,0.991,0.965
+3,fuerte,Casa Marina,El Manzanillo,11.36,165,costa sur / media sur,33,9,0.507,0.193,0.675,0.491
+3,fuerte,Casa Marina,Miconia,11.34,416,alta sur / costa sur,128,14,0.308,-0.012,0.494,0.212
+3,fuerte,Casa Marina,Militar,28.61,4,costa norte / costa sur,88,11,0.435,0.094,0.625,0.338
+3,fuerte,Casa Marina,Santa Rosa,14.33,415,alta sur / costa sur,118,14,0.303,0.005,0.482,0.163
+3,fuerte,Casa Marina,Erna,0.77,2,costa sur / costa sur,65,8,0.96,0.896,0.978,0.909
+3,fuerte,EPMAPASC,Evolución,0.84,14,costa sur / costa sur,158,17,0.975,0.963,0.983,0.964
+3,fuerte,EPMAPASC,El Manzanillo,10.37,152,costa sur / media sur,49,12,0.659,0.453,0.757,0.607
+3,fuerte,EPMAPASC,Miconia,10.42,403,alta sur / costa sur,155,17,0.36,0.175,0.493,0.322
+3,fuerte,EPMAPASC,Los Guayabillos,5.29,160,costa sur / media sur,30,5,0.496,0.297,0.667,0.588
+3,fuerte,EPMAPASC,Militar,28.2,10,costa norte / costa sur,115,14,0.427,0.175,0.622,0.387
+3,fuerte,EPMAPASC,Santa Rosa,13.37,402,alta sur / costa sur,141,17,0.328,0.121,0.459,0.221
+3,fuerte,EPMAPASC,Erna,1.59,15,costa sur / costa sur,62,9,0.947,0.875,0.964,0.893
+3,fuerte,Evolución,El Manzanillo,11.19,166,costa sur / media sur,62,12,0.539,0.362,0.642,0.471
+3,fuerte,Evolución,Miconia,11.25,417,alta sur / costa sur,207,18,0.414,0.212,0.542,0.28
+3,fuerte,Evolución,Los Guayabillos,6.09,174,costa sur / media sur,68,8,0.443,0.366,0.516,0.526
+3,fuerte,Evolución,Militar,28.7,5,costa norte / costa sur,179,18,0.47,0.285,0.6,0.403
+3,fuerte,Evolución,Santa Rosa,14.21,416,alta sur / costa sur,203,21,0.301,0.112,0.421,0.142
+3,fuerte,Evolución,Erna,0.78,1,costa sur / costa sur,68,9,0.968,0.928,0.982,0.953
+3,fuerte,El Manzanillo,Miconia,4.39,251,alta sur / media sur,62,12,0.747,0.51,0.833,0.646
+3,fuerte,El Manzanillo,Los Guayabillos,6.69,8,media sur / media sur,25,5,0.821,0.774,0.919,0.854
+3,fuerte,El Manzanillo,Militar,26.54,162,costa norte / media sur,40,9,0.331,-0.219,0.444,0.184
+3,fuerte,El Manzanillo,Santa Rosa,4.64,250,alta sur / media sur,62,12,0.614,-0.121,0.787,0.326
+3,fuerte,Miconia,Los Guayabillos,5.28,243,alta sur / media sur,59,6,0.64,0.261,0.803,0.39
+3,fuerte,Miconia,Militar,22.23,413,alta sur / costa norte,163,15,0.446,0.243,0.582,0.355
+3,fuerte,Miconia,Santa Rosa,3.29,1,alta sur / alta sur,186,18,0.761,0.615,0.867,0.591
+3,fuerte,Miconia,Erna,12.01,418,alta sur / costa sur,69,9,0.444,0.095,0.62,0.358
+3,fuerte,Los Guayabillos,Militar,24.12,170,costa norte / media sur,45,5,0.446,0.098,0.573,0.254
+3,fuerte,Los Guayabillos,Santa Rosa,8.44,242,alta sur / media sur,68,8,0.574,0.077,0.772,0.22
+3,fuerte,Militar,Santa Rosa,22.77,412,alta sur / costa norte,159,18,0.35,0.103,0.521,0.295
+3,fuerte,Militar,Erna,29.35,5,costa norte / costa sur,50,9,0.559,0.089,0.725,0.479
+3,fuerte,Santa Rosa,Erna,14.95,417,alta sur / costa sur,56,8,0.335,-0.269,0.547,0.024
+3,garua,EPMAPASC,Evolución,0.84,14,costa sur / costa sur,60,13,0.881,0.611,1.0,0.827
+3,garua,EPMAPASC,Miconia,10.42,403,alta sur / costa sur,59,13,0.195,0.038,0.424,0.144
+3,garua,EPMAPASC,Los Guayabillos,5.29,160,costa sur / media sur,60,13,0.016,-0.114,0.259,-0.026
+3,garua,EPMAPASC,Militar,28.2,10,costa norte / costa sur,60,13,,,,
+3,garua,EPMAPASC,Santa Rosa,13.37,402,alta sur / costa sur,57,12,0.148,-0.044,0.463,0.081
+3,garua,Evolución,Miconia,11.25,417,alta sur / costa sur,125,27,0.035,-0.324,0.171,0.093
+3,garua,Evolución,Cerro Crocker,11.64,839,costa sur / cumbre,166,40,0.039,-0.305,0.286,0.027
+3,garua,Evolución,Los Guayabillos,6.09,174,costa sur / media sur,350,71,0.261,0.093,0.37,0.288
+3,garua,Evolución,Militar,28.7,5,costa norte / costa sur,366,73,0.23,-0.019,0.351,0.198
+3,garua,Evolución,Santa Rosa,14.21,416,alta sur / costa sur,341,72,0.021,-0.253,0.145,0.029
+3,garua,Miconia,Los Guayabillos,5.28,243,alta sur / media sur,122,27,-0.023,-0.275,0.171,-0.128
+3,garua,Miconia,Militar,22.23,413,alta sur / costa norte,125,27,,,,
+3,garua,Miconia,Santa Rosa,3.29,1,alta sur / alta sur,117,26,0.838,0.727,0.874,0.803
+3,garua,Cerro Crocker,Los Guayabillos,6.52,665,cumbre / media sur,155,38,0.311,0.076,0.445,0.267
+3,garua,Cerro Crocker,Militar,17.6,835,costa norte / cumbre,166,40,0.151,-0.005,0.288,0.124
+3,garua,Cerro Crocker,Santa Rosa,8.74,423,alta sur / cumbre,152,40,0.532,0.328,0.595,0.544
+3,garua,Los Guayabillos,Militar,24.12,170,costa norte / media sur,350,71,0.177,0.073,0.26,0.138
+3,garua,Los Guayabillos,Santa Rosa,8.44,242,alta sur / media sur,330,70,0.159,-0.1,0.242,0.124
+3,garua,Militar,Santa Rosa,22.77,412,alta sur / costa norte,341,72,0.162,0.061,0.225,0.164
+6,todas,INAMHI M0191,Casa Marina,1.22,2,costa sur / costa sur,60,20,0.909,0.844,0.946,0.834
+6,todas,INAMHI M0191,EPMAPASC,2.0,15,costa sur / costa sur,88,30,0.926,0.839,0.951,0.879
+6,todas,INAMHI M0191,Evolución,1.46,1,costa sur / costa sur,115,33,0.948,0.909,0.962,0.901
+6,todas,INAMHI M0191,El Manzanillo,12.22,167,costa sur / media sur,36,17,0.565,-0.048,0.689,0.33
+6,todas,INAMHI M0191,Miconia,11.83,418,alta sur / costa sur,114,33,0.63,0.396,0.717,0.393
+6,todas,INAMHI M0191,Los Guayabillos,6.56,175,costa sur / media sur,28,9,0.772,0.606,0.881,0.838
+6,todas,INAMHI M0191,Militar,28.11,5,costa norte / costa sur,98,31,0.621,0.344,0.712,0.504
+6,todas,INAMHI M0191,Santa Rosa,14.92,417,alta sur / costa sur,94,27,0.564,0.283,0.706,0.367
+6,todas,INAMHI M0191,Erna,1.56,0,costa sur / costa sur,41,16,0.915,0.813,0.954,0.805
+6,todas,Casa Marina,EPMAPASC,0.98,13,costa sur / costa sur,116,30,0.973,0.947,0.984,0.94
+6,todas,Casa Marina,Evolución,0.24,1,costa sur / costa sur,129,32,0.979,0.954,0.991,0.931
+6,todas,Casa Marina,El Manzanillo,11.36,165,costa sur / media sur,26,11,0.626,0.251,0.811,0.57
+6,todas,Casa Marina,Miconia,11.34,416,alta sur / costa sur,126,32,0.517,0.214,0.651,0.375
+6,todas,Casa Marina,Los Guayabillos,6.16,173,costa sur / media sur,20,7,0.736,0.416,0.853,0.786
+6,todas,Casa Marina,Militar,28.61,4,costa norte / costa sur,94,29,0.608,0.352,0.733,0.527
+6,todas,Casa Marina,Santa Rosa,14.33,415,alta sur / costa sur,113,27,0.47,0.191,0.626,0.245
+6,todas,Casa Marina,Erna,0.77,2,costa sur / costa sur,69,19,0.959,0.867,0.979,0.831
+6,todas,EPMAPASC,Evolución,0.84,14,costa sur / costa sur,194,60,0.981,0.967,0.987,0.954
+6,todas,EPMAPASC,El Manzanillo,10.37,152,costa sur / media sur,48,22,0.659,0.408,0.778,0.555
+6,todas,EPMAPASC,Miconia,10.42,403,alta sur / costa sur,190,60,0.605,0.438,0.693,0.447
+6,todas,EPMAPASC,Los Guayabillos,5.29,160,costa sur / media sur,57,22,0.746,0.487,0.821,0.619
+6,todas,EPMAPASC,Militar,28.2,10,costa norte / costa sur,158,56,0.663,0.429,0.763,0.542
+6,todas,EPMAPASC,Santa Rosa,13.37,402,alta sur / costa sur,171,54,0.553,0.35,0.68,0.38
+6,todas,EPMAPASC,Erna,1.59,15,costa sur / costa sur,64,20,0.957,0.858,0.979,0.874
+6,todas,Evolución,El Manzanillo,11.19,166,costa sur / media sur,59,25,0.52,0.302,0.65,0.455
+6,todas,Evolución,Miconia,11.25,417,alta sur / costa sur,271,84,0.592,0.422,0.688,0.345
+6,todas,Evolución,Cerro Crocker,11.64,839,costa sur / cumbre,111,49,0.018,-0.238,0.268,0.129
+6,todas,Evolución,Los Guayabillos,6.09,174,costa sur / media sur,276,102,0.558,0.393,0.668,0.433
+6,todas,Evolución,Militar,28.7,5,costa norte / costa sur,418,147,0.617,0.413,0.709,0.454
+6,todas,Evolución,Santa Rosa,14.21,416,alta sur / costa sur,418,143,0.44,0.253,0.551,0.202
+6,todas,Evolución,Erna,0.78,1,costa sur / costa sur,76,22,0.961,0.89,0.982,0.923
+6,todas,El Manzanillo,Miconia,4.39,251,alta sur / media sur,59,25,0.754,0.589,0.825,0.738
+6,todas,El Manzanillo,Los Guayabillos,6.69,8,media sur / media sur,25,10,0.793,0.724,0.917,0.863
+6,todas,El Manzanillo,Militar,26.54,162,costa norte / media sur,48,22,0.307,-0.19,0.54,0.081
+6,todas,El Manzanillo,Santa Rosa,4.64,250,alta sur / media sur,57,25,0.549,0.103,0.747,0.387
+6,todas,El Manzanillo,Erna,11.84,167,costa sur / media sur,12,5,0.623,0.455,0.752,0.583
+6,todas,Miconia,Los Guayabillos,5.28,243,alta sur / media sur,108,42,0.522,0.305,0.68,0.305
+6,todas,Miconia,Militar,22.23,413,alta sur / costa norte,233,81,0.544,0.337,0.655,0.334
+6,todas,Miconia,Santa Rosa,3.29,1,alta sur / alta sur,241,77,0.801,0.715,0.864,0.691
+6,todas,Miconia,Erna,12.01,418,alta sur / costa sur,76,22,0.629,0.375,0.748,0.363
+6,todas,Cerro Crocker,Los Guayabillos,6.52,665,cumbre / media sur,104,45,0.212,-0.034,0.379,0.218
+6,todas,Cerro Crocker,Militar,17.6,835,costa norte / cumbre,110,48,0.129,-0.024,0.277,0.127
+6,todas,Cerro Crocker,Santa Rosa,8.74,423,alta sur / cumbre,102,47,0.735,0.538,0.841,0.674
+6,todas,Los Guayabillos,Militar,24.12,170,costa norte / media sur,258,98,0.199,0.09,0.295,0.218
+6,todas,Los Guayabillos,Santa Rosa,8.44,242,alta sur / media sur,264,100,0.385,0.164,0.535,0.231
+6,todas,Militar,Santa Rosa,22.77,412,alta sur / costa norte,380,139,0.367,0.171,0.488,0.221
+6,todas,Militar,Erna,29.35,5,costa norte / costa sur,56,21,0.74,0.549,0.818,0.636
+6,todas,Santa Rosa,Erna,14.95,417,alta sur / costa sur,59,17,0.501,-0.047,0.712,0.211
+6,fuerte,INAMHI M0191,Casa Marina,1.22,2,costa sur / costa sur,33,8,0.945,0.916,0.969,0.915
+6,fuerte,INAMHI M0191,EPMAPASC,2.0,15,costa sur / costa sur,49,10,0.961,0.95,0.976,0.949
+6,fuerte,INAMHI M0191,Evolución,1.46,1,costa sur / costa sur,63,10,0.961,0.952,0.97,0.946
+6,fuerte,INAMHI M0191,El Manzanillo,12.22,167,costa sur / media sur,17,5,0.632,0.512,0.813,0.513
+6,fuerte,INAMHI M0191,Miconia,11.83,418,alta sur / costa sur,62,10,0.614,0.334,0.726,0.473
+6,fuerte,INAMHI M0191,Militar,28.11,5,costa norte / costa sur,48,8,0.598,0.38,0.703,0.577
+6,fuerte,INAMHI M0191,Santa Rosa,14.92,417,alta sur / costa sur,52,9,0.514,0.253,0.699,0.355
+6,fuerte,INAMHI M0191,Erna,1.56,0,costa sur / costa sur,18,6,0.952,0.873,0.982,0.892
+6,fuerte,Casa Marina,EPMAPASC,0.98,13,costa sur / costa sur,69,14,0.978,0.964,0.987,0.965
+6,fuerte,Casa Marina,Evolución,0.24,1,costa sur / costa sur,75,14,0.987,0.97,0.993,0.973
+6,fuerte,Casa Marina,El Manzanillo,11.36,165,costa sur / media sur,12,5,0.65,-0.677,0.795,0.395
+6,fuerte,Casa Marina,Miconia,11.34,416,alta sur / costa sur,74,14,0.468,0.163,0.65,0.307
+6,fuerte,Casa Marina,Militar,28.61,4,costa norte / costa sur,53,12,0.592,0.304,0.736,0.543
+6,fuerte,Casa Marina,Santa Rosa,14.33,415,alta sur / costa sur,65,13,0.44,0.135,0.621,0.31
+6,fuerte,Casa Marina,Erna,0.77,2,costa sur / costa sur,37,8,0.965,0.882,0.984,0.913
+6,fuerte,EPMAPASC,Evolución,0.84,14,costa sur / costa sur,92,17,0.984,0.977,0.99,0.982
+6,fuerte,EPMAPASC,El Manzanillo,10.37,152,costa sur / media sur,22,8,0.768,0.596,0.846,0.697
+6,fuerte,EPMAPASC,Miconia,10.42,403,alta sur / costa sur,91,17,0.545,0.381,0.661,0.445
+6,fuerte,EPMAPASC,Los Guayabillos,5.29,160,costa sur / media sur,17,5,0.758,0.601,0.891,0.811
+6,fuerte,EPMAPASC,Militar,28.2,10,costa norte / costa sur,69,14,0.647,0.464,0.751,0.6
+6,fuerte,EPMAPASC,Santa Rosa,13.37,402,alta sur / costa sur,81,16,0.48,0.234,0.63,0.391
+6,fuerte,EPMAPASC,Erna,1.59,15,costa sur / costa sur,35,9,0.972,0.924,0.982,0.935
+6,fuerte,Evolución,El Manzanillo,11.19,166,costa sur / media sur,29,9,0.551,0.396,0.726,0.513
+6,fuerte,Evolución,Miconia,11.25,417,alta sur / costa sur,119,18,0.566,0.354,0.673,0.4
+6,fuerte,Evolución,Los Guayabillos,6.09,174,costa sur / media sur,39,8,0.646,0.48,0.767,0.692
+6,fuerte,Evolución,Militar,28.7,5,costa norte / costa sur,104,19,0.625,0.437,0.734,0.556
+6,fuerte,Evolución,Santa Rosa,14.21,416,alta sur / costa sur,115,20,0.419,0.191,0.554,0.277
+6,fuerte,Evolución,Erna,0.78,1,costa sur / costa sur,39,9,0.973,0.928,0.988,0.975
+6,fuerte,El Manzanillo,Miconia,4.39,251,alta sur / media sur,29,9,0.789,0.641,0.86,0.778
+6,fuerte,El Manzanillo,Militar,26.54,162,costa norte / media sur,19,6,0.501,-0.263,0.689,0.236
+6,fuerte,El Manzanillo,Santa Rosa,4.64,250,alta sur / media sur,29,9,0.68,0.179,0.841,0.559
+6,fuerte,Miconia,Los Guayabillos,5.28,243,alta sur / media sur,33,6,0.538,0.251,0.769,0.457
+6,fuerte,Miconia,Militar,22.23,413,alta sur / costa norte,94,16,0.529,0.32,0.665,0.412
+6,fuerte,Miconia,Santa Rosa,3.29,1,alta sur / alta sur,105,17,0.772,0.651,0.861,0.66
+6,fuerte,Miconia,Erna,12.01,418,alta sur / costa sur,39,9,0.634,0.423,0.771,0.513
+6,fuerte,Los Guayabillos,Militar,24.12,170,costa norte / media sur,25,5,0.211,0.078,0.585,0.249
+6,fuerte,Los Guayabillos,Santa Rosa,8.44,242,alta sur / media sur,39,8,0.467,0.147,0.734,0.348
+6,fuerte,Militar,Santa Rosa,22.77,412,alta sur / costa norte,91,18,0.366,0.129,0.533,0.297
+6,fuerte,Militar,Erna,29.35,5,costa norte / costa sur,29,9,0.735,0.631,0.873,0.741
+6,fuerte,Santa Rosa,Erna,14.95,417,alta sur / costa sur,31,8,0.47,-0.154,0.725,0.194
+6,garua,EPMAPASC,Evolución,0.84,14,costa sur / costa sur,40,12,0.839,0.479,0.956,0.746
+6,garua,EPMAPASC,Miconia,10.42,403,alta sur / costa sur,39,12,0.221,0.002,0.53,0.151
+6,garua,EPMAPASC,Los Guayabillos,5.29,160,costa sur / media sur,40,12,0.155,0.0,0.504,0.118
+6,garua,EPMAPASC,Militar,28.2,10,costa norte / costa sur,40,12,,,,
+6,garua,EPMAPASC,Santa Rosa,13.37,402,alta sur / costa sur,39,12,0.096,-0.197,0.533,-0.037
+6,garua,Evolución,Miconia,11.25,417,alta sur / costa sur,78,27,0.053,-0.306,0.204,0.099
+6,garua,Evolución,Cerro Crocker,11.64,839,costa sur / cumbre,113,40,0.113,-0.233,0.393,0.108
+6,garua,Evolución,Los Guayabillos,6.09,174,costa sur / media sur,238,71,0.331,0.141,0.456,0.354
+6,garua,Evolución,Militar,28.7,5,costa norte / costa sur,247,73,0.263,-0.033,0.435,0.246
+6,garua,Evolución,Santa Rosa,14.21,416,alta sur / costa sur,230,70,0.105,-0.195,0.253,0.102
+6,garua,Miconia,Los Guayabillos,5.28,243,alta sur / media sur,76,27,0.068,-0.25,0.278,-0.031
+6,garua,Miconia,Militar,22.23,413,alta sur / costa norte,78,27,,,,
+6,garua,Miconia,Santa Rosa,3.29,1,alta sur / alta sur,74,26,0.856,0.773,0.907,0.808
+6,garua,Cerro Crocker,Los Guayabillos,6.52,665,cumbre / media sur,108,38,0.426,0.035,0.557,0.409
+6,garua,Cerro Crocker,Militar,17.6,835,costa norte / cumbre,113,40,0.201,-0.027,0.385,0.155
+6,garua,Cerro Crocker,Santa Rosa,8.74,423,alta sur / cumbre,103,38,0.687,0.472,0.739,0.698
+6,garua,Los Guayabillos,Militar,24.12,170,costa norte / media sur,238,71,0.243,0.085,0.351,0.223
+6,garua,Los Guayabillos,Santa Rosa,8.44,242,alta sur / media sur,224,68,0.295,-0.032,0.398,0.258
+6,garua,Militar,Santa Rosa,22.77,412,alta sur / costa norte,230,70,0.189,0.044,0.272,0.191
+24,todas,INAMHI M0191,Casa Marina,1.22,2,costa sur / costa sur,19,15,0.929,0.84,0.973,0.889
+24,todas,INAMHI M0191,Evolución,1.46,1,costa sur / costa sur,38,26,0.973,0.938,0.985,0.953
+24,todas,INAMHI M0191,Miconia,11.83,418,alta sur / costa sur,37,26,0.92,0.835,0.948,0.836
+24,todas,INAMHI M0191,Militar,28.11,5,costa norte / costa sur,32,22,0.712,0.349,0.858,0.61
+24,todas,INAMHI M0191,Santa Rosa,14.92,417,alta sur / costa sur,31,22,0.794,0.626,0.91,0.777
+24,todas,INAMHI M0191,Erna,1.56,0,costa sur / costa sur,14,13,0.959,0.884,0.984,0.926
+24,todas,Casa Marina,EPMAPASC,0.98,13,costa sur / costa sur,30,18,0.991,0.98,0.996,0.982
+24,todas,Casa Marina,Evolución,0.24,1,costa sur / costa sur,39,25,0.981,0.949,0.995,0.953
+24,todas,Casa Marina,Miconia,11.34,416,alta sur / costa sur,36,24,0.767,0.649,0.853,0.687
+24,todas,Casa Marina,Militar,28.61,4,costa norte / costa sur,26,18,0.721,0.356,0.882,0.567
+24,todas,Casa Marina,Santa Rosa,14.33,415,alta sur / costa sur,31,22,0.692,0.455,0.836,0.612
+24,todas,Casa Marina,Erna,0.77,2,costa sur / costa sur,20,15,0.972,0.894,0.987,0.898
+24,todas,EPMAPASC,Evolución,0.84,14,costa sur / costa sur,37,24,0.994,0.989,0.997,0.98
+24,todas,EPMAPASC,Miconia,10.42,403,alta sur / costa sur,34,22,0.78,0.592,0.869,0.71
+24,todas,EPMAPASC,Los Guayabillos,5.29,160,costa sur / media sur,14,11,0.963,0.911,0.979,0.942
+24,todas,EPMAPASC,Militar,28.2,10,costa norte / costa sur,25,18,0.742,0.29,0.889,0.61
+24,todas,EPMAPASC,Santa Rosa,13.37,402,alta sur / costa sur,32,23,0.753,0.522,0.864,0.61
+24,todas,Evolución,El Manzanillo,11.19,166,costa sur / media sur,13,12,0.823,0.318,0.928,0.705
+24,todas,Evolución,Miconia,11.25,417,alta sur / costa sur,94,66,0.802,0.68,0.869,0.632
+24,todas,Evolución,Cerro Crocker,11.64,839,costa sur / cumbre,60,46,0.268,-0.071,0.557,0.266
+24,todas,Evolución,Los Guayabillos,6.09,174,costa sur / media sur,118,89,0.64,0.414,0.76,0.438
+24,todas,Evolución,Militar,28.7,5,costa norte / costa sur,164,119,0.732,0.501,0.836,0.501
+24,todas,Evolución,Santa Rosa,14.21,416,alta sur / costa sur,161,119,0.656,0.482,0.755,0.456
+24,todas,Evolución,Erna,0.78,1,costa sur / costa sur,23,18,0.971,0.9,0.988,0.936
+24,todas,El Manzanillo,Miconia,4.39,251,alta sur / media sur,13,12,0.884,0.849,0.972,0.935
+24,todas,El Manzanillo,Santa Rosa,4.64,250,alta sur / media sur,13,12,0.793,0.466,0.902,0.791
+24,todas,Miconia,Los Guayabillos,5.28,243,alta sur / media sur,43,34,0.726,0.55,0.856,0.556
+24,todas,Miconia,Militar,22.23,413,alta sur / costa norte,82,60,0.704,0.535,0.787,0.543
+24,todas,Miconia,Santa Rosa,3.29,1,alta sur / alta sur,83,61,0.909,0.851,0.947,0.88
+24,todas,Miconia,Erna,12.01,418,alta sur / costa sur,23,18,0.779,0.693,0.887,0.753
+24,todas,Cerro Crocker,Los Guayabillos,6.52,665,cumbre / media sur,57,44,0.559,0.278,0.733,0.534
+24,todas,Cerro Crocker,Militar,17.6,835,costa norte / cumbre,59,45,0.415,0.129,0.635,0.37
+24,todas,Cerro Crocker,Santa Rosa,8.74,423,alta sur / cumbre,54,42,0.846,0.759,0.901,0.76
+24,todas,Los Guayabillos,Militar,24.12,170,costa norte / media sur,112,85,0.283,0.094,0.453,0.284
+24,todas,Los Guayabillos,Santa Rosa,8.44,242,alta sur / media sur,113,86,0.682,0.517,0.793,0.548
+24,todas,Militar,Santa Rosa,22.77,412,alta sur / costa norte,150,111,0.545,0.343,0.685,0.386
+24,todas,Militar,Erna,29.35,5,costa norte / costa sur,15,13,0.861,0.753,0.946,0.816
+24,todas,Santa Rosa,Erna,14.95,417,alta sur / costa sur,15,12,0.641,-0.126,0.879,0.506
+24,fuerte,INAMHI M0191,Casa Marina,1.22,2,costa sur / costa sur,12,8,0.974,0.923,0.995,0.993
+24,fuerte,INAMHI M0191,Evolución,1.46,1,costa sur / costa sur,20,10,0.98,0.969,0.992,0.959
+24,fuerte,INAMHI M0191,Miconia,11.83,418,alta sur / costa sur,19,10,0.912,0.773,0.959,0.832
+24,fuerte,INAMHI M0191,Militar,28.11,5,costa norte / costa sur,15,7,0.528,0.035,0.741,0.408
+24,fuerte,INAMHI M0191,Santa Rosa,14.92,417,alta sur / costa sur,17,9,0.644,0.27,0.873,0.647
+24,fuerte,Casa Marina,EPMAPASC,0.98,13,costa sur / costa sur,23,11,0.993,0.986,0.997,0.984
+24,fuerte,Casa Marina,Evolución,0.24,1,costa sur / costa sur,28,14,0.996,0.991,0.998,0.986
+24,fuerte,Casa Marina,Miconia,11.34,416,alta sur / costa sur,26,14,0.725,0.533,0.835,0.62
+24,fuerte,Casa Marina,Militar,28.61,4,costa norte / costa sur,18,10,0.685,0.296,0.881,0.495
+24,fuerte,Casa Marina,Santa Rosa,14.33,415,alta sur / costa sur,22,13,0.632,0.278,0.806,0.572
+24,fuerte,Casa Marina,Erna,0.77,2,costa sur / costa sur,13,8,0.973,0.865,0.99,0.945
+24,fuerte,EPMAPASC,Evolución,0.84,14,costa sur / costa sur,23,11,0.994,0.99,0.997,0.989
+24,fuerte,EPMAPASC,Miconia,10.42,403,alta sur / costa sur,21,10,0.728,0.443,0.848,0.637
+24,fuerte,EPMAPASC,Militar,28.2,10,costa norte / costa sur,13,7,0.697,0.174,0.897,0.553
+24,fuerte,EPMAPASC,Santa Rosa,13.37,402,alta sur / costa sur,18,10,0.716,0.39,0.859,0.689
+24,fuerte,Evolución,Miconia,11.25,417,alta sur / costa sur,39,18,0.764,0.553,0.871,0.691
+24,fuerte,Evolución,Los Guayabillos,6.09,174,costa sur / media sur,14,8,0.657,0.415,0.879,0.545
+24,fuerte,Evolución,Militar,28.7,5,costa norte / costa sur,36,17,0.697,0.41,0.835,0.604
+24,fuerte,Evolución,Santa Rosa,14.21,416,alta sur / costa sur,39,20,0.545,0.284,0.692,0.441
+24,fuerte,Evolución,Erna,0.78,1,costa sur / costa sur,14,9,0.975,0.888,0.989,0.947
+24,fuerte,Miconia,Militar,22.23,413,alta sur / costa norte,29,14,0.634,0.432,0.772,0.59
+24,fuerte,Miconia,Santa Rosa,3.29,1,alta sur / alta sur,32,16,0.84,0.726,0.907,0.747
+24,fuerte,Miconia,Erna,12.01,418,alta sur / costa sur,14,9,0.725,0.524,0.875,0.644
+24,fuerte,Los Guayabillos,Santa Rosa,8.44,242,alta sur / media sur,14,8,0.692,0.409,0.962,0.679
+24,fuerte,Militar,Santa Rosa,22.77,412,alta sur / costa norte,31,15,0.464,0.157,0.699,0.358
+24,garua,Evolución,Miconia,11.25,417,alta sur / costa sur,24,20,0.099,-0.246,0.444,0.151
+24,garua,Evolución,Cerro Crocker,11.64,839,costa sur / cumbre,54,39,0.326,-0.057,0.612,0.305
+24,garua,Evolución,Los Guayabillos,6.09,174,costa sur / media sur,90,63,0.386,0.114,0.573,0.367
+24,garua,Evolución,Militar,28.7,5,costa norte / costa sur,92,63,0.352,-0.07,0.617,0.215
+24,garua,Evolución,Santa Rosa,14.21,416,alta sur / costa sur,87,60,0.279,0.029,0.455,0.228
+24,garua,Miconia,Los Guayabillos,5.28,243,alta sur / media sur,25,21,0.133,-0.178,0.406,0.172
+24,garua,Miconia,Militar,22.23,413,alta sur / costa norte,25,21,,,,
+24,garua,Miconia,Santa Rosa,3.29,1,alta sur / alta sur,25,21,0.961,0.927,0.983,0.893
+24,garua,Cerro Crocker,Los Guayabillos,6.52,665,cumbre / media sur,53,39,0.641,0.348,0.794,0.642
+24,garua,Cerro Crocker,Militar,17.6,835,costa norte / cumbre,54,39,0.499,0.166,0.685,0.401
+24,garua,Cerro Crocker,Santa Rosa,8.74,423,alta sur / cumbre,49,36,0.83,0.725,0.878,0.795
+24,garua,Los Guayabillos,Militar,24.12,170,costa norte / media sur,91,64,0.258,0.079,0.408,0.279
+24,garua,Los Guayabillos,Santa Rosa,8.44,242,alta sur / media sur,86,61,0.586,0.404,0.691,0.558
+24,garua,Militar,Santa Rosa,22.77,412,alta sur / costa norte,88,61,0.291,0.111,0.438,0.272
