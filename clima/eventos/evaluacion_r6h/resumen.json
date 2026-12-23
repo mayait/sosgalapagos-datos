@@ -1,0 +1,581 @@
+{
+ "nota": "Lluvia medida por estaciones; el nivel es la estimación preliminar de SOS Galápagos, no una alerta oficial. Horas de Galápagos (UTC−6).",
+ "datos_hasta": "2026-12-22T08:00:02Z",
+ "zonas": {
+  "la-cascada": {
+   "evaluaciones": 241860,
+   "con_dos_o_mas_estaciones": 65389,
+   "desde": "2024-08-15 17:05",
+   "niveles": {
+    "medio": {
+     "umbrales_vigentes": {
+      "R1h": 15,
+      "R3h": 30,
+      "R24h": 50
+     },
+     "rango_util_R6h": [
+      30,
+      50
+     ],
+     "episodios": 22,
+     "horas": 716.6,
+     "episodios_sin_inundacion_conocida": 20
+    },
+    "alto": {
+     "umbrales_vigentes": {
+      "R1h": 30,
+      "R3h": 60,
+      "R24h": 100
+     },
+     "rango_util_R6h": [
+      60,
+      100
+     ],
+     "episodios": 9,
+     "horas": 257.8,
+     "episodios_sin_inundacion_conocida": 7
+    },
+    "muy alto": {
+     "umbrales_vigentes": {
+      "R1h": 45,
+      "R3h": 90,
+      "R24h": 150
+     },
+     "rango_util_R6h": [
+      90,
+      150
+     ],
+     "episodios": 3,
+     "horas": 83.4,
+     "episodios_sin_inundacion_conocida": 1
+    }
+   },
+   "eventos": {
+    "2026-10-30": {
+     "que": "desbordamiento (informe de La Cascada)",
+     "hora_inundacion": "2026-10-30 21:20",
+     "maximos_hasta_la_inundacion": {
+      "R1h": 63.8,
+      "R3h": 132.6,
+      "R6h": 146.8,
+      "R24h": 177.9,
+      "R72h": 181.7
+     },
+     "primera_vez": {
+      "medio": {
+       "vigente": {
+        "hora": "2026-10-30 15:10",
+        "horas_antes": 6.17
+       },
+       "con_R6h": {
+        "hora": "2026-10-30 15:10",
+        "horas_antes": 6.17
+       },
+       "R1h": {
+        "hora": "2026-10-30 15:10",
+        "horas_antes": 6.17
+       },
+       "R3h": {
+        "hora": "2026-10-30 15:30",
+        "horas_antes": 5.83
+       },
+       "R24h": {
+        "hora": "2026-10-30 15:25",
+        "horas_antes": 5.92
+       },
+       "R6h": {
+        "hora": "2026-10-30 15:50",
+        "horas_antes": 5.5
+       }
+      },
+      "alto": {
+       "vigente": {
+        "hora": "2026-10-30 15:40",
+        "horas_antes": 5.67
+       },
+       "con_R6h": {
+        "hora": "2026-10-30 15:40",
+        "horas_antes": 5.67
+       },
+       "R1h": {
+        "hora": "2026-10-30 15:40",
+        "horas_antes": 5.67
+       },
+       "R3h": {
+        "hora": "2026-10-30 20:05",
+        "horas_antes": 1.25
+       },
+       "R24h": {
+        "hora": "2026-10-30 19:35",
+        "horas_antes": 1.75
+       },
+       "R6h": {
+        "hora": "2026-10-30 19:30",
+        "horas_antes": 1.83
+       }
+      },
+      "muy alto": {
+       "vigente": {
+        "hora": "2026-10-30 20:35",
+        "horas_antes": 0.75
+       },
+       "con_R6h": {
+        "hora": "2026-10-30 20:30",
+        "horas_antes": 0.83
+       },
+       "R1h": {
+        "hora": "2026-10-30 20:35",
+        "horas_antes": 0.75
+       },
+       "R3h": {
+        "hora": "2026-10-30 20:35",
+        "horas_antes": 0.75
+       },
+       "R24h": {
+        "hora": "2026-10-30 20:40",
+        "horas_antes": 0.67
+       },
+       "R6h": {
+        "hora": "2026-10-30 20:30",
+        "horas_antes": 0.83
+       }
+      }
+     }
+    },
+    "2026-11-21": {
+     "que": "desbordamiento, hora aproximada (reporte de campo)",
+     "hora_inundacion": "2026-11-21 05:00",
+     "maximos_hasta_la_inundacion": {
+      "R1h": 43.9,
+      "R3h": 110.2,
+      "R6h": 114.0,
+      "R24h": 172.8,
+      "R72h": 186.3
+     },
+     "primera_vez": {
+      "medio": {
+       "vigente": {
+        "hora": "2026-11-20 12:45",
+        "horas_antes": 16.25
+       },
+       "con_R6h": {
+        "hora": "2026-11-20 12:45",
+        "horas_antes": 16.25
+       },
+       "R1h": {
+        "hora": "2026-11-20 15:35",
+        "horas_antes": 13.42
+       },
+       "R3h": {
+        "hora": "2026-11-21 02:25",
+        "horas_antes": 2.58
+       },
+       "R24h": {
+        "hora": "2026-11-20 12:45",
+        "horas_antes": 16.25
+       },
+       "R6h": {
+        "hora": "2026-11-21 02:35",
+        "horas_antes": 2.42
+       }
+      },
+      "alto": {
+       "vigente": {
+        "hora": "2026-11-21 02:25",
+        "horas_antes": 2.58
+       },
+       "con_R6h": {
+        "hora": "2026-11-21 02:25",
+        "horas_antes": 2.58
+       },
+       "R1h": {
+        "hora": "2026-11-21 02:35",
+        "horas_antes": 2.42
+       },
+       "R3h": {
+        "hora": "2026-11-21 03:10",
+        "horas_antes": 1.83
+       },
+       "R24h": {
+        "hora": "2026-11-21 02:25",
+        "horas_antes": 2.58
+       },
+       "R6h": {
+        "hora": "2026-11-21 03:30",
+        "horas_antes": 1.5
+       }
+      },
+      "muy alto": {
+       "vigente": {
+        "hora": "2026-11-21 02:50",
+        "horas_antes": 2.17
+       },
+       "con_R6h": {
+        "hora": "2026-11-21 02:50",
+        "horas_antes": 2.17
+       },
+       "R1h": {
+        "hora": "2026-11-21 02:50",
+        "horas_antes": 2.17
+       },
+       "R3h": {
+        "hora": "2026-11-21 04:00",
+        "horas_antes": 1.0
+       },
+       "R24h": {
+        "hora": "2026-11-21 03:45",
+        "horas_antes": 1.25
+       },
+       "R6h": {
+        "hora": "2026-11-21 04:25",
+        "horas_antes": 0.58
+       }
+      }
+     }
+    }
+   }
+  },
+  "santa-cruz-alta": {
+   "evaluaciones": 66030,
+   "con_dos_o_mas_estaciones": 56883,
+   "desde": "2026-04-24 18:05",
+   "niveles": {
+    "medio": {
+     "umbrales_vigentes": {
+      "R1h": 15,
+      "R3h": 30,
+      "R24h": 50,
+      "R72h": 120
+     },
+     "rango_util_R6h": [
+      30,
+      50
+     ],
+     "episodios": 11,
+     "horas": 937.3,
+     "episodios_sin_inundacion_conocida": 10
+    },
+    "alto": {
+     "umbrales_vigentes": {
+      "R1h": 30,
+      "R3h": 60,
+      "R24h": 100,
+      "R72h": 200
+     },
+     "rango_util_R6h": [
+      60,
+      100
+     ],
+     "episodios": 9,
+     "horas": 537.8,
+     "episodios_sin_inundacion_conocida": 7
+    },
+    "muy alto": {
+     "umbrales_vigentes": {
+      "R1h": 45,
+      "R3h": 90,
+      "R24h": 150,
+      "R72h": 320
+     },
+     "rango_util_R6h": [
+      90,
+      150
+     ],
+     "episodios": 8,
+     "horas": 254.2,
+     "episodios_sin_inundacion_conocida": 6
+    }
+   },
+   "eventos": {
+    "2026-11-15": {
+     "que": "inundación por saturación; sin hora exacta",
+     "hora_inundacion": null,
+     "maximos_hasta_la_inundacion": {
+      "R1h": 51.6,
+      "R3h": 100.5,
+      "R6h": 153.9,
+      "R24h": 221.2,
+      "R72h": 369.7
+     },
+     "primera_vez": {
+      "medio": {
+       "vigente": {
+        "hora": "2026-11-13 06:00"
+       },
+       "con_R6h": {
+        "hora": "2026-11-13 06:00"
+       },
+       "R1h": {
+        "hora": "2026-11-14 04:55"
+       },
+       "R3h": {
+        "hora": "2026-11-14 05:20"
+       },
+       "R24h": {
+        "hora": "2026-11-13 06:00"
+       },
+       "R72h": {
+        "hora": "2026-11-13 06:00"
+       },
+       "R6h": {
+        "hora": "2026-11-14 05:30"
+       }
+      },
+      "alto": {
+       "vigente": {
+        "hora": "2026-11-14 05:30"
+       },
+       "con_R6h": {
+        "hora": "2026-11-14 05:30"
+       },
+       "R1h": {
+        "hora": "2026-11-14 05:30"
+       },
+       "R3h": {
+        "hora": "2026-11-14 05:50"
+       },
+       "R24h": {
+        "hora": "2026-11-14 06:00"
+       },
+       "R72h": {
+        "hora": "2026-11-14 05:40"
+       },
+       "R6h": {
+        "hora": "2026-11-14 06:00"
+       }
+      },
+      "muy alto": {
+       "vigente": {
+        "hora": "2026-11-14 05:40"
+       },
+       "con_R6h": {
+        "hora": "2026-11-14 05:40"
+       },
+       "R1h": {
+        "hora": "2026-11-14 05:40"
+       },
+       "R3h": {
+        "hora": "2026-11-14 06:30"
+       },
+       "R24h": {
+        "hora": "2026-11-14 09:00"
+       },
+       "R72h": {
+        "hora": "2026-11-14 11:00"
+       },
+       "R6h": {
+        "hora": "2026-11-14 07:40"
+       }
+      }
+     }
+    },
+    "2026-11-21": {
+     "que": "inundación de la parte alta, hora aproximada",
+     "hora_inundacion": "2026-11-21 05:00",
+     "maximos_hasta_la_inundacion": {
+      "R1h": 54.4,
+      "R3h": 100.1,
+      "R6h": 112.1,
+      "R24h": 146.4,
+      "R72h": 281.7
+     },
+     "primera_vez": {
+      "medio": {
+       "vigente": {
+        "hora": "2026-11-20 06:00",
+        "horas_antes": 23.0
+       },
+       "con_R6h": {
+        "hora": "2026-11-20 06:00",
+        "horas_antes": 23.0
+       },
+       "R1h": {
+        "hora": "2026-11-21 01:25",
+        "horas_antes": 3.58
+       },
+       "R3h": {
+        "hora": "2026-11-21 01:30",
+        "horas_antes": 3.5
+       },
+       "R24h": {
+        "hora": "2026-11-20 06:00",
+        "horas_antes": 23.0
+       },
+       "R72h": {
+        "hora": "2026-11-20 06:00",
+        "horas_antes": 23.0
+       },
+       "R6h": {
+        "hora": "2026-11-21 01:30",
+        "horas_antes": 3.5
+       }
+      },
+      "alto": {
+       "vigente": {
+        "hora": "2026-11-20 12:10",
+        "horas_antes": 16.83
+       },
+       "con_R6h": {
+        "hora": "2026-11-20 12:10",
+        "horas_antes": 16.83
+       },
+       "R1h": {
+        "hora": "2026-11-21 01:35",
+        "horas_antes": 3.42
+       },
+       "R3h": {
+        "hora": "2026-11-21 02:00",
+        "horas_antes": 3.0
+       },
+       "R24h": {
+        "hora": "2026-11-20 12:10",
+        "horas_antes": 16.83
+       },
+       "R72h": {
+        "hora": "2026-11-21 01:35",
+        "horas_antes": 3.42
+       },
+       "R6h": {
+        "hora": "2026-11-21 02:00",
+        "horas_antes": 3.0
+       }
+      },
+      "muy alto": {
+       "vigente": {
+        "hora": "2026-11-21 01:50",
+        "horas_antes": 3.17
+       },
+       "con_R6h": {
+        "hora": "2026-11-21 01:50",
+        "horas_antes": 3.17
+       },
+       "R1h": {
+        "hora": "2026-11-21 01:50",
+        "horas_antes": 3.17
+       },
+       "R3h": {
+        "hora": "2026-11-21 02:50",
+        "horas_antes": 2.17
+       },
+       "R24h": {
+        "hora": "2026-11-21 03:35",
+        "horas_antes": 1.42
+       },
+       "R72h": null,
+       "R6h": {
+        "hora": "2026-11-21 03:00",
+        "horas_antes": 2.0
+       }
+      }
+     }
+    }
+   }
+  },
+  "san-cristobal": {
+   "evaluaciones": 14401,
+   "con_dos_o_mas_estaciones": 14357,
+   "desde": "2026-11-01 15:10",
+   "niveles": {
+    "medio": {
+     "umbrales_vigentes": {
+      "R1h": 20,
+      "R3h": 35,
+      "R24h": 80
+     },
+     "rango_util_R6h": [
+      35,
+      70
+     ],
+     "episodios": 8,
+     "horas": 309.0,
+     "episodios_sin_inundacion_conocida": 7
+    },
+    "alto": {
+     "umbrales_vigentes": {
+      "R1h": 55,
+      "R3h": 95,
+      "R24h": 230
+     },
+     "rango_util_R6h": [
+      95,
+      190
+     ],
+     "episodios": 0,
+     "horas": 0.0,
+     "episodios_sin_inundacion_conocida": 0
+    },
+    "muy alto": {
+     "umbrales_vigentes": {
+      "R1h": 80,
+      "R3h": 140,
+      "R24h": 330
+     },
+     "rango_util_R6h": [
+      140,
+      280
+     ],
+     "episodios": 0,
+     "horas": 0.0,
+     "episodios_sin_inundacion_conocida": 0
+    }
+   },
+   "eventos": {
+    "2026-11-12": {
+     "que": "nivel medio: ~15 cm frente a la USFQ (pico 10:00–11:00)",
+     "hora_inundacion": "2026-11-12 10:00",
+     "maximos_hasta_la_inundacion": {
+      "R1h": 27.2,
+      "R3h": 47.5,
+      "R6h": 73.2,
+      "R24h": 109.2,
+      "R72h": 168.4
+     },
+     "primera_vez": {
+      "medio": {
+       "vigente": {
+        "hora": "2026-11-12 03:00",
+        "horas_antes": 7.0
+       },
+       "con_R6h": {
+        "hora": "2026-11-12 03:00",
+        "horas_antes": 7.0
+       },
+       "R1h": {
+        "hora": "2026-11-12 03:00",
+        "horas_antes": 7.0
+       },
+       "R3h": {
+        "hora": "2026-11-12 07:25",
+        "horas_antes": 2.58
+       },
+       "R24h": {
+        "hora": "2026-11-12 07:10",
+        "horas_antes": 2.83
+       },
+       "R6h": {
+        "hora": "2026-11-12 05:55",
+        "horas_antes": 4.08
+       }
+      },
+      "alto": {
+       "vigente": null,
+       "con_R6h": null,
+       "R1h": null,
+       "R3h": null,
+       "R24h": null,
+       "R6h": null
+      },
+      "muy alto": {
+       "vigente": null,
+       "con_R6h": null,
+       "R1h": null,
+       "R3h": null,
+       "R24h": null,
+       "R6h": null
+      }
+     }
+    }
+   }
+  }
+ }
+}

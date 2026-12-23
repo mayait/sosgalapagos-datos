@@ -16,6 +16,7 @@ python3 -I nivel.py --zip clima_galapagos_todo.zip …  # con un ZIP ya bajado (
 
 **Opciones:**
 - `--sin-manual`: no aplica los niveles subidos por reportes de campo.
+- `--regla RUTA`: usa otra regla en lugar de la del ZIP, o le añade una propuesta de umbrales de 6 h: `--regla ../docs/propuesta_umbrales_r6h.json`. La ventana R6h se calcula siempre, pero la regla vigente no la usa.
 - `--silencio`: aplica el «silencio en alerta» suponiendo que la recolección funcionó. Ese dato no está en el ZIP.
 
 **Resultados de referencia** (ZIP del 23-nov-2026):

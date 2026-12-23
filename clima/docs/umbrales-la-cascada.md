@@ -144,3 +144,46 @@ El 21-nov hacia las 05:00 (hora de Galápagos) La Cascada volvió a desbordarse,
   - **Hay que confirmar si hubo anegamientos esos días.**
 
 Lección: el desbordamiento no exige lluvia extrema en la parte alta. Con el suelo saturado, unos 100–110 mm en 3 h sobre la parte baja bastaron.
+
+## Ventana de 6 horas (R6h): propuesta del 23-dic-2026, NO vigente
+
+El Parque Nacional Galápagos pidió añadir la lluvia acumulada en 6 h. Se rehicieron las tormentas sintéticas con el modelo 2D y se contrastó con la lluvia medida. **Conclusión: R6h es casi redundante.** Se puede añadir sin apenas falsas alarmas nuevas, pero casi no adelanta el aviso.
+
+| Zona | Medio | Alto | Muy alto |
+|---|---|---|---|
+| La Cascada | 45 | 75 | 110 |
+| Parte alta de Santa Cruz | 45 | 75 | 110 |
+| San Cristóbal | 50 | 145 | 210 |
+
+Milímetros en 6 h. Los umbrales de 1, 3, 24 y 72 h no cambian. El JSON para la plataforma, con los rangos de incertidumbre, está en [`propuesta_umbrales_r6h.json`](propuesta_umbrales_r6h.json).
+
+### Por qué puede aportar tan poco
+La regla dice «basta superar uno». Entonces R6h solo añade avisos si su umbral está entre el de 3 h y el menor de dos valores: el de 24 h o el doble del de 3 h. Si caen 120 mm en 6 h, en alguna de las dos mitades cayeron al menos 60 mm en 3 h, y «alto» ya había saltado. En La Cascada queda un margen de 60–100 mm para «alto» y de 90–150 mm para «muy alto».
+
+### Cómo se eligieron
+- **Criterio:** el valor más bajo que añade como mucho 1 punto de falsas alarmas a la regla vigente en 500 tormentas sintéticas por isla (`geodatos/scripts/45_umbral_6h.py`). Los dos eventos no entran en ese cálculo.
+- **«Muy alto» de La Cascada:** el criterio da 110 mm con la red del estudio y 120 mm con la red de hoy. Se tomó 110: con la red de hoy añade 4 puntos de detección y 1,1 de falsas alarmas, apenas por encima del límite de 1. Es una decisión de criterio experto, y al tomarla ya se sabía que 110 adelanta 5 minutos el 30-oct. **Con 120 el adelanto es 0.**
+- **«Muy alto» de San Cristóbal:** el criterio da 170 mm, pero lo sostienen muy pocas tormentas. Se tomó 210, que es la lluvia de 6 h tan rara como los umbrales vigentes de 3 y 24 h (204–212 mm) y casi 1,5 × «alto».
+- **«Alto» de San Cristóbal** queda un 33 % por encima de lo máximo medido en 6 h en los eventos de nivel medio: 106,8 mm el 31-oct (Cerro Alto, dato horario) y 109,0 mm entre el 12 y el 15-nov.
+
+### Contraste con la lluvia medida (`eventos/evaluacion_r6h/`, `scripts/11_evaluar_r6h.py`)
+
+Hora de Galápagos en que cada ventana, por sí sola, llega al nivel en La Cascada:
+
+| | R1h | R3h | R6h propuesta | R24h | Regla vigente | Con R6h |
+|---|---|---|---|---|---|---|
+| 30-oct, alto | 15:40 | 20:05 | 19:30 | 19:35 | 15:40 | 15:40 |
+| 30-oct, muy alto (desborde 21:20) | 20:35 | 20:35 | 20:30 | 20:40 | 20:35 | **20:30** |
+| 21-nov, alto | 02:35 | 03:10 | 03:30 | 02:25 | 02:25 | 02:25 |
+| 21-nov, muy alto (desborde ~05:00) | 02:50 | 04:00 | 04:25 | 03:45 | 02:50 | 02:50 |
+
+- **Aciertos:** 2 de 2 con R6h y sin ella.
+- **Falsas alarmas (15-ago-2024 a 22-dic-2026):** la regla vigente da 9 episodios de «alto», 7 de ellos sin inundación conocida, y 3 de «muy alto», 1 sin inundación conocida. R6h no añade ni quita ninguno: solo alarga «alto» 3,5 h en total.
+- **Más abajo sí costaría:** en la parte alta, 65–70 mm para «alto» añade un episodio (14-jun-2026) y 95–100 mm para «muy alto», otro (23-oct-2026), sin inundación conocida.
+- **En las tormentas sintéticas de La Cascada** (red del estudio), R6h adelanta «alto» en 8 de las 149 que inundan (mediana, 62 min) y «muy alto» en 17 (40 min). En el lote aparte de tormentas de 6 h exactas no adelanta ninguna y suma hasta 5 puntos de falsas alarmas.
+- **Parte alta y San Cristóbal:** tampoco cambia la hora de ningún nivel en los eventos conocidos.
+
+**Límites:** son dos desbordamientos, así que no hay estadística posible. «Sin inundación» quiere decir «sin inundación conocida». Hasta abril de 2026 la serie es de una sola estación en la costa (Evolución).
+
+### Ventana de 12 horas
+Ningún umbral ni modelo de alerta la usa. Solo existe como una de las duraciones de las curvas IDF (`geodatos/estudios/idf/datos/idf_puntos.csv`).

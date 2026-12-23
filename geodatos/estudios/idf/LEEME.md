@@ -53,10 +53,10 @@ A cada tormenta se le asignó el periodo de retorno de la lluvia que marcan los 
 
 | Zona | Se inunda (≥ 0,3 m) la mitad de las veces con una lluvia de… | Se inundaría ≈1 vez cada… | «Alto» v0.2 ≈1 vez cada… | Falsas alarmas por año |
 |---|---|---|---|---|
-| La Cascada | 29 años | **12 años** | 1,6 años | ≈0,6 |
-| Tomás de Berlanga | más de 400 años | 50 años | 1,6 años | ≈0,6 |
-| Bellavista | 22 años | 10 años | 1,6 años | ≈0,5 |
-| Barrio Frío | 21 años | **8 años** | 1,9 años | ≈0,4 |
+| La Cascada | 25 años | **10 años** | 1,6 años | ≈0,5 |
+| Tomás de Berlanga | 206 años | 28 años | 1,6 años | ≈0,6 |
+| Bellavista | 58 años | 18 años | 1,6 años | ≈0,6 |
+| Barrio Frío | 21 años | **9 años** | 1,9 años | ≈0,4 |
 | El Manzanillo | 91 años | 28 años | 1,9 años | ≈0,5 |
 | El Progreso | 94 años | 36 años | 1,9 años | ≈0,5 |
 
@@ -100,5 +100,6 @@ A cada tormenta se le asignó el periodo de retorno de la lluvia que marcan los 
 Rehacer:
 1. `scripts/34_curvas_idf.py descargar`: ≈1 h desde Galápagos; solo hace falta una vez.
 2. `scripts/flujo.py --solo curvas_idf`.
+3. `scripts/flujo.py --solo idf_tormentas`: periodo de retorno de las tormentas y figuras. Sale de las curvas ya guardadas y no necesita GAR.
 
-El paso necesita la lluvia diaria de GAR del script 29 (`29_marburg_darwin.py --descargar`).
+El paso 2 necesita la lluvia diaria de GAR del script 29 (`29_marburg_darwin.py --descargar`).

@@ -4,36 +4,36 @@
    "v0.2 (estaciones de hoy)": {
     "medio": {
      "POD": 1.0,
-     "POFD": 0.706,
+     "POFD": 0.718,
      "aviso_min": 135.0
     },
     "alto": {
-     "POD": 0.987,
-     "POFD": 0.354,
+     "POD": 0.973,
+     "POFD": 0.356,
      "aviso_min": 100.0
     }
    },
    "+ Cerro Crocker": {
     "medio": {
      "POD": 1.0,
-     "POFD": 0.794,
+     "POFD": 0.809,
      "aviso_min": 135.0
     },
     "alto": {
      "POD": 1.0,
-     "POFD": 0.471,
+     "POFD": 0.47,
      "aviso_min": 105.0
     }
    },
    "+ pluviómetro nuevo en el mejor sitio": {
     "medio": {
      "POD": 1.0,
-     "POFD": 0.72,
+     "POFD": 0.729,
      "aviso_min": 135.0
     },
     "alto": {
-     "POD": 1.0,
-     "POFD": 0.371,
+     "POD": 0.993,
+     "POFD": 0.373,
      "aviso_min": 100.0
     }
    }
@@ -42,25 +42,25 @@
    "v0.2 (estaciones de hoy)": {
     "medio": {
      "POD": 1.0,
-     "POFD": 0.759,
+     "POFD": 0.769,
      "aviso_min": 85.0
     },
     "alto": {
      "POD": 1.0,
-     "POFD": 0.466,
-     "aviso_min": 75.0
+     "POFD": 0.463,
+     "aviso_min": 70.0
     }
    },
    "+ pluviómetro nuevo en el mejor sitio": {
     "medio": {
      "POD": 1.0,
-     "POFD": 0.763,
+     "POFD": 0.78,
      "aviso_min": 85.0
     },
     "alto": {
      "POD": 1.0,
-     "POFD": 0.468,
-     "aviso_min": 75.0
+     "POFD": 0.477,
+     "aviso_min": 70.0
     }
    }
   },
@@ -68,24 +68,24 @@
    "v0.2 (estaciones de hoy)": {
     "medio": {
      "POD": 0.988,
-     "POFD": 0.822,
+     "POFD": 0.826,
      "aviso_min": 35.0
     },
     "alto": {
-     "POD": 0.893,
-     "POFD": 0.534,
+     "POD": 0.889,
+     "POFD": 0.53,
      "aviso_min": 25.0
     }
    },
    "+ pluviómetro nuevo en el mejor sitio": {
     "medio": {
      "POD": 0.988,
-     "POFD": 0.822,
+     "POFD": 0.826,
      "aviso_min": 35.0
     },
     "alto": {
-     "POD": 0.893,
-     "POFD": 0.534,
+     "POD": 0.889,
+     "POFD": 0.53,
      "aviso_min": 25.0
     }
    }

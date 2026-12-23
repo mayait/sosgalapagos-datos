@@ -8,15 +8,17 @@ Solo usa la biblioteca estándar de Python (3.9 o más). Lee el ZIP público con
 da un ZIP, lo baja una vez a ~/.cache/sosgalapagos/ y lo reutiliza.
 
 Es la misma regla que corre la plataforma (mayait/sosgalapagos-plataforma, clima/nivel.py):
-  1. Para cada estación de la zona: lluvia en 1, 3, 24 y 72 h hasta su ÚLTIMO dato (no hasta el
+  1. Para cada estación de la zona: lluvia en 1, 3, 6, 24 y 72 h hasta su ÚLTIMO dato (no hasta el
      reloj), y su cobertura (registros recibidos / esperados, un registro cada 5 min).
   2. Válida si: no está marcada como dañada, su último dato tiene ≤ 30 min, cubre ≥ 80 % de las
      ventanas de 1 y 3 h, y no marca 0 mm en 3 h mientras otra válida marca ≥ 10 mm.
   3. R_v = máximo entre las válidas de (peso × lluvia en la ventana v).
   4. Humedad previa: P5d = lluvia de los 5 días que terminan 24 h antes. Si P5d > 53 mm, los
-     umbrales de 1, 3 y 24 h se multiplican por 0,8 (no los de 72 h).
+     umbrales de 1, 3, 6 y 24 h se multiplican por 0,8 (no los de 72 h).
   5. Nivel instantáneo: el primero (de «muy alto» a «medio») con ALGUNA ventana ≥ su umbral; si
-     ninguna, «bajo». Sin estaciones válidas: sin nivel.
+     ninguna, «bajo». Sin estaciones válidas: sin nivel. La ventana de 6 h se calcula siempre, pero
+     solo sube el nivel si la regla trae umbrales R6h (la vigente no los trae: están propuestos en
+     ../docs/propuesta_umbrales_r6h.json y se prueban con --regla).
   6. Nivel mostrado: el más alto de los instantáneos de las últimas 8 h (persistencia).
   7. Los niveles puestos a mano por reportes de campo (estimaciones/nivel_manual.csv) solo suben.
 
@@ -31,6 +33,7 @@ Ejemplos:
   python3 -I nivel.py --desde 2026-11-20T12:00Z --hasta 2026-11-22T00:00Z --salida niveles.csv
   python3 -I nivel.py --comparar            # contra los niveles que publicó la página
   python3 -I nivel.py --verificar           # comprueba los dos desbordamientos de La Cascada
+  python3 -I nivel.py --verificar --regla ../docs/propuesta_umbrales_r6h.json   # con la ventana de 6 h propuesta
 """
 import argparse
 import bisect
@@ -45,7 +48,7 @@ from pathlib import Path
 
 URL = "https://sosgalapagos.org/clima/datos/descargas/clima_galapagos_todo.zip"
 UTC = dt.timezone.utc
-VENTANAS = (("R1h", 1), ("R3h", 3), ("R24h", 24), ("R72h", 72))
+VENTANAS = (("R1h", 1), ("R3h", 3), ("R6h", 6), ("R24h", 24), ("R72h", 72))  # R6h: solo cuenta si la regla trae su umbral
 PASO_MIN = 5          # una medición cada 5 min en todas las fuentes de lluvia
 FRESCURA_MAX_MIN = 30
 HORARIAS = ("inamhi", "weatherlink")  # sus filas con segundos :30 son respaldos de 1 h (= 12 registros)
@@ -65,6 +68,24 @@ def fecha(texto):
     texto = texto.strip().replace("Z", "+00:00")
     t = dt.datetime.fromisoformat(texto if len(texto) > 10 else texto + "T00:00:00+00:00")
     return t.replace(tzinfo=UTC) if t.tzinfo is None else t.astimezone(UTC)
+
+
+def leer_regla(z, ruta=None):
+    """La regla del ZIP. Con `ruta`: otra regla completa, o una propuesta que solo añade umbrales
+    ({"umbrales_r6h": {zona: {nivel: mm}}}) a la del ZIP."""
+    regla = json.loads(z.read("regla/umbrales_inundacion.json"))
+    if not ruta:
+        return regla
+    otra = json.loads(Path(ruta).read_text(encoding="utf-8"))
+    if "zonas" in otra:
+        return otra
+    generales = {n["nivel"]: n["si_alguno"] for n in regla["niveles"] if n.get("si_alguno")}
+    for zona in regla["zonas"]:
+        nuevos = otra["umbrales_r6h"].get(zona["id"])
+        if nuevos:
+            propios = zona.get("umbrales") or generales
+            zona["umbrales"] = {nv: {**u, **({"R6h": nuevos[nv]} if nv in nuevos else {})} for nv, u in propios.items()}
+    return regla
 
 
 def abrir_zip(ruta):
@@ -87,8 +108,8 @@ def leer_csv(z, nombre):
 class Datos:
     """La regla, los daños y las series de lluvia de las estaciones de las zonas, entre dos fechas."""
 
-    def __init__(self, z, desde, hasta):
-        self.regla = json.loads(z.read("regla/umbrales_inundacion.json"))
+    def __init__(self, z, desde, hasta, regla=None):
+        self.regla = leer_regla(z, regla)
         claves = {c for zona in self.regla["zonas"] for c, _ in zona["estaciones"]}
         self.danos = {}
         for d in leer_csv(z, "regla/estaciones_danadas.csv"):
@@ -241,12 +262,12 @@ def comparar(z, filas):
     return total, igual_inst, igual_niv
 
 
-def verificar(z):
+def verificar(z, regla=None):
     """Primera hora en que la regla llega a cada nivel antes de cada desbordamiento conocido."""
     ok = True
     for nombre, ev in EVENTOS.items():
         impacto = fecha(ev["impacto"])
-        D = Datos(z, fecha(ev["desde"]), impacto)
+        D = Datos(z, fecha(ev["desde"]), impacto, regla)
         filas = calcular(D, {ev["zona"]}, fecha(ev["desde"]), impacto, manual=False)
         primero = {}
         for f in filas:
@@ -271,10 +292,11 @@ def main():
     a.add_argument("--sin-manual", action="store_true", help="no aplica los niveles puestos a mano por reportes de campo")
     a.add_argument("--comparar", action="store_true", help="compara con los niveles publicados (estimaciones/nivel_zona.csv)")
     a.add_argument("--verificar", action="store_true", help="comprueba los desbordamientos de La Cascada del 30-oct y el 21-nov")
+    a.add_argument("--regla", help="otra regla (JSON) en lugar de la del ZIP, o una propuesta de umbrales de 6 h")
     o = a.parse_args()
     z = abrir_zip(o.zip)
     if o.verificar:
-        sys.exit(0 if verificar(z) else 1)
+        sys.exit(0 if verificar(z, o.regla) else 1)
     if o.hasta:
         hasta = fecha(o.hasta)
     else:
@@ -284,7 +306,7 @@ def main():
     if o.comparar and not o.desde:
         publicados = [fecha(p["calculado_utc"]) for p in leer_csv(z, "estimaciones/nivel_zona.csv")]
         desde = max(desde, min(publicados)) if publicados else desde
-    D = Datos(z, desde, hasta)
+    D = Datos(z, desde, hasta, o.regla)
     filas = calcular(D, set(o.zona or []), desde, hasta, silencio=o.silencio, manual=not o.sin_manual)
     if o.salida:
         with open(o.salida, "w", newline="") as f:
@@ -292,10 +314,10 @@ def main():
             w.writeheader()
             w.writerows(filas)
         print(f"{len(filas)} filas en {o.salida}", file=sys.stderr)
-    print("ts_utc               zona             nivel      instantáneo  R1h    R3h    R24h   R72h   P5d    factor")
+    print("ts_utc               zona             nivel      instantáneo  R1h    R3h    R6h    R24h   R72h   P5d    factor")
     for f in cambios(filas):
         print(f"{f['ts_utc']} {f['zona']:16s} {f['nivel']:10s} {f['instantaneo'] or '—':12s} "
-              + " ".join(f"{str(f[k]):6s}" for k in ("R1h", "R3h", "R24h", "R72h", "P5d")) + f" {f['factor']}" + (" (reporte de campo)" if f["manual"] else ""))
+              + " ".join(f"{str(f[k]):6s}" for k in ("R1h", "R3h", "R6h", "R24h", "R72h", "P5d")) + f" {f['factor']}" + (" (reporte de campo)" if f["manual"] else ""))
     if o.comparar:
         total, ii, nn = comparar(z, filas)
         if total:

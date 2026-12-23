@@ -300,15 +300,36 @@ salidas = ["estudios/tormentas/figuras/*.png", "estudios/tormentas/figuras/*.mp4
            "estudios/tormentas/datos/*/mejor_sitio_pluviometro.json", "estudios/tormentas/datos/*/animaciones.json",
            "estudios/tormentas/datos/*/compromiso_*.csv", "estudios/tormentas/datos/escenarios_red.json"]
 
+[pasos.umbral_6h]
+script = "45_umbral_6h.py"
+pesado = true
+nota = "Ventana de 6 h (R6h) para la regla del nivel: 150 tormentas de 6 h por isla (2–100 años según la IDF) y qué añade R6h a los umbrales vigentes"
+codigo = ["32_tormentas_sinteticas.py"]
+cmd = ["{py} -W ignore scripts/45_umbral_6h.py correr --procesos 8", "{py} -W ignore scripts/45_umbral_6h.py analizar", "{py} -W ignore scripts/45_umbral_6h.py figuras"]
+entradas = ["estudios/tormentas/datos/*/catalogo_tormentas.csv", "estudios/tormentas/datos/*/umbrales_propuestos.json",
+            "estudios/idf/datos/razones_puntos.csv", "estudios/idf/datos/resumen_idf.json"]
+salidas = ["estudios/tormentas/datos/*/catalogo_6h.csv", "estudios/tormentas/datos/*/resultados_6h.csv", "estudios/tormentas/datos/*/umbral_6h.json",
+           "estudios/tormentas/datos/*/barrido_6h.csv", "estudios/tormentas/figuras/ventana_6h_*.png"]
+
 [pasos.curvas_idf]
 script = "34_curvas_idf.py"
 pesado = true
-nota = "Curvas IDF provisionales (FCD + razones de GAR horario) y periodo de retorno de las tormentas sintéticas. La descarga de GAR horario (≈1 h desde Galápagos) va aparte: «34_curvas_idf.py descargar»"
+nota = "Curvas IDF provisionales de 1 a 24 h (FCD + razones de GAR horario). La descarga de GAR horario (≈1 h desde Galápagos) va aparte: «34_curvas_idf.py descargar»"
+codigo = ["32_tormentas_sinteticas.py"]
+cmd = ["{py} -W ignore scripts/34_curvas_idf.py analizar"]
+entradas = ["estudios/idf/cache/gar_h/*.npz", "datos/marburg_darwin/bruto/gar/*", "../clima/datos/fcd/*.csv", "@ierse"]
+salidas = ["estudios/idf/datos/idf_puntos.csv", "estudios/idf/datos/razones_puntos.csv", "estudios/idf/datos/ierse_dias_40mm.csv",
+           "estudios/idf/datos/periodo_retorno_30oct.csv", "estudios/idf/datos/resumen_idf.json"]
+
+[pasos.idf_tormentas]
+script = "34_curvas_idf.py"
+pesado = true
+nota = "Periodo de retorno de las tormentas sintéticas y figuras de las IDF, desde las curvas ya calculadas (no necesita GAR)"
 codigo = ["32_tormentas_sinteticas.py", "33_tormentas_figuras.py"]
-cmd = ["{py} -W ignore scripts/34_curvas_idf.py analizar", "{py} -W ignore scripts/34_curvas_idf.py tormentas", "{py} -W ignore scripts/34_curvas_idf.py figuras"]
-entradas = ["estudios/idf/cache/gar_h/*.npz", "datos/marburg_darwin/bruto/gar/*", "../clima/datos/fcd/*.csv", "@ierse",
+cmd = ["{py} -W ignore scripts/34_curvas_idf.py tormentas", "{py} -W ignore scripts/34_curvas_idf.py figuras"]
+entradas = ["estudios/idf/datos/razones_puntos.csv", "estudios/idf/datos/resumen_idf.json", "estudios/idf/datos/ierse_dias_40mm.csv", "../clima/datos/fcd/*.csv",
             "estudios/tormentas/datos/*/resultados_tormentas.csv", "estudios/tormentas/datos/*/previo_llegada_*.csv"]
-salidas = ["estudios/idf/datos/*.csv", "estudios/idf/datos/*.json", "estudios/idf/figuras/*.png"]
+salidas = ["estudios/idf/datos/periodo_tormentas_*.csv", "estudios/idf/datos/tormentas_por_periodo.json", "estudios/idf/figuras/*.png"]
 
 [pasos.canadas_oficiales]
 script = "27_canadas_oficiales_san_cristobal.py"

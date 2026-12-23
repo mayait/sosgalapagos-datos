@@ -16,7 +16,7 @@
   24
  ],
  "h_impacto_m": 0.3,
- "segundos_por_corrida_mediana": 10.0,
+ "segundos_por_corrida_mediana": 32.75,
  "zonas": {
   "La Cascada": {
    "punto": "La Cascada (centro)",
@@ -27,7 +27,7 @@
     "Erna (Puerto Ayora)": 1.0
    },
    "n": 500,
-   "inundan": 150,
+   "inundan": 149,
    "regla_v02": {
     "medio": {
      "umbrales": {
@@ -36,7 +36,7 @@
       "R24h": 50
      },
      "POD": 1.0,
-     "POFD": 0.706,
+     "POFD": 0.718,
      "anticipacion_mediana_min": 135.0
     },
     "alto": {
@@ -45,8 +45,8 @@
       "R3h": 60,
       "R24h": 100
      },
-     "POD": 0.987,
-     "POFD": 0.354,
+     "POD": 0.973,
+     "POFD": 0.356,
      "anticipacion_mediana_min": 100.0
     },
     "muy alto": {
@@ -55,65 +55,105 @@
       "R3h": 90,
       "R24h": 150
      },
-     "POD": 0.82,
-     "POFD": 0.146,
+     "POD": 0.839,
+     "POFD": 0.148,
      "anticipacion_mediana_min": 55.0
     }
    },
    "propuesta": {
     "medio": {
      "umbrales": {
-      "R1h": 42.5,
-      "R3h": 60.0,
-      "R24h": 140.0
+      "R1h": 35.0,
+      "R3h": 55.0,
+      "R6h": 90.0,
+      "R24h": 150.0
      },
+     "sin_R6h": {
+      "POD": 0.953,
+      "POFD": 0.254,
+      "anticipacion_mediana_min": 85.0
+     },
+     "rango_util_R6h": [
+      55.0,
+      110.0
+     ],
      "POD": 0.953,
-     "POFD": 0.226,
-     "anticipacion_mediana_min": 75.0
+     "POFD": 0.254,
+     "anticipacion_mediana_min": 85.0
     },
     "alto": {
      "umbrales": {
-      "R1h": 52.5,
-      "R3h": 75.0,
-      "R24h": 190.0
+      "R1h": 47.5,
+      "R3h": 70.0,
+      "R6h": 120.0,
+      "R24h": 250.0
      },
-     "POD": 0.9,
-     "POFD": 0.074,
+     "sin_R6h": {
+      "POD": 0.893,
+      "POFD": 0.088,
+      "anticipacion_mediana_min": 55.0
+     },
+     "rango_util_R6h": [
+      70.0,
+      140.0
+     ],
+     "POD": 0.899,
+     "POFD": 0.097,
      "anticipacion_mediana_min": 55.0
     },
     "muy alto": {
      "umbrales": {
-      "R1h": 52.5,
-      "R3h": 85.0,
-      "R24h": 260.0
+      "R1h": 50.0,
+      "R3h": 80.0,
+      "R6h": 125.0,
+      "R24h": 250.0
      },
-     "POD": 0.8,
-     "POFD": 0.049,
+     "sin_R6h": {
+      "POD": 0.779,
+      "POFD": 0.043,
+      "anticipacion_mediana_min": 45.0
+     },
+     "rango_util_R6h": [
+      80.0,
+      160.0
+     ],
+     "POD": 0.779,
+     "POFD": 0.048,
      "anticipacion_mediana_min": 45.0
     }
    },
-   "factor_suelo_humedo": 0.9,
+   "factor_suelo_humedo": 1.0,
    "rango_alto_p10_p90": {
     "R1h": [
-     52.5,
-     55.0
+     47.5,
+     50.0
     ],
     "R3h": [
-     75.0,
+     70.0,
      75.0
     ],
     "R24h": [
-     190.0,
-     280.0
+     139.0,
+     260.0
+    ],
+    "R6h": [
+     105.0,
+     120.0
     ]
    },
+   "auc_por_ventana": {
+    "R1h": 0.923,
+    "R3h": 0.936,
+    "R6h": 0.871,
+    "R24h": 0.827
+   },
    "auc_R3h_por_estacion": {
-    "Cerro Crocker": 0.889,
-    "Santa Rosa": 0.878,
-    "Los Guayabillos": 0.942,
-    "INAMHI Puerto Ayora": 0.919,
-    "Erna (Puerto Ayora)": 0.912,
-    "Punta Estrada": 0.915
+    "Cerro Crocker": 0.892,
+    "Santa Rosa": 0.88,
+    "Los Guayabillos": 0.94,
+    "INAMHI Puerto Ayora": 0.922,
+    "Erna (Puerto Ayora)": 0.917,
+    "Punta Estrada": 0.919
    }
   },
   "Tomás de Berlanga": {
@@ -125,7 +165,7 @@
     "Erna (Puerto Ayora)": 1.0
    },
    "n": 500,
-   "inundan": 73,
+   "inundan": 72,
    "regla_v02": {
     "medio": {
      "umbrales": {
@@ -134,7 +174,7 @@
       "R24h": 50
      },
      "POD": 1.0,
-     "POFD": 0.759,
+     "POFD": 0.769,
      "anticipacion_mediana_min": 85.0
     },
     "alto": {
@@ -144,8 +184,8 @@
       "R24h": 100
      },
      "POD": 1.0,
-     "POFD": 0.466,
-     "anticipacion_mediana_min": 75.0
+     "POFD": 0.463,
+     "anticipacion_mediana_min": 70.0
     },
     "muy alto": {
      "umbrales": {
@@ -154,7 +194,7 @@
       "R24h": 150
      },
      "POD": 1.0,
-     "POFD": 0.255,
+     "POFD": 0.264,
      "anticipacion_mediana_min": 55.0
     }
    },
@@ -162,39 +202,69 @@
     "medio": {
      "umbrales": {
       "R1h": 47.5,
-      "R3h": 95.0,
+      "R3h": 100.0,
+      "R6h": 170.0,
       "R24h": 300.0
      },
-     "POD": 0.973,
-     "POFD": 0.133,
+     "sin_R6h": {
+      "POD": 0.972,
+      "POFD": 0.114,
+      "anticipacion_mediana_min": 50.0
+     },
+     "rango_util_R6h": [
+      100.0,
+      200.0
+     ],
+     "POD": 0.972,
+     "POFD": 0.121,
      "anticipacion_mediana_min": 50.0
     },
     "alto": {
      "umbrales": {
       "R1h": 47.5,
       "R3h": 100.0,
+      "R6h": 170.0,
       "R24h": 300.0
      },
-     "POD": 0.973,
-     "POFD": 0.115,
+     "sin_R6h": {
+      "POD": 0.972,
+      "POFD": 0.114,
+      "anticipacion_mediana_min": 50.0
+     },
+     "rango_util_R6h": [
+      100.0,
+      200.0
+     ],
+     "POD": 0.972,
+     "POFD": 0.121,
      "anticipacion_mediana_min": 50.0
     },
     "muy alto": {
      "umbrales": {
-      "R1h": 55.0,
-      "R3h": 145.0,
+      "R1h": 57.5,
+      "R3h": 140.0,
+      "R6h": 205.0,
       "R24h": 340.0
      },
-     "POD": 0.795,
-     "POFD": 0.049,
-     "anticipacion_mediana_min": 45.0
+     "sin_R6h": {
+      "POD": 0.75,
+      "POFD": 0.049,
+      "anticipacion_mediana_min": 40.0
+     },
+     "rango_util_R6h": [
+      140.0,
+      280.0
+     ],
+     "POD": 0.75,
+     "POFD": 0.054,
+     "anticipacion_mediana_min": 40.0
     }
    },
    "factor_suelo_humedo": 0.9,
    "rango_alto_p10_p90": {
     "R1h": [
      40.0,
-     55.0
+     57.749999999999986
     ],
     "R3h": [
      95.0,
@@ -203,15 +273,25 @@
     "R24h": [
      300.0,
      340.0
+    ],
+    "R6h": [
+     145.0,
+     155.0
     ]
    },
+   "auc_por_ventana": {
+    "R1h": 0.967,
+    "R3h": 0.918,
+    "R6h": 0.813,
+    "R24h": 0.773
+   },
    "auc_R3h_por_estacion": {
-    "Cerro Crocker": 0.881,
-    "Santa Rosa": 0.893,
-    "Los Guayabillos": 0.922,
-    "INAMHI Puerto Ayora": 0.881,
-    "Erna (Puerto Ayora)": 0.88,
-    "Punta Estrada": 0.881
+    "Cerro Crocker": 0.891,
+    "Santa Rosa": 0.898,
+    "Los Guayabillos": 0.927,
+    "INAMHI Puerto Ayora": 0.888,
+    "Erna (Puerto Ayora)": 0.887,
+    "Punta Estrada": 0.888
    }
   },
   "Bellavista": {
@@ -222,7 +302,7 @@
     "Cerro Crocker": 1.0
    },
    "n": 500,
-   "inundan": 84,
+   "inundan": 81,
    "regla_v02": {
     "medio": {
      "umbrales": {
@@ -231,7 +311,7 @@
       "R24h": 50
      },
      "POD": 0.988,
-     "POFD": 0.822,
+     "POFD": 0.826,
      "anticipacion_mediana_min": 35.0
     },
     "alto": {
@@ -240,8 +320,8 @@
       "R3h": 60,
       "R24h": 100
      },
-     "POD": 0.893,
-     "POFD": 0.534,
+     "POD": 0.889,
+     "POFD": 0.53,
      "anticipacion_mediana_min": 25.0
     },
     "muy alto": {
@@ -250,8 +330,8 @@
       "R3h": 90,
       "R24h": 150
      },
-     "POD": 0.536,
-     "POFD": 0.32,
+     "POD": 0.556,
+     "POFD": 0.325,
      "anticipacion_mediana_min": 15.0
     }
    },
@@ -260,55 +340,95 @@
      "umbrales": {
       "R1h": 27.5,
       "R3h": 80.0,
-      "R24h": 310.0
+      "R6h": 130.0,
+      "R24h": 280.0
      },
-     "POD": 0.952,
-     "POFD": 0.486,
-     "anticipacion_mediana_min": 25.0
+     "sin_R6h": {
+      "POD": 0.963,
+      "POFD": 0.523,
+      "anticipacion_mediana_min": 30.0
+     },
+     "rango_util_R6h": [
+      80.0,
+      160.0
+     ],
+     "POD": 0.963,
+     "POFD": 0.532,
+     "anticipacion_mediana_min": 30.0
     },
     "alto": {
      "umbrales": {
-      "R1h": 30.0,
+      "R1h": 32.5,
       "R3h": 90.0,
-      "R24h": 310.0
+      "R6h": 155.0,
+      "R24h": 350.0
      },
-     "POD": 0.929,
-     "POFD": 0.438,
+     "sin_R6h": {
+      "POD": 0.926,
+      "POFD": 0.42,
+      "anticipacion_mediana_min": 25.0
+     },
+     "rango_util_R6h": [
+      90.0,
+      180.0
+     ],
+     "POD": 0.926,
+     "POFD": 0.427,
      "anticipacion_mediana_min": 25.0
     },
     "muy alto": {
      "umbrales": {
-      "R1h": 72.5,
-      "R3h": 185.0,
-      "R24h": 330.0
+      "R1h": 100.0,
+      "R3h": 200.0,
+      "R6h": 255.0,
+      "R24h": 350.0
      },
-     "POD": 0.071,
-     "POFD": 0.048,
+     "sin_R6h": {
+      "POD": 0.0,
+      "POFD": 0.048,
+      "anticipacion_mediana_min": 0.0
+     },
+     "rango_util_R6h": [
+      200.0,
+      350.0
+     ],
+     "POD": 0.0,
+     "POFD": 0.057,
      "anticipacion_mediana_min": 0.0
     }
    },
-   "factor_suelo_humedo": 0.7,
+   "factor_suelo_humedo": 0.6,
    "rango_alto_p10_p90": {
     "R1h": [
-     30.0,
+     32.5,
      40.0
     ],
     "R3h": [
-     85.0,
+     90.0,
      115.0
     ],
     "R24h": [
-     310.0,
-     330.0
+     280.0,
+     350.0
+    ],
+    "R6h": [
+     135.0,
+     145.0
     ]
    },
+   "auc_por_ventana": {
+    "R1h": 0.789,
+    "R3h": 0.515,
+    "R6h": 0.426,
+    "R24h": 0.394
+   },
    "auc_R3h_por_estacion": {
-    "Cerro Crocker": 0.524,
-    "Santa Rosa": 0.568,
-    "Los Guayabillos": 0.554,
-    "INAMHI Puerto Ayora": 0.551,
-    "Erna (Puerto Ayora)": 0.554,
-    "Punta Estrada": 0.553
+    "Cerro Crocker": 0.529,
+    "Santa Rosa": 0.586,
+    "Los Guayabillos": 0.573,
+    "INAMHI Puerto Ayora": 0.562,
+    "Erna (Puerto Ayora)": 0.565,
+    "Punta Estrada": 0.564
    }
   }
  }

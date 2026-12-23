@@ -1,0 +1,55 @@
+zona,red,nivel,R6h,base500_POD,base500_POFD,base500_aviso_min,lote6h_POD,lote6h_POFD,lote6h_aviso_min
+san-cristobal,red de hoy,medio,40.0,0.981,0.735,38.0,0.987,0.918,55.0
+san-cristobal,red de hoy,medio,45.0,0.981,0.727,38.0,0.987,0.918,55.0
+san-cristobal,red de hoy,medio,50.0,0.981,0.692,38.0,0.987,0.918,55.0
+san-cristobal,red de hoy,medio,55.0,0.981,0.683,38.0,0.987,0.918,55.0
+san-cristobal,red de hoy,medio,60.0,0.981,0.683,38.0,0.987,0.918,55.0
+san-cristobal,red de hoy,medio,65.0,0.981,0.683,38.0,0.987,0.918,55.0
+san-cristobal,red de hoy,medio,70.0,0.981,0.683,38.0,0.987,0.918,55.0
+san-cristobal,red de hoy,alto,100.0,0.109,0.128,5.0,0.039,0.233,5.0
+san-cristobal,red de hoy,alto,105.0,0.109,0.125,5.0,0.039,0.219,5.0
+san-cristobal,red de hoy,alto,110.0,0.109,0.122,5.0,0.039,0.205,5.0
+san-cristobal,red de hoy,alto,115.0,0.096,0.116,5.0,0.039,0.205,5.0
+san-cristobal,red de hoy,alto,120.0,0.096,0.116,5.0,0.039,0.205,5.0
+san-cristobal,red de hoy,alto,125.0,0.09,0.11,5.0,0.026,0.205,5.0
+san-cristobal,red de hoy,alto,130.0,0.09,0.108,5.0,0.026,0.192,5.0
+san-cristobal,red de hoy,alto,135.0,0.09,0.108,5.0,0.026,0.192,5.0
+san-cristobal,red de hoy,alto,140.0,0.09,0.105,5.0,0.026,0.192,5.0
+san-cristobal,red de hoy,alto,145.0,0.083,0.099,5.0,0.026,0.178,5.0
+san-cristobal,red de hoy,alto,150.0,0.083,0.099,5.0,0.026,0.178,5.0
+san-cristobal,red de hoy,alto,155.0,0.083,0.096,5.0,0.026,0.178,5.0
+san-cristobal,red de hoy,alto,160.0,0.083,0.093,5.0,0.026,0.178,5.0
+san-cristobal,red de hoy,alto,165.0,0.083,0.093,5.0,0.026,0.178,5.0
+san-cristobal,red de hoy,alto,170.0,0.083,0.09,5.0,0.026,0.178,5.0
+san-cristobal,red de hoy,alto,175.0,0.083,0.09,5.0,0.026,0.178,5.0
+san-cristobal,red de hoy,alto,180.0,0.083,0.09,5.0,0.026,0.178,5.0
+san-cristobal,red de hoy,alto,185.0,0.083,0.09,5.0,0.026,0.178,5.0
+san-cristobal,red de hoy,alto,190.0,0.083,0.09,5.0,0.026,0.178,5.0
+san-cristobal,red de hoy,muy alto,145.0,0.013,0.038,10.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,150.0,0.013,0.032,12.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,155.0,0.013,0.029,12.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,160.0,0.013,0.017,12.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,165.0,0.013,0.017,12.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,170.0,0.006,0.009,8.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,175.0,0.006,0.009,10.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,180.0,0.006,0.009,10.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,185.0,0.006,0.009,10.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,190.0,0.006,0.009,10.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,195.0,0.006,0.006,10.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,200.0,0.006,0.006,10.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,205.0,0.006,0.006,10.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,210.0,0.006,0.006,10.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,215.0,0.006,0.006,10.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,220.0,0.006,0.006,10.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,225.0,0.006,0.006,10.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,230.0,0.006,0.006,10.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,235.0,0.006,0.006,10.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,240.0,0.006,0.006,10.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,245.0,0.006,0.006,10.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,250.0,0.006,0.006,10.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,255.0,0.006,0.006,10.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,260.0,0.006,0.006,10.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,265.0,0.006,0.006,10.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,270.0,0.006,0.006,10.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,275.0,0.006,0.006,10.0,0.0,0.014,
+san-cristobal,red de hoy,muy alto,280.0,0.006,0.006,10.0,0.0,0.014,

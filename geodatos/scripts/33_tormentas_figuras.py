@@ -226,7 +226,7 @@ def fig_umbrales(isla):
                      f"falsa alarma {rz['propuesta']['alto']['POFD'] * 100:.0f} %", fontsize=8.5)
     axs[0].legend(fontsize=7, loc="upper left", frameon=False)
     fig.suptitle(f"{NOMBRE[isla]}: qué marcan los pluviómetros de cada zona antes de que llegue el agua (máximo ponderado de sus estaciones)", fontsize=11)
-    fig.text(0.01, -0.03, AVISO + " Regla «basta superar uno» con 1 h, 3 h y 24 h; aquí solo se dibujan 1 h y 3 h. Líneas de color: umbrales que optimizan el modelo (no adoptados)."
+    fig.text(0.01, -0.03, AVISO + " Regla «basta superar uno» con 1, 3, 6 y 24 h; aquí solo se dibujan 1 h y 3 h (la de 6 h está en ventana_6h_*.png). Líneas de color: umbrales que optimizan el modelo (no adoptados)."
              + (" ★: lluvias medidas (Los Guayabillos y Santa Rosa ×0,75)." if isla == "santa-cruz" else " En San Cristóbal la regla v0.2 no está calibrada."),
              fontsize=7, color="#555")
     fig.tight_layout(); fig.savefig(FIG / f"umbrales_{isla}.png", dpi=150, bbox_inches="tight"); plt.close(fig)
@@ -329,7 +329,7 @@ def lluvia_real_30oct():
             k = int((dt.datetime.fromisoformat(r["fecha_hora_local"]) - t0).total_seconds() // M.DT_B)
             if 0 <= k < nb: S.setdefault(r["estacion"], np.zeros(nb))[k] += float(r["lluvia_mm"] or 0)
     ll = np.c_[S["Los Guayabillos"] * 1.0, S["Santa Rosa"] * 0.75]
-    V = M.ventanas(ll); return t0, {v: V[v].max(axis=1) for v in (1, 3, 24)}
+    V = M.ventanas(ll); return t0, {v: V[v].max(axis=1) for v in M.VENTANAS_H}
 
 
 def fig_compromiso(isla, zona):
@@ -402,8 +402,8 @@ def escenarios_red():
                 r = {}
                 for nv in ("medio", "alto"):
                     th = tuple(REGLA_V02["niveles"][nv][k] for k in ("R1h", "R3h", "R24h"))
-                    pod, pofd = M.evaluar(np.array([th], float), pm, imp, wet, 0.8)
-                    r[nv] = dict(POD=round(float(pod[0]), 3), POFD=round(float(pofd[0]), 3), aviso_min=M.anticipacion(D_, np.array(th, float), 0.8))
+                    pod, pofd = M.evaluar(M.con6(th)[None, :], pm, imp, wet, 0.8)
+                    r[nv] = dict(POD=round(float(pod[0]), 3), POFD=round(float(pofd[0]), 3), aviso_min=M.anticipacion(D_, M.con6(th), 0.8))
                 out.setdefault(isla, {}).setdefault(zn, {})[vn] = r
     (M.EST / "datos" / "escenarios_red.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
 
@@ -414,7 +414,9 @@ def nivel_regla(Rz, regla, wet_f):
     nb = len(Rz[1]); lv = np.zeros(nb, int)
     for k, nv in enumerate(("medio", "alto", "muy alto"), start=1):
         u = regla["niveles"][nv]; f = wet_f
-        m = (Rz[1] >= u["R1h"] * f) | (Rz[3] >= u["R3h"] * f) | (Rz[24] >= u["R24h"] * f)
+        m = np.zeros(nb, bool)
+        for v in M.VENTANAS_H:                          # R6h solo cuenta si la regla la trae
+            if f"R{v}h" in u: m |= Rz[v] >= u[f"R{v}h"] * f
         lv[m] = k
     # persistencia de 8 h, como la v0.2
     out = lv.copy(); per = int(8 * 3600 / M.DT_B)
@@ -437,7 +439,7 @@ def elegir_tormentas(isla):
         if p["dur_h"] > 9: continue
         nb = int(round((max(p["dur_h"] + 6, 8)) * 3600 / M.DT_B))
         ll = M.lluvia_puntos(p, xs, ys, cz, nb) * np.array(pes)[None, :]; V = M.ventanas(ll)
-        Rz = {v: V[v].max(axis=1) for v in (1, 3, 24)}
+        Rz = {v: V[v].max(axis=1) for v in M.VENTANAS_H}
         lv = nivel_regla(Rz, regla, regla["factor_suelo_humedo"]["factor"] if p["P5d_mm"] > 53 else 1.0)
         if r["inunda"] == "True":
             k_arr = int(int(r["llegada_min"]) * 60 / M.DT_B) - 1
@@ -473,7 +475,7 @@ def animar(isla, ids=None):
         C = r["cuadros"].astype("float32"); nb = r["nb"]
         ll = M.lluvia_puntos(p, xs, ys, cz, nb); V = M.ventanas(ll)
         idx = [nm_st.index(s) for s in est]
-        Rz = {v: (V[v][:, idx] * pes[None, :]).max(axis=1) for v in (1, 3, 24)}
+        Rz = {v: (V[v][:, idx] * pes[None, :]).max(axis=1) for v in M.VENTANAS_H}
         lv = nivel_regla(Rz, regla, regla["factor_suelo_humedo"]["factor"] if p["P5d_mm"] > 53 else 1.0)
         ser = r["serie"][:, r["puntos"].index(zc["punto"])]
         k_arr = int(np.argmax(ser >= M.H_IMPACTO)) if (ser >= M.H_IMPACTO).any() else None

@@ -1,0 +1,97 @@
+zona,red,nivel,R6h,base500_POD,base500_POFD,base500_aviso_min,lote6h_POD,lote6h_POFD,lote6h_aviso_min
+la-cascada,red del script 32,medio,35.0,1.0,0.746,135.0,1.0,0.777,125.0
+la-cascada,red del script 32,medio,40.0,1.0,0.729,135.0,1.0,0.757,125.0
+la-cascada,red del script 32,medio,45.0,1.0,0.718,135.0,1.0,0.748,125.0
+la-cascada,red del script 32,medio,50.0,1.0,0.718,135.0,1.0,0.738,125.0
+la-cascada,red del script 32,alto,65.0,0.98,0.385,102.0,1.0,0.437,90.0
+la-cascada,red del script 32,alto,70.0,0.98,0.373,102.0,1.0,0.417,90.0
+la-cascada,red del script 32,alto,75.0,0.98,0.362,100.0,1.0,0.408,90.0
+la-cascada,red del script 32,alto,80.0,0.98,0.359,100.0,1.0,0.388,90.0
+la-cascada,red del script 32,alto,85.0,0.98,0.359,100.0,1.0,0.379,90.0
+la-cascada,red del script 32,alto,90.0,0.973,0.359,100.0,1.0,0.379,90.0
+la-cascada,red del script 32,alto,95.0,0.973,0.359,100.0,1.0,0.379,90.0
+la-cascada,red del script 32,alto,100.0,0.973,0.356,100.0,1.0,0.379,90.0
+la-cascada,red del script 32,muy alto,95.0,0.893,0.188,70.0,0.83,0.126,65.0
+la-cascada,red del script 32,muy alto,100.0,0.879,0.171,65.0,0.83,0.126,65.0
+la-cascada,red del script 32,muy alto,105.0,0.872,0.16,65.0,0.83,0.126,65.0
+la-cascada,red del script 32,muy alto,110.0,0.866,0.157,65.0,0.83,0.117,65.0
+la-cascada,red del script 32,muy alto,115.0,0.846,0.157,65.0,0.83,0.117,65.0
+la-cascada,red del script 32,muy alto,120.0,0.846,0.154,62.0,0.83,0.107,65.0
+la-cascada,red del script 32,muy alto,125.0,0.846,0.154,62.0,0.83,0.107,65.0
+la-cascada,red del script 32,muy alto,130.0,0.846,0.154,62.0,0.83,0.107,65.0
+la-cascada,red del script 32,muy alto,135.0,0.839,0.148,60.0,0.83,0.097,65.0
+la-cascada,red del script 32,muy alto,140.0,0.839,0.148,58.0,0.83,0.087,65.0
+la-cascada,red del script 32,muy alto,145.0,0.839,0.148,55.0,0.83,0.078,65.0
+la-cascada,red del script 32,muy alto,150.0,0.839,0.148,55.0,0.83,0.068,65.0
+la-cascada,red de hoy,medio,35.0,0.987,0.655,125.0,1.0,0.699,120.0
+la-cascada,red de hoy,medio,40.0,0.987,0.641,125.0,1.0,0.67,120.0
+la-cascada,red de hoy,medio,45.0,0.987,0.627,125.0,1.0,0.67,120.0
+la-cascada,red de hoy,medio,50.0,0.987,0.627,125.0,1.0,0.67,120.0
+la-cascada,red de hoy,alto,65.0,0.919,0.316,92.0,0.957,0.369,85.0
+la-cascada,red de hoy,alto,70.0,0.919,0.311,92.0,0.957,0.359,85.0
+la-cascada,red de hoy,alto,75.0,0.919,0.305,92.0,0.957,0.35,85.0
+la-cascada,red de hoy,alto,80.0,0.919,0.302,90.0,0.957,0.33,85.0
+la-cascada,red de hoy,alto,85.0,0.919,0.299,90.0,0.957,0.32,85.0
+la-cascada,red de hoy,alto,90.0,0.919,0.299,90.0,0.957,0.32,85.0
+la-cascada,red de hoy,alto,95.0,0.919,0.299,90.0,0.957,0.32,85.0
+la-cascada,red de hoy,alto,100.0,0.919,0.296,90.0,0.957,0.32,85.0
+la-cascada,red de hoy,muy alto,95.0,0.785,0.16,55.0,0.766,0.126,60.0
+la-cascada,red de hoy,muy alto,100.0,0.779,0.145,55.0,0.766,0.126,60.0
+la-cascada,red de hoy,muy alto,105.0,0.772,0.14,55.0,0.766,0.126,60.0
+la-cascada,red de hoy,muy alto,110.0,0.765,0.134,50.0,0.766,0.097,60.0
+la-cascada,red de hoy,muy alto,115.0,0.738,0.134,50.0,0.766,0.097,60.0
+la-cascada,red de hoy,muy alto,120.0,0.738,0.125,52.0,0.766,0.097,60.0
+la-cascada,red de hoy,muy alto,125.0,0.738,0.123,50.0,0.766,0.087,60.0
+la-cascada,red de hoy,muy alto,130.0,0.738,0.123,50.0,0.766,0.087,60.0
+la-cascada,red de hoy,muy alto,135.0,0.732,0.123,50.0,0.766,0.087,60.0
+la-cascada,red de hoy,muy alto,140.0,0.725,0.123,50.0,0.766,0.087,60.0
+la-cascada,red de hoy,muy alto,145.0,0.725,0.123,50.0,0.766,0.078,60.0
+la-cascada,red de hoy,muy alto,150.0,0.725,0.123,50.0,0.766,0.068,60.0
+santa-cruz-alta,red del script 32,medio,35.0,0.988,0.845,35.0,1.0,0.891,65.0
+santa-cruz-alta,red del script 32,medio,40.0,0.988,0.833,35.0,1.0,0.884,65.0
+santa-cruz-alta,red del script 32,medio,45.0,0.988,0.826,35.0,1.0,0.868,65.0
+santa-cruz-alta,red del script 32,medio,50.0,0.988,0.826,35.0,1.0,0.86,65.0
+santa-cruz-alta,red del script 32,alto,65.0,0.889,0.561,25.0,1.0,0.667,45.0
+santa-cruz-alta,red del script 32,alto,70.0,0.889,0.547,25.0,1.0,0.636,45.0
+santa-cruz-alta,red del script 32,alto,75.0,0.889,0.542,25.0,1.0,0.628,45.0
+santa-cruz-alta,red del script 32,alto,80.0,0.889,0.537,25.0,1.0,0.62,45.0
+santa-cruz-alta,red del script 32,alto,85.0,0.889,0.535,25.0,1.0,0.597,45.0
+santa-cruz-alta,red del script 32,alto,90.0,0.889,0.532,25.0,1.0,0.589,45.0
+santa-cruz-alta,red del script 32,alto,95.0,0.889,0.53,25.0,1.0,0.589,45.0
+santa-cruz-alta,red del script 32,alto,100.0,0.889,0.53,25.0,1.0,0.589,45.0
+santa-cruz-alta,red del script 32,muy alto,95.0,0.556,0.363,15.0,1.0,0.341,25.0
+santa-cruz-alta,red del script 32,muy alto,100.0,0.556,0.353,15.0,1.0,0.318,25.0
+santa-cruz-alta,red del script 32,muy alto,105.0,0.556,0.341,15.0,1.0,0.302,25.0
+santa-cruz-alta,red del script 32,muy alto,110.0,0.556,0.337,15.0,1.0,0.302,25.0
+santa-cruz-alta,red del script 32,muy alto,115.0,0.556,0.332,15.0,1.0,0.302,25.0
+santa-cruz-alta,red del script 32,muy alto,120.0,0.556,0.329,15.0,1.0,0.295,25.0
+santa-cruz-alta,red del script 32,muy alto,125.0,0.556,0.329,15.0,1.0,0.295,25.0
+santa-cruz-alta,red del script 32,muy alto,130.0,0.556,0.329,15.0,1.0,0.295,25.0
+santa-cruz-alta,red del script 32,muy alto,135.0,0.556,0.325,15.0,1.0,0.295,25.0
+santa-cruz-alta,red del script 32,muy alto,140.0,0.556,0.325,15.0,1.0,0.295,25.0
+santa-cruz-alta,red del script 32,muy alto,145.0,0.556,0.325,15.0,1.0,0.279,25.0
+santa-cruz-alta,red del script 32,muy alto,150.0,0.556,0.325,15.0,1.0,0.264,25.0
+santa-cruz-alta,red de hoy,medio,35.0,0.938,0.759,35.0,1.0,0.783,65.0
+santa-cruz-alta,red de hoy,medio,40.0,0.938,0.752,35.0,1.0,0.783,65.0
+santa-cruz-alta,red de hoy,medio,45.0,0.938,0.735,35.0,1.0,0.775,65.0
+santa-cruz-alta,red de hoy,medio,50.0,0.938,0.735,35.0,1.0,0.775,65.0
+santa-cruz-alta,red de hoy,alto,65.0,0.815,0.449,25.0,1.0,0.504,45.0
+santa-cruz-alta,red de hoy,alto,70.0,0.815,0.442,25.0,1.0,0.504,45.0
+santa-cruz-alta,red de hoy,alto,75.0,0.815,0.432,25.0,1.0,0.496,45.0
+santa-cruz-alta,red de hoy,alto,80.0,0.815,0.43,25.0,1.0,0.481,45.0
+santa-cruz-alta,red de hoy,alto,85.0,0.815,0.427,25.0,1.0,0.473,45.0
+santa-cruz-alta,red de hoy,alto,90.0,0.815,0.425,25.0,1.0,0.465,45.0
+santa-cruz-alta,red de hoy,alto,95.0,0.815,0.425,25.0,1.0,0.465,45.0
+santa-cruz-alta,red de hoy,alto,100.0,0.815,0.425,25.0,1.0,0.465,45.0
+santa-cruz-alta,red de hoy,muy alto,95.0,0.519,0.284,15.0,1.0,0.271,25.0
+santa-cruz-alta,red de hoy,muy alto,100.0,0.519,0.272,15.0,1.0,0.264,25.0
+santa-cruz-alta,red de hoy,muy alto,105.0,0.519,0.263,15.0,1.0,0.248,25.0
+santa-cruz-alta,red de hoy,muy alto,110.0,0.519,0.255,15.0,1.0,0.24,25.0
+santa-cruz-alta,red de hoy,muy alto,115.0,0.519,0.251,15.0,1.0,0.24,25.0
+santa-cruz-alta,red de hoy,muy alto,120.0,0.519,0.248,15.0,1.0,0.233,25.0
+santa-cruz-alta,red de hoy,muy alto,125.0,0.519,0.248,15.0,1.0,0.233,25.0
+santa-cruz-alta,red de hoy,muy alto,130.0,0.519,0.248,15.0,1.0,0.233,25.0
+santa-cruz-alta,red de hoy,muy alto,135.0,0.519,0.246,15.0,1.0,0.233,25.0
+santa-cruz-alta,red de hoy,muy alto,140.0,0.519,0.246,15.0,1.0,0.233,25.0
+santa-cruz-alta,red de hoy,muy alto,145.0,0.519,0.246,15.0,1.0,0.217,25.0
+santa-cruz-alta,red de hoy,muy alto,150.0,0.519,0.246,15.0,1.0,0.209,25.0
