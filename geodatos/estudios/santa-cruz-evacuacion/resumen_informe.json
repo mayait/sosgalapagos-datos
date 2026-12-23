@@ -47,6 +47,13 @@
   },
   {
    "donde": "00_resumen.md",
+   "valor": 428,
+   "texto": "428",
+   "archivo": "datos/resumen_rutas.json",
+   "ruta": "R:refugios/islas_sin_candidato/escenario=plan,isla=3/personas"
+  },
+  {
+   "donde": "00_resumen.md",
    "valor": 10157,
    "texto": "10 157",
    "archivo": "datos/resumen_rutas.json",
@@ -830,6 +837,20 @@
    "texto": "9",
    "archivo": "datos/resumen_rutas.json",
    "ruta": "R:refugios/alternativas_equivalentes/RF-07"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": 0.01,
+   "texto": "0,01",
+   "archivo": "datos/rutas/refugios_evaluados.geojson",
+   "ruta": "F:RF-07/calado_b_central_en_huella_m"
+  },
+  {
+   "donde": "30_refugios.md",
+   "valor": 0.03,
+   "texto": "0,03",
+   "archivo": "datos/rutas/refugios_evaluados.geojson",
+   "ruta": "F:RF-16/calado_b_central_en_huella_m"
   },
   {
    "donde": "30_refugios.md",
