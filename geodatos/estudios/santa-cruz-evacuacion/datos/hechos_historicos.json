@@ -1,0 +1,1583 @@
+{
+ "titulo": "Hechos históricos de inundación, vías, rescate y refugios en Santa Cruz",
+ "generado": "2026-12-23",
+ "notas": [
+  "Horas en hora de Galápagos (UTC-6).",
+  "fuente es una lista. Los chats, sus audios y los reportes curados del repositorio cuentan como una sola fuente.",
+  "lat, lon y precision_m son null cuando el lugar no se pudo ubicar.",
+  "duracion_h es null cuando no se halló la duración; dos valores son un rango entre fuentes.",
+  "fecha puede ser un día, un mes, un año, un rango separado por / o null."
+ ],
+ "hechos": [
+  {
+   "id": "h001",
+   "tipo": "inundacion",
+   "fecha": "1982/1983",
+   "lugar": "La Cascada, Puerto Ayora",
+   "lat": -0.7338,
+   "lon": -90.3137,
+   "precision_m": 150,
+   "descripcion": "Un vecino recuerda que la zona de La Cascada se inundó como el 21-nov-2026, cuando aún no había casas. Primicias cita a un ingeniero que sostiene lo contrario: lluvias similares sin inundación generalizada.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-12-11",
+    "https://www.primicias.ec/sociedad/millonarias-obras-fallidas-lluvias-extremas-provocan-estragos-santa-cruz-galapagos-elnino-137833/"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "id": "h002",
+   "tipo": "inundacion",
+   "fecha": "1997/1998",
+   "lugar": "La Cascada, Puerto Ayora",
+   "lat": -0.7338,
+   "lon": -90.3137,
+   "precision_m": 150,
+   "descripcion": "Recuerdo de un vecino: la zona se inundó como el 21-nov-2026. El barrio se habitó hacia 2005.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-12-11"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "id": "h003",
+   "tipo": "inundacion",
+   "fecha": "1997/1998",
+   "lugar": "Provincia de Galápagos (sin detalle de lugar)",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Balance provincial citado de la OPS: 4 fallecidos, 11 damnificados, 30 afectados y 2 viviendas destruidas. No dice calles ni barrios.",
+   "fuente": [
+    "https://www.primicias.ec/sociedad/millonarias-obras-fallidas-lluvias-extremas-provocan-estragos-santa-cruz-galapagos-elnino-137833/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h004",
+   "tipo": "via_cerrada",
+   "fecha": "2016-01-04",
+   "lugar": "Vía Puerto Ayora–Canal de Itabaca",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Tras unos 40 minutos de lluvia, hacia las 13:00, la vía se rompió en varios tramos y se cerró. Turistas varados en la parte alta. La nota no dice cuánto duró el cierre. Hora según la prensa, huso sin confirmar.",
+   "fuente": [
+    "https://www.eluniverso.com/noticias/2016/01/04/nota/5326516/fuerte-lluvia-provoco-cierre-puerto-ayora-canal-itabaca-galapagos/"
+   ],
+   "confianza": "media",
+   "duracion_h": null
+  },
+  {
+   "id": "h005",
+   "tipo": "inundacion",
+   "fecha": "2016-01-04",
+   "lugar": "Bellavista, El Aguacatal, Santa Rosa y El Occidente",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Se desbordaron las encañadas e inundaron Bellavista y El Aguacatal. Una familia fue rescatada en El Bosque.",
+   "fuente": [
+    "https://www.eluniverso.com/noticias/2016/01/04/nota/5326516/fuerte-lluvia-provoco-cierre-puerto-ayora-canal-itabaca-galapagos/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h006",
+   "tipo": "via_cerrada",
+   "fecha": "2016",
+   "lugar": "Red vial de la parte alta y vía a Baltra",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Ciclovía y bordes de la vía principal destruidos, alcantarillas insuficientes o tapadas por piedras y troncos, un túnel de lava hundido bajo la carretera a Baltra y caminos lastrados cortados por zanjas. Fecha: inicios de 2016.",
+   "fuente": [
+    "https://www.gobiernogalapagos.gob.ec/wp-content/uploads/downloads/2016/04/Proyecto-Restauracion-red-vial-Galapagos_OP.pdf"
+   ],
+   "confianza": "alta",
+   "duracion_h": null
+  },
+  {
+   "id": "h007",
+   "tipo": "inundacion",
+   "fecha": "2016",
+   "lugar": "El Aguacatal, Bellavista",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Viviendas arrasadas y familias llevadas a refugios de la zona, a inicios de 2016.",
+   "fuente": [
+    "https://www.gobiernogalapagos.gob.ec/wp-content/uploads/downloads/2016/04/Proyecto-Restauracion-red-vial-Galapagos_OP.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "id": "h008",
+   "tipo": "plan_oficial",
+   "fecha": "2016-04",
+   "lugar": "La Cascada, Puerto Ayora",
+   "lat": -0.7338,
+   "lon": -90.3137,
+   "precision_m": 150,
+   "descripcion": "El proyecto oficial de restauración vial ya advertía que, con un El Niño fuerte, la cascada rebosaría y afectaría al barrio La Cascada. La fecha es la de publicación en el sitio.",
+   "fuente": [
+    "https://www.gobiernogalapagos.gob.ec/wp-content/uploads/downloads/2016/04/Proyecto-Restauracion-red-vial-Galapagos_OP.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "id": "h009",
+   "tipo": "via_cerrada",
+   "fecha": "2016",
+   "lugar": "Vía al hotel Tortuga Bay, frente a Santa Cruz Gardens, Tomás de Berlanga",
+   "lat": -0.708586,
+   "lon": -90.317981,
+   "precision_m": 30,
+   "descripcion": "La corriente arrastró un taxi en 2016, según recuerdan los vecinos.",
+   "fuente": [
+    "informe comunitario de Tomás de Berlanga, recorrido del 2026-11-10, en sosgalapagos-datos, geodatos/estudios/santa-cruz/datos/observaciones_campo_tomas_de_berlanga.geojson"
+   ],
+   "confianza": "baja",
+   "duracion_h": null
+  },
+  {
+   "id": "h010",
+   "tipo": "inundacion",
+   "fecha": "2023-04-15",
+   "lugar": "Matazarnos, Acacias, La Cascada, La Unión y Central, Puerto Ayora",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Inundación de patios y avenidas. Bomberos y el GAD achicaron el agua.",
+   "fuente": [
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2023/06/SITREP_Nr.-01_Epoca_Lluviosa_01012023_-Galapagos-.-..pdf",
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2023/09/SITREP_Nr.-03_Epoca_Lluviosa_01012023_a_31082023-1.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "id": "h011",
+   "tipo": "inundacion",
+   "fecha": "2023-04-18",
+   "lugar": "UE Caupolicán Marín, Bellavista",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Acumulación de agua en la unidad educativa.",
+   "fuente": [
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2023/06/SITREP_Nr.-01_Epoca_Lluviosa_01012023_-Galapagos-.-..pdf",
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2023/09/SITREP_Nr.-03_Epoca_Lluviosa_01012023_a_31082023-1.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "id": "h012",
+   "tipo": "inundacion",
+   "fecha": "2024-02-17",
+   "lugar": "El Aguacatal, Bellavista",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Se desbordó la encañada de El Aguacatal.",
+   "fuente": [
+    "https://www.primicias.ec/noticias/sociedad/galapagos-familia-evacuada-lluvias-santa-cruz"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h013",
+   "tipo": "via_cerrada",
+   "fecha": "2024-02-17",
+   "lugar": "Vía a Guayabillos",
+   "lat": -0.7002,
+   "lon": -90.3427,
+   "precision_m": 600,
+   "descripcion": "Un deslizamiento en la vía dejó incomunicada a una familia, que fue llevada a un refugio. Coordenada: centro aproximado de Guayabillos.",
+   "fuente": [
+    "https://www.primicias.ec/noticias/sociedad/galapagos-familia-evacuada-lluvias-santa-cruz"
+   ],
+   "confianza": "media",
+   "duracion_h": null
+  },
+  {
+   "id": "h014",
+   "tipo": "via_cerrada",
+   "fecha": "2024-02-17",
+   "lugar": "Vía Bellavista–Los Gemelos",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Vía anegada. No se dice por cuánto tiempo.",
+   "fuente": [
+    "https://www.primicias.ec/noticias/sociedad/galapagos-familia-evacuada-lluvias-santa-cruz"
+   ],
+   "confianza": "media",
+   "duracion_h": null
+  },
+  {
+   "id": "h015",
+   "tipo": "inundacion",
+   "fecha": "2026-10-30/2026-10-31",
+   "lugar": "El Aguacatal, Guayabillos, El Occidente, Parque Artesanal y El Bosque",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Se desbordaron las encañadas. 1 fallecido en El Aguacatal; 43 familias (175 personas) y unas 700 personas que fueron con familias acogientes.",
+   "fuente": [
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SITREP-Nro.-01-Lluvias_Galapagos_29.08.2026-31.10.2026.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "id": "h016",
+   "tipo": "inundacion",
+   "fecha": "2026-10-30/2026-10-31",
+   "lugar": "La Cascada, Puerto Ayora",
+   "lat": -0.7338,
+   "lon": -90.3137,
+   "precision_m": 150,
+   "descripcion": "Cerca del 70 % del barrio quedó con 2 a 3 m de agua, según el GAD.",
+   "fuente": [
+    "https://www.teleamazonas.com/actualidad/noticias/ecuador/situacion-santa-cruz-inundaciones-galapagos-131892/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h017",
+   "tipo": "via_cerrada",
+   "fecha": "2026-10-31",
+   "lugar": "Accesos al Centro de Salud Santa Cruz, Puerto Ayora",
+   "lat": -0.736144,
+   "lon": -90.316272,
+   "precision_m": 50,
+   "descripcion": "Centro de salud incomunicado e inaccesible. El 1-nov seguía inoperativo.",
+   "fuente": [
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SITREP-Nro.-01-Lluvias_Galapagos_29.08.2026-31.10.2026.pdf",
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SitRep-No-67-Lluvias-29082026-al-01112026-15h00f21.pdf"
+   ],
+   "confianza": "alta",
+   "duracion_h": null
+  },
+  {
+   "id": "h018",
+   "tipo": "via_cerrada",
+   "fecha": "2026-10-31",
+   "lugar": "Vía Parque Artesanal–Bellavista",
+   "lat": -0.71764,
+   "lon": -90.33068,
+   "precision_m": 1500,
+   "descripcion": "Vía interrumpida. El COE pidió no circular entre Puerto Ayora y Bellavista. Coordenada: Parque Artesanal, extremo sur del tramo.",
+   "fuente": [
+    "https://www.elcomercio.com/actualidad/ecuador/inundaciones-galapagos-santa-cruz-muerto-desaparecidos/"
+   ],
+   "confianza": "media",
+   "duracion_h": null
+  },
+  {
+   "id": "h019",
+   "tipo": "via_cerrada",
+   "fecha": "2026-10-31",
+   "lugar": "Vía Puerto Ayora–muelle de Itabaca (a Baltra)",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Destruida en varios tramos. Se anunció paso controlado desde las 15:00, hora de Galápagos; el 1-nov seguía con paso controlado. No hallé la hora de cierre.",
+   "fuente": [
+    "https://www.eldiario.ec/ambiente/emergencia-en-galapagos-danos-electricos-habilitacion-vial-y-retorno-de-vuelos-en-baltra-31102026/",
+    "https://www.primicias.ec/sociedad/emergencia-galapagos-inundaciones-santa-cruz-lluvias-elnino-coe-136203/"
+   ],
+   "confianza": "alta",
+   "duracion_h": null
+  },
+  {
+   "id": "h020",
+   "tipo": "plan_oficial",
+   "fecha": "2026-10-31",
+   "lugar": "Santa Cruz: vías de emergencia",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "El COE pidió mantener las vías despejadas para los vehículos de emergencia y las tareas de evacuación. No menciona vehículos estacionados ni una calle concreta.",
+   "fuente": [
+    "https://www.elcomercio.com/actualidad/ecuador/inundaciones-galapagos-santa-cruz-muerto-desaparecidos/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h021",
+   "tipo": "ruta_rescate",
+   "fecha": "2026-10-31",
+   "lugar": "La Cascada, Puerto Ayora",
+   "lat": -0.7338,
+   "lon": -90.3137,
+   "precision_m": 150,
+   "descripcion": "El Parque Nacional desplegó 3 botes zodiac para evacuar, junto a Bomberos, Fuerzas Armadas y Policía. Las fuentes no dicen por qué calles entraron.",
+   "fuente": [
+    "https://www.teleamazonas.com/actualidad/noticias/ecuador/galapagos-emergencia-lluvias-muerto-dos-desaparecidos-familias-evacuadas-131872/",
+    "https://www.primicias.ec/sociedad/galapagos-emergencia-santa-cruz-lluvias-inundaciones-videos-fotos-elnino-aeropuerto-136176/",
+    "https://www.elcomercio.com/actualidad/ecuador/inundaciones-galapagos-santa-cruz-muerto-desaparecidos/"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "id": "h022",
+   "tipo": "ruta_rescate",
+   "fecha": "2026-10-31",
+   "lugar": "La Cascada, Puerto Ayora",
+   "lat": -0.7338,
+   "lon": -90.3137,
+   "precision_m": 150,
+   "descripcion": "Vecinos evacuaron a otros en kayaks, tablas de surf y flotadores. Hacían falta botes para ir de una calle a otra. Sin calles concretas.",
+   "fuente": [
+    "https://www.teleamazonas.com/actualidad/noticias/ecuador/hay-familias-siguen-atrapadas-habitantes-santa-cruz-dificultades-recibir-ayuda-131923/",
+    "https://www.primicias.ec/sociedad/lluvias-elnino-galapagos-santa-cruz-emergencia-inundaciones-lacascada-damnificados-136182/"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "id": "h023",
+   "tipo": "bloqueo",
+   "fecha": "2026-10-31",
+   "lugar": "La Cascada, Puerto Ayora",
+   "lat": -0.7338,
+   "lon": -90.3137,
+   "precision_m": 150,
+   "descripcion": "Las calles angostas y la falta de drenaje dificultaron la evacuación y el ingreso de maquinaria y equipos de rescate. La fuente no menciona vehículos.",
+   "fuente": [
+    "https://youtopiaecuador.com/problema-cascada-desnuda-vision-municipal-corto-plazo-galapagos-ecuador/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h024",
+   "tipo": "ruta_rescate",
+   "fecha": null,
+   "lugar": "El Bosque, Divino Niño y La Cascada",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "El Ministerio de Ambiente informó de 216 personas rescatadas. No pude comprobar la fecha de la publicación; por el contenido sería del episodio del 31-oct.",
+   "fuente": [
+    "https://x.com/EcuadorMAE/status/2120595665642242365"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h025",
+   "tipo": "via_cerrada",
+   "fecha": "2026-10-31",
+   "lugar": "Camino viejo, Tomás de Berlanga",
+   "lat": -0.706314,
+   "lon": -90.321969,
+   "precision_m": 30,
+   "descripcion": "Alcantarilla obstruida y riada de unos 40 m de ancho.",
+   "fuente": [
+    "informe comunitario de Tomás de Berlanga, recorrido del 2026-11-10, en sosgalapagos-datos, geodatos/estudios/santa-cruz/datos/observaciones_campo_tomas_de_berlanga.geojson"
+   ],
+   "confianza": "media",
+   "duracion_h": null
+  },
+  {
+   "id": "h026",
+   "tipo": "via_cerrada",
+   "fecha": "2026-10-31",
+   "lugar": "Acceso de siete familias, Tomás de Berlanga",
+   "lat": -0.706844,
+   "lon": -90.321156,
+   "precision_m": 30,
+   "descripcion": "Quedó cortado el único acceso de siete familias.",
+   "fuente": [
+    "informe comunitario de Tomás de Berlanga, recorrido del 2026-11-10, en sosgalapagos-datos, geodatos/estudios/santa-cruz/datos/observaciones_campo_tomas_de_berlanga.geojson"
+   ],
+   "confianza": "media",
+   "duracion_h": null
+  },
+  {
+   "id": "h027",
+   "tipo": "via_cerrada",
+   "fecha": "2026-10-31",
+   "lugar": "Pasaje Scalesia y Av. del Sol, Tomás de Berlanga",
+   "lat": -0.709253,
+   "lon": -90.319319,
+   "precision_m": 30,
+   "descripcion": "Zanja de 1,4 m por 5 m en la calle.",
+   "fuente": [
+    "informe comunitario de Tomás de Berlanga, recorrido del 2026-11-10, en sosgalapagos-datos, geodatos/estudios/santa-cruz/datos/observaciones_campo_tomas_de_berlanga.geojson"
+   ],
+   "confianza": "media",
+   "duracion_h": null
+  },
+  {
+   "id": "h028",
+   "tipo": "inundacion",
+   "fecha": "2026-10-31",
+   "lugar": "Tomás de Berlanga, terreno bajo",
+   "lat": -0.707761,
+   "lon": -90.320092,
+   "precision_m": 60,
+   "descripcion": "Cerca de 1 ha con unos 2 m de agua.",
+   "fuente": [
+    "informe comunitario de Tomás de Berlanga, recorrido del 2026-11-10, en sosgalapagos-datos, geodatos/estudios/santa-cruz/datos/observaciones_campo_tomas_de_berlanga.geojson"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h029",
+   "tipo": "via_cerrada",
+   "fecha": "2026-10-31",
+   "lugar": "Vía al hotel Tortuga Bay, Tomás de Berlanga",
+   "lat": -0.708586,
+   "lon": -90.317981,
+   "precision_m": 30,
+   "descripcion": "Vía cubierta por la corriente; volvió a ocurrir el 2-nov.",
+   "fuente": [
+    "informe comunitario de Tomás de Berlanga, recorrido del 2026-11-10, en sosgalapagos-datos, geodatos/estudios/santa-cruz/datos/observaciones_campo_tomas_de_berlanga.geojson"
+   ],
+   "confianza": "media",
+   "duracion_h": null
+  },
+  {
+   "id": "h030",
+   "tipo": "inundacion",
+   "fecha": "2026-11-02",
+   "lugar": "La Fortuna, Bellavista",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Desbordó la encañada; tres personas rescatadas.",
+   "fuente": [
+    "https://www.teleamazonas.com/actualidad/noticias/ecuador/rescatan-tres-personas-desbordamiento-encanada-santa-cruz-galapagos-131953/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h031",
+   "tipo": "inundacion",
+   "fecha": "2026-11-02",
+   "lugar": "El Bosque y El Aguacatal",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Nuevo desborde de las encañadas.",
+   "fuente": [
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SitRep-No-88-Lluvias-29082026-al-14112026-18h00.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "id": "h032",
+   "tipo": "inundacion",
+   "fecha": "2026-11-03",
+   "lugar": "La Cascada, Arrayanes y La Unión, Puerto Ayora",
+   "lat": -0.7338,
+   "lon": -90.3137,
+   "precision_m": 150,
+   "descripcion": "De madrugada volvió a desbordarse La Cascada. El 4-nov seguían nueve sectores bajo evacuación.",
+   "fuente": [
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SitRep-No-88-Lluvias-29082026-al-14112026-18h00.pdf",
+    "https://www.teleamazonas.com/actualidad/noticias/ecuador/inundaciones-galapagos-nueve-sectores-evacuados-2-000-familias-afectadas-132069/"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "id": "h033",
+   "tipo": "via_cerrada",
+   "fecha": "2026-11-14",
+   "lugar": "Vía principal en El Camote y Curva Brava",
+   "lat": -0.71333,
+   "lon": -90.325905,
+   "precision_m": 150,
+   "descripcion": "Interrumpida por erosión; parte alta incomunicada y vehículos atrapados. Curva Brava se restableció pasadas las 18:00. No hallé la hora de cierre. Hora según la prensa, huso sin confirmar.",
+   "fuente": [
+    "https://www.primicias.ec/sociedad/lluvias-santa-cruz-galapagos-inundaciones-evacuacion-137162/",
+    "https://www.vistazo.com/actualidad/2026-11-14-fuertes-lluvias-santa-cruz-galapagos-coe-evacuar-albergues-KB11321128",
+    "https://www.extra.ec/noticia/ecuador/desbordamiento-encanada-inunda-sectores-isla-santa-cruz-galapagos-168023.html"
+   ],
+   "confianza": "alta",
+   "duracion_h": null
+  },
+  {
+   "id": "h034",
+   "tipo": "via_cerrada",
+   "fecha": "2026-11-14",
+   "lugar": "Entrada del Parque Artesanal",
+   "lat": -0.71764,
+   "lon": -90.33068,
+   "precision_m": 150,
+   "descripcion": "La corriente arrastró a un motociclista.",
+   "fuente": [
+    "https://www.vistazo.com/actualidad/2026-11-14-fuertes-lluvias-santa-cruz-galapagos-coe-evacuar-albergues-KB11321128"
+   ],
+   "confianza": "media",
+   "duracion_h": null
+  },
+  {
+   "id": "h035",
+   "tipo": "inundacion",
+   "fecha": "2026-11-14",
+   "lugar": "La Cascada, Puerto Ayora",
+   "lat": -0.7338,
+   "lon": -90.3137,
+   "precision_m": 150,
+   "descripcion": "El COE pidió evacuar el barrio; unas 60 personas evacuadas, según el ECU 911.",
+   "fuente": [
+    "https://www.vistazo.com/actualidad/2026-11-14-fuertes-lluvias-santa-cruz-galapagos-coe-evacuar-albergues-KB11321128",
+    "https://www.extra.ec/noticia/ecuador/desbordamiento-encanada-inunda-sectores-isla-santa-cruz-galapagos-168023.html"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "id": "h036",
+   "tipo": "inundacion",
+   "fecha": "2026-11-21",
+   "lugar": "La Cascada (pasajes 1 a 5, calle Miconia, parque e iglesia)",
+   "lat": -0.7338,
+   "lon": -90.3137,
+   "precision_m": 150,
+   "descripcion": "Desborda a las 04:21; desde las 05:15 cubre la primera planta y hacia las 06:06–06:56 llega a la segunda. Baja desde las 07:24. La prensa confirma el desborde y la evacuación; las horas y el nivel por plantas salen solo de los chats.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json",
+    "https://www.eltelegrafo.com.ec/noticias/fenomeno-el-ninio-2026/242/santa-cruz-inundaciones-evacuados-galapagos-lluvias-emergencia"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "id": "h037",
+   "tipo": "inundacion",
+   "fecha": "2026-11-21",
+   "lugar": "Las Orquídeas, Puerto Ayora",
+   "lat": -0.73454,
+   "lon": -90.31483,
+   "precision_m": 100,
+   "descripcion": "El agua llega al segundo piso a las 06:43.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h038",
+   "tipo": "inundacion",
+   "fecha": "2026-11-21",
+   "lugar": "Scalesia e Ignacio Hernández, Puerto Ayora",
+   "lat": -0.73516,
+   "lon": -90.31149,
+   "precision_m": 60,
+   "descripcion": "Agua hasta el techo de las casas bajas a las 06:29.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h039",
+   "tipo": "inundacion",
+   "fecha": "2026-11-21",
+   "lugar": "La Unión: cancha y calle 8, Puerto Ayora",
+   "lat": -0.73598,
+   "lon": -90.31549,
+   "precision_m": 100,
+   "descripcion": "Inundadas entre las 05:49 y las 05:52.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h040",
+   "tipo": "inundacion",
+   "fecha": "2026-11-21",
+   "lugar": "Matazarnos: Seymour y Marchena, Puerto Ayora",
+   "lat": -0.73613,
+   "lon": -90.31295,
+   "precision_m": 60,
+   "descripcion": "El agua casi llega al segundo piso, 06:37–07:10.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h041",
+   "tipo": "inundacion",
+   "fecha": "2026-11-21",
+   "lugar": "Escuela Oswaldo Guayasamín, Puerto Ayora",
+   "lat": -0.7346,
+   "lon": -90.3124,
+   "precision_m": 80,
+   "descripcion": "Personas atrapadas.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h042",
+   "tipo": "inundacion",
+   "fecha": "2026-11-21",
+   "lugar": "Loma Linda, calle D, Puerto Ayora",
+   "lat": -0.73395,
+   "lon": -90.31295,
+   "precision_m": 80,
+   "descripcion": "Personas atrapadas.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h043",
+   "tipo": "inundacion",
+   "fecha": "2026-11-21",
+   "lugar": "Seymour y Petrel, Puerto Ayora",
+   "lat": -0.7399,
+   "lon": -90.31224,
+   "precision_m": 40,
+   "descripcion": "Primera planta inundada a las 08:49.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h044",
+   "tipo": "inundacion",
+   "fecha": "2026-11-21",
+   "lugar": "Fragata y Seymour, Puerto Ayora",
+   "lat": -0.74048,
+   "lon": -90.31202,
+   "precision_m": 40,
+   "descripcion": "Calle inundada.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h045",
+   "tipo": "inundacion",
+   "fecha": "2026-11-21",
+   "lugar": "Seymour y Juan León Mera, Puerto Ayora",
+   "lat": -0.73874,
+   "lon": -90.31264,
+   "precision_m": 40,
+   "descripcion": "Inundación severa con escombros a las 08:57.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h046",
+   "tipo": "inundacion",
+   "fecha": "2026-11-21",
+   "lugar": "Juan León Mera, entre Daphne y calle 63, Puerto Ayora",
+   "lat": -0.738276,
+   "lon": -90.311513,
+   "precision_m": 60,
+   "descripcion": "Inundación moderada.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h047",
+   "tipo": "inundacion",
+   "fecha": "2026-11-21",
+   "lugar": "Av. Charles Darwin en Pelican Bay, Puerto Ayora",
+   "lat": -0.74279,
+   "lon": -90.3112,
+   "precision_m": 60,
+   "descripcion": "Inundada a las 11:31.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h048",
+   "tipo": "inundacion",
+   "fecha": "2026-11-21",
+   "lugar": "Av. Galápagos, Puerto Ayora",
+   "lat": -0.73494,
+   "lon": -90.31659,
+   "precision_m": 100,
+   "descripcion": "Inundada a las 09:17.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h049",
+   "tipo": "inundacion",
+   "fecha": "2026-11-21",
+   "lugar": "Vacunatorio El Edén, cementerio y SOLCA, Puerto Ayora",
+   "lat": -0.74213,
+   "lon": -90.30939,
+   "precision_m": 300,
+   "descripcion": "Instalaciones afectadas. Coordenada: cementerio.",
+   "fuente": [
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SitRep-No-102-Lluvias-29082026-al-22112026-17h.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "id": "h050",
+   "tipo": "inundacion",
+   "fecha": "2026-11-21",
+   "lugar": "Puerto Ayora",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Al menos el 50 % de la ciudad inundado, según la prensa.",
+   "fuente": [
+    "https://www.eluniverso.com/comunidad/ecuador/intensas-lluvias-vuelven-a-inundar-barrios-de-la-isla-santa-cruz-de-galapagos-nota/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h051",
+   "tipo": "via_cerrada",
+   "fecha": "2026-11-21",
+   "lugar": "Curva Brava, km 4,5 de la vía principal",
+   "lat": -0.71333,
+   "lon": -90.325905,
+   "precision_m": 150,
+   "descripcion": "Cerrada unas 4–5 horas. Dos versiones, en hora de Galápagos: los chats dan sin paso a las 05:42 y paso con control a las 10:59–11:02 (unas 5 h 20 min); el ECU 911 da cierre a las 08:20 y apertura a las 12:10 (3 h 50 min; Vistazo publica 09:20 y 13:10, hora continental).",
+   "fuente": [
+    "https://www.vistazo.com/actualidad/2026-11-21-lluvias-galapagos-provocan-inundaciones-evacuacion-familias-santa-cruz-NA11330850",
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "alta",
+   "duracion_h": [
+    3.8,
+    5.3
+   ]
+  },
+  {
+   "id": "h052",
+   "tipo": "via_cerrada",
+   "fecha": "2026-11-21",
+   "lugar": "Vía Puerto Ayora–Bellavista y vía a Baltra",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Varios tramos destruidos y vía a Baltra cerrada por daños en la calzada. Del 22 al 30-nov los partes la dan como parcialmente habilitada, por escombros.",
+   "fuente": [
+    "https://www.eltelegrafo.com.ec/noticias/fenomeno-el-ninio-2026/242/santa-cruz-inundaciones-evacuados-galapagos-lluvias-emergencia",
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SitRep-No-102-Lluvias-29082026-al-22112026-17h.pdf",
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SitRep_No_117_Lluvias_29082026_al_30112026_15h00.pdf"
+   ],
+   "confianza": "alta",
+   "duracion_h": null
+  },
+  {
+   "id": "h053",
+   "tipo": "via_cerrada",
+   "fecha": "2026-11-21",
+   "lugar": "Seymour, tramo de El Edén bajo la iglesia, Puerto Ayora",
+   "lat": -0.7393,
+   "lon": -90.31262,
+   "precision_m": 40,
+   "descripcion": "Torrente desde las 07:05, que arrastró una camioneta a las 07:22. Un socavón cortó Seymour, visto entre las 10:40 y las 11:14.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media",
+   "duracion_h": null
+  },
+  {
+   "id": "h054",
+   "tipo": "via_cerrada",
+   "fecha": "2026-11-21",
+   "lugar": "Miramar, salida",
+   "lat": -0.71092,
+   "lon": -90.32679,
+   "precision_m": 80,
+   "descripcion": "Salida del barrio colapsada a las 05:26.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media",
+   "duracion_h": null
+  },
+  {
+   "id": "h055",
+   "tipo": "via_cerrada",
+   "fecha": "2026-11-21",
+   "lugar": "El Bosque",
+   "lat": -0.70564,
+   "lon": -90.32823,
+   "precision_m": 100,
+   "descripcion": "Aislado entre dos encañadas a las 05:27; un árbol cerró la vía a las 05:50. Paso abierto a las 08:03.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media",
+   "duracion_h": 2.6
+  },
+  {
+   "id": "h056",
+   "tipo": "via_cerrada",
+   "fecha": "2026-11-21",
+   "lugar": "Bellavista, estadio",
+   "lat": -0.69496,
+   "lon": -90.32654,
+   "precision_m": 80,
+   "descripcion": "La encañada desborda a las 04:19. A las 07:34 no había paso a la parte alta ni a Santa Rosa.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media",
+   "duracion_h": null
+  },
+  {
+   "id": "h057",
+   "tipo": "via_cerrada",
+   "fecha": "2026-11-21",
+   "lugar": "Vía en el Parque Artesanal",
+   "lat": -0.71764,
+   "lon": -90.33068,
+   "precision_m": 100,
+   "descripcion": "Sin paso a las 07:48.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media",
+   "duracion_h": null
+  },
+  {
+   "id": "h058",
+   "tipo": "via_cerrada",
+   "fecha": "2026-11-21",
+   "lugar": "Cementerio, Puerto Ayora",
+   "lat": -0.74213,
+   "lon": -90.30939,
+   "precision_m": 80,
+   "descripcion": "Sin salida entre las 08:58 y las 09:38.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media",
+   "duracion_h": null
+  },
+  {
+   "id": "h059",
+   "tipo": "via_cerrada",
+   "fecha": "2026-11-21",
+   "lugar": "Ignacio Hernández, Puerto Ayora",
+   "lat": -0.73516,
+   "lon": -90.31149,
+   "precision_m": 60,
+   "descripcion": "A las 12:32 aún no se podía entrar por esta calle, con agua a las rodillas. Se indicaba otro acceso, por el fondo, «por la cruz», que no pude ubicar.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media",
+   "duracion_h": null
+  },
+  {
+   "id": "h060",
+   "tipo": "via_cerrada",
+   "fecha": "2026-11-21",
+   "lugar": "La Unión, fondo del barrio, Puerto Ayora",
+   "lat": -0.73598,
+   "lon": -90.31549,
+   "precision_m": 120,
+   "descripcion": "A las 12:43 no se podía pasar sin zodiac. A las 18:10 los carros y camionetas todavía no llegaban a unas 100 personas aisladas.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media",
+   "duracion_h": null
+  },
+  {
+   "id": "h061",
+   "tipo": "via_cerrada",
+   "fecha": "2026-11-21",
+   "lugar": "Accesos al refugio de la UE Miguel Ángel Cazares, Puerto Ayora",
+   "lat": -0.73846,
+   "lon": -90.31817,
+   "precision_m": 200,
+   "descripcion": "A las 07:59 se avisó de que las vías de acceso al refugio estaban inundadas. No se dice qué calles.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21"
+   ],
+   "confianza": "media",
+   "duracion_h": null
+  },
+  {
+   "id": "h062",
+   "tipo": "via_cerrada",
+   "fecha": "2026-11-23",
+   "lugar": "Calle Miconia, detrás de la «cabeza de Charles Darwin», La Cascada",
+   "lat": -0.7338,
+   "lon": -90.3137,
+   "precision_m": 150,
+   "descripcion": "A las 11:31, dos días después, la calle seguía tapada por una palizada y no se podía entrar. Audio transcrito por máquina; la referencia exacta del lugar es dudosa.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-23 (audio)"
+   ],
+   "confianza": "media",
+   "duracion_h": null
+  },
+  {
+   "id": "h063",
+   "tipo": "bloqueo",
+   "fecha": "2026-11-23",
+   "lugar": "Pasaje 5 y una calle sin nombre, La Cascada",
+   "lat": -0.7338,
+   "lon": -90.3137,
+   "precision_m": 150,
+   "descripcion": "Los escombros impedían entrar a camiones y carros (11:17 y 15:29). El bloqueo es por escombros, no por vehículos.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-23 (audios)"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h064",
+   "tipo": "bloqueo",
+   "fecha": "2026-11-24",
+   "lugar": "Pasajes de La Cascada",
+   "lat": -0.7338,
+   "lon": -90.3137,
+   "precision_m": 150,
+   "descripcion": "La maquinaria no cabía en los pasajes pequeños: se pidió a los vecinos sacar los escombros a la calle principal.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-24 (audio)"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h065",
+   "tipo": "ruta_rescate",
+   "fecha": "2026-11-21",
+   "lugar": "Entre Arrayanes y El Edén, junto a Juan León Mera, Puerto Ayora",
+   "lat": -0.7383,
+   "lon": -90.3115,
+   "precision_m": 250,
+   "descripcion": "Única referencia hallada de botes con lugar: un video enviado a las 07:44 dice que hay gente subiendo con botes para ayudar a la gente de más arriba, con agua que sale del parque de Matazarnos. Nombra Arrayanes, El Edén y Juan León Mera, pero no la calle por la que suben. En los fotogramas se ven rescatistas a pie contra la corriente; el bote no se distingue. Coordenada estimada con esos nombres.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21 (video)"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h066",
+   "tipo": "ruta_rescate",
+   "fecha": "2026-11-21",
+   "lugar": "La Cascada, Puerto Ayora",
+   "lat": -0.7338,
+   "lon": -90.3137,
+   "precision_m": 150,
+   "descripcion": "La Armada llega a las 05:43 y un zodiac entra a las 05:54–05:55. Después apoyan Bomberos, Policía, Capitanía, Parque Nacional y ABG. La Armada evacuó a pie, en botes neumáticos y en kayaks. Sin calle de entrada. La prensa confirma la evacuación y los medios usados; las horas y la entrada del zodiac salen solo de los chats.",
+   "fuente": [
+    "https://www.vistazo.com/actualidad/2026-11-21-lluvias-galapagos-provocan-inundaciones-evacuacion-familias-santa-cruz-NA11330850",
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/buenas_noticias.json"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "id": "h067",
+   "tipo": "ruta_rescate",
+   "fecha": "2026-11-21",
+   "lugar": "Calle Miconia, La Cascada",
+   "lat": -0.7338,
+   "lon": -90.3137,
+   "precision_m": 150,
+   "descripcion": "Rescatistas pasan en kayak por la calle Miconia a las 08:42, y por el parque y la iglesia a las 08:07.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h068",
+   "tipo": "ruta_rescate",
+   "fecha": "2026-11-21",
+   "lugar": "La Cascada, Puerto Ayora",
+   "lat": -0.7338,
+   "lon": -90.3137,
+   "precision_m": 150,
+   "descripcion": "Faltaron remos, cabos y operadores para los botes (08:53); se ofreció un zodiac sin motor (08:25). Los rescatistas, sin teléfono, se guiaban por señas de los vecinos (08:19–08:30).",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h069",
+   "tipo": "ruta_rescate",
+   "fecha": "2026-11-21",
+   "lugar": "Parque Artesanal a Puerto Ayora",
+   "lat": -0.71764,
+   "lon": -90.33068,
+   "precision_m": 150,
+   "descripcion": "Los kayaks guardados en el Parque Artesanal no podían bajar porque la vía estaba cerrada (11:10).",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h070",
+   "tipo": "ruta_rescate",
+   "fecha": "2026-11-21",
+   "lugar": "La Cascada, Puerto Ayora",
+   "lat": -0.7338,
+   "lon": -90.3137,
+   "precision_m": 300,
+   "descripcion": "Imágenes de la Secretaría de Gestión de Riesgos muestran lanchas que sacan a personas de sus viviendas inundadas. Extra lo sitúa en La Cascada; no dice la calle.",
+   "fuente": [
+    "https://www.extra.ec/noticia/ecuador/cien-personas-encuentran-refugio-temporal-galapagos-lluvias-168530.html"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h071",
+   "tipo": "bloqueo",
+   "fecha": "2026-11-21",
+   "lugar": "Puerto Ayora, lugar sin precisar",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Quienes iban en kayak o a rescatar avisan de que no pueden pasar (08:15–08:16). No dicen la calle ni la causa: no debe leerse como bloqueo por vehículos.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "id": "h072",
+   "tipo": "bloqueo",
+   "fecha": null,
+   "lugar": "Calle no identificada",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Botes o equipos de rescate bloqueados por vehículos estacionados. Recuerdo del equipo, no confirmado en ninguna fuente: no aparece en los chats, los audios transcritos ni la prensa. No usar como dato.",
+   "fuente": [
+    "recuerdo del equipo"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "id": "h073",
+   "tipo": "inundacion",
+   "fecha": "2026-11-30",
+   "lugar": "Encañada «del Carmen»",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Aviso de desborde. No pude ubicarla.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-30"
+   ],
+   "confianza": "baja"
+  },
+  {
+   "id": "h074",
+   "tipo": "refugio",
+   "fecha": "2026-10-31",
+   "lugar": "Coliseo Cerrado de Deportes (CGREG), Puerto Ayora",
+   "lat": -0.7376087,
+   "lon": -90.3149601,
+   "precision_m": 60,
+   "descripcion": "Primer refugio habilitado. El mismo parte da 100 y 110 personas; el 1-nov había 76 personas (19 familias).",
+   "fuente": [
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SITREP-Nro.-01-Lluvias_Galapagos_29.08.2026-31.10.2026.pdf",
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SitRep-No-67-Lluvias-29082026-al-01112026-15h00f21.pdf"
+   ],
+   "confianza": "alta",
+   "ocupacion": [
+    76,
+    110
+   ]
+  },
+  {
+   "id": "h075",
+   "tipo": "refugio",
+   "fecha": "2026-10-31",
+   "lugar": "Iglesia de Jesucristo (Casa de los Mormones), Puerto Ayora",
+   "lat": -0.7386875,
+   "lon": -90.3109079,
+   "precision_m": 60,
+   "descripcion": "65 personas acogidas. Coordenada de OpenStreetMap, calle José Joaquín de Olmedo.",
+   "fuente": [
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SITREP-Nro.-01-Lluvias_Galapagos_29.08.2026-31.10.2026.pdf"
+   ],
+   "confianza": "alta",
+   "ocupacion": [
+    65
+   ]
+  },
+  {
+   "id": "h076",
+   "tipo": "refugio",
+   "fecha": "2026-10-31",
+   "lugar": "Coliseo del CGREG e Iglesia de Jesucristo",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Capacidad conjunta anunciada para los dos primeros refugios: 500 personas.",
+   "fuente": [
+    "https://www.elcomercio.com/actualidad/ecuador/inundaciones-galapagos-santa-cruz-muerto-desaparecidos/"
+   ],
+   "confianza": "media",
+   "capacidad": 500
+  },
+  {
+   "id": "h077",
+   "tipo": "refugio",
+   "fecha": "2026-10-31",
+   "lugar": "Cinco refugios: Iglesia de Jesucristo; Coliseo Segundo Chapi (Santa Rosa); Colegio Miguel Ángel Cazares; UE Nacional Galápagos; techado de Las Palmas (Bellavista)",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Lista del COE Nacional, con capacidad total de 1.000 personas. El Comercio habla de seis sitios ese mismo día, sin que cuadre con la lista. No hallé capacidad por refugio.",
+   "fuente": [
+    "https://www.primicias.ec/sociedad/galapagos-santa-cruz-sitios-seguros-refugios-lluvias-inundaciones-elnino-136189/",
+    "https://www.primicias.ec/sociedad/emergencia-galapagos-inundaciones-santa-cruz-lluvias-elnino-coe-136203/",
+    "https://www.elcomercio.com/actualidad/ecuador/inundaciones-galapagos-santa-cruz-muerto-desaparecidos/"
+   ],
+   "confianza": "alta",
+   "capacidad": 1000
+  },
+  {
+   "id": "h078",
+   "tipo": "refugio",
+   "fecha": "2026-10-31/2026-11-04",
+   "lugar": "UE Nacional Galápagos, Puerto Ayora",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Abierto el 31-oct, cerrado el 4-nov. Unas 80 familias (200 personas), según KCH. Sin coordenada: OpenStreetMap tiene dos puntos con ese nombre.",
+   "fuente": [
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SitRep-No-88-Lluvias-29082026-al-14112026-18h00.pdf",
+    "https://kchcomunicacion.com/?p=572474"
+   ],
+   "confianza": "alta",
+   "ocupacion": [
+    200
+   ]
+  },
+  {
+   "id": "h079",
+   "tipo": "refugio",
+   "fecha": "2026-11-03/2026-11-30",
+   "lugar": "UE Miguel Ángel Cazares, Puerto Ayora",
+   "lat": -0.73846,
+   "lon": -90.31817,
+   "precision_m": 60,
+   "descripcion": "Refugio principal, activo desde el 3-nov hasta al menos el 30-nov. Personas: 22 (14-nov), 221 en 65 familias (21-nov), 160 (22-nov), 148 (24-nov), 143 (30-nov).",
+   "fuente": [
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SitRep-No-88-Lluvias-29082026-al-14112026-18h00.pdf",
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SitRep-No-102-Lluvias-29082026-al-22112026-17h.pdf",
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SitRep_No_117_Lluvias_29082026_al_30112026_15h00.pdf",
+    "https://www.eltelegrafo.com.ec/noticias/fenomeno-el-ninio-2026/242/santa-cruz-inundaciones-evacuados-galapagos-lluvias-emergencia"
+   ],
+   "confianza": "alta",
+   "ocupacion": [
+    22,
+    221
+   ]
+  },
+  {
+   "id": "h080",
+   "tipo": "refugio",
+   "fecha": "2026-11-24",
+   "lugar": "UE Miguel Ángel Cazares, Puerto Ayora",
+   "lat": -0.73846,
+   "lon": -90.31817,
+   "precision_m": 60,
+   "descripcion": "Se advirtió de que podría inundarse la zona de detrás y de que los colchones eran inadecuados.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-24"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h081",
+   "tipo": "refugio",
+   "fecha": "2026-12-09",
+   "lugar": "UE Miguel Ángel Cazares, Puerto Ayora",
+   "lat": -0.73846,
+   "lon": -90.31817,
+   "precision_m": 60,
+   "descripcion": "El COE reconoció problemas de convivencia, víveres, seguridad y atención médica, y pidió un experto y un reglamento. Conocido solo por chat.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-12-09"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h082",
+   "tipo": "refugio",
+   "fecha": "2026-11-13/2026-11-30",
+   "lugar": "Las Palmas, Bellavista",
+   "lat": -0.69707,
+   "lon": -90.32419,
+   "precision_m": 300,
+   "descripcion": "Refugio activo con pocas familias: entre 13 y 21 personas. Coordenada: centro del barrio.",
+   "fuente": [
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SitRep-No-88-Lluvias-29082026-al-14112026-18h00.pdf",
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SitRep-No-102-Lluvias-29082026-al-22112026-17h.pdf",
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SitRep_No_117_Lluvias_29082026_al_30112026_15h00.pdf"
+   ],
+   "confianza": "alta",
+   "ocupacion": [
+    13,
+    21
+   ]
+  },
+  {
+   "id": "h083",
+   "tipo": "refugio",
+   "fecha": "2026-11-01/2026-11-30",
+   "lugar": "Iglesia Divino Niño, Bellavista",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Refugio activo, con entre 13 y 16 personas. No está en la lista de cinco del 31-oct.",
+   "fuente": [
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SitRep-No-67-Lluvias-29082026-al-01112026-15h00f21.pdf",
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SitRep-No-88-Lluvias-29082026-al-14112026-18h00.pdf",
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SitRep_No_117_Lluvias_29082026_al_30112026_15h00.pdf"
+   ],
+   "confianza": "alta",
+   "ocupacion": [
+    13,
+    16
+   ]
+  },
+  {
+   "id": "h084",
+   "tipo": "refugio",
+   "fecha": "2026-10-31/2026-11-21",
+   "lugar": "Coliseo Segundo Chapi, Santa Rosa",
+   "lat": -0.65174,
+   "lon": -90.40728,
+   "precision_m": 80,
+   "descripcion": "Designado el 31-oct, el 14-nov y el 21-nov. No hallé ocupación registrada.",
+   "fuente": [
+    "https://www.primicias.ec/sociedad/galapagos-santa-cruz-sitios-seguros-refugios-lluvias-inundaciones-elnino-136189/",
+    "https://www.vistazo.com/actualidad/2026-11-14-fuertes-lluvias-santa-cruz-galapagos-coe-evacuar-albergues-KB11321128"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "id": "h085",
+   "tipo": "refugio",
+   "fecha": "2026-11-23",
+   "lugar": "Hotel Tortuga Bay, Tomás de Berlanga",
+   "lat": -0.7086,
+   "lon": -90.318,
+   "precision_m": 150,
+   "descripcion": "Refugio informal de unas 20 familias, que pidieron su reconocimiento.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-23"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h086",
+   "tipo": "refugio",
+   "fecha": "2025",
+   "lugar": "Estadio Gordon Wolf, Bellavista",
+   "lat": -0.694959,
+   "lon": -90.326541,
+   "precision_m": 50,
+   "descripcion": "Refugio designado en el registro de la SNGR, para 250 personas. La encañada junto al estadio se desbordó el 21-nov a las 04:19, según los chats.",
+   "fuente": [
+    "SNGR, registro de alojamientos 2025, en sosgalapagos-datos, geodatos/capas/final/albergues_sngr.geojson"
+   ],
+   "confianza": "alta",
+   "capacidad": 250
+  },
+  {
+   "id": "h087",
+   "tipo": "refugio",
+   "fecha": "2026-11-21",
+   "lugar": "Puerto Ayora",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "El aviso llegó de noche (03:00–04:40), el 911 estaba saturado a las 06:23 y a las 07:56–07:58 se seguía preguntando adónde evacuar.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h088",
+   "tipo": "plan_oficial",
+   "fecha": "2023",
+   "lugar": "Santa Cruz",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Plan de contingencia municipal actualizado. Zonas propensas a acumular agua: Alborada, Acacias, El Bosque y la calle que rodea el Malecón. Sin alcantarillado pluvial. No hallé el documento.",
+   "fuente": [
+    "https://www.eluniverso.com/noticias/ecuador/planes-de-contingencia-en-galapagos-por-las-lluvias-nota/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h089",
+   "tipo": "plan_oficial",
+   "fecha": "2019-11",
+   "lugar": "Puerto Ayora y Bellavista",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Estudio de la CAF: peligro alto en avenidas Padre Julio Herrera, Baltra, Charles Darwin, Enrique Fuentes e Islas Plaza, calles Petrel y José Joaquín de Olmedo, y tramos de Las Orquídeas y La Cascada; más de 6,5 km de vías expuestas. Citado a través de Bitácora: no abrí el estudio.",
+   "fuente": [
+    "https://www.bitacoraec.com/post/los-desastres-no-son-naturales-santa-cruz-en-gal%C3%A1pagos-fue-advertida"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h090",
+   "tipo": "plan_oficial",
+   "fecha": "2017",
+   "lugar": "Bellavista",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Alcantarillado pluvial contratado en 2017 y no implementado, según la Contraloría (DPG-0005-2022).",
+   "fuente": [
+    "https://www.primicias.ec/sociedad/millonarias-obras-fallidas-lluvias-extremas-provocan-estragos-santa-cruz-galapagos-elnino-137833/"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h091",
+   "tipo": "plan_oficial",
+   "fecha": "2026-07-20",
+   "lugar": "Nacional, con Galápagos",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Resolución SNGR-193-2026, alerta naranja: su artículo 5 pide protocolos de evacuación preventiva.",
+   "fuente": [
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/07/RESOLUCION-Nro-193_Cambio-alerta-naranja-El-Nino-f-signed-signed-signed-signed.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "id": "h092",
+   "tipo": "plan_oficial",
+   "fecha": "2026-08-29",
+   "lugar": "Nacional, con Galápagos",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Resolución SNGR-238-2026: alerta roja por El Niño.",
+   "fuente": [
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SITREP-Nro.-01-Lluvias_Galapagos_29.08.2026-31.10.2026.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "id": "h093",
+   "tipo": "plan_oficial",
+   "fecha": "2026-10-30/2026-12-29",
+   "lugar": "Cantón Santa Cruz",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Emergencia cantonal declarada por el COE.",
+   "fuente": [
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SitRep-No-102-Lluvias-29082026-al-22112026-17h.pdf"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "id": "h094",
+   "tipo": "plan_oficial",
+   "fecha": "2026-12-13",
+   "lugar": "Nacional",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Resolución SNGR-447-2026: emergencia nacional por 90 días. Conocida solo por chat; no abrí el documento.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, diciembre de 2026"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h095",
+   "tipo": "plan_oficial",
+   "fecha": "2026-11-21",
+   "lugar": "La Cascada, El Edén, Miraflores, Las Acacias, Pelican Bay hasta el cementerio y zonas bajas del Central",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Evacuación pedida por el COE desde las 04:00 y ampliada a las 07:24. Hora y sectores, por chat.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h096",
+   "tipo": "plan_oficial",
+   "fecha": "2026-09-08",
+   "lugar": "Puerto Ayora: rutas y zonas de tsunami",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Certificación Tsunami Ready. La SNGR publica 63 tramos de evacuación (30 principales y 33 secundarios). Son para tsunami, no para lluvia.",
+   "fuente": [
+    "https://www.elcomercio.com/actualidad/ecuador/santa-cruz-isabela-san-cristobal-primeras-islas-sudamerica-tsunami-ready/",
+    "SNGR, en sosgalapagos-datos, geodatos/capas/final/tsunami_rutas_evacuacion.geojson"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "id": "h097",
+   "tipo": "plan_oficial",
+   "fecha": null,
+   "lugar": "Puerto Ayora: puntos de encuentro de tsunami",
+   "lat": -0.7410526,
+   "lon": -90.3203574,
+   "precision_m": 80,
+   "descripcion": "La SNGR asigna 16.800 personas al Estadio Pampas Coloradas y 10.000 al Coliseo. Coordenada: el estadio. Fecha del registro no comprobada.",
+   "fuente": [
+    "SNGR, en sosgalapagos-datos, geodatos/capas/final/tsunami_zonas_seguras.geojson"
+   ],
+   "confianza": "alta"
+  },
+  {
+   "id": "h098",
+   "tipo": "inundacion",
+   "fecha": "2026-11-21",
+   "lugar": "Los Arrayanes, Puerto Ayora",
+   "lat": -0.73636,
+   "lon": -90.3102,
+   "precision_m": 100,
+   "descripcion": "Casa inundada con niñas dentro a las 06:38; muro caído a las 07:17; casas llenándose de agua a las 07:44.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h099",
+   "tipo": "inundacion",
+   "fecha": "2026-11-21",
+   "lugar": "Calle que baja de Arrayanes a El Edén, Puerto Ayora",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Avisos de emergencia por el agua a las 08:20–08:21. No se da el nombre de la calle.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h100",
+   "tipo": "inundacion",
+   "fecha": "2026-11-21",
+   "lugar": "Marchena, entre Cormorán y Piquero, Puerto Ayora",
+   "lat": -0.73634,
+   "lon": -90.31256,
+   "precision_m": 60,
+   "descripcion": "Calle cubierta de agua a las 14:20, hasta la base de las fachadas.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h101",
+   "tipo": "inundacion",
+   "fecha": "2026-11-21",
+   "lugar": "Colegio San Francisco",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "El coliseo del colegio se inundaba a las 08:15; a las 08:34 seguía con agua.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h102",
+   "tipo": "inundacion",
+   "fecha": "2026-11-21",
+   "lugar": "Los Cactus, Puerto Ayora",
+   "lat": -0.73749,
+   "lon": -90.31519,
+   "precision_m": 250,
+   "descripcion": "Agua empozada en las calles a las 05:12, no en todo el barrio.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h103",
+   "tipo": "inundacion",
+   "fecha": "2026-11-21",
+   "lugar": "Bellavista, detrás del centro de salud",
+   "lat": -0.69311,
+   "lon": -90.32589,
+   "precision_m": 30,
+   "descripcion": "Corriente con lodo, piedras y una tubería arrastrada a las 08:59.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h104",
+   "tipo": "via_cerrada",
+   "fecha": "2026-11-21",
+   "lugar": "Vía a Baltra, sector del pozo profundo",
+   "lat": -0.7036,
+   "lon": -90.3257,
+   "precision_m": 300,
+   "descripcion": "Agua frente a las casas a las 05:08. A las 05:31 no se podía entrar a apagar las bombas del pozo. Coordenada por confirmar.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media",
+   "duracion_h": null
+  },
+  {
+   "id": "h105",
+   "tipo": "inundacion",
+   "fecha": "2026-11-21",
+   "lugar": "Los Guayabillos",
+   "lat": -0.7002,
+   "lon": -90.3427,
+   "precision_m": 400,
+   "descripcion": "Terrenos bajo el agua a las 09:58.",
+   "fuente": [
+    "grupo de WhatsApp comunitario, 2026-11-21; reporte curado en sosgalapagos-datos, reportes/eventos/2026-11-21/reportes.json"
+   ],
+   "confianza": "media"
+  },
+  {
+   "id": "h106",
+   "tipo": "via_cerrada",
+   "fecha": "2026-10-31",
+   "lugar": "Puerto Ayora, varias vías",
+   "lat": null,
+   "lon": null,
+   "precision_m": null,
+   "descripcion": "Varias calles anegadas y con escombros. La Policía hizo control y desvío de tránsito. El parte no nombra las calles ni menciona vehículos estacionados.",
+   "fuente": [
+    "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/11/SITREP-Nro.-01-Lluvias_Galapagos_29.08.2026-31.10.2026.pdf"
+   ],
+   "confianza": "alta",
+   "duracion_h": null
+  }
+ ]
+}
