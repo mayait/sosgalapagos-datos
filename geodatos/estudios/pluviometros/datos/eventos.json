@@ -1,0 +1,168 @@
+{
+ "desfase_miconia_evolucion_h_y_r": [
+  [
+   3.5,
+   0.08
+  ],
+  [
+   -0.67,
+   0.76
+  ],
+  [
+   3.83,
+   0.59
+  ],
+  [
+   0.33,
+   0.66
+  ],
+  [
+   0.5,
+   0.75
+  ],
+  [
+   -2.33,
+   0.43
+  ],
+  [
+   0.83,
+   0.64
+  ],
+  [
+   0.5,
+   0.31
+  ],
+  [
+   -1.33,
+   0.67
+  ],
+  [
+   -0.33,
+   0.27
+  ],
+  [
+   3.67,
+   0.18
+  ],
+  [
+   4.0,
+   0.5
+  ],
+  [
+   2.0,
+   0.35
+  ],
+  [
+   3.33,
+   0.9
+  ]
+ ],
+ "alta_vs_costa": {
+  "episodios": 18,
+  "ambas": 8,
+  "solo_alta": 7,
+  "solo_costa": 1,
+  "ninguna": 1,
+  "alta_antes": 7,
+  "costa_antes": 1,
+  "mediana_h": 1.2083,
+  "mediana_ic90": [
+   0.75,
+   2.625
+  ],
+  "detalle_h": [
+   1.5,
+   1.6,
+   0.7,
+   0.8,
+   0.9,
+   -1.3,
+   5.8,
+   3.7
+  ]
+ },
+ "tormentas_sinteticas": {
+  "zonas": {
+   "La Cascada": {
+    "tormentas_que_inundan": 150,
+    "mejor_celda": {
+     "lon": -90.3048,
+     "lat": -0.7139,
+     "z": 78.0,
+     "detecta": 0.933,
+     "falsa": 0.169,
+     "aviso_min": 82.0
+    }
+   },
+   "Tomás de Berlanga": {
+    "tormentas_que_inundan": 73,
+    "mejor_celda": {
+     "lon": -90.4125,
+     "lat": -0.723,
+     "z": 82.0,
+     "detecta": 0.959,
+     "falsa": 0.241,
+     "aviso_min": 65.0
+    }
+   },
+   "Bellavista": {
+    "tormentas_que_inundan": 84,
+    "mejor_celda": {
+     "lon": -90.3317,
+     "lat": -0.6778,
+     "z": 331.0,
+     "detecta": 0.81,
+     "falsa": 0.365,
+     "aviso_min": 20.0
+    }
+   }
+  },
+  "correlacion_R3h": [
+   [
+    "Miconia",
+    "Santa Rosa",
+    0.97
+   ],
+   [
+    "Miconia",
+    "Los Guayabillos",
+    0.91
+   ],
+   [
+    "Los Guayabillos",
+    "Evolución",
+    0.88
+   ],
+   [
+    "Miconia",
+    "Evolución",
+    0.77
+   ],
+   [
+    "Santa Rosa",
+    "Evolución",
+    0.81
+   ]
+  ],
+  "correlacion_medida_max_R3h_por_episodio": [
+   [
+    "Miconia",
+    "Santa Rosa",
+    18,
+    0.74
+   ],
+   [
+    "Miconia",
+    "Evolución",
+    18,
+    0.53
+   ],
+   [
+    "Santa Rosa",
+    "Evolución",
+    21,
+    0.32
+   ]
+  ]
+ }
+}

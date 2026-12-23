@@ -1,0 +1,25 @@
+evento,estacion,grupo,cobertura_pct,max_R1h,hora_max_R1h,max_R3h,hora_max_R3h,hora_medio,hora_alto,hora_muy alto
+30-oct,INAMHI M0191,costa sur,100,36.8,31-Oct 01:00,96.6,31-Oct 02:00,30-Oct 16:40,31-Oct 00:20,31-Oct 01:25
+30-oct,Casa Marina,costa sur,0,,,,,,,
+30-oct,EPMAPASC,costa sur,75,32.5,30-Oct 22:55,39.6,30-Oct 22:55,30-Oct 16:45,30-Oct 22:55,
+30-oct,Evolución,costa sur,100,50.3,31-Oct 01:05,109.2,31-Oct 01:30,30-Oct 16:30,30-Oct 22:55,31-Oct 00:40
+30-oct,El Manzanillo,media sur,60,29.7,30-Oct 19:15,45.4,30-Oct 19:15,30-Oct 16:20,,
+30-oct,Miconia,alta sur,100,74.7,30-Oct 21:00,172.0,30-Oct 21:35,30-Oct 15:05,30-Oct 16:00,30-Oct 19:30
+30-oct,Cerro Crocker,cumbre,0,,,,,,,
+30-oct,Los Guayabillos,media sur,64,62.9,30-Oct 21:00,133.9,30-Oct 21:25,30-Oct 18:35,30-Oct 18:50,30-Oct 20:30
+30-oct,Militar,costa norte,100,0.8,30-Oct 14:55,1.0,31-Oct 00:30,,,
+30-oct,Santa Rosa,alta sur,64,70.2,30-Oct 21:10,139.2,30-Oct 21:25,30-Oct 14:55,30-Oct 15:20,30-Oct 20:15
+30-oct,Erna,costa sur,0,,,,,,,
+30-oct,Punta Estrada,costa sur,0,,,,,,,
+21-nov,INAMHI M0191,costa sur,0,,,,,,,
+21-nov,Casa Marina,costa sur,100,42.5,21-Nov 03:10,108.5,21-Nov 05:05,21-Nov 02:25,21-Nov 02:40,21-Nov 02:55
+21-nov,EPMAPASC,costa sur,100,43.2,21-Nov 08:50,98.8,21-Nov 05:15,21-Nov 02:30,21-Nov 02:50,21-Nov 04:20
+21-nov,Evolución,costa sur,100,49.6,21-Nov 08:40,110.5,21-Nov 05:05,21-Nov 02:20,21-Nov 02:35,21-Nov 02:50
+21-nov,El Manzanillo,media sur,0,,,,,,,
+21-nov,Miconia,alta sur,100,54.4,21-Nov 02:10,100.1,21-Nov 04:10,21-Nov 01:25,21-Nov 01:35,21-Nov 01:50
+21-nov,Cerro Crocker,cumbre,0,,,,,,,
+21-nov,Los Guayabillos,media sur,0,,,,,,,
+21-nov,Militar,costa norte,100,1.0,20-Nov 23:15,1.8,21-Nov 01:05,,,
+21-nov,Santa Rosa,alta sur,97,22.2,21-Nov 02:35,55.6,21-Nov 04:25,21-Nov 02:05,21-Nov 03:45,
+21-nov,Erna,costa sur,100,35.7,21-Nov 08:45,79.8,21-Nov 05:10,20-Nov 15:35,21-Nov 02:50,21-Nov 05:00
+21-nov,Punta Estrada,costa sur,0,,,,,,,

@@ -1,0 +1,140 @@
+evento,estacion,grupo,horas_antes,nivel,referencia
+30-oct,INAMHI M0191,costa sur,0.3,medio,"vaso de La Cascada lleno (modelo, 16:26–17:32)"
+30-oct,EPMAPASC,costa sur,0.2,medio,"vaso de La Cascada lleno (modelo, 16:26–17:32)"
+30-oct,Evolución,costa sur,0.5,medio,"vaso de La Cascada lleno (modelo, 16:26–17:32)"
+30-oct,El Manzanillo,media sur,0.7,medio,"vaso de La Cascada lleno (modelo, 16:26–17:32)"
+30-oct,Miconia,alta sur,1.9,medio,"vaso de La Cascada lleno (modelo, 16:26–17:32)"
+30-oct,Los Guayabillos,media sur,-1.6,medio,"vaso de La Cascada lleno (modelo, 16:26–17:32)"
+30-oct,Santa Rosa,alta sur,2.1,medio,"vaso de La Cascada lleno (modelo, 16:26–17:32)"
+30-oct,INAMHI M0191,costa sur,4.1,medio,"agua en el centro del barrio (modelo 2D, 20:37–20:55)"
+30-oct,EPMAPASC,costa sur,4.0,medio,"agua en el centro del barrio (modelo 2D, 20:37–20:55)"
+30-oct,Evolución,costa sur,4.2,medio,"agua en el centro del barrio (modelo 2D, 20:37–20:55)"
+30-oct,El Manzanillo,media sur,4.4,medio,"agua en el centro del barrio (modelo 2D, 20:37–20:55)"
+30-oct,Miconia,alta sur,5.7,medio,"agua en el centro del barrio (modelo 2D, 20:37–20:55)"
+30-oct,Los Guayabillos,media sur,2.2,medio,"agua en el centro del barrio (modelo 2D, 20:37–20:55)"
+30-oct,Santa Rosa,alta sur,5.8,medio,"agua en el centro del barrio (modelo 2D, 20:37–20:55)"
+30-oct,INAMHI M0191,costa sur,4.7,medio,"desbordamiento (informe, 21:20)"
+30-oct,EPMAPASC,costa sur,4.6,medio,"desbordamiento (informe, 21:20)"
+30-oct,Evolución,costa sur,4.8,medio,"desbordamiento (informe, 21:20)"
+30-oct,El Manzanillo,media sur,5.0,medio,"desbordamiento (informe, 21:20)"
+30-oct,Miconia,alta sur,6.2,medio,"desbordamiento (informe, 21:20)"
+30-oct,Los Guayabillos,media sur,2.8,medio,"desbordamiento (informe, 21:20)"
+30-oct,Santa Rosa,alta sur,6.4,medio,"desbordamiento (informe, 21:20)"
+30-oct,INAMHI M0191,costa sur,-7.3,alto,"vaso de La Cascada lleno (modelo, 16:26–17:32)"
+30-oct,EPMAPASC,costa sur,-5.9,alto,"vaso de La Cascada lleno (modelo, 16:26–17:32)"
+30-oct,Evolución,costa sur,-5.9,alto,"vaso de La Cascada lleno (modelo, 16:26–17:32)"
+30-oct,Miconia,alta sur,1.0,alto,"vaso de La Cascada lleno (modelo, 16:26–17:32)"
+30-oct,Los Guayabillos,media sur,-1.8,alto,"vaso de La Cascada lleno (modelo, 16:26–17:32)"
+30-oct,Santa Rosa,alta sur,1.7,alto,"vaso de La Cascada lleno (modelo, 16:26–17:32)"
+30-oct,INAMHI M0191,costa sur,-3.6,alto,"agua en el centro del barrio (modelo 2D, 20:37–20:55)"
+30-oct,EPMAPASC,costa sur,-2.2,alto,"agua en el centro del barrio (modelo 2D, 20:37–20:55)"
+30-oct,Evolución,costa sur,-2.2,alto,"agua en el centro del barrio (modelo 2D, 20:37–20:55)"
+30-oct,Miconia,alta sur,4.8,alto,"agua en el centro del barrio (modelo 2D, 20:37–20:55)"
+30-oct,Los Guayabillos,media sur,1.9,alto,"agua en el centro del barrio (modelo 2D, 20:37–20:55)"
+30-oct,Santa Rosa,alta sur,5.4,alto,"agua en el centro del barrio (modelo 2D, 20:37–20:55)"
+30-oct,INAMHI M0191,costa sur,-3.0,alto,"desbordamiento (informe, 21:20)"
+30-oct,EPMAPASC,costa sur,-1.6,alto,"desbordamiento (informe, 21:20)"
+30-oct,Evolución,costa sur,-1.6,alto,"desbordamiento (informe, 21:20)"
+30-oct,Miconia,alta sur,5.3,alto,"desbordamiento (informe, 21:20)"
+30-oct,Los Guayabillos,media sur,2.5,alto,"desbordamiento (informe, 21:20)"
+30-oct,Santa Rosa,alta sur,6.0,alto,"desbordamiento (informe, 21:20)"
+30-oct,INAMHI M0191,costa sur,-8.4,muy alto,"vaso de La Cascada lleno (modelo, 16:26–17:32)"
+30-oct,Evolución,costa sur,-7.7,muy alto,"vaso de La Cascada lleno (modelo, 16:26–17:32)"
+30-oct,Miconia,alta sur,-2.5,muy alto,"vaso de La Cascada lleno (modelo, 16:26–17:32)"
+30-oct,Los Guayabillos,media sur,-3.5,muy alto,"vaso de La Cascada lleno (modelo, 16:26–17:32)"
+30-oct,Santa Rosa,alta sur,-3.2,muy alto,"vaso de La Cascada lleno (modelo, 16:26–17:32)"
+30-oct,INAMHI M0191,costa sur,-4.7,muy alto,"agua en el centro del barrio (modelo 2D, 20:37–20:55)"
+30-oct,Evolución,costa sur,-3.9,muy alto,"agua en el centro del barrio (modelo 2D, 20:37–20:55)"
+30-oct,Miconia,alta sur,1.2,muy alto,"agua en el centro del barrio (modelo 2D, 20:37–20:55)"
+30-oct,Los Guayabillos,media sur,0.2,muy alto,"agua en el centro del barrio (modelo 2D, 20:37–20:55)"
+30-oct,Santa Rosa,alta sur,0.5,muy alto,"agua en el centro del barrio (modelo 2D, 20:37–20:55)"
+30-oct,INAMHI M0191,costa sur,-4.1,muy alto,"desbordamiento (informe, 21:20)"
+30-oct,Evolución,costa sur,-3.3,muy alto,"desbordamiento (informe, 21:20)"
+30-oct,Miconia,alta sur,1.8,muy alto,"desbordamiento (informe, 21:20)"
+30-oct,Los Guayabillos,media sur,0.8,muy alto,"desbordamiento (informe, 21:20)"
+30-oct,Santa Rosa,alta sur,1.1,muy alto,"desbordamiento (informe, 21:20)"
+21-nov,Casa Marina,costa sur,-1.4,medio,"encañada de El Bosque crecida (un reporte, 01:00)"
+21-nov,EPMAPASC,costa sur,-1.5,medio,"encañada de El Bosque crecida (un reporte, 01:00)"
+21-nov,Evolución,costa sur,-1.3,medio,"encañada de El Bosque crecida (un reporte, 01:00)"
+21-nov,Miconia,alta sur,-0.4,medio,"encañada de El Bosque crecida (un reporte, 01:00)"
+21-nov,Santa Rosa,alta sur,-1.1,medio,"encañada de El Bosque crecida (un reporte, 01:00)"
+21-nov,Erna,costa sur,9.4,medio,"encañada de El Bosque crecida (un reporte, 01:00)"
+21-nov,Casa Marina,costa sur,0.6,medio,agua subiendo en la escuela Loma Linda (03:00)
+21-nov,EPMAPASC,costa sur,0.5,medio,agua subiendo en la escuela Loma Linda (03:00)
+21-nov,Evolución,costa sur,0.7,medio,agua subiendo en la escuela Loma Linda (03:00)
+21-nov,Miconia,alta sur,1.6,medio,agua subiendo en la escuela Loma Linda (03:00)
+21-nov,Santa Rosa,alta sur,0.9,medio,agua subiendo en la escuela Loma Linda (03:00)
+21-nov,Erna,costa sur,11.4,medio,agua subiendo en la escuela Loma Linda (03:00)
+21-nov,Casa Marina,costa sur,1.1,medio,encañada de El Bosque llena (03:28)
+21-nov,EPMAPASC,costa sur,1.0,medio,encañada de El Bosque llena (03:28)
+21-nov,Evolución,costa sur,1.1,medio,encañada de El Bosque llena (03:28)
+21-nov,Miconia,alta sur,2.0,medio,encañada de El Bosque llena (03:28)
+21-nov,Santa Rosa,alta sur,1.4,medio,encañada de El Bosque llena (03:28)
+21-nov,Erna,costa sur,11.9,medio,encañada de El Bosque llena (03:28)
+21-nov,Casa Marina,costa sur,1.9,medio,desborde en Bellavista (04:19)
+21-nov,EPMAPASC,costa sur,1.8,medio,desborde en Bellavista (04:19)
+21-nov,Evolución,costa sur,2.0,medio,desborde en Bellavista (04:19)
+21-nov,Miconia,alta sur,2.9,medio,desborde en Bellavista (04:19)
+21-nov,Santa Rosa,alta sur,2.2,medio,desborde en Bellavista (04:19)
+21-nov,Erna,costa sur,12.7,medio,desborde en Bellavista (04:19)
+21-nov,Casa Marina,costa sur,1.9,medio,La Cascada se desborda (04:21)
+21-nov,EPMAPASC,costa sur,1.9,medio,La Cascada se desborda (04:21)
+21-nov,Evolución,costa sur,2.0,medio,La Cascada se desborda (04:21)
+21-nov,Miconia,alta sur,2.9,medio,La Cascada se desborda (04:21)
+21-nov,Santa Rosa,alta sur,2.3,medio,La Cascada se desborda (04:21)
+21-nov,Erna,costa sur,12.8,medio,La Cascada se desborda (04:21)
+21-nov,Casa Marina,costa sur,-1.7,alto,"encañada de El Bosque crecida (un reporte, 01:00)"
+21-nov,EPMAPASC,costa sur,-1.8,alto,"encañada de El Bosque crecida (un reporte, 01:00)"
+21-nov,Evolución,costa sur,-1.6,alto,"encañada de El Bosque crecida (un reporte, 01:00)"
+21-nov,Miconia,alta sur,-0.6,alto,"encañada de El Bosque crecida (un reporte, 01:00)"
+21-nov,Santa Rosa,alta sur,-2.8,alto,"encañada de El Bosque crecida (un reporte, 01:00)"
+21-nov,Erna,costa sur,-1.8,alto,"encañada de El Bosque crecida (un reporte, 01:00)"
+21-nov,Casa Marina,costa sur,0.3,alto,agua subiendo en la escuela Loma Linda (03:00)
+21-nov,EPMAPASC,costa sur,0.2,alto,agua subiendo en la escuela Loma Linda (03:00)
+21-nov,Evolución,costa sur,0.4,alto,agua subiendo en la escuela Loma Linda (03:00)
+21-nov,Miconia,alta sur,1.4,alto,agua subiendo en la escuela Loma Linda (03:00)
+21-nov,Santa Rosa,alta sur,-0.8,alto,agua subiendo en la escuela Loma Linda (03:00)
+21-nov,Erna,costa sur,0.2,alto,agua subiendo en la escuela Loma Linda (03:00)
+21-nov,Casa Marina,costa sur,0.8,alto,encañada de El Bosque llena (03:28)
+21-nov,EPMAPASC,costa sur,0.6,alto,encañada de El Bosque llena (03:28)
+21-nov,Evolución,costa sur,0.9,alto,encañada de El Bosque llena (03:28)
+21-nov,Miconia,alta sur,1.9,alto,encañada de El Bosque llena (03:28)
+21-nov,Santa Rosa,alta sur,-0.3,alto,encañada de El Bosque llena (03:28)
+21-nov,Erna,costa sur,0.6,alto,encañada de El Bosque llena (03:28)
+21-nov,Casa Marina,costa sur,1.6,alto,desborde en Bellavista (04:19)
+21-nov,EPMAPASC,costa sur,1.5,alto,desborde en Bellavista (04:19)
+21-nov,Evolución,costa sur,1.7,alto,desborde en Bellavista (04:19)
+21-nov,Miconia,alta sur,2.7,alto,desborde en Bellavista (04:19)
+21-nov,Santa Rosa,alta sur,0.6,alto,desborde en Bellavista (04:19)
+21-nov,Erna,costa sur,1.5,alto,desborde en Bellavista (04:19)
+21-nov,Casa Marina,costa sur,1.7,alto,La Cascada se desborda (04:21)
+21-nov,EPMAPASC,costa sur,1.5,alto,La Cascada se desborda (04:21)
+21-nov,Evolución,costa sur,1.8,alto,La Cascada se desborda (04:21)
+21-nov,Miconia,alta sur,2.8,alto,La Cascada se desborda (04:21)
+21-nov,Santa Rosa,alta sur,0.6,alto,La Cascada se desborda (04:21)
+21-nov,Erna,costa sur,1.5,alto,La Cascada se desborda (04:21)
+21-nov,Casa Marina,costa sur,-1.9,muy alto,"encañada de El Bosque crecida (un reporte, 01:00)"
+21-nov,EPMAPASC,costa sur,-3.3,muy alto,"encañada de El Bosque crecida (un reporte, 01:00)"
+21-nov,Evolución,costa sur,-1.8,muy alto,"encañada de El Bosque crecida (un reporte, 01:00)"
+21-nov,Miconia,alta sur,-0.8,muy alto,"encañada de El Bosque crecida (un reporte, 01:00)"
+21-nov,Erna,costa sur,-4.0,muy alto,"encañada de El Bosque crecida (un reporte, 01:00)"
+21-nov,Casa Marina,costa sur,0.1,muy alto,agua subiendo en la escuela Loma Linda (03:00)
+21-nov,EPMAPASC,costa sur,-1.3,muy alto,agua subiendo en la escuela Loma Linda (03:00)
+21-nov,Evolución,costa sur,0.2,muy alto,agua subiendo en la escuela Loma Linda (03:00)
+21-nov,Miconia,alta sur,1.2,muy alto,agua subiendo en la escuela Loma Linda (03:00)
+21-nov,Erna,costa sur,-2.0,muy alto,agua subiendo en la escuela Loma Linda (03:00)
+21-nov,Casa Marina,costa sur,0.6,muy alto,encañada de El Bosque llena (03:28)
+21-nov,EPMAPASC,costa sur,-0.9,muy alto,encañada de El Bosque llena (03:28)
+21-nov,Evolución,costa sur,0.6,muy alto,encañada de El Bosque llena (03:28)
+21-nov,Miconia,alta sur,1.6,muy alto,encañada de El Bosque llena (03:28)
+21-nov,Erna,costa sur,-1.5,muy alto,encañada de El Bosque llena (03:28)
+21-nov,Casa Marina,costa sur,1.4,muy alto,desborde en Bellavista (04:19)
+21-nov,EPMAPASC,costa sur,-0.0,muy alto,desborde en Bellavista (04:19)
+21-nov,Evolución,costa sur,1.5,muy alto,desborde en Bellavista (04:19)
+21-nov,Miconia,alta sur,2.5,muy alto,desborde en Bellavista (04:19)
+21-nov,Erna,costa sur,-0.7,muy alto,desborde en Bellavista (04:19)
+21-nov,Casa Marina,costa sur,1.4,muy alto,La Cascada se desborda (04:21)
+21-nov,EPMAPASC,costa sur,0.0,muy alto,La Cascada se desborda (04:21)
+21-nov,Evolución,costa sur,1.5,muy alto,La Cascada se desborda (04:21)
+21-nov,Miconia,alta sur,2.5,muy alto,La Cascada se desborda (04:21)
+21-nov,Erna,costa sur,-0.7,muy alto,La Cascada se desborda (04:21)
