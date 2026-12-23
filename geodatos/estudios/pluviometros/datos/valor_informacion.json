@@ -1,0 +1,299 @@
+{
+ "parametros_centrales": {
+  "1": [
+   6.9802,
+   1.25,
+   0.0,
+   8.0
+  ],
+  "3": [
+   16.0519,
+   1.0,
+   0.02,
+   26.0
+  ],
+  "6": [
+   24.3419,
+   0.75,
+   0.0,
+   18.0
+  ]
+ },
+ "cuencas": {
+  "La Cascada": {
+   "area_km2": 40.1139,
+   "peso": 0.2308
+  },
+  "Bellavista": {
+   "area_km2": 5.8959,
+   "peso": 0.1538
+  },
+  "Tomás de Berlanga": {
+   "area_km2": 9.4684,
+   "peso": 0.1538
+  },
+  "El Bosque y Miramar": {
+   "area_km2": 9.3438,
+   "peso": 0.1538
+  },
+  "Occidente": {
+   "area_km2": 10.4391,
+   "peso": 0.0769
+  },
+  "Santa Rosa": {
+   "area_km2": 3.4722,
+   "peso": 0.0769
+  },
+  "Las Acacias (Puerto Ayora)": {
+   "area_km2": 3.024,
+   "peso": 0.0769
+  },
+  "El Cascajo": {
+   "area_km2": 0.7065,
+   "peso": 0.0769
+  }
+ },
+ "validacion_cruzada": {
+  "media_raiz_1h": 1.249,
+  "sd_raiz_1h": 1.348,
+  "media_raiz_3h": 1.93,
+  "sd_raiz_3h": 1.9081,
+  "1h, sin un grupo": {
+   "n": 2484.0,
+   "episodios": 20.0,
+   "vecina_km": 10.4,
+   "rmse_mm": 6.42,
+   "eam_mm": 3.147,
+   "rmse_vecina_mm": 7.903,
+   "habilidad": 0.104,
+   "var_z": 0.931,
+   "n_fuertes": 225.0,
+   "sesgo_fuertes_mm": -16.905,
+   "eam_fuertes_mm": 17.02,
+   "n_alto": 33.0,
+   "alto_visto": 0.0,
+   "rmse_ic90": [
+    4.8713,
+    7.5923
+   ],
+   "var_z_ic90": [
+    0.7952,
+    1.0591
+   ]
+  },
+  "1h, sin una estación": {
+   "n": 2669.0,
+   "episodios": 20.0,
+   "vecina_km": 1.5,
+   "rmse_mm": 4.048,
+   "eam_mm": 1.712,
+   "rmse_vecina_mm": 4.28,
+   "habilidad": 0.664,
+   "var_z": 0.694,
+   "n_fuertes": 243.0,
+   "sesgo_fuertes_mm": -7.71,
+   "eam_fuertes_mm": 8.72,
+   "n_alto": 39.0,
+   "alto_visto": 14.0,
+   "rmse_ic90": [
+    3.3087,
+    4.6733
+   ],
+   "var_z_ic90": [
+    0.5875,
+    0.7821
+   ]
+  },
+  "3h, sin un grupo": {
+   "n": 1126.0,
+   "episodios": 20.0,
+   "vecina_km": 10.4,
+   "rmse_mm": 12.607,
+   "eam_mm": 6.223,
+   "rmse_vecina_mm": 15.632,
+   "habilidad": 0.249,
+   "var_z": 0.926,
+   "n_fuertes": 120.0,
+   "sesgo_fuertes_mm": -28.429,
+   "eam_fuertes_mm": 28.914,
+   "n_alto": 16.0,
+   "alto_visto": 0.0,
+   "rmse_ic90": [
+    9.3386,
+    15.041
+   ],
+   "var_z_ic90": [
+    0.8021,
+    1.0673
+   ]
+  },
+  "3h, sin una estación": {
+   "n": 1220.0,
+   "episodios": 20.0,
+   "vecina_km": 1.5,
+   "rmse_mm": 7.678,
+   "eam_mm": 3.199,
+   "rmse_vecina_mm": 8.055,
+   "habilidad": 0.722,
+   "var_z": 0.643,
+   "n_fuertes": 125.0,
+   "sesgo_fuertes_mm": -12.23,
+   "eam_fuertes_mm": 15.067,
+   "n_alto": 18.0,
+   "alto_visto": 11.0,
+   "rmse_ic90": [
+    5.9027,
+    9.2644
+   ],
+   "var_z_ic90": [
+    0.5456,
+    0.7354
+   ]
+  }
+ },
+ "inflacion_varianza": 0.926,
+ "metodos": {
+  "mejor_celda": {
+   "reducción de varianza": {
+    "lon": -90.316,
+    "lat": -0.671,
+    "z_m": 386.6952,
+    "valor": 40.1565
+   },
+   "información mutua con las cuencas": {
+    "lon": -90.2756,
+    "lat": -0.662,
+    "z_m": 313.1617,
+    "valor": 0.8807
+   },
+   "información mutua con el campo (Krause)": {
+    "lon": -90.4732,
+    "lat": -0.522,
+    "z_m": 6.0614,
+    "valor": 0.9578
+   },
+   "entropía (varianza de kriging)": {
+    "lon": -90.4777,
+    "lat": -0.5129,
+    "z_m": 0.9892,
+    "valor": 0.8919
+   }
+  },
+  "spearman_con_voi": {
+   "im_cuencas": 0.9376,
+   "im_campo": -0.1709,
+   "entropia": -0.1451
+  },
+  "coincidencia_top10_con_voi": {
+   "im_cuencas": 0.746,
+   "im_campo": 0.0,
+   "entropia": 0.0
+  }
+ },
+ "sensibilidad": {
+  "central 3 h": {
+   "lon": -90.316,
+   "lat": -0.671,
+   "z_m": 386.6952,
+   "voi_max": 40.1565,
+   "spearman": 1.0,
+   "top10_comun": 1.0
+  },
+  "1 h": {
+   "lon": -90.325,
+   "lat": -0.671,
+   "z_m": 424.9875,
+   "voi_max": 55.0727,
+   "spearman": 0.9717,
+   "top10_comun": 0.8663
+  },
+  "6 h": {
+   "lon": -90.3205,
+   "lat": -0.671,
+   "z_m": 404.8481,
+   "voi_max": 39.7244,
+   "spearman": 0.9938,
+   "top10_comun": 0.9679
+  },
+  "sin altura": {
+   "lon": -90.325,
+   "lat": -0.671,
+   "z_m": 424.9875,
+   "voi_max": 53.4017,
+   "spearman": 0.967,
+   "top10_comun": 0.9171
+  },
+  "altura fuerte (κ=40)": {
+   "lon": -90.3115,
+   "lat": -0.6755,
+   "z_m": 321.7758,
+   "voi_max": 34.6877,
+   "spearman": 0.9804,
+   "top10_comun": 0.9385
+  },
+  "L ÷ 2": {
+   "lon": -90.3205,
+   "lat": -0.6801,
+   "z_m": 303.2752,
+   "voi_max": 35.1571,
+   "spearman": 0.9788,
+   "top10_comun": 0.9011
+  },
+  "L × 2": {
+   "lon": -90.316,
+   "lat": -0.671,
+   "z_m": 386.6952,
+   "voi_max": 40.4586,
+   "spearman": 0.9935,
+   "top10_comun": 0.9465
+  },
+  "media desconocida": {
+   "lon": -90.316,
+   "lat": -0.671,
+   "z_m": 386.6952,
+   "voi_max": 40.9013,
+   "spearman": 0.9883,
+   "top10_comun": 0.9733
+  },
+  "cuencas con el mismo peso": {
+   "lon": -90.2891,
+   "lat": -0.662,
+   "z_m": 379.5232,
+   "voi_max": 35.4559,
+   "spearman": 0.9987,
+   "top10_comun": 0.9198
+  },
+  "solo La Cascada": {
+   "lon": -90.316,
+   "lat": -0.6891,
+   "z_m": 231.4672,
+   "voi_max": 57.7913,
+   "spearman": 0.9769,
+   "top10_comun": 0.7647
+  },
+  "solo Bellavista": {
+   "lon": -90.3205,
+   "lat": -0.662,
+   "z_m": 547.0615,
+   "voi_max": 63.0989,
+   "spearman": 0.9663,
+   "top10_comun": 0.8396
+  },
+  "red + Los Guayabillos": {
+   "lon": -90.3205,
+   "lat": -0.662,
+   "z_m": 547.0615,
+   "voi_max": 38.0393,
+   "spearman": 0.9593,
+   "top10_comun": 0.8342
+  },
+  "red + Guayabillos + Pikaia": {
+   "lon": -90.3295,
+   "lat": -0.662,
+   "z_m": 584.5782,
+   "voi_max": 28.3681,
+   "spearman": 0.9273,
+   "top10_comun": 0.7112
+  }
+ }
+}
