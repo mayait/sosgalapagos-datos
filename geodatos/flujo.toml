@@ -364,7 +364,7 @@ entradas = ["@dem_sc", "@dem_scb", "capas/final/barrios.geojson", "capas/final/q
 salidas = ["estudios/santa-cruz/figuras/3d_*.png", "estudios/san-cristobal/figuras/3d_*.png"]
 
 # ------------------------------------------------------------------ dónde poner los próximos pluviómetros (Santa Cruz)
-# Manuales: leen una caché local que no se versiona. Orden: 42 --descargar, 43, 44, 45, 46, 47.
+# Manuales: leen una caché local que no se versiona. Orden: 42 --descargar, 43 a 47; luego 48 a 51 (candidatos, elección, productos y PDF).
 [pasos.pluviometros_series]
 script = "42_pluviometros_series.py"
 codigo = ["pluviometros_comun.py"]
@@ -426,7 +426,48 @@ nota = "Figuras del estudio de pluviómetros (locales)"
 entradas = ["estudios/pluviometros/datos/correlacion_pares.csv", "estudios/pluviometros/datos/estructura.json", "estudios/pluviometros/datos/valor_informacion_malla_500m.csv",
             "estudios/pluviometros/datos/error_por_cuenca.csv", "estudios/pluviometros/datos/eventos_estaciones.csv", "estudios/pluviometros/datos/cuencas_interes.geojson",
             "estudios/pluviometros/datos/valor_informacion_gar_2km.csv"]
-salidas = ["estudios/pluviometros/figuras/*.png"]
+salidas = ["estudios/pluviometros/figuras/correlacion_distancia.png", "estudios/pluviometros/figuras/valor_informacion.png", "estudios/pluviometros/figuras/error_por_cuenca.png",
+           "estudios/pluviometros/figuras/eventos.png", "estudios/pluviometros/figuras/contraste_gar.png"]
+
+[pasos.pluviometros_candidatos]
+script = "48_pluviometros_candidatos.py"
+manual = true
+codigo = ["pluviometros_comun.py"]
+nota = "Une los inventarios de sitios, quita repetidos y los clasifica por electricidad e internet. Lee y escribe en estudios/pluviometros/local/ (no se versiona: nombres de anfitriones)"
+entradas = ["datos/dem_recortes/santa_cruz_dem.tif", "estudios/pluviometros/local/entrada/*"]
+salidas = ["estudios/pluviometros/local/capas/candidatos_clasificados.geojson", "estudios/pluviometros/local/resumen_candidatos.json"]
+
+[pasos.pluviometros_optimizacion]
+script = "49_pluviometros_optimizacion.py"
+manual = true
+codigo = ["pluviometros_comun.py", "32_tormentas_sinteticas.py"]
+nota = "Elige sitios con dos criterios (varianza y avisos perdidos), compara con reparar lo que hay y prueba fallos. Tarda unos 8 min; no corre el modelo 2D"
+entradas = ["datos/dem_recortes/santa_cruz_dem.tif", "estudios/pluviometros/cache/series_5min.pkl", "estudios/pluviometros/local/capas/candidatos_clasificados.geojson", "estudios/pluviometros/local/entrada/estaciones_actuales.geojson",
+            "estudios/pluviometros/datos/estructura.json", "estudios/pluviometros/datos/parametros_remuestreo.csv", "estudios/pluviometros/datos/correlacion_pares.csv",
+            "estudios/pluviometros/datos/cuencas_interes.geojson", "estudios/pluviometros/datos/valor_por_opcion.csv",
+            "estudios/tormentas/datos/santa-cruz/catalogo_tormentas.csv", "estudios/tormentas/datos/santa-cruz/resultados_tormentas.csv"]
+salidas = ["estudios/pluviometros/local/optimizacion.json", "estudios/pluviometros/local/optimos_por_supuesto.csv", "estudios/pluviometros/local/frente_compromiso.csv",
+           "estudios/pluviometros/local/n_menos_1.csv", "estudios/pluviometros/datos/optimizacion_resumen.json", "estudios/pluviometros/datos/episodios_por_regla.csv"]
+
+[pasos.pluviometros_productos]
+script = "50_pluviometros_productos.py"
+manual = true
+codigo = ["pluviometros_comun.py"]
+nota = "Capas, figuras y cifras del estudio de pluviómetros (todo local)"
+entradas = ["datos/dem_recortes/santa_cruz_dem.tif", "estudios/pluviometros/local/entrada/*", "estudios/pluviometros/local/optimizacion.json", "estudios/pluviometros/local/capas/candidatos_clasificados.geojson", "estudios/pluviometros/local/entrada/estaciones_actuales.geojson",
+            "estudios/pluviometros/datos/estructura.json", "estudios/pluviometros/datos/valor_informacion.json", "estudios/pluviometros/datos/error_por_cuenca.csv", "estudios/pluviometros/datos/eventos_estaciones.csv",
+            "estudios/pluviometros/datos/calidad_estaciones.csv", "estudios/pluviometros/datos/cuencas_interes.geojson", "estudios/pluviometros/datos/valor_informacion_malla_500m.csv", "estudios/pluviometros/datos/valor_informacion_malla_500m.geojson"]
+salidas = ["estudios/pluviometros/local/cifras_estudio.json", "estudios/pluviometros/local/capas/red_actual.geojson", "estudios/pluviometros/local/capas/sitios_recomendados.geojson",
+           "estudios/pluviometros/local/capas/opcion_autonoma.geojson", "estudios/pluviometros/local/capas/malla_valor_informacion.geojson", "estudios/pluviometros/local/capas/cuencas_error_actual.geojson",
+           "estudios/pluviometros/figuras/mapa_*.png", "estudios/pluviometros/figuras/compromiso.png", "estudios/pluviometros/figuras/acciones.png", "estudios/pluviometros/figuras/rendimiento.png", "estudios/pluviometros/figuras/fallos.png", "estudios/pluviometros/figuras/eventos_reales.png"]
+
+[pasos.pluviometros_informe]
+script = "51_pluviometros_informe.py"
+manual = true
+codigo = ["14_cascada_informe.py"]
+nota = "PDF del estudio de pluviómetros; las cifras se llenan solas y falla si falta una (local)"
+entradas = ["estudios/pluviometros/texto/*", "estudios/pluviometros/figuras/*.png", "estudios/pluviometros/local/cifras_estudio.json", "estudios/pluviometros/local/capas/*.geojson"]
+salidas = ["estudios/pluviometros/Estudio_pluviometros_Santa_Cruz.pdf", "estudios/pluviometros/local/resumen_estudio.json"]
 
 # ------------------------------------------------------------------ pendientes (issues de GitHub)
 [pasos.pendientes_issues]
