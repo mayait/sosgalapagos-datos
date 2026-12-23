@@ -15,7 +15,7 @@
    "calibrada_con_eventos": false,
    "rango_util": {"medio": [30, 50], "alto": [60, 100], "muy alto": [90, 150]},
    "incertidumbre_mm": {"medio": [40, 45], "alto": [70, 85], "muy alto": [105, 135]},
-   "justificacion": "Medio y alto: el valor más bajo que añade como mucho 1 punto de falsas alarmas en 500 tormentas sintéticas, igual con la red de estaciones del estudio y con la de hoy. Muy alto: el criterio da 110 con la red del estudio y 120 con la de hoy; se toma 110, que con la red de hoy añade 1,1 puntos de falsas alarmas y 4 de detección. La elección de 110 y no 120 es de criterio experto."
+   "justificacion": "Medio y alto: el valor más bajo que añade como mucho 1 punto de falsas alarmas en 500 tormentas sintéticas, igual con la red de estaciones del estudio y con la de hoy. Muy alto: el criterio da 110 con la red del estudio y 120 con la de hoy; se toma 110, que con la red de hoy añade 1,1 puntos de falsas alarmas y 4 de detección. La elección de 110 y no 120 es de criterio experto y se hizo sabiendo que 110 adelanta 5 minutos el 30-oct; con 120 el adelanto es 0."
   },
   "santa-cruz-alta": {
    "calibrada_con_eventos": false,

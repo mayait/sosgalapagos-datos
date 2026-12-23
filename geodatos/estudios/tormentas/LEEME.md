@@ -100,10 +100,12 @@ El Parque Nacional Galápagos pidió un umbral de lluvia en 6 h (R6h). A los umb
 
 - **Rediseñar la regla con 6 h no la mejora.** En validación cruzada, POD − POFD en La Cascada baja de 0,774 a 0,759 (de 0,653 a 0,648 con la red de hoy); en las demás zonas no cambia.
 - **Añadida a la regla vigente en La Cascada (red de hoy):** «medio» 45 mm, «alto» 75 mm y «muy alto» 120 mm. «Alto» detecta lo mismo (92 %) y «muy alto» sube del 72,5 al 73,8 %.
-- **150 tormentas de 6 h exactas por isla**, de 2 a 100 años según la IDF, que no entraron en el ajuste: con los valores elegidos no se detecta ninguna inundación más ni se adelanta ningún aviso, y en La Cascada las falsas alarmas suben 3 puntos.
+- **150 tormentas de 6 h exactas por isla**, de 2 a 100 años según la IDF, que no entraron en el ajuste: con los valores elegidos no se detecta ninguna inundación más ni se adelanta ningún aviso, y las falsas alarmas suben 3 puntos en «alto» de La Cascada, y hasta 5 en «muy alto».
 - La propuesta para la regla en vivo y el contraste con la lluvia medida están en `clima/docs/umbrales-la-cascada.md`.
 
-**Lote rehecho.** El relieve de Santa Cruz cambió el 28-nov (DEM de 10 m de SIGTIERRAS) y con él se movió el centro de 146 de las 500 tormentas (mediana, 1,7 km). Las otras 354 y las 500 de San Cristóbal dan exactamente lo mismo que antes.
+**Por qué cambiaron las cifras de Santa Cruz en este documento (23-dic-2026).** Son dos causas, y ninguna es la ventana de 6 h:
+- **El texto estaba atrasado.** Los datos ya se habían rehecho con el relieve nuevo y aquí seguían las cifras anteriores. Es casi todo el cambio: en La Cascada el texto decía 141 tormentas que inundan y los datos, 150; en Bellavista, 127 y 84. Los periodos de retorno de `../idf/` tampoco se habían rehecho.
+- **Se movió el centro de 146 de las 500 tormentas** (mediana, 1,7 km) al volver a generar el lote. Causa probable: el DEM del 28-nov cambia la lista de celdas altas de donde se sortean. Efecto pequeño: de 150 a 149 en La Cascada y de 84 a 81 en Bellavista. Las otras 354 y las 500 de San Cristóbal dan lo mismo que antes.
 
 ## Lo que falta (y la tarea de los registros históricos)
 
