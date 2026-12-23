@@ -15,7 +15,8 @@ Prepara los insumos del modelo de rutas (no calcula rutas):
 
 Transitabilidad (umbrales en UMBRAL; las magnitudes h, v y h·v van siempre al lado para poder cambiarlos):
   clases H1–H6: AIDR (2017), Guideline 7-3 Flood Hazard, tablas 1 y 2; Smith, Davey y Cox (2014), WRL TR 2014/07.
-  personas: Cox, Shand y Blacka (2010), ARR Project 10, en WRL TR 2014/07, tabla 4-1.
+  personas: Cox, Shand y Blacka (2010), ARR Project 10, en WRL TR 2014/07, tabla 4-1. Límite de niños en buenas condiciones; la nota 2
+    pide que bebés y personas mayores eviten el agua en cualquier condición (47_evacuacion_rutas.py añade ese modo).
   vehículos: Shand et al. (2011), ARR Project 10, en WRL TR 2014/07, tabla 4-2.
   emergencia: 0,6 m de vado (Kramer et al. 2016, citado en las tablas 1 y 2 de Pregnolato et al. 2017). El límite h·v ≤ 0,6
   de esta clase es un supuesto propio, tomado del 4x4 grande de Shand: esos autores dicen que no hay datos para emergencia.
@@ -40,7 +41,7 @@ VECINOS_M = 1500; TRAMO_M = 50.0; EMPALME_M = 5.0; MUESTRA_M = 8.0
 _a = Transformer.from_crs(4326, 32715, always_xy=True); _b = Transformer.from_crs(32715, 4326, always_xy=True)
 
 # profundidad máx. (m), h·v máx. (m²/s), velocidad máx. (m/s). Por encima, el tramo cuenta como cortado para ese modo
-UMBRAL = {"pie": (0.5, 0.4, 3.0),          # cualquier persona (límite de niños: Cox 2010)
+UMBRAL = {"pie": (0.5, 0.4, 3.0),          # niños y adultos sanos (Cox 2010); no vale para bebés ni personas mayores: ver 47
           "rescatista": (1.2, 0.8, 3.0),   # personal entrenado y equipado (Cox 2010)
           "liviano": (0.3, 0.3, 3.0),      # auto pequeño (Shand 2011)
           "4x4": (0.5, 0.6, 3.0),          # 4x4 grande (Shand 2011)

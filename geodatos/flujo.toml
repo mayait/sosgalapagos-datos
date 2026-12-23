@@ -459,7 +459,8 @@ entradas = ["estudios/santa-cruz-evacuacion/datos/red_vial.geojson", "estudios/s
             "estudios/santa-cruz-evacuacion/datos/refugios_candidatos.geojson", "estudios/santa-cruz-evacuacion/datos/demanda_viviendas.geojson",
             "estudios/santa-cruz-evacuacion/datos/edificaciones.geojson", "estudios/santa-cruz-evacuacion/datos/resumen.json",
             "estudios/santa-cruz-evacuacion/datos/insumos/modelo2d_30oct_maximos.npz", "estudios/santa-cruz/datos/modelo2d/b_central/cuadros_10min.npz",
-            "estudios/santa-cruz/datos/modelo2d/b_alto/cuadros_10min.npz", "capas/final/barrios.geojson",
+            "estudios/santa-cruz/datos/modelo2d/b_alto/cuadros_10min.npz", "estudios/santa-cruz/datos/modelo2d/b_central_F*/cuadros_10min.npz", "estudios/santa-cruz/datos/modelo2d/b_manning_*/cuadros_10min.npz",
+            "capas/final/barrios.geojson", "capas/final/manzanas_inec.geojson",
             "capas/operativas/areas_afectadas.geojson", "capas/final/tsunami_rutas_evacuacion.geojson",
             "datos/usfq_geografia/drenaje_santa_cruz.geojson"]
 salidas = ["estudios/santa-cruz-evacuacion/datos/resumen_rutas.json", "estudios/santa-cruz-evacuacion/datos/rutas/islas.geojson",

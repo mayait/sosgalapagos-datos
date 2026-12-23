@@ -2,123 +2,193 @@ escenario,modo,prueba,personas_sin_refugio,viviendas_sin_refugio,islas_30_person
 b_bajo,pie,"base (h 0,5 · hv 0,4 · v 3)",3781,1028,7,353
 b_central,pie,"base (h 0,5 · hv 0,4 · v 3)",6109,1590,6,2022
 b_alto,pie,"base (h 0,5 · hv 0,4 · v 3)",6572,1744,9,2094
-plan,pie,"base (h 0,5 · hv 0,4 · v 3)",7173,1915,11,1363
-b_bajo,pie,"estricto, persona vulnerable (0,3 · 0,3 · 1,5)",6271,1628,8,2078
-b_central,pie,"estricto, persona vulnerable (0,3 · 0,3 · 1,5)",7100,1912,9,2120
-b_alto,pie,"estricto, persona vulnerable (0,3 · 0,3 · 1,5)",7416,2031,11,2103
-plan,pie,"estricto, persona vulnerable (0,3 · 0,3 · 1,5)",7826,2140,13,1355
+plan,pie,"base (h 0,5 · hv 0,4 · v 3)",7362,1970,11,1362
+b_bajo,pie,"intermedio (0,3 · 0,3 · 1,5)",6271,1628,8,2078
+b_central,pie,"intermedio (0,3 · 0,3 · 1,5)",7100,1912,9,2120
+b_alto,pie,"intermedio (0,3 · 0,3 · 1,5)",7416,2031,11,2103
+plan,pie,"intermedio (0,3 · 0,3 · 1,5)",7979,2184,14,1354
 b_bajo,pie,"adulto sano (1,2 · 0,6 · 3)",2587,700,7,333
 b_central,pie,"adulto sano (1,2 · 0,6 · 3)",3368,923,5,364
 b_alto,pie,"adulto sano (1,2 · 0,6 · 3)",3691,1007,7,455
-plan,pie,"adulto sano (1,2 · 0,6 · 3)",5817,1550,7,582
+plan,pie,"adulto sano (1,2 · 0,6 · 3)",6005,1605,7,581
 b_bajo,pie,base −10 %,5843,1491,7,2130
 b_central,pie,base −10 %,6251,1647,7,1988
 b_alto,pie,base −10 %,6724,1805,10,2141
-plan,pie,base −10 %,7277,1960,12,1379
+plan,pie,base −10 %,7465,2015,12,1377
 b_bajo,pie,base +10 %,3729,1010,7,436
 b_central,pie,base +10 %,6074,1569,6,2068
 b_alto,pie,base +10 %,6291,1663,6,1968
-plan,pie,base +10 %,7147,1901,11,1362
+plan,pie,base +10 %,7335,1956,11,1361
 central,pie,otra familia de pérdidas del modelo,7386,2031,8,2455
 alto,pie,otra familia de pérdidas del modelo,7838,2189,10,2241
-plan,pie,refugios del conjunto B,6745,1816,11,935
-plan,pie,refugios del conjunto A,7173,1915,11,1363
-plan,pie,sin vías privadas ni con portón,7276,1966,11,1385
-plan,pie,solo sitios ya usados en 2026,7394,1992,11,1584
-obs_21nov,pie,refugios del conjunto B,5201,1352,8,738
-obs_21nov,pie,refugios del conjunto A,5201,1352,8,738
-obs_21nov,pie,sin vías privadas ni con portón,5289,1393,7,743
-obs_21nov,pie,solo sitios ya usados en 2026,5234,1363,8,770
-obs_21nov_posible,pie,cierres posibles,6115,1583,9,658
+plan,pie,refugios del conjunto B,6933,1871,11,933
+plan,pie,refugios del conjunto A,7362,1970,11,1362
+plan,pie,sin vías privadas ni con portón,7465,2021,11,1383
+plan,pie,solo sitios ya usados en 2026,7583,2047,11,1583
+obs_21nov,pie,refugios del conjunto B,5390,1407,8,725
+obs_21nov,pie,refugios del conjunto A,5390,1407,8,725
+obs_21nov,pie,sin vías privadas ni con portón,5477,1448,7,730
+obs_21nov,pie,solo sitios ya usados en 2026,5422,1418,8,757
+obs_21nov_posible,pie,cierres posibles,6261,1626,9,658
 obs_21nov,pie,sin ningún cierre añadido por relato,4497,1129,6,440
-obs_21nov,pie,sin el cierre de Curva Brava,4988,1284,8,738
-obs_21nov,pie,sin el cierre de Parque Artesanal,5180,1343,8,738
-obs_21nov,pie,sin el cierre de Estadio de Bellavista,5023,1293,7,711
-obs_21nov,pie,sin el cierre de El Bosque,4911,1265,7,467
+obs_21nov,pie,sin el cierre de Curva Brava,5176,1339,8,725
+obs_21nov,pie,sin el cierre de Parque Artesanal,5368,1398,8,725
+obs_21nov,pie,sin el cierre de Estadio de Bellavista,5211,1348,7,698
+obs_21nov,pie,sin el cierre de Pelican Bay,5285,1376,8,725
+obs_21nov,pie,sin el cierre de Cementerio,5390,1407,8,738
+obs_21nov,pie,sin el cierre de Salida de Miramar,5306,1383,8,725
+obs_21nov,pie,sin el cierre de El Bosque,5099,1320,7,454
+b_bajo,pie_vulnerable,"base (0,15 · 0,4 · 3)",7885,2179,14,2424
+b_central,pie_vulnerable,"base (0,15 · 0,4 · 3)",10136,2912,18,3541
+b_alto,pie_vulnerable,"base (0,15 · 0,4 · 3)",10250,2954,18,3313
+plan,pie_vulnerable,"base (0,15 · 0,4 · 3)",10157,2918,21,2329
+b_bajo,pie_vulnerable,"sin pisar agua (0,05)",12433,3590,26,4001
+b_central,pie_vulnerable,"sin pisar agua (0,05)",12834,3733,21,3297
+b_alto,pie_vulnerable,"sin pisar agua (0,05)",12888,3747,21,2853
+plan,pie_vulnerable,"sin pisar agua (0,05)",12834,3733,22,2494
+b_bajo,pie_vulnerable,"0,10 m",9888,2829,22,3488
+b_central,pie_vulnerable,"0,10 m",10965,3180,19,3344
+b_alto,pie_vulnerable,"0,10 m",11116,3249,18,2964
+plan,pie_vulnerable,"0,10 m",10969,3181,21,2311
+b_bajo,pie_vulnerable,"0,20 m",7136,1920,9,2266
+b_central,pie_vulnerable,"0,20 m",8428,2339,13,2622
+b_alto,pie_vulnerable,"0,20 m",9687,2759,15,3453
+plan,pie_vulnerable,"0,20 m",9424,2646,18,2215
+b_bajo,pie_vulnerable,"0,30 m",6223,1603,7,2071
+b_central,pie_vulnerable,"0,30 m",6998,1859,8,2085
+b_alto,pie_vulnerable,"0,30 m",7333,1986,9,2058
+plan,pie_vulnerable,"0,30 m",7883,2133,13,1315
+central,pie_vulnerable,otra familia de pérdidas del modelo,10886,3124,17,2625
+alto,pie_vulnerable,otra familia de pérdidas del modelo,10999,3153,21,2393
+plan,pie_vulnerable,refugios del conjunto B,9899,2856,21,2071
+plan,pie_vulnerable,refugios del conjunto A,10157,2918,21,2329
+plan,pie_vulnerable,sin vías privadas ni con portón,10241,2958,19,2343
+plan,pie_vulnerable,solo sitios ya usados en 2026,14378,4250,21,6550
+obs_21nov,pie_vulnerable,refugios del conjunto B,5390,1407,8,725
+obs_21nov,pie_vulnerable,refugios del conjunto A,5390,1407,8,725
+obs_21nov,pie_vulnerable,sin vías privadas ni con portón,5477,1448,7,730
+obs_21nov,pie_vulnerable,solo sitios ya usados en 2026,5422,1418,8,757
+obs_21nov_posible,pie_vulnerable,cierres posibles,6261,1626,9,658
+obs_21nov,pie_vulnerable,sin ningún cierre añadido por relato,4497,1129,6,440
+obs_21nov,pie_vulnerable,sin el cierre de Curva Brava,5176,1339,8,725
+obs_21nov,pie_vulnerable,sin el cierre de Parque Artesanal,5368,1398,8,725
+obs_21nov,pie_vulnerable,sin el cierre de Estadio de Bellavista,5211,1348,7,698
+obs_21nov,pie_vulnerable,sin el cierre de Pelican Bay,5285,1376,8,725
+obs_21nov,pie_vulnerable,sin el cierre de Cementerio,5390,1407,8,738
+obs_21nov,pie_vulnerable,sin el cierre de Salida de Miramar,5306,1383,8,725
+obs_21nov,pie_vulnerable,sin el cierre de El Bosque,5099,1320,7,454
+plan,pie_vulnerable,respetando el sentido único,10360,2973,21,2532
+obs_21nov,pie_vulnerable,respetando el sentido único,5653,1484,8,988
 b_bajo,liviano,"base (0,3 · 0,3 · 3)",6597,1822,9,2121
 b_central,liviano,"base (0,3 · 0,3 · 3)",7428,2103,11,2163
 b_alto,liviano,"base (0,3 · 0,3 · 3)",7701,2200,11,2109
-plan,liviano,"base (0,3 · 0,3 · 3)",8154,2331,16,1397
+plan,liviano,"base (0,3 · 0,3 · 3)",8534,2443,17,1642
 b_bajo,liviano,"estricto (0,15 · 0,2 · 2)",8172,2351,15,2411
 b_central,liviano,"estricto (0,15 · 0,2 · 2)",10418,3079,19,3526
 b_alto,liviano,"estricto (0,15 · 0,2 · 2)",10531,3121,19,3294
-plan,liviano,"estricto (0,15 · 0,2 · 2)",10418,3079,22,2371
+plan,liviano,"estricto (0,15 · 0,2 · 2)",10439,3085,22,2303
 b_bajo,liviano,"con energía h+v²/2g ≥ 0,3",6675,1854,9,2144
 b_central,liviano,"con energía h+v²/2g ≥ 0,3",7611,2161,12,2230
 b_alto,liviano,"con energía h+v²/2g ≥ 0,3",8285,2383,11,2505
-plan,liviano,"con energía h+v²/2g ≥ 0,3",8287,2373,16,1449
+plan,liviano,"con energía h+v²/2g ≥ 0,3",8667,2485,17,1693
 b_bajo,liviano,"4x4 grande (0,5 · 0,6 · 3)",4092,1218,8,371
 b_central,liviano,"4x4 grande (0,5 · 0,6 · 3)",6388,1762,8,2046
 b_alto,liviano,"4x4 grande (0,5 · 0,6 · 3)",6652,1849,9,1999
-plan,liviano,"4x4 grande (0,5 · 0,6 · 3)",7497,2106,14,1423
+plan,liviano,"4x4 grande (0,5 · 0,6 · 3)",7668,2156,14,1422
 b_bajo,liviano,base −10 %,6808,1895,9,2147
 b_central,liviano,base −10 %,7611,2166,11,2173
 b_alto,liviano,base −10 %,8322,2400,11,2507
-plan,liviano,base −10 %,8320,2389,16,1441
+plan,liviano,base −10 %,8701,2501,17,1686
 b_bajo,liviano,base +10 %,6456,1771,9,2103
 b_central,liviano,base +10 %,7007,1970,10,2019
 b_alto,liviano,base +10 %,7498,2138,11,2137
-plan,liviano,base +10 %,7886,2245,15,1387
+plan,liviano,base +10 %,8303,2368,16,1631
 central,liviano,otra familia de pérdidas del modelo,9678,2842,16,3013
 alto,liviano,otra familia de pérdidas del modelo,10042,2955,18,2947
-plan,liviano,refugios del conjunto B,7748,2237,16,991
-plan,liviano,refugios del conjunto A,8154,2331,16,1397
-plan,liviano,sin vías privadas ni con portón,8708,2505,17,1905
-plan,liviano,solo sitios ya usados en 2026,9114,2683,16,2358
-obs_21nov,liviano,refugios del conjunto B,5517,1541,10,742
-obs_21nov,liviano,refugios del conjunto A,5517,1541,10,742
-obs_21nov,liviano,sin vías privadas ni con portón,5573,1566,11,744
-obs_21nov,liviano,solo sitios ya usados en 2026,5552,1554,10,777
-obs_21nov_posible,liviano,cierres posibles,6438,1775,12,655
+plan,liviano,refugios del conjunto B,8128,2349,17,1236
+plan,liviano,refugios del conjunto A,8534,2443,17,1642
+plan,liviano,sin vías privadas ni con portón,8776,2525,18,1837
+plan,liviano,solo sitios ya usados en 2026,9183,2703,17,2290
+obs_21nov,liviano,refugios del conjunto B,5688,1591,10,730
+obs_21nov,liviano,refugios del conjunto A,5688,1591,10,730
+obs_21nov,liviano,sin vías privadas ni con portón,5744,1616,11,734
+obs_21nov,liviano,solo sitios ya usados en 2026,5723,1604,10,766
+obs_21nov_posible,liviano,cierres posibles,6559,1811,12,655
 obs_21nov,liviano,sin ningún cierre añadido por relato,4809,1317,6,441
-obs_21nov,liviano,sin el cierre de Curva Brava,5304,1473,9,742
-obs_21nov,liviano,sin el cierre de Parque Artesanal,5495,1532,9,742
-obs_21nov,liviano,sin el cierre de Estadio de Bellavista,5338,1482,8,715
-obs_21nov,liviano,sin el cierre de El Bosque,5223,1453,9,468
-plan,liviano,respetando el sentido único,8386,2398,16,1629
-obs_21nov,liviano,respetando el sentido único,5744,1607,10,969
+obs_21nov,liviano,sin el cierre de Curva Brava,5475,1523,9,730
+obs_21nov,liviano,sin el cierre de Parque Artesanal,5666,1582,9,730
+obs_21nov,liviano,sin el cierre de Estadio de Bellavista,5509,1532,8,703
+obs_21nov,liviano,sin el cierre de Pelican Bay,5584,1560,10,730
+obs_21nov,liviano,sin el cierre de Cementerio,5688,1591,10,742
+obs_21nov,liviano,sin el cierre de Salida de Miramar,5621,1572,10,730
+obs_21nov,liviano,sin el cierre de El Bosque,5394,1503,9,456
+plan,liviano,respetando el sentido único,8778,2513,17,1886
+obs_21nov,liviano,respetando el sentido único,5951,1668,10,994
 b_bajo,emergencia,"base (0,6 · 0,6 · 3)",3639,1015,7,420
 b_central,emergencia,"base (0,6 · 0,6 · 3)",4264,1224,5,292
 b_alto,emergencia,"base (0,6 · 0,6 · 3)",6253,1672,6,1985
-plan,emergencia,"base (0,6 · 0,6 · 3)",6379,1771,10,623
+plan,emergencia,"base (0,6 · 0,6 · 3)",6567,1826,10,620
 b_bajo,emergencia,"4x4 grande (0,5 · 0,6 · 3)",3880,1094,6,319
 b_central,emergencia,"4x4 grande (0,5 · 0,6 · 3)",6178,1639,6,1997
 b_alto,emergencia,"4x4 grande (0,5 · 0,6 · 3)",6444,1727,8,1949
-plan,emergencia,"4x4 grande (0,5 · 0,6 · 3)",7283,1982,12,1370
+plan,emergencia,"4x4 grande (0,5 · 0,6 · 3)",7472,2037,12,1369
 b_bajo,emergencia,"con energía h+v²/2g ≥ 0,6",3683,1031,7,420
 b_central,emergencia,"con energía h+v²/2g ≥ 0,6",6119,1617,6,2091
 b_alto,emergencia,"con energía h+v²/2g ≥ 0,6",6265,1678,7,1983
-plan,emergencia,"con energía h+v²/2g ≥ 0,6",7224,1961,11,1412
+plan,emergencia,"con energía h+v²/2g ≥ 0,6",7412,2016,11,1409
+b_bajo,emergencia,"carga total h+v²/2g ≥ 0,6 con v ≤ 3",3683,1031,7,420
+b_central,emergencia,"carga total h+v²/2g ≥ 0,6 con v ≤ 3",6119,1617,6,2091
+b_alto,emergencia,"carga total h+v²/2g ≥ 0,6 con v ≤ 3",6253,1672,6,1985
+plan,emergencia,"carga total h+v²/2g ≥ 0,6 con v ≤ 3",7412,2016,11,1409
 b_bajo,emergencia,"vado de 0,9 m (0,9 · 0,8 · 3)",2756,735,2,32
 b_central,emergencia,"vado de 0,9 m (0,9 · 0,8 · 3)",3652,1032,7,392
 b_alto,emergencia,"vado de 0,9 m (0,9 · 0,8 · 3)",3985,1138,5,268
-plan,emergencia,"vado de 0,9 m (0,9 · 0,8 · 3)",6128,1680,9,624
+plan,emergencia,"vado de 0,9 m (0,9 · 0,8 · 3)",6316,1735,9,621
 b_bajo,emergencia,base −10 %,3831,1078,6,358
 b_central,emergencia,base −10 %,6180,1642,7,2048
 b_alto,emergencia,base −10 %,6354,1711,7,1967
-plan,emergencia,base −10 %,7281,1982,12,1374
+plan,emergencia,base −10 %,7469,2037,12,1373
 b_bajo,emergencia,base +10 %,3381,921,6,351
 b_central,emergencia,base +10 %,4163,1185,5,283
 b_alto,emergencia,base +10 %,4274,1232,5,234
-plan,emergencia,base +10 %,6313,1744,9,619
+plan,emergencia,base +10 %,6502,1799,9,616
 central,emergencia,otra familia de pérdidas del modelo,6643,1815,7,1874
 alto,emergencia,otra familia de pérdidas del modelo,7266,2023,6,2284
-plan,emergencia,refugios del conjunto B,6379,1771,10,623
-plan,emergencia,refugios del conjunto A,6379,1771,10,623
-plan,emergencia,sin vías privadas ni con portón,7057,1996,12,1223
-plan,emergencia,solo sitios ya usados en 2026,7189,2028,10,1433
-obs_21nov,emergencia,refugios del conjunto B,5335,1434,9,718
-obs_21nov,emergencia,refugios del conjunto A,5335,1434,9,718
-obs_21nov,emergencia,sin vías privadas ni con portón,5413,1470,10,719
-obs_21nov,emergencia,solo sitios ya usados en 2026,5370,1447,9,754
-obs_21nov_posible,emergencia,cierres posibles,6251,1667,10,640
+plan,emergencia,refugios del conjunto B,6567,1826,10,620
+plan,emergencia,refugios del conjunto A,6567,1826,10,620
+plan,emergencia,sin vías privadas ni con portón,7161,2027,12,1138
+plan,emergencia,solo sitios ya usados en 2026,7293,2059,10,1346
+obs_21nov,emergencia,refugios del conjunto B,5523,1489,9,707
+obs_21nov,emergencia,refugios del conjunto A,5523,1489,9,707
+obs_21nov,emergencia,sin vías privadas ni con portón,5601,1525,10,709
+obs_21nov,emergencia,solo sitios ya usados en 2026,5559,1502,9,742
+obs_21nov_posible,emergencia,cierres posibles,6398,1710,10,640
 obs_21nov,emergencia,sin ningún cierre añadido por relato,4631,1211,6,421
-obs_21nov,emergencia,sin el cierre de Curva Brava,5122,1366,8,718
-obs_21nov,emergencia,sin el cierre de Parque Artesanal,5313,1425,8,718
-obs_21nov,emergencia,sin el cierre de Estadio de Bellavista,5156,1375,8,691
-obs_21nov,emergencia,sin el cierre de El Bosque,5044,1347,8,448
-plan,emergencia,respetando el sentido único,7273,1984,10,1517
-obs_21nov,emergencia,respetando el sentido único,5562,1500,9,945
-plan,emergencia,"solo vías «si», sin las condicionadas",6798,1994,12,664
-obs_21nov,emergencia,"solo vías «si», sin las condicionadas",5749,1650,11,704
+obs_21nov,emergencia,sin el cierre de Curva Brava,5310,1421,8,707
+obs_21nov,emergencia,sin el cierre de Parque Artesanal,5502,1480,8,707
+obs_21nov,emergencia,sin el cierre de Estadio de Bellavista,5345,1430,8,680
+obs_21nov,emergencia,sin el cierre de Pelican Bay,5419,1458,9,707
+obs_21nov,emergencia,sin el cierre de Cementerio,5523,1489,9,718
+obs_21nov,emergencia,sin el cierre de Salida de Miramar,5439,1465,9,707
+obs_21nov,emergencia,sin el cierre de El Bosque,5233,1402,8,436
+plan,emergencia,respetando el sentido único,7498,2050,10,1551
+obs_21nov,emergencia,respetando el sentido único,5787,1566,9,970
+plan,emergencia,"solo vías «si», sin las condicionadas",6961,2042,12,662
+obs_21nov,emergencia,"solo vías «si», sin las condicionadas",5913,1698,11,692
 b_central,emergencia,lo observado no corta a emergencia,4264,1224,5,292
+b_central,pie,"infiltración y rugosidad, solo calado",6018,1545,6,2004
+b_central,pie_vulnerable,"infiltración y rugosidad, solo calado",10136,2912,18,3541
+b_central_F10,pie,"infiltración y rugosidad, solo calado",7719,2064,16,2025
+b_central_F10,pie_vulnerable,"infiltración y rugosidad, solo calado",10376,2959,17,1952
+b_central_F15,pie,"infiltración y rugosidad, solo calado",7405,1958,15,2097
+b_central_F15,pie_vulnerable,"infiltración y rugosidad, solo calado",10249,2925,20,2134
+b_central_F20,pie,"infiltración y rugosidad, solo calado",7202,1895,14,2242
+b_central_F20,pie_vulnerable,"infiltración y rugosidad, solo calado",9748,2772,19,2310
+b_central_F30,pie,"infiltración y rugosidad, solo calado",4635,1260,11,617
+b_central_F30,pie_vulnerable,"infiltración y rugosidad, solo calado",8912,2482,20,2663
+b_central_F35,pie,"infiltración y rugosidad, solo calado",4327,1167,9,618
+b_central_F35,pie_vulnerable,"infiltración y rugosidad, solo calado",8804,2438,20,3022
+b_manning_bajo,pie,"infiltración y rugosidad, solo calado",5915,1503,6,2058
+b_manning_bajo,pie_vulnerable,"infiltración y rugosidad, solo calado",9111,2554,16,3032
+b_manning_alto,pie,"infiltración y rugosidad, solo calado",6032,1549,6,2004
+b_manning_alto,pie_vulnerable,"infiltración y rugosidad, solo calado",10334,2979,19,3532
