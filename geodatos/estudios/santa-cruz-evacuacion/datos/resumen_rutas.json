@@ -1,0 +1,3304 @@
+{
+ "nota": "Estimación propia. plan = modelo b_central + agua observada; a pie, 0,75 m/s. Sin frecuencia: no hay periodo de retorno por tramo.",
+ "poblacion": {
+  "viviendas": 5392,
+  "personas": 17234,
+  "advertencia": "población estimada por la SNGR; no cuenta turistas"
+ },
+ "regresion_con_la_base": {
+  "b_central, pie": {
+   "base": 5757,
+   "reproducido": 5757
+  },
+  "b_central, liviano": {
+   "base": 6630,
+   "reproducido": 6629
+  },
+  "b_central, emergencia": {
+   "base": 3594,
+   "reproducido": 3594
+  },
+  "b_alto, pie": {
+   "base": 6253,
+   "reproducido": 6253
+  },
+  "b_alto, liviano": {
+   "base": 7469,
+   "reproducido": 7470
+  },
+  "b_alto, emergencia": {
+   "base": 5794,
+   "reproducido": 5794
+  },
+  "obs_21nov, pie": {
+   "base": 4046,
+   "reproducido": 4046
+  },
+  "obs_21nov, liviano": {
+   "base": 4045,
+   "reproducido": 4045
+  },
+  "obs_21nov_o_posible, pie": {
+   "base": 5402,
+   "reproducido": 5403
+  },
+  "obs_21nov_o_posible, liviano": {
+   "base": 5403,
+   "reproducido": 5403
+  },
+  "obs_30oct_2nov, pie": {
+   "base": 143,
+   "reproducido": 143
+  },
+  "obs_30oct_2nov, liviano": {
+   "base": 142,
+   "reproducido": 142
+  },
+  "obs_30oct_2nov_o_posible, pie": {
+   "base": 529,
+   "reproducido": 529
+  },
+  "obs_30oct_2nov_o_posible, liviano": {
+   "base": 572,
+   "reproducido": 572
+  }
+ },
+ "cierres_por_relato_21nov": {
+  "Curva Brava": {
+   "tramos": 47,
+   "no_estaban_en_la_base": 39,
+   "km": 1.76
+  },
+  "Parque Artesanal": {
+   "tramos": 20,
+   "no_estaban_en_la_base": 20,
+   "km": 0.78
+  },
+  "Estadio de Bellavista": {
+   "tramos": 29,
+   "no_estaban_en_la_base": 29,
+   "km": 1.12
+  },
+  "El Bosque": {
+   "tramos": 6,
+   "no_estaban_en_la_base": 6,
+   "km": 0.24
+  }
+ },
+ "km_cerrados": {
+  "seco, pie": 0.0,
+  "seco, liviano": 0.0,
+  "seco, emergencia": 0.0,
+  "b_bajo, pie": 13.9,
+  "b_bajo, liviano": 17.1,
+  "b_bajo, emergencia": 11.1,
+  "b_central, pie": 18.0,
+  "b_central, liviano": 21.4,
+  "b_central, emergencia": 14.7,
+  "b_alto, pie": 21.5,
+  "b_alto, liviano": 24.0,
+  "b_alto, emergencia": 16.1,
+  "obs_21nov, pie": 13.4,
+  "obs_21nov, liviano": 12.7,
+  "obs_21nov, emergencia": 12.7,
+  "obs_21nov_posible, pie": 19.4,
+  "obs_21nov_posible, liviano": 18.3,
+  "obs_21nov_posible, emergencia": 18.3,
+  "obs_30oct_2nov, pie": 0.7,
+  "obs_30oct_2nov, liviano": 0.5,
+  "obs_30oct_2nov, emergencia": 0.7,
+  "plan, pie": 24.8,
+  "plan, liviano": 26.9,
+  "plan, emergencia": 21.2,
+  "estres, pie": 32.2,
+  "estres, liviano": 32.6,
+  "estres, emergencia": 27.0
+ },
+ "escenarios": {
+  "seco, pie": {
+   "islas_30_personas_o_mas": 1,
+   "fragmentos_con_gente": 4,
+   "personas_en_fragmentos": 46,
+   "personas_isla_mayor": 17187,
+   "viviendas_sin_refugio": 39,
+   "personas_sin_refugio": 46,
+   "personas_en_calle_cortada": 0,
+   "personas_lejos_de_via_apta": 0,
+   "personas_encerradas_en_isla_sin_refugio": 46,
+   "personas_sin_refugio_conjunto_B": 46,
+   "refugios_usados": 28,
+   "personas_a_15_min_o_menos": 13458,
+   "personas_a_30_min_o_menos": 15882,
+   "personas_a_60_min_o_menos": 16818,
+   "mediana_m": 351
+  },
+  "seco, liviano": {
+   "islas_30_personas_o_mas": 1,
+   "fragmentos_con_gente": 11,
+   "personas_en_fragmentos": 51,
+   "personas_isla_mayor": 16872,
+   "viviendas_sin_refugio": 227,
+   "personas_sin_refugio": 359,
+   "personas_en_calle_cortada": 0,
+   "personas_lejos_de_via_apta": 310,
+   "personas_encerradas_en_isla_sin_refugio": 48,
+   "personas_sin_refugio_conjunto_B": 359,
+   "refugios_usados": 28
+  },
+  "seco, emergencia": {
+   "islas_30_personas_o_mas": 1,
+   "fragmentos_con_gente": 5,
+   "personas_en_fragmentos": 31,
+   "personas_isla_mayor": 17051,
+   "viviendas_sin_refugio": 121,
+   "personas_sin_refugio": 180,
+   "personas_en_calle_cortada": 0,
+   "personas_lejos_de_via_apta": 152,
+   "personas_encerradas_en_isla_sin_refugio": 28,
+   "personas_sin_refugio_conjunto_B": 180,
+   "refugios_usados": 28
+  },
+  "b_bajo, pie": {
+   "islas_30_personas_o_mas": 7,
+   "fragmentos_con_gente": 14,
+   "personas_en_fragmentos": 133,
+   "personas_isla_mayor": 9393,
+   "viviendas_sin_refugio": 1028,
+   "personas_sin_refugio": 3781,
+   "personas_en_calle_cortada": 3428,
+   "personas_lejos_de_via_apta": 0,
+   "personas_encerradas_en_isla_sin_refugio": 353,
+   "personas_sin_refugio_conjunto_B": 3772,
+   "refugios_usados": 26,
+   "personas_a_15_min_o_menos": 9018,
+   "personas_a_30_min_o_menos": 11838,
+   "personas_a_60_min_o_menos": 12896,
+   "mediana_m": 362
+  },
+  "b_bajo, liviano": {
+   "islas_30_personas_o_mas": 9,
+   "fragmentos_con_gente": 20,
+   "personas_en_fragmentos": 158,
+   "personas_isla_mayor": 7154,
+   "viviendas_sin_refugio": 1822,
+   "personas_sin_refugio": 6597,
+   "personas_en_calle_cortada": 4166,
+   "personas_lejos_de_via_apta": 310,
+   "personas_encerradas_en_isla_sin_refugio": 2121,
+   "personas_sin_refugio_conjunto_B": 4821,
+   "refugios_usados": 26
+  },
+  "b_bajo, emergencia": {
+   "islas_30_personas_o_mas": 7,
+   "fragmentos_con_gente": 9,
+   "personas_en_fragmentos": 53,
+   "personas_isla_mayor": 12621,
+   "viviendas_sin_refugio": 1015,
+   "personas_sin_refugio": 3639,
+   "personas_en_calle_cortada": 3067,
+   "personas_lejos_de_via_apta": 152,
+   "personas_encerradas_en_isla_sin_refugio": 420,
+   "personas_sin_refugio_conjunto_B": 3630,
+   "refugios_usados": 26
+  },
+  "b_central, pie": {
+   "islas_30_personas_o_mas": 6,
+   "fragmentos_con_gente": 17,
+   "personas_en_fragmentos": 130,
+   "personas_isla_mayor": 7325,
+   "viviendas_sin_refugio": 1590,
+   "personas_sin_refugio": 6109,
+   "personas_en_calle_cortada": 4087,
+   "personas_lejos_de_via_apta": 0,
+   "personas_encerradas_en_isla_sin_refugio": 2022,
+   "personas_sin_refugio_conjunto_B": 4333,
+   "refugios_usados": 26,
+   "personas_a_15_min_o_menos": 7508,
+   "personas_a_30_min_o_menos": 9587,
+   "personas_a_60_min_o_menos": 10570,
+   "mediana_m": 280
+  },
+  "b_central, liviano": {
+   "islas_30_personas_o_mas": 11,
+   "fragmentos_con_gente": 24,
+   "personas_en_fragmentos": 180,
+   "personas_isla_mayor": 6687,
+   "viviendas_sin_refugio": 2103,
+   "personas_sin_refugio": 7428,
+   "personas_en_calle_cortada": 4955,
+   "personas_lejos_de_via_apta": 310,
+   "personas_encerradas_en_isla_sin_refugio": 2163,
+   "personas_sin_refugio_conjunto_B": 5766,
+   "refugios_usados": 26
+  },
+  "b_central, emergencia": {
+   "islas_30_personas_o_mas": 5,
+   "fragmentos_con_gente": 13,
+   "personas_en_fragmentos": 137,
+   "personas_isla_mayor": 12240,
+   "viviendas_sin_refugio": 1224,
+   "personas_sin_refugio": 4264,
+   "personas_en_calle_cortada": 3820,
+   "personas_lejos_de_via_apta": 152,
+   "personas_encerradas_en_isla_sin_refugio": 292,
+   "personas_sin_refugio_conjunto_B": 4264,
+   "refugios_usados": 26
+  },
+  "b_alto, pie": {
+   "islas_30_personas_o_mas": 9,
+   "fragmentos_con_gente": 21,
+   "personas_en_fragmentos": 132,
+   "personas_isla_mayor": 7108,
+   "viviendas_sin_refugio": 1744,
+   "personas_sin_refugio": 6572,
+   "personas_en_calle_cortada": 4478,
+   "personas_lejos_de_via_apta": 0,
+   "personas_encerradas_en_isla_sin_refugio": 2094,
+   "personas_sin_refugio_conjunto_B": 4900,
+   "refugios_usados": 24,
+   "personas_a_15_min_o_menos": 7344,
+   "personas_a_30_min_o_menos": 9230,
+   "personas_a_60_min_o_menos": 10128,
+   "mediana_m": 267
+  },
+  "b_alto, liviano": {
+   "islas_30_personas_o_mas": 11,
+   "fragmentos_con_gente": 30,
+   "personas_en_fragmentos": 185,
+   "personas_isla_mayor": 6683,
+   "viviendas_sin_refugio": 2200,
+   "personas_sin_refugio": 7701,
+   "personas_en_calle_cortada": 5282,
+   "personas_lejos_de_via_apta": 310,
+   "personas_encerradas_en_isla_sin_refugio": 2109,
+   "personas_sin_refugio_conjunto_B": 6103,
+   "refugios_usados": 24
+  },
+  "b_alto, emergencia": {
+   "islas_30_personas_o_mas": 6,
+   "fragmentos_con_gente": 16,
+   "personas_en_fragmentos": 137,
+   "personas_isla_mayor": 8260,
+   "viviendas_sin_refugio": 1672,
+   "personas_sin_refugio": 6253,
+   "personas_en_calle_cortada": 4116,
+   "personas_lejos_de_via_apta": 152,
+   "personas_encerradas_en_isla_sin_refugio": 1985,
+   "personas_sin_refugio_conjunto_B": 4518,
+   "refugios_usados": 24
+  },
+  "obs_21nov, pie": {
+   "islas_30_personas_o_mas": 8,
+   "fragmentos_con_gente": 8,
+   "personas_en_fragmentos": 116,
+   "personas_isla_mayor": 11316,
+   "viviendas_sin_refugio": 1352,
+   "personas_sin_refugio": 5201,
+   "personas_en_calle_cortada": 4463,
+   "personas_lejos_de_via_apta": 0,
+   "personas_encerradas_en_isla_sin_refugio": 738,
+   "personas_sin_refugio_conjunto_B": 5201,
+   "refugios_usados": 28,
+   "personas_a_15_min_o_menos": 9000,
+   "personas_a_30_min_o_menos": 10848,
+   "personas_a_60_min_o_menos": 11644,
+   "mediana_m": 258
+  },
+  "obs_21nov, liviano": {
+   "islas_30_personas_o_mas": 10,
+   "fragmentos_con_gente": 15,
+   "personas_en_fragmentos": 121,
+   "personas_isla_mayor": 7655,
+   "viviendas_sin_refugio": 1541,
+   "personas_sin_refugio": 5517,
+   "personas_en_calle_cortada": 4465,
+   "personas_lejos_de_via_apta": 310,
+   "personas_encerradas_en_isla_sin_refugio": 742,
+   "personas_sin_refugio_conjunto_B": 5517,
+   "refugios_usados": 28
+  },
+  "obs_21nov, emergencia": {
+   "islas_30_personas_o_mas": 9,
+   "fragmentos_con_gente": 9,
+   "personas_en_fragmentos": 101,
+   "personas_isla_mayor": 7655,
+   "viviendas_sin_refugio": 1434,
+   "personas_sin_refugio": 5335,
+   "personas_en_calle_cortada": 4465,
+   "personas_lejos_de_via_apta": 152,
+   "personas_encerradas_en_isla_sin_refugio": 718,
+   "personas_sin_refugio_conjunto_B": 5335,
+   "refugios_usados": 28
+  },
+  "obs_21nov_posible, pie": {
+   "islas_30_personas_o_mas": 9,
+   "fragmentos_con_gente": 16,
+   "personas_en_fragmentos": 196,
+   "personas_isla_mayor": 10562,
+   "viviendas_sin_refugio": 1583,
+   "personas_sin_refugio": 6115,
+   "personas_en_calle_cortada": 5457,
+   "personas_lejos_de_via_apta": 0,
+   "personas_encerradas_en_isla_sin_refugio": 658,
+   "personas_sin_refugio_conjunto_B": 6115,
+   "refugios_usados": 28,
+   "personas_a_15_min_o_menos": 8021,
+   "personas_a_30_min_o_menos": 9427,
+   "personas_a_60_min_o_menos": 10730,
+   "mediana_m": 252
+  },
+  "obs_21nov_posible, liviano": {
+   "islas_30_personas_o_mas": 12,
+   "fragmentos_con_gente": 22,
+   "personas_en_fragmentos": 196,
+   "personas_isla_mayor": 6975,
+   "viviendas_sin_refugio": 1775,
+   "personas_sin_refugio": 6438,
+   "personas_en_calle_cortada": 5472,
+   "personas_lejos_de_via_apta": 310,
+   "personas_encerradas_en_isla_sin_refugio": 655,
+   "personas_sin_refugio_conjunto_B": 6438,
+   "refugios_usados": 28
+  },
+  "obs_21nov_posible, emergencia": {
+   "islas_30_personas_o_mas": 10,
+   "fragmentos_con_gente": 17,
+   "personas_en_fragmentos": 181,
+   "personas_isla_mayor": 6975,
+   "viviendas_sin_refugio": 1667,
+   "personas_sin_refugio": 6251,
+   "personas_en_calle_cortada": 5459,
+   "personas_lejos_de_via_apta": 152,
+   "personas_encerradas_en_isla_sin_refugio": 640,
+   "personas_sin_refugio_conjunto_B": 6251,
+   "refugios_usados": 28
+  },
+  "obs_30oct_2nov, pie": {
+   "islas_30_personas_o_mas": 2,
+   "fragmentos_con_gente": 9,
+   "personas_en_fragmentos": 98,
+   "personas_isla_mayor": 17090,
+   "viviendas_sin_refugio": 85,
+   "personas_sin_refugio": 143,
+   "personas_en_calle_cortada": 0,
+   "personas_lejos_de_via_apta": 0,
+   "personas_encerradas_en_isla_sin_refugio": 143,
+   "personas_sin_refugio_conjunto_B": 143,
+   "refugios_usados": 28,
+   "personas_a_15_min_o_menos": 13454,
+   "personas_a_30_min_o_menos": 15792,
+   "personas_a_60_min_o_menos": 16721,
+   "mediana_m": 349
+  },
+  "obs_30oct_2nov, liviano": {
+   "islas_30_personas_o_mas": 2,
+   "fragmentos_con_gente": 14,
+   "personas_en_fragmentos": 91,
+   "personas_isla_mayor": 16784,
+   "viviendas_sin_refugio": 269,
+   "personas_sin_refugio": 447,
+   "personas_en_calle_cortada": 2,
+   "personas_lejos_de_via_apta": 310,
+   "personas_encerradas_en_isla_sin_refugio": 134,
+   "personas_sin_refugio_conjunto_B": 447,
+   "refugios_usados": 28
+  },
+  "obs_30oct_2nov, emergencia": {
+   "islas_30_personas_o_mas": 2,
+   "fragmentos_con_gente": 10,
+   "personas_en_fragmentos": 83,
+   "personas_isla_mayor": 16954,
+   "viviendas_sin_refugio": 167,
+   "personas_sin_refugio": 277,
+   "personas_en_calle_cortada": 0,
+   "personas_lejos_de_via_apta": 152,
+   "personas_encerradas_en_isla_sin_refugio": 125,
+   "personas_sin_refugio_conjunto_B": 277,
+   "refugios_usados": 28
+  },
+  "plan, pie": {
+   "islas_30_personas_o_mas": 11,
+   "fragmentos_con_gente": 23,
+   "personas_en_fragmentos": 231,
+   "personas_isla_mayor": 6768,
+   "viviendas_sin_refugio": 1915,
+   "personas_sin_refugio": 7173,
+   "personas_en_calle_cortada": 5810,
+   "personas_lejos_de_via_apta": 0,
+   "personas_encerradas_en_isla_sin_refugio": 1363,
+   "personas_sin_refugio_conjunto_B": 6745,
+   "refugios_usados": 26,
+   "personas_a_15_min_o_menos": 7151,
+   "personas_a_30_min_o_menos": 8641,
+   "personas_a_60_min_o_menos": 9491,
+   "mediana_m": 257
+  },
+  "plan, liviano": {
+   "islas_30_personas_o_mas": 16,
+   "fragmentos_con_gente": 32,
+   "personas_en_fragmentos": 286,
+   "personas_isla_mayor": 5797,
+   "viviendas_sin_refugio": 2331,
+   "personas_sin_refugio": 8154,
+   "personas_en_calle_cortada": 6446,
+   "personas_lejos_de_via_apta": 310,
+   "personas_encerradas_en_isla_sin_refugio": 1397,
+   "personas_sin_refugio_conjunto_B": 7748,
+   "refugios_usados": 26
+  },
+  "plan, emergencia": {
+   "islas_30_personas_o_mas": 10,
+   "fragmentos_con_gente": 22,
+   "personas_en_fragmentos": 241,
+   "personas_isla_mayor": 7086,
+   "viviendas_sin_refugio": 1771,
+   "personas_sin_refugio": 6379,
+   "personas_en_calle_cortada": 5604,
+   "personas_lejos_de_via_apta": 152,
+   "personas_encerradas_en_isla_sin_refugio": 623,
+   "personas_sin_refugio_conjunto_B": 6379,
+   "refugios_usados": 26
+  },
+  "estres, pie": {
+   "islas_30_personas_o_mas": 18,
+   "fragmentos_con_gente": 36,
+   "personas_en_fragmentos": 338,
+   "personas_isla_mayor": 6053,
+   "viviendas_sin_refugio": 2272,
+   "personas_sin_refugio": 8202,
+   "personas_en_calle_cortada": 6458,
+   "personas_lejos_de_via_apta": 0,
+   "personas_encerradas_en_isla_sin_refugio": 1744,
+   "personas_sin_refugio_conjunto_B": 7705,
+   "refugios_usados": 24,
+   "personas_a_15_min_o_menos": 6756,
+   "personas_a_30_min_o_menos": 7661,
+   "personas_a_60_min_o_menos": 8553,
+   "mediana_m": 238
+  },
+  "estres, liviano": {
+   "islas_30_personas_o_mas": 21,
+   "fragmentos_con_gente": 41,
+   "personas_en_fragmentos": 312,
+   "personas_isla_mayor": 5711,
+   "viviendas_sin_refugio": 2640,
+   "personas_sin_refugio": 9074,
+   "personas_en_calle_cortada": 7036,
+   "personas_lejos_de_via_apta": 310,
+   "personas_encerradas_en_isla_sin_refugio": 1727,
+   "personas_sin_refugio_conjunto_B": 8585,
+   "refugios_usados": 24
+  },
+  "estres, emergencia": {
+   "islas_30_personas_o_mas": 18,
+   "fragmentos_con_gente": 29,
+   "personas_en_fragmentos": 316,
+   "personas_isla_mayor": 6103,
+   "viviendas_sin_refugio": 2271,
+   "personas_sin_refugio": 8140,
+   "personas_en_calle_cortada": 6273,
+   "personas_lejos_de_via_apta": 152,
+   "personas_encerradas_en_isla_sin_refugio": 1715,
+   "personas_sin_refugio_conjunto_B": 7646,
+   "refugios_usados": 24
+  }
+ },
+ "adicional_por_la_inundacion": {
+  "b_bajo, pie": 3735,
+  "b_bajo, liviano": 6238,
+  "b_bajo, emergencia": 3459,
+  "b_central, pie": 6063,
+  "b_central, liviano": 7069,
+  "b_central, emergencia": 4084,
+  "b_alto, pie": 6526,
+  "b_alto, liviano": 7342,
+  "b_alto, emergencia": 6073,
+  "obs_21nov, pie": 5155,
+  "obs_21nov, liviano": 5158,
+  "obs_21nov, emergencia": 5155,
+  "obs_21nov_posible, pie": 6069,
+  "obs_21nov_posible, liviano": 6079,
+  "obs_21nov_posible, emergencia": 6071,
+  "obs_30oct_2nov, pie": 97,
+  "obs_30oct_2nov, liviano": 88,
+  "obs_30oct_2nov, emergencia": 97,
+  "plan, pie": 7127,
+  "plan, liviano": 7795,
+  "plan, emergencia": 6199,
+  "estres, pie": 8156,
+  "estres, liviano": 8715,
+  "estres, emergencia": 7960
+ },
+ "acceso_al_colegio_cazares": {
+  "seco, pie": {
+   "personas_que_llegan": 17187,
+   "de_los_barrios_mas_golpeados": 6498,
+   "poblacion_de_esos_barrios": 6498,
+   "calles_abiertas_a_150_m": 11,
+   "de": 11,
+   "calles_abiertas_a_300_m": 20,
+   "de_300": 20
+  },
+  "seco, liviano": {
+   "personas_que_llegan": 16872,
+   "de_los_barrios_mas_golpeados": 6498,
+   "poblacion_de_esos_barrios": 6498,
+   "calles_abiertas_a_150_m": 11,
+   "de": 11,
+   "calles_abiertas_a_300_m": 20,
+   "de_300": 20
+  },
+  "seco, emergencia": {
+   "personas_que_llegan": 17051,
+   "de_los_barrios_mas_golpeados": 6498,
+   "poblacion_de_esos_barrios": 6498,
+   "calles_abiertas_a_150_m": 11,
+   "de": 11,
+   "calles_abiertas_a_300_m": 20,
+   "de_300": 20
+  },
+  "obs_21nov, pie": {
+   "personas_que_llegan": 11316,
+   "de_los_barrios_mas_golpeados": 1453,
+   "poblacion_de_esos_barrios": 6498,
+   "calles_abiertas_a_150_m": 11,
+   "de": 11,
+   "calles_abiertas_a_300_m": 20,
+   "de_300": 20
+  },
+  "obs_21nov, liviano": {
+   "personas_que_llegan": 7655,
+   "de_los_barrios_mas_golpeados": 1453,
+   "poblacion_de_esos_barrios": 6498,
+   "calles_abiertas_a_150_m": 11,
+   "de": 11,
+   "calles_abiertas_a_300_m": 20,
+   "de_300": 20
+  },
+  "obs_21nov, emergencia": {
+   "personas_que_llegan": 7655,
+   "de_los_barrios_mas_golpeados": 1453,
+   "poblacion_de_esos_barrios": 6498,
+   "calles_abiertas_a_150_m": 11,
+   "de": 11,
+   "calles_abiertas_a_300_m": 20,
+   "de_300": 20
+  },
+  "obs_21nov_posible, pie": {
+   "personas_que_llegan": 10562,
+   "de_los_barrios_mas_golpeados": 855,
+   "poblacion_de_esos_barrios": 6498,
+   "calles_abiertas_a_150_m": 6,
+   "de": 11,
+   "calles_abiertas_a_300_m": 19,
+   "de_300": 20
+  },
+  "obs_21nov_posible, liviano": {
+   "personas_que_llegan": 6975,
+   "de_los_barrios_mas_golpeados": 852,
+   "poblacion_de_esos_barrios": 6498,
+   "calles_abiertas_a_150_m": 6,
+   "de": 11,
+   "calles_abiertas_a_300_m": 19,
+   "de_300": 20
+  },
+  "obs_21nov_posible, emergencia": {
+   "personas_que_llegan": 6975,
+   "de_los_barrios_mas_golpeados": 852,
+   "poblacion_de_esos_barrios": 6498,
+   "calles_abiertas_a_150_m": 6,
+   "de": 11,
+   "calles_abiertas_a_300_m": 19,
+   "de_300": 20
+  },
+  "b_central, pie": {
+   "personas_que_llegan": 7325,
+   "de_los_barrios_mas_golpeados": 523,
+   "poblacion_de_esos_barrios": 6498,
+   "calles_abiertas_a_150_m": 7,
+   "de": 11,
+   "calles_abiertas_a_300_m": 19,
+   "de_300": 20
+  },
+  "b_central, liviano": {
+   "personas_que_llegan": 6687,
+   "de_los_barrios_mas_golpeados": 436,
+   "poblacion_de_esos_barrios": 6498,
+   "calles_abiertas_a_150_m": 2,
+   "de": 11,
+   "calles_abiertas_a_300_m": 19,
+   "de_300": 20
+  },
+  "b_central, emergencia": {
+   "personas_que_llegan": 12240,
+   "de_los_barrios_mas_golpeados": 2324,
+   "poblacion_de_esos_barrios": 6498,
+   "calles_abiertas_a_150_m": 7,
+   "de": 11,
+   "calles_abiertas_a_300_m": 19,
+   "de_300": 20
+  },
+  "plan, pie": {
+   "personas_que_llegan": 6768,
+   "de_los_barrios_mas_golpeados": 489,
+   "poblacion_de_esos_barrios": 6498,
+   "calles_abiertas_a_150_m": 7,
+   "de": 11,
+   "calles_abiertas_a_300_m": 19,
+   "de_300": 20
+  },
+  "plan, liviano": {
+   "personas_que_llegan": 5797,
+   "de_los_barrios_mas_golpeados": 436,
+   "poblacion_de_esos_barrios": 6498,
+   "calles_abiertas_a_150_m": 2,
+   "de": 11,
+   "calles_abiertas_a_300_m": 19,
+   "de_300": 20
+  },
+  "plan, emergencia": {
+   "personas_que_llegan": 7086,
+   "de_los_barrios_mas_golpeados": 1265,
+   "poblacion_de_esos_barrios": 6498,
+   "calles_abiertas_a_150_m": 7,
+   "de": 11,
+   "calles_abiertas_a_300_m": 19,
+   "de_300": 20
+  },
+  "estres, pie": {
+   "personas_que_llegan": 6053,
+   "de_los_barrios_mas_golpeados": 474,
+   "poblacion_de_esos_barrios": 6498,
+   "calles_abiertas_a_150_m": 5,
+   "de": 11,
+   "calles_abiertas_a_300_m": 18,
+   "de_300": 20
+  },
+  "estres, liviano": {
+   "personas_que_llegan": 5711,
+   "de_los_barrios_mas_golpeados": 436,
+   "poblacion_de_esos_barrios": 6498,
+   "calles_abiertas_a_150_m": 2,
+   "de": 11,
+   "calles_abiertas_a_300_m": 18,
+   "de_300": 20
+  },
+  "estres, emergencia": {
+   "personas_que_llegan": 6103,
+   "de_los_barrios_mas_golpeados": 501,
+   "poblacion_de_esos_barrios": 6498,
+   "calles_abiertas_a_150_m": 5,
+   "de": 11,
+   "calles_abiertas_a_300_m": 18,
+   "de_300": 20
+  },
+  "calles_a_300_m_con_agua_posible_o_modelada": [
+   "Delfín",
+   "Avenida Galápagos"
+  ]
+ },
+ "rutas_de_tsunami_con_agua": {
+  "agua_observada_21nov": {
+   "rutas_con_mas_de_20_m": 13,
+   "de": 63,
+   "km": 1.79,
+   "vias": [
+    "18 De Febrero",
+    "Adolfo Hanny",
+    "Charles Darwin",
+    "Cucuve",
+    "Fragata",
+    "Isla Santiago",
+    "Marchena",
+    "Seymour"
+   ]
+  },
+  "modelo_b_central_corta_a_pie": {
+   "rutas_con_mas_de_20_m": 19,
+   "de": 63,
+   "km": 3.16,
+   "vias": [
+    "18 De Febrero",
+    "Adolfo Hanny",
+    "Charles Darwin",
+    "Cucuve",
+    "Fragata",
+    "Isla Floreana",
+    "Isla Plaza",
+    "Isla Santiago",
+    "Juan Montalvo",
+    "Marchena",
+    "Matarazo",
+    "Matazarno",
+    "San Cristobal",
+    "Seymour"
+   ]
+  }
+ },
+ "duracion_observada": {
+  "lectura": "Los escenarios son el máximo: no dicen cuánto dura el corte. El 21-nov el aislamiento duró más que la crecida y el aviso llegó de noche, entre las 03:00 y las 04:40 (h087).",
+  "cierres": [
+   {
+    "lugar": "Curva Brava",
+    "fecha": "2026-11-21",
+    "desde": "05:42",
+    "hasta": "11:02",
+    "horas": 5.3,
+    "fuente": "r21, h051 (chats)"
+   },
+   {
+    "lugar": "Curva Brava",
+    "fecha": "2026-11-21",
+    "desde": "08:20",
+    "hasta": "12:10",
+    "horas": 3.8,
+    "fuente": "h051 (ECU 911)"
+   },
+   {
+    "lugar": "El Bosque",
+    "fecha": "2026-11-21",
+    "desde": "05:27",
+    "hasta": "08:03",
+    "horas": 2.6,
+    "fuente": "r24, h055"
+   },
+   {
+    "lugar": "La Unión: unas 100 personas sin acceso de autos",
+    "fecha": "2026-11-21",
+    "desde": "05:49",
+    "hasta": "después de las 18:10",
+    "horas": ">12",
+    "fuente": "r12, h060; el inicio es la hora en que el agua llega a la cancha"
+   },
+   {
+    "lugar": "Ignacio Hernández",
+    "fecha": "2026-11-21",
+    "desde": "06:29",
+    "hasta": "después de las 12:32",
+    "horas": ">6",
+    "fuente": "r10, h059"
+   },
+   {
+    "lugar": "Calle Miconia, tapada por una palizada",
+    "fecha": "2026-11-23",
+    "desde": "21-nov",
+    "hasta": "después del 23-nov a las 11:31",
+    "horas": ">48",
+    "fuente": "h062"
+   }
+  ]
+ },
+ "bloqueos_documentados": {
+  "documentados": [
+   "calles y pasajes angostos de La Cascada (h023)",
+   "escombros y palizadas: calle Miconia y pasaje 5, 23-nov (h062, h063)",
+   "maquinaria que no cabía en los pasajes, 24-nov (h064)",
+   "autos hundidos y señales dentro de La Cascada, 31-oct (crónica de Bitácora Ambiental)"
+  ],
+  "no_confirmado": "Botes bloqueados por vehículos estacionados: es un recuerdo del equipo (h072, confianza baja), sin ninguna fuente. No entra en el modelo ni justifica la clase b, que se apoya en el ancho y el giro que pide un remolque."
+ },
+ "pedidos_de_informacion": [
+  "ECU 911: cámaras y registro de llamadas del 30-31 de octubre y del 21 de noviembre (calles, horas, bloqueos)",
+  "Bomberos, Armada y Parque Nacional: partes con las rutas reales de los botes, los puntos de botadura y las horas",
+  "COE cantonal y Distrito de Educación: capacidad por refugio, llaves, y cuál de las dos sedes del Colegio Nacional Galápagos se abrió el 31-oct",
+  "GAD: plan de contingencia de 2026, ordenanza de estacionamiento y anchos de calle"
+ ],
+ "dinamica": {
+  "b_central": {
+   "personas_ruta_sigue_abierta": 11125,
+   "personas_ruta_se_corta": 6062,
+   "de_ellas_la_ruta_se_corta_antes_de_que_el_agua_llegue_a_10cm_en_la_vivienda": 4368,
+   "idem_con_la_hora_de_corte_tardia": 3840,
+   "de_ellas_la_vivienda_nunca_se_moja": 1947,
+   "si_coliseo_y_cazares_sirven": {
+    "ruta_se_corta": 4287,
+    "antes_de_ver_agua": 2577
+   },
+   "personas_sin_ruta_en_seco": 46,
+   "ultima_salida_min_respecto_a_T0": {
+    "hora_temprana": {
+     "p10": -81,
+     "p25": -4,
+     "p50": 27,
+     "p90": 47
+    },
+    "hora_tardia": {
+     "p10": -70,
+     "p25": 6,
+     "p50": 37,
+     "p90": 57
+    }
+   },
+   "tramos_cortados": 460,
+   "tramos_con_hora_aproximada": 278
+  },
+  "orden_de_corte_por_barrio_min_respecto_a_T0": {
+   "LAS ACACIAS": -80,
+   "PAMPAS COLORADAS": -80,
+   "EL MIRADOR": -20,
+   "LA CASCADA": 0,
+   "LAS ORQUIDEAS": 5,
+   "LOS CACTUS": 10,
+   "ESCALESIA": 20,
+   "LOS ARRAYANES": 40,
+   "MATAZARNOS": 40,
+   "LA UNION": 45,
+   "EL EDEN": 50,
+   "PELIKAN BAY": 50
+  },
+  "contraste_con_la_hora_del_primer_reporte_del_21nov": {
+   "barrios": [
+    "LA CASCADA",
+    "LA UNION",
+    "ESCALESIA",
+    "MATAZARNOS",
+    "LOS ARRAYANES",
+    "EL EDEN",
+    "PELIKAN BAY"
+   ],
+   "spearman": 0.76,
+   "nota": "eventos distintos (30-oct modelado, 21-nov reportado); solo compara el orden"
+  },
+  "b_alto": {
+   "personas_ruta_sigue_abierta": 10661,
+   "personas_ruta_se_corta": 6526,
+   "de_ellas_la_ruta_se_corta_antes_de_que_el_agua_llegue_a_10cm_en_la_vivienda": 4700,
+   "idem_con_la_hora_de_corte_tardia": 4021,
+   "de_ellas_la_vivienda_nunca_se_moja": 1964,
+   "si_coliseo_y_cazares_sirven": {
+    "ruta_se_corta": 4853,
+    "antes_de_ver_agua": 2889
+   },
+   "personas_sin_ruta_en_seco": 46,
+   "ultima_salida_min_respecto_a_T0": {
+    "hora_temprana": {
+     "p10": -75,
+     "p25": 0,
+     "p50": 33,
+     "p90": 54
+    },
+    "hora_tardia": {
+     "p10": -57,
+     "p25": 13,
+     "p50": 43,
+     "p90": 64
+    }
+   },
+   "tramos_cortados": 545,
+   "tramos_con_hora_aproximada": 366
+  }
+ },
+ "por_barrio": {
+  "13 DE JUNIO": {
+   "personas": 182,
+   "con_refugio_en_todas_las_pruebas": 182,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 0,
+   "sin_refugio_b_alto_pie": 0,
+   "sin_refugio_obs_21nov_pie": 0,
+   "sin_refugio_plan_pie": 0,
+   "sin_refugio_estres_pie": 0,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 0
+  },
+  "24 DE MAYO": {
+   "personas": 134,
+   "con_refugio_en_todas_las_pruebas": 134,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 0,
+   "sin_refugio_b_alto_pie": 0,
+   "sin_refugio_obs_21nov_pie": 0,
+   "sin_refugio_plan_pie": 0,
+   "sin_refugio_estres_pie": 0,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 0
+  },
+  "Bella Vista (fuera de barrios)": {
+   "personas": 1512,
+   "sin_refugio_en_todas_las_pruebas": 35,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 236,
+   "sin_refugio_b_alto_pie": 308,
+   "sin_refugio_obs_21nov_pie": 62,
+   "sin_refugio_plan_pie": 263,
+   "sin_refugio_estres_pie": 556,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 200,
+   "depende_del_escenario": 596,
+   "con_refugio_en_todas_las_pruebas": 880
+  },
+  "CENTRAL (Bellavista)": {
+   "personas": 271,
+   "depende_del_escenario": 152,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 0,
+   "sin_refugio_b_alto_pie": 0,
+   "sin_refugio_obs_21nov_pie": 74,
+   "sin_refugio_plan_pie": 74,
+   "sin_refugio_estres_pie": 103,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 0,
+   "con_refugio_en_todas_las_pruebas": 119
+  },
+  "CENTRAL (Puerto Ayora)": {
+   "personas": 246,
+   "con_refugio_en_todas_las_pruebas": 246,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 0,
+   "sin_refugio_b_alto_pie": 0,
+   "sin_refugio_obs_21nov_pie": 0,
+   "sin_refugio_plan_pie": 0,
+   "sin_refugio_estres_pie": 0,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 0
+  },
+  "CENTRAL (Santa Rosa)": {
+   "personas": 203,
+   "con_refugio_en_todas_las_pruebas": 203,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 0,
+   "sin_refugio_b_alto_pie": 0,
+   "sin_refugio_obs_21nov_pie": 0,
+   "sin_refugio_plan_pie": 0,
+   "sin_refugio_estres_pie": 0,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 0
+  },
+  "CONSEJO DE GOBIERNO": {
+   "personas": 16,
+   "depende_del_escenario": 13,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 3,
+   "sin_refugio_b_alto_pie": 3,
+   "sin_refugio_obs_21nov_pie": 0,
+   "sin_refugio_plan_pie": 3,
+   "sin_refugio_estres_pie": 3,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 3,
+   "con_refugio_en_todas_las_pruebas": 3
+  },
+  "EL BOSQUE": {
+   "personas": 264,
+   "depende_del_escenario": 264,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 27,
+   "sin_refugio_b_alto_pie": 147,
+   "sin_refugio_obs_21nov_pie": 261,
+   "sin_refugio_plan_pie": 261,
+   "sin_refugio_estres_pie": 264,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 20
+  },
+  "EL EDEN": {
+   "personas": 675,
+   "depende_del_escenario": 360,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 341,
+   "sin_refugio_b_alto_pie": 372,
+   "sin_refugio_obs_21nov_pie": 256,
+   "sin_refugio_plan_pie": 390,
+   "sin_refugio_estres_pie": 416,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 118,
+   "con_refugio_en_todas_las_pruebas": 187,
+   "sin_refugio_en_todas_las_pruebas": 129
+  },
+  "EL MIRADOR": {
+   "personas": 1238,
+   "con_refugio_en_todas_las_pruebas": 1137,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 81,
+   "sin_refugio_b_alto_pie": 81,
+   "sin_refugio_obs_21nov_pie": 0,
+   "sin_refugio_plan_pie": 81,
+   "sin_refugio_estres_pie": 81,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 16,
+   "depende_del_escenario": 102
+  },
+  "ESCALESIA": {
+   "personas": 817,
+   "sin_refugio_en_todas_las_pruebas": 347,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 568,
+   "sin_refugio_b_alto_pie": 660,
+   "sin_refugio_obs_21nov_pie": 733,
+   "sin_refugio_plan_pie": 733,
+   "sin_refugio_estres_pie": 733,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 427,
+   "depende_del_escenario": 385,
+   "con_refugio_en_todas_las_pruebas": 85
+  },
+  "GORDON WOLF": {
+   "personas": 127,
+   "depende_del_escenario": 127,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 0,
+   "sin_refugio_b_alto_pie": 0,
+   "sin_refugio_obs_21nov_pie": 48,
+   "sin_refugio_plan_pie": 48,
+   "sin_refugio_estres_pie": 127,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 0
+  },
+  "LA ALBORADA": {
+   "personas": 917,
+   "con_refugio_en_todas_las_pruebas": 914,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 0,
+   "sin_refugio_b_alto_pie": 0,
+   "sin_refugio_obs_21nov_pie": 0,
+   "sin_refugio_plan_pie": 0,
+   "sin_refugio_estres_pie": 0,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 0,
+   "depende_del_escenario": 4
+  },
+  "LA CASCADA": {
+   "personas": 1274,
+   "sin_refugio_en_todas_las_pruebas": 818,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 1274,
+   "sin_refugio_b_alto_pie": 1274,
+   "sin_refugio_obs_21nov_pie": 1274,
+   "sin_refugio_plan_pie": 1274,
+   "sin_refugio_estres_pie": 1274,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 910,
+   "depende_del_escenario": 456
+  },
+  "LA UNION": {
+   "personas": 963,
+   "depende_del_escenario": 954,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 963,
+   "sin_refugio_b_alto_pie": 963,
+   "sin_refugio_obs_21nov_pie": 330,
+   "sin_refugio_plan_pie": 963,
+   "sin_refugio_estres_pie": 963,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 903,
+   "sin_refugio_en_todas_las_pruebas": 9
+  },
+  "LAS ACACIAS": {
+   "personas": 568,
+   "depende_del_escenario": 167,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 81,
+   "sin_refugio_b_alto_pie": 81,
+   "sin_refugio_obs_21nov_pie": 0,
+   "sin_refugio_plan_pie": 81,
+   "sin_refugio_estres_pie": 81,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 48,
+   "con_refugio_en_todas_las_pruebas": 401
+  },
+  "LAS NINFAS": {
+   "personas": 313,
+   "depende_del_escenario": 57,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 44,
+   "sin_refugio_b_alto_pie": 44,
+   "sin_refugio_obs_21nov_pie": 0,
+   "sin_refugio_plan_pie": 44,
+   "sin_refugio_estres_pie": 44,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 34,
+   "con_refugio_en_todas_las_pruebas": 256
+  },
+  "LAS ORQUIDEAS": {
+   "personas": 1224,
+   "sin_refugio_en_todas_las_pruebas": 561,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 1224,
+   "sin_refugio_b_alto_pie": 1224,
+   "sin_refugio_obs_21nov_pie": 1080,
+   "sin_refugio_plan_pie": 1224,
+   "sin_refugio_estres_pie": 1224,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 953,
+   "depende_del_escenario": 663
+  },
+  "LAS PALMAS": {
+   "personas": 224,
+   "con_refugio_en_todas_las_pruebas": 224,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 0,
+   "sin_refugio_b_alto_pie": 0,
+   "sin_refugio_obs_21nov_pie": 0,
+   "sin_refugio_plan_pie": 0,
+   "sin_refugio_estres_pie": 0,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 0
+  },
+  "LOS ARRAYANES": {
+   "personas": 532,
+   "depende_del_escenario": 349,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 249,
+   "sin_refugio_b_alto_pie": 302,
+   "sin_refugio_obs_21nov_pie": 252,
+   "sin_refugio_plan_pie": 395,
+   "sin_refugio_estres_pie": 395,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 126,
+   "con_refugio_en_todas_las_pruebas": 137,
+   "sin_refugio_en_todas_las_pruebas": 46
+  },
+  "LOS CACTUS": {
+   "personas": 305,
+   "depende_del_escenario": 305,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 305,
+   "sin_refugio_b_alto_pie": 305,
+   "sin_refugio_obs_21nov_pie": 0,
+   "sin_refugio_plan_pie": 305,
+   "sin_refugio_estres_pie": 305,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 242
+  },
+  "LOS TUNELES 1": {
+   "personas": 155,
+   "con_refugio_en_todas_las_pruebas": 155,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 0,
+   "sin_refugio_b_alto_pie": 0,
+   "sin_refugio_obs_21nov_pie": 0,
+   "sin_refugio_plan_pie": 0,
+   "sin_refugio_estres_pie": 0,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 0
+  },
+  "LOS TUNELES 2": {
+   "personas": 67,
+   "con_refugio_en_todas_las_pruebas": 55,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 0,
+   "sin_refugio_b_alto_pie": 12,
+   "sin_refugio_obs_21nov_pie": 0,
+   "sin_refugio_plan_pie": 0,
+   "sin_refugio_estres_pie": 12,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 0,
+   "depende_del_escenario": 12
+  },
+  "MATAZARNOS": {
+   "personas": 649,
+   "depende_del_escenario": 422,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 531,
+   "sin_refugio_b_alto_pie": 531,
+   "sin_refugio_obs_21nov_pie": 354,
+   "sin_refugio_plan_pie": 531,
+   "sin_refugio_estres_pie": 531,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 310,
+   "sin_refugio_en_todas_las_pruebas": 114,
+   "con_refugio_en_todas_las_pruebas": 113
+  },
+  "MICONIA": {
+   "personas": 341,
+   "depende_del_escenario": 195,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 0,
+   "sin_refugio_b_alto_pie": 19,
+   "sin_refugio_obs_21nov_pie": 56,
+   "sin_refugio_plan_pie": 56,
+   "sin_refugio_estres_pie": 142,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 0,
+   "con_refugio_en_todas_las_pruebas": 147
+  },
+  "MIRAFLORES": {
+   "personas": 1355,
+   "con_refugio_en_todas_las_pruebas": 1258,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 0,
+   "sin_refugio_b_alto_pie": 0,
+   "sin_refugio_obs_21nov_pie": 0,
+   "sin_refugio_plan_pie": 0,
+   "sin_refugio_estres_pie": 0,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 0,
+   "depende_del_escenario": 97
+  },
+  "MIRAMAR": {
+   "personas": 642,
+   "depende_del_escenario": 642,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 0,
+   "sin_refugio_b_alto_pie": 54,
+   "sin_refugio_obs_21nov_pie": 216,
+   "sin_refugio_plan_pie": 216,
+   "sin_refugio_estres_pie": 642,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 0
+  },
+  "PAMPAS COLORADAS": {
+   "personas": 1180,
+   "con_refugio_en_todas_las_pruebas": 1041,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 0,
+   "sin_refugio_b_alto_pie": 0,
+   "sin_refugio_obs_21nov_pie": 0,
+   "sin_refugio_plan_pie": 0,
+   "sin_refugio_estres_pie": 65,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 0,
+   "depende_del_escenario": 139
+  },
+  "PARQUE ECOLOGICO ARTESANAL": {
+   "personas": 41,
+   "depende_del_escenario": 27,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 0,
+   "sin_refugio_b_alto_pie": 0,
+   "sin_refugio_obs_21nov_pie": 22,
+   "sin_refugio_plan_pie": 27,
+   "sin_refugio_estres_pie": 27,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 0,
+   "con_refugio_en_todas_las_pruebas": 14
+  },
+  "PELIKAN BAY": {
+   "personas": 365,
+   "sin_refugio_en_todas_las_pruebas": 39,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 103,
+   "sin_refugio_b_alto_pie": 113,
+   "sin_refugio_obs_21nov_pie": 85,
+   "sin_refugio_plan_pie": 106,
+   "sin_refugio_estres_pie": 116,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 29,
+   "con_refugio_en_todas_las_pruebas": 229,
+   "depende_del_escenario": 97
+  },
+  "PUNTA ESTRADA": {
+   "personas": 26,
+   "sin_refugio_ya_en_seco": 26,
+   "sin_refugio_seco_pie": 26,
+   "sin_refugio_b_central_pie": 26,
+   "sin_refugio_b_alto_pie": 26,
+   "sin_refugio_obs_21nov_pie": 26,
+   "sin_refugio_plan_pie": 26,
+   "sin_refugio_estres_pie": 26,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 0
+  },
+  "Puerto Ayora (fuera de barrios)": {
+   "personas": 35,
+   "sin_refugio_en_todas_las_pruebas": 34,
+   "sin_refugio_seco_pie": 1,
+   "sin_refugio_b_central_pie": 35,
+   "sin_refugio_b_alto_pie": 35,
+   "sin_refugio_obs_21nov_pie": 35,
+   "sin_refugio_plan_pie": 35,
+   "sin_refugio_estres_pie": 35,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 30,
+   "sin_refugio_ya_en_seco": 1
+  },
+  "Santa Rosa (fuera de barrios)": {
+   "personas": 226,
+   "con_refugio_en_todas_las_pruebas": 207,
+   "sin_refugio_seco_pie": 19,
+   "sin_refugio_b_central_pie": 19,
+   "sin_refugio_b_alto_pie": 19,
+   "sin_refugio_obs_21nov_pie": 19,
+   "sin_refugio_plan_pie": 19,
+   "sin_refugio_estres_pie": 19,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 0,
+   "sin_refugio_ya_en_seco": 19
+  },
+  "TOMAS DE BERLANGA": {
+   "personas": 147,
+   "con_refugio_en_todas_las_pruebas": 128,
+   "sin_refugio_seco_pie": 0,
+   "sin_refugio_b_central_pie": 0,
+   "sin_refugio_b_alto_pie": 0,
+   "sin_refugio_obs_21nov_pie": 20,
+   "sin_refugio_plan_pie": 20,
+   "sin_refugio_estres_pie": 20,
+   "ruta_se_corta_antes_de_ver_agua_b_central": 0,
+   "depende_del_escenario": 20
+  }
+ },
+ "refugios": {
+  "lectura_del_conjunto_minimo": "RF-26 (techo sin paredes) y RF-36 entran solo porque los reportes del 21-nov cierran la encañada del estadio y parten Bellavista en varias islas: dependen de ese cierre. Los demás salen también sin él.",
+  "conjunto_minimo": [
+   "RF-02",
+   "RF-03",
+   "RF-05",
+   "RF-06",
+   "RF-07",
+   "RF-16",
+   "RF-26",
+   "RF-36"
+  ],
+  "alternativas_equivalentes": {
+   "RF-02": [],
+   "RF-03": [],
+   "RF-05": [
+    "RF-17"
+   ],
+   "RF-06": [
+    "RF-18",
+    "RF-19",
+    "RF-20",
+    "RF-30",
+    "RF-37",
+    "RF-38",
+    "RF-44"
+   ],
+   "RF-07": [
+    "RF-01",
+    "RF-08",
+    "RF-09",
+    "RF-11",
+    "RF-15",
+    "RF-22",
+    "RF-23",
+    "RF-32",
+    "RF-39",
+    "RF-42",
+    "RF-43"
+   ],
+   "RF-16": [],
+   "RF-26": [],
+   "RF-36": [
+    "RF-31"
+   ]
+  },
+  "conjunto_ampliado": [
+   "RF-01",
+   "RF-02",
+   "RF-03",
+   "RF-05",
+   "RF-15",
+   "RF-16",
+   "RF-17",
+   "RF-18",
+   "RF-26",
+   "RF-31",
+   "RF-38",
+   "RF-39",
+   "RF-44"
+  ],
+  "cobertura_conjunto_minimo": {
+   "b_central": {
+    "personas_con_refugio": 12900,
+    "a_30_min": 11049
+   },
+   "b_alto": {
+    "personas_con_refugio": 12334,
+    "a_30_min": 10549
+   },
+   "obs_21nov": {
+    "personas_con_refugio": 12032,
+    "a_30_min": 10460
+   },
+   "plan": {
+    "personas_con_refugio": 10489,
+    "a_30_min": 8756
+   },
+   "estres": {
+    "personas_con_refugio": 9312,
+    "a_30_min": 7187
+   }
+  },
+  "cobertura_conjunto_ampliado": {
+   "b_central": {
+    "personas_con_refugio": 12900,
+    "a_30_min": 11652
+   },
+   "b_alto": {
+    "personas_con_refugio": 12334,
+    "a_30_min": 11192
+   },
+   "obs_21nov": {
+    "personas_con_refugio": 12032,
+    "a_30_min": 10848
+   },
+   "plan": {
+    "personas_con_refugio": 10489,
+    "a_30_min": 9359
+   },
+   "estres": {
+    "personas_con_refugio": 9340,
+    "a_30_min": 7969
+   }
+  },
+  "cobertura_todos_los_candidatos": {
+   "b_central": {
+    "personas_con_refugio": 12900,
+    "a_30_min": 11652
+   },
+   "b_alto": {
+    "personas_con_refugio": 12334,
+    "a_30_min": 11192
+   },
+   "obs_21nov": {
+    "personas_con_refugio": 12032,
+    "a_30_min": 10848
+   },
+   "plan": {
+    "personas_con_refugio": 10489,
+    "a_30_min": 9359
+   },
+   "estres": {
+    "personas_con_refugio": 9340,
+    "a_30_min": 7969
+   }
+  },
+  "situacion": {
+   "el_modelo_lo_inunda, pero funcionó en 2026": 2,
+   "sin_agua_en_los_datos": 18,
+   "sin_techo": 2,
+   "fuera_del_modelo": 8,
+   "el_modelo_lo_inunda": 5,
+   "agua_observada": 8,
+   "techo_por_confirmar": 1
+  },
+  "islas_con_un_solo_candidato": {
+   "RF-02": [
+    "b_central#3 (1776 pers.)",
+    "b_alto#2 (1673 pers.)",
+    "plan#3 (428 pers.)",
+    "estres#6 (308 pers.)"
+   ],
+   "RF-03": [
+    "b_central#4 (723 pers.)",
+    "b_alto#5 (551 pers.)",
+    "obs_21nov#2 (684 pers.)",
+    "plan#4 (394 pers.)",
+    "estres#4 (374 pers.)"
+   ],
+   "RF-16": [
+    "estres#8 (150 pers.)"
+   ],
+   "RF-26": [
+    "plan#7 (189 pers.)"
+   ]
+  },
+  "islas_sin_candidato": [
+   {
+    "escenario": "b_central",
+    "isla": 5,
+    "personas": 79,
+    "viviendas": 38,
+    "barrios": "Bella Vista (fuera de barrios) (79)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 5,
+    "ejemplos_a_revisar": "E01410 E01943 E01944 E08295 E08939"
+   },
+   {
+    "escenario": "b_central",
+    "isla": 6,
+    "personas": 37,
+    "viviendas": 21,
+    "barrios": "Bella Vista (fuera de barrios) (35); PELIKAN BAY (1)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 19,
+    "ejemplos_a_revisar": "E00008 E00009 E00010 E00011 E00012 E00013 E00093 E00095"
+   },
+   {
+    "escenario": "b_alto",
+    "isla": 6,
+    "personas": 124,
+    "viviendas": 37,
+    "barrios": "EL BOSQUE (97); Bella Vista (fuera de barrios) (27)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 0,
+    "ejemplos_a_revisar": null
+   },
+   {
+    "escenario": "b_alto",
+    "isla": 7,
+    "personas": 79,
+    "viviendas": 38,
+    "barrios": "Bella Vista (fuera de barrios) (79)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 5,
+    "ejemplos_a_revisar": "E01410 E01943 E01944 E08295 E08939"
+   },
+   {
+    "escenario": "b_alto",
+    "isla": 8,
+    "personas": 50,
+    "viviendas": 11,
+    "barrios": "ESCALESIA (50)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 0,
+    "ejemplos_a_revisar": null
+   },
+   {
+    "escenario": "b_alto",
+    "isla": 9,
+    "personas": 37,
+    "viviendas": 21,
+    "barrios": "Bella Vista (fuera de barrios) (35); PELIKAN BAY (1)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 19,
+    "ejemplos_a_revisar": "E00008 E00009 E00010 E00011 E00012 E00013 E00093 E00095"
+   },
+   {
+    "escenario": "obs_21nov",
+    "isla": 3,
+    "personas": 244,
+    "viviendas": 73,
+    "barrios": "EL BOSQUE (237); Bella Vista (fuera de barrios) (3); MIRAMAR (3)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 0,
+    "ejemplos_a_revisar": null
+   },
+   {
+    "escenario": "obs_21nov",
+    "isla": 4,
+    "personas": 237,
+    "viviendas": 53,
+    "barrios": "ESCALESIA (233); Puerto Ayora (fuera de barrios) (4)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 0,
+    "ejemplos_a_revisar": null
+   },
+   {
+    "escenario": "obs_21nov",
+    "isla": 5,
+    "personas": 73,
+    "viviendas": 50,
+    "barrios": "PELIKAN BAY (48); EL EDEN (25)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 0,
+    "ejemplos_a_revisar": null
+   },
+   {
+    "escenario": "obs_21nov",
+    "isla": 6,
+    "personas": 37,
+    "viviendas": 21,
+    "barrios": "Bella Vista (fuera de barrios) (35); PELIKAN BAY (1)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 19,
+    "ejemplos_a_revisar": "E00008 E00009 E00010 E00011 E00012 E00013 E00093 E00095"
+   },
+   {
+    "escenario": "obs_21nov",
+    "isla": 8,
+    "personas": 31,
+    "viviendas": 8,
+    "barrios": "MATAZARNOS (31)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 0,
+    "ejemplos_a_revisar": null
+   },
+   {
+    "escenario": "plan",
+    "isla": 5,
+    "personas": 346,
+    "viviendas": 75,
+    "barrios": "LA UNION (268); LAS ORQUIDEAS (78)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 2,
+    "ejemplos_a_revisar": "E04708 E04893"
+   },
+   {
+    "escenario": "plan",
+    "isla": 6,
+    "personas": 217,
+    "viviendas": 65,
+    "barrios": "EL BOSQUE (210); Bella Vista (fuera de barrios) (3); MIRAMAR (3)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 0,
+    "ejemplos_a_revisar": null
+   },
+   {
+    "escenario": "plan",
+    "isla": 8,
+    "personas": 59,
+    "viviendas": 17,
+    "barrios": "LOS ARRAYANES (59)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 1,
+    "ejemplos_a_revisar": "E05879"
+   },
+   {
+    "escenario": "plan",
+    "isla": 9,
+    "personas": 45,
+    "viviendas": 22,
+    "barrios": "Bella Vista (fuera de barrios) (45)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 2,
+    "ejemplos_a_revisar": "E01410 E08295"
+   },
+   {
+    "escenario": "plan",
+    "isla": 10,
+    "personas": 37,
+    "viviendas": 21,
+    "barrios": "Bella Vista (fuera de barrios) (35); PELIKAN BAY (1)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 19,
+    "ejemplos_a_revisar": "E00008 E00009 E00010 E00011 E00012 E00013 E00093 E00095"
+   },
+   {
+    "escenario": "estres",
+    "isla": 5,
+    "personas": 308,
+    "viviendas": 92,
+    "barrios": "MIRAMAR (261); Bella Vista (fuera de barrios) (47)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 6,
+    "ejemplos_a_revisar": "E01383 E01498 E03540 E05167 E05599 E09729"
+   },
+   {
+    "escenario": "estres",
+    "isla": 7,
+    "personas": 189,
+    "viviendas": 66,
+    "barrios": "GORDON WOLF (79); Bella Vista (fuera de barrios) (65); CENTRAL (Bellavista) (25); MICONIA (20)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 8,
+    "ejemplos_a_revisar": "E05359 E05497 E07964 E08351 E08447 E09666 E09950 E10000"
+   },
+   {
+    "escenario": "estres",
+    "isla": 9,
+    "personas": 111,
+    "viviendas": 23,
+    "barrios": "LAS ORQUIDEAS (62); LA UNION (48)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 1,
+    "ejemplos_a_revisar": "E04708"
+   },
+   {
+    "escenario": "estres",
+    "isla": 10,
+    "personas": 79,
+    "viviendas": 25,
+    "barrios": "MICONIA (42); Bella Vista (fuera de barrios) (36)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 0,
+    "ejemplos_a_revisar": null
+   },
+   {
+    "escenario": "estres",
+    "isla": 11,
+    "personas": 77,
+    "viviendas": 17,
+    "barrios": "LA UNION (77)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 0,
+    "ejemplos_a_revisar": null
+   },
+   {
+    "escenario": "estres",
+    "isla": 12,
+    "personas": 77,
+    "viviendas": 23,
+    "barrios": "EL BOSQUE (73); Bella Vista (fuera de barrios) (3)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 0,
+    "ejemplos_a_revisar": null
+   },
+   {
+    "escenario": "estres",
+    "isla": 13,
+    "personas": 60,
+    "viviendas": 18,
+    "barrios": "EL BOSQUE (60)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 0,
+    "ejemplos_a_revisar": null
+   },
+   {
+    "escenario": "estres",
+    "isla": 14,
+    "personas": 56,
+    "viviendas": 16,
+    "barrios": "LOS ARRAYANES (56)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 1,
+    "ejemplos_a_revisar": "E05879"
+   },
+   {
+    "escenario": "estres",
+    "isla": 15,
+    "personas": 53,
+    "viviendas": 28,
+    "barrios": "Bella Vista (fuera de barrios) (53)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 1,
+    "ejemplos_a_revisar": "E09945"
+   },
+   {
+    "escenario": "estres",
+    "isla": 16,
+    "personas": 45,
+    "viviendas": 22,
+    "barrios": "Bella Vista (fuera de barrios) (45)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 2,
+    "ejemplos_a_revisar": "E01410 E08295"
+   },
+   {
+    "escenario": "estres",
+    "isla": 17,
+    "personas": 35,
+    "viviendas": 20,
+    "barrios": "Bella Vista (fuera de barrios) (35)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 19,
+    "ejemplos_a_revisar": "E00008 E00009 E00010 E00011 E00012 E00013 E00093 E00095"
+   },
+   {
+    "escenario": "estres",
+    "isla": 18,
+    "personas": 35,
+    "viviendas": 8,
+    "barrios": "LA UNION (35)",
+    "motivo": "isla a pie sin ningún refugio candidato, ni contando los que el modelo inunda",
+    "edificios_de_250_m2_o_mas_sin_agua_en_los_datos": 1,
+    "ejemplos_a_revisar": "E04893"
+   }
+  ],
+  "falta": "Iglesia Divino Niño (Bellavista): refugio desde el 1-nov (48 personas en el pico, SitRep 08), sin coordenada confiable"
+ },
+ "tramos_criticos": {
+  "cuadras": 330,
+  "paso_unico_solo_con_agua": 135,
+  "con_agua": [
+   {
+    "calle": "Avenida Baltra",
+    "barrio": "PAMPAS COLORADAS",
+    "valor": 1206,
+    "m": 111,
+    "evidencia": "susceptibilidad",
+    "corta": false,
+    "solo_agua": true,
+    "seco": 0,
+    "peor_caso": "plan_liviano",
+    "plan_pie": 0,
+    "obs_pie": 0,
+    "tramos": "T04286 T04287",
+    "n_cuadras": 2,
+    "cuadra_peor": "w189095503/1",
+    "centro": [
+     -90.32222,
+     -0.74046
+    ]
+   },
+   {
+    "calle": "José Joaquín de Olmedo",
+    "barrio": "EL EDEN",
+    "valor": 547,
+    "m": 90,
+    "evidencia": "modelo 1/3",
+    "corta": false,
+    "solo_agua": true,
+    "seco": 0,
+    "peor_caso": "obs_21nov_pie",
+    "plan_pie": 339,
+    "obs_pie": 547,
+    "tramos": "T00349 T00350",
+    "n_cuadras": 1,
+    "cuadra_peor": "w45033588/1",
+    "centro": [
+     -90.3106,
+     -0.73864
+    ]
+   },
+   {
+    "calle": "(sin nombre)",
+    "barrio": "TOMAS DE BERLANGA",
+    "valor": 514,
+    "m": 2066,
+    "evidencia": "sin evidencia de agua",
+    "corta": false,
+    "solo_agua": true,
+    "seco": 0,
+    "peor_caso": "plan_liviano",
+    "plan_pie": 0,
+    "obs_pie": 0,
+    "tramos": "T03184 T03185 T03186 T03187 T03188",
+    "n_cuadras": 14,
+    "cuadra_peor": "w161849275/2",
+    "centro": [
+     -90.32156,
+     -0.70994
+    ]
+   },
+   {
+    "calle": "Avenida Galápagos",
+    "barrio": "LA UNION",
+    "valor": 357,
+    "m": 124,
+    "evidencia": "posible",
+    "corta": false,
+    "solo_agua": true,
+    "seco": 0,
+    "peor_caso": "obs_21nov_pie",
+    "plan_pie": 0,
+    "obs_pie": 357,
+    "tramos": "T04614 T04615",
+    "n_cuadras": 2,
+    "cuadra_peor": "w239157276/2",
+    "centro": [
+     -90.31688,
+     -0.73542
+    ]
+   },
+   {
+    "calle": "Avenida Padre Julio Herrera",
+    "barrio": null,
+    "valor": 347,
+    "m": 417,
+    "evidencia": "posible",
+    "corta": false,
+    "solo_agua": true,
+    "seco": 0,
+    "peor_caso": "plan_liviano",
+    "plan_pie": 0,
+    "obs_pie": 0,
+    "tramos": "T06500",
+    "n_cuadras": 7,
+    "cuadra_peor": "w524414254/3",
+    "centro": [
+     -90.3256,
+     -0.70885
+    ]
+   },
+   {
+    "calle": "Troncal Insular",
+    "barrio": null,
+    "valor": 313,
+    "m": 4390,
+    "evidencia": "sin modelo",
+    "corta": false,
+    "solo_agua": false,
+    "seco": 29,
+    "peor_caso": "plan_liviano",
+    "plan_pie": 20,
+    "obs_pie": 20,
+    "tramos": "T06357 T06358 T06359 T06360 T06361 T06362 T06363 T06364 T06365 T06366 T06367 T06368 T06369 T06370",
+    "n_cuadras": 17,
+    "cuadra_peor": "w524398255/8",
+    "centro": [
+     -90.37168,
+     -0.68135
+    ]
+   },
+   {
+    "calle": "(sin nombre)",
+    "barrio": "MIRAMAR",
+    "valor": 312,
+    "m": 250,
+    "evidencia": "posible",
+    "corta": false,
+    "solo_agua": false,
+    "seco": 28,
+    "peor_caso": "plan_liviano",
+    "plan_pie": 24,
+    "obs_pie": 24,
+    "tramos": "T01357 T01358 T01359 T01360",
+    "n_cuadras": 2,
+    "cuadra_peor": "w59860931/4",
+    "centro": [
+     -90.32687,
+     -0.71144
+    ]
+   },
+   {
+    "calle": "Vía Occidental",
+    "barrio": null,
+    "valor": 275,
+    "m": 6573,
+    "evidencia": "sin modelo",
+    "corta": false,
+    "solo_agua": true,
+    "seco": 6,
+    "peor_caso": "plan_pie",
+    "plan_pie": 275,
+    "obs_pie": 6,
+    "tramos": "T02118 T02119 T02120 T02121 T02122 T02123 T02124 T02125 T02126 T02127 T02128",
+    "n_cuadras": 21,
+    "cuadra_peor": "w68649803/22",
+    "centro": [
+     -90.35012,
+     -0.70352
+    ]
+   },
+   {
+    "calle": "Ignacio Hernández",
+    "barrio": "LA UNION",
+    "valor": 249,
+    "m": 344,
+    "evidencia": "posible + modelo 3/3",
+    "corta": true,
+    "solo_agua": false,
+    "seco": 111,
+    "peor_caso": "obs_21nov_pie",
+    "plan_pie": 0,
+    "obs_pie": 249,
+    "tramos": "T04579 T04580 T04581 T04582",
+    "n_cuadras": 2,
+    "cuadra_peor": "w239137573/2",
+    "centro": [
+     -90.31508,
+     -0.73524
+    ]
+   },
+   {
+    "calle": "José de Villamil",
+    "barrio": "EL EDEN",
+    "valor": 241,
+    "m": 367,
+    "evidencia": "sin evidencia de agua",
+    "corta": false,
+    "solo_agua": true,
+    "seco": 0,
+    "peor_caso": "plan_pie",
+    "plan_pie": 241,
+    "obs_pie": 0,
+    "tramos": "T00491 T00492",
+    "n_cuadras": 5,
+    "cuadra_peor": "w52735321/2",
+    "centro": [
+     -90.30927,
+     -0.73644
+    ]
+   }
+  ],
+  "en_seco": [
+   {
+    "calle": "Ignacio Hernández",
+    "barrio": "ESCALESIA",
+    "valor": 131,
+    "m": 746,
+    "evidencia": "observado + modelo 3/3",
+    "corta": true,
+    "solo_agua": false,
+    "seco": 131,
+    "peor_caso": null,
+    "plan_pie": 0,
+    "obs_pie": 0,
+    "tramos": "T00106 T00107 T00108 T00109 T00110",
+    "n_cuadras": 4,
+    "cuadra_peor": "w45033552/1",
+    "centro": [
+     -90.31295,
+     -0.73512
+    ]
+   },
+   {
+    "calle": "Piquero",
+    "barrio": "ESCALESIA",
+    "valor": 102,
+    "m": 240,
+    "evidencia": "observado",
+    "corta": true,
+    "solo_agua": false,
+    "seco": 102,
+    "peor_caso": "obs_21nov_pie",
+    "plan_pie": 102,
+    "obs_pie": 102,
+    "tramos": "T04546 T04547 T04548 T04549 T04550",
+    "n_cuadras": 1,
+    "cuadra_peor": "w239136131/3",
+    "centro": [
+     -90.31033,
+     -0.73516
+    ]
+   },
+   {
+    "calle": "Calle D",
+    "barrio": "LA CASCADA",
+    "valor": 93,
+    "m": 575,
+    "evidencia": "observado + modelo 3/3",
+    "corta": true,
+    "solo_agua": false,
+    "seco": 93,
+    "peor_caso": null,
+    "plan_pie": 0,
+    "obs_pie": 0,
+    "tramos": "T00070 T00071 T00072 T00073",
+    "n_cuadras": 4,
+    "cuadra_peor": "w45033540/3",
+    "centro": [
+     -90.31317,
+     -0.7339
+    ]
+   },
+   {
+    "calle": "(sin nombre)",
+    "barrio": null,
+    "valor": 88,
+    "m": 833,
+    "evidencia": "observado + modelo 3/3",
+    "corta": true,
+    "solo_agua": false,
+    "seco": 88,
+    "peor_caso": "obs_21nov_pie",
+    "plan_pie": 2,
+    "obs_pie": 88,
+    "tramos": "T00152 T00153 T00154 T00155 T00156 T00157",
+    "n_cuadras": 5,
+    "cuadra_peor": "w45033555/9",
+    "centro": [
+     -90.31998,
+     -0.70882
+    ]
+   },
+   {
+    "calle": "Pasaje 2",
+    "barrio": "LAS ORQUIDEAS",
+    "valor": 88,
+    "m": 319,
+    "evidencia": "observado + modelo 3/3",
+    "corta": true,
+    "solo_agua": false,
+    "seco": 88,
+    "peor_caso": null,
+    "plan_pie": 0,
+    "obs_pie": 0,
+    "tramos": "T12542 T12543 T12544 T12545",
+    "n_cuadras": 2,
+    "cuadra_peor": "w1533813934/1",
+    "centro": [
+     -90.31465,
+     -0.73427
+    ]
+   },
+   {
+    "calle": "Pasaje 1",
+    "barrio": "LAS ORQUIDEAS",
+    "valor": 85,
+    "m": 353,
+    "evidencia": "observado + modelo 3/3",
+    "corta": true,
+    "solo_agua": false,
+    "seco": 85,
+    "peor_caso": null,
+    "plan_pie": 0,
+    "obs_pie": 0,
+    "tramos": "T00085 T00086 T00087 T00088",
+    "n_cuadras": 2,
+    "cuadra_peor": "w45033548/2",
+    "centro": [
+     -90.31466,
+     -0.73457
+    ]
+   },
+   {
+    "calle": "Calle C",
+    "barrio": "ESCALESIA",
+    "valor": 85,
+    "m": 608,
+    "evidencia": "observado + modelo 3/3",
+    "corta": true,
+    "solo_agua": false,
+    "seco": 85,
+    "peor_caso": null,
+    "plan_pie": 0,
+    "obs_pie": 0,
+    "tramos": "T00050 T00051 T00052 T00053",
+    "n_cuadras": 4,
+    "cuadra_peor": "w45033536/1",
+    "centro": [
+     -90.31286,
+     -0.73366
+    ]
+   },
+   {
+    "calle": "Miconia",
+    "barrio": "LAS ORQUIDEAS",
+    "valor": 73,
+    "m": 330,
+    "evidencia": "observado + modelo 3/3",
+    "corta": true,
+    "solo_agua": false,
+    "seco": 73,
+    "peor_caso": null,
+    "plan_pie": 0,
+    "obs_pie": 0,
+    "tramos": "T00096 T00097 T00098 T00099",
+    "n_cuadras": 2,
+    "cuadra_peor": "w45033550/1",
+    "centro": [
+     -90.31492,
+     -0.73484
+    ]
+   },
+   {
+    "calle": "Roberto Schiess",
+    "barrio": "MIRAFLORES",
+    "valor": 68,
+    "m": 464,
+    "evidencia": "modelo 3/3",
+    "corta": true,
+    "solo_agua": false,
+    "seco": 68,
+    "peor_caso": "obs_21nov_pie",
+    "plan_pie": 68,
+    "obs_pie": 68,
+    "tramos": "T04743 T04744 T04745 T04746",
+    "n_cuadras": 4,
+    "cuadra_peor": "w239686867/2",
+    "centro": [
+     -90.31691,
+     -0.74124
+    ]
+   },
+   {
+    "calle": "(sin nombre)",
+    "barrio": "CENTRAL (Santa Rosa)",
+    "valor": 67,
+    "m": 710,
+    "evidencia": "sin modelo",
+    "corta": false,
+    "solo_agua": false,
+    "seco": 67,
+    "peor_caso": "obs_21nov_liviano",
+    "plan_pie": 8,
+    "obs_pie": 8,
+    "tramos": "T01389 T01390 T01391 T01392 T01393 T01394 T01395 T01396 T01397",
+    "n_cuadras": 3,
+    "cuadra_peor": "w64311201/1",
+    "centro": [
+     -90.41101,
+     -0.64974
+    ]
+   }
+  ],
+  "modelo_b_central_a_pie": [
+   {
+    "calle": "José de Villamil",
+    "barrio": "EL EDEN",
+    "valor": 530,
+    "m": 422,
+    "evidencia": "sin evidencia de agua",
+    "corta": false,
+    "solo_agua": true,
+    "seco": 0,
+    "peor_caso": "plan_pie",
+    "plan_pie": 241,
+    "obs_pie": 0,
+    "tramos": "T00491 T00492",
+    "n_cuadras": 6,
+    "cuadra_peor": "w52735321/2",
+    "centro": [
+     -90.30928,
+     -0.73619
+    ]
+   },
+   {
+    "calle": "Piquero",
+    "barrio": "ESCALESIA",
+    "valor": 278,
+    "m": 240,
+    "evidencia": "observado",
+    "corta": true,
+    "solo_agua": false,
+    "seco": 102,
+    "peor_caso": "obs_21nov_pie",
+    "plan_pie": 102,
+    "obs_pie": 102,
+    "tramos": "T04546 T04547 T04548 T04549 T04550",
+    "n_cuadras": 1,
+    "cuadra_peor": "w239136131/3",
+    "centro": [
+     -90.31033,
+     -0.73516
+    ]
+   },
+   {
+    "calle": "Vía Occidental",
+    "barrio": null,
+    "valor": 275,
+    "m": 3540,
+    "evidencia": "sin modelo",
+    "corta": false,
+    "solo_agua": true,
+    "seco": 6,
+    "peor_caso": "plan_pie",
+    "plan_pie": 275,
+    "obs_pie": 6,
+    "tramos": "T02118 T02119 T02120 T02121 T02122 T02123 T02124 T02125 T02126 T02127 T02128",
+    "n_cuadras": 10,
+    "cuadra_peor": "w68649803/22",
+    "centro": [
+     -90.35455,
+     -0.70317
+    ]
+   },
+   {
+    "calle": "Avenida Padre Julio Herrera",
+    "barrio": null,
+    "valor": 272,
+    "m": 144,
+    "evidencia": "posible",
+    "corta": false,
+    "solo_agua": false,
+    "seco": 0,
+    "peor_caso": "plan_pie",
+    "plan_pie": 9,
+    "obs_pie": 0,
+    "tramos": "T06263 T06264 T06265",
+    "n_cuadras": 1,
+    "cuadra_peor": "w524343844/2",
+    "centro": [
+     -90.32548,
+     -0.70655
+    ]
+   },
+   {
+    "calle": "(sin nombre)",
+    "barrio": "LAS PALMAS",
+    "valor": 88,
+    "m": 1165,
+    "evidencia": "sin evidencia de agua",
+    "corta": false,
+    "solo_agua": true,
+    "seco": 2,
+    "peor_caso": "plan_pie",
+    "plan_pie": 88,
+    "obs_pie": 2,
+    "tramos": "T00160 T00161 T00162 T00163 T00164",
+    "n_cuadras": 7,
+    "cuadra_peor": "w45033556/3",
+    "centro": [
+     -90.3233,
+     -0.69877
+    ]
+   },
+   {
+    "calle": "Vía Occidental",
+    "barrio": null,
+    "valor": 82,
+    "m": 1765,
+    "evidencia": "sin modelo",
+    "corta": false,
+    "solo_agua": true,
+    "seco": 8,
+    "peor_caso": "plan_pie",
+    "plan_pie": 82,
+    "obs_pie": 8,
+    "tramos": "T02022 T02023 T02024 T02025 T02026 T02027 T02028 T02029 T02030 T02031 T02032 T02033 T02034 T02035 T02036",
+    "n_cuadras": 3,
+    "cuadra_peor": "w68649803/5",
+    "centro": [
+     -90.34372,
+     -0.70503
+    ]
+   },
+   {
+    "calle": "Scalesia",
+    "barrio": "ESCALESIA",
+    "valor": 77,
+    "m": 114,
+    "evidencia": "observado + modelo 2/3",
+    "corta": true,
+    "solo_agua": false,
+    "seco": 0,
+    "peor_caso": null,
+    "plan_pie": 0,
+    "obs_pie": 0,
+    "tramos": "T04596",
+    "n_cuadras": 2,
+    "cuadra_peor": "w239137581/3",
+    "centro": [
+     -90.3113,
+     -0.73564
+    ]
+   },
+   {
+    "calle": "Roberto Schiess",
+    "barrio": "MIRAFLORES",
+    "valor": 68,
+    "m": 464,
+    "evidencia": "modelo 3/3",
+    "corta": true,
+    "solo_agua": false,
+    "seco": 68,
+    "peor_caso": "obs_21nov_pie",
+    "plan_pie": 68,
+    "obs_pie": 68,
+    "tramos": "T04743 T04744 T04745 T04746",
+    "n_cuadras": 4,
+    "cuadra_peor": "w239686867/2",
+    "centro": [
+     -90.31691,
+     -0.74124
+    ]
+   },
+   {
+    "calle": "Juan León Mera",
+    "barrio": "MIRAFLORES",
+    "valor": 66,
+    "m": 155,
+    "evidencia": "sin evidencia de agua",
+    "corta": false,
+    "solo_agua": false,
+    "seco": 66,
+    "peor_caso": "obs_21nov_pie",
+    "plan_pie": 66,
+    "obs_pie": 66,
+    "tramos": "T10563 T10564 T10565 T10566",
+    "n_cuadras": 1,
+    "cuadra_peor": "w1396060200/1",
+    "centro": [
+     -90.31499,
+     -0.73909
+    ]
+   },
+   {
+    "calle": "José Joaquín de Olmedo",
+    "barrio": "MIRAFLORES",
+    "valor": 61,
+    "m": 221,
+    "evidencia": "sin evidencia de agua",
+    "corta": false,
+    "solo_agua": false,
+    "seco": 61,
+    "peor_caso": "obs_21nov_pie",
+    "plan_pie": 61,
+    "obs_pie": 61,
+    "tramos": "T00362 T00363 T00364",
+    "n_cuadras": 2,
+    "cuadra_peor": "w45033588/6",
+    "centro": [
+     -90.31638,
+     -0.7394
+    ]
+   }
+  ],
+  "hospital_en_seco": [
+   {
+    "calle": "Avenida Padre Julio Herrera",
+    "barrio": null,
+    "valor": 4345,
+    "m": 1476,
+    "evidencia": "susceptibilidad",
+    "corta": false,
+    "tramos": "T00554 T00555 T00556 T00557 T00558 T00559 T00560 T00561 T00562 T00563 T00564 T00565 T00566 T00567 T00568 T00569 T00570 T00571 T00572 T00573 T00574 T00575 T00576 T00577 T00578 T00579 T00580 T00581 T00582 T00583",
+    "n_cuadras": 1,
+    "cuadra_peor": "w52959531/4",
+    "centro": [
+     -90.32696,
+     -0.72412
+    ]
+   },
+   {
+    "calle": "Troncal Insular",
+    "barrio": null,
+    "valor": 598,
+    "m": 6992,
+    "evidencia": "sin modelo",
+    "corta": false,
+    "tramos": "T03852 T03853",
+    "n_cuadras": 29,
+    "cuadra_peor": "w164559888/10",
+    "centro": [
+     -90.3807,
+     -0.67471
+    ]
+   },
+   {
+    "calle": "Ignacio Hernández",
+    "barrio": "ESCALESIA",
+    "valor": 131,
+    "m": 746,
+    "evidencia": "observado + modelo 3/3",
+    "corta": true,
+    "tramos": "T00106 T00107 T00108 T00109 T00110",
+    "n_cuadras": 4,
+    "cuadra_peor": "w45033552/1",
+    "centro": [
+     -90.31295,
+     -0.73512
+    ]
+   },
+   {
+    "calle": "Piquero",
+    "barrio": "ESCALESIA",
+    "valor": 102,
+    "m": 240,
+    "evidencia": "observado",
+    "corta": true,
+    "tramos": "T04546 T04547 T04548 T04549 T04550",
+    "n_cuadras": 1,
+    "cuadra_peor": "w239136131/3",
+    "centro": [
+     -90.31033,
+     -0.73516
+    ]
+   },
+   {
+    "calle": "Vía Playa El Garrapatero",
+    "barrio": null,
+    "valor": 100,
+    "m": 1410,
+    "evidencia": "susceptibilidad",
+    "corta": false,
+    "tramos": "T01033 T01034 T01035",
+    "n_cuadras": 7,
+    "cuadra_peor": "w55412337/3",
+    "centro": [
+     -90.27138,
+     -0.6696
+    ]
+   }
+  ],
+  "hospital_obs_21nov": [
+   {
+    "calle": "Avenida Galápagos",
+    "barrio": "LA UNION",
+    "valor": 357,
+    "m": 124,
+    "evidencia": "posible",
+    "corta": false,
+    "tramos": "T04614 T04615",
+    "n_cuadras": 2,
+    "cuadra_peor": "w239157276/2",
+    "centro": [
+     -90.31688,
+     -0.73542
+    ]
+   },
+   {
+    "calle": "Ignacio Hernández",
+    "barrio": "LA UNION",
+    "valor": 249,
+    "m": 344,
+    "evidencia": "posible + modelo 3/3",
+    "corta": true,
+    "tramos": "T04579 T04580 T04581 T04582",
+    "n_cuadras": 2,
+    "cuadra_peor": "w239137573/2",
+    "centro": [
+     -90.31508,
+     -0.73524
+    ]
+   },
+   {
+    "calle": "Roberto Schiess",
+    "barrio": "MIRAFLORES",
+    "valor": 68,
+    "m": 464,
+    "evidencia": "modelo 3/3",
+    "corta": true,
+    "tramos": "T04743 T04744 T04745 T04746",
+    "n_cuadras": 4,
+    "cuadra_peor": "w239686867/2",
+    "centro": [
+     -90.31691,
+     -0.74124
+    ]
+   },
+   {
+    "calle": "Juan León Mera",
+    "barrio": "MIRAFLORES",
+    "valor": 66,
+    "m": 155,
+    "evidencia": "sin evidencia de agua",
+    "corta": false,
+    "tramos": "T10563 T10564 T10565 T10566",
+    "n_cuadras": 1,
+    "cuadra_peor": "w1396060200/1",
+    "centro": [
+     -90.31499,
+     -0.73909
+    ]
+   },
+   {
+    "calle": "Avenida Padre Julio Herrera",
+    "barrio": null,
+    "valor": 65,
+    "m": 1740,
+    "evidencia": "susceptibilidad",
+    "corta": false,
+    "tramos": "T00554 T00555 T00556 T00557 T00558 T00559 T00560 T00561 T00562 T00563 T00564 T00565 T00566 T00567 T00568 T00569 T00570 T00571 T00572 T00573 T00574 T00575 T00576 T00577 T00578 T00579 T00580 T00581 T00582 T00583",
+    "n_cuadras": 2,
+    "cuadra_peor": "w52959531/4",
+    "centro": [
+     -90.32683,
+     -0.72297
+    ]
+   }
+  ],
+  "hospital_plan": [
+   {
+    "calle": "San Cristóbal",
+    "barrio": "MATAZARNOS",
+    "valor": 841,
+    "m": 218,
+    "evidencia": "modelo 3/3",
+    "corta": true,
+    "tramos": "T03334",
+    "n_cuadras": 4,
+    "cuadra_peor": "w164478064/1",
+    "centro": [
+     -90.31462,
+     -0.73994
+    ]
+   },
+   {
+    "calle": "Isla Santiago",
+    "barrio": "LA UNION",
+    "valor": 494,
+    "m": 276,
+    "evidencia": "sin evidencia de agua",
+    "corta": false,
+    "tramos": "T03330 T03331",
+    "n_cuadras": 3,
+    "cuadra_peor": "w164478063/4",
+    "centro": [
+     -90.31587,
+     -0.7368
+    ]
+   },
+   {
+    "calle": "Avenida Galápagos",
+    "barrio": "LA UNION",
+    "valor": 218,
+    "m": 124,
+    "evidencia": "posible",
+    "corta": false,
+    "tramos": "T04614 T04615",
+    "n_cuadras": 2,
+    "cuadra_peor": "w239157276/2",
+    "centro": [
+     -90.31688,
+     -0.73542
+    ]
+   },
+   {
+    "calle": "Ignacio Hernández",
+    "barrio": "LA UNION",
+    "valor": 111,
+    "m": 191,
+    "evidencia": "posible + modelo 3/3",
+    "corta": true,
+    "tramos": "T04579 T04580 T04581 T04582",
+    "n_cuadras": 1,
+    "cuadra_peor": "w239137573/2",
+    "centro": [
+     -90.31575,
+     -0.7351
+    ]
+   },
+   {
+    "calle": "Roberto Schiess",
+    "barrio": "MIRAFLORES",
+    "valor": 68,
+    "m": 464,
+    "evidencia": "modelo 3/3",
+    "corta": true,
+    "tramos": "T04743 T04744 T04745 T04746",
+    "n_cuadras": 4,
+    "cuadra_peor": "w239686867/2",
+    "centro": [
+     -90.31691,
+     -0.74124
+    ]
+   }
+  ],
+  "desvio_plan_pie": [
+   {
+    "calle": "(sin nombre)",
+    "barrio": "TOMAS DE BERLANGA",
+    "valor": 2319,
+    "m": 847,
+    "evidencia": "sin evidencia de agua",
+    "corta": false,
+    "solo_agua": true,
+    "seco": 0,
+    "peor_caso": "plan_liviano",
+    "plan_pie": 0,
+    "obs_pie": 0,
+    "tramos": "T03184 T03185 T03186 T03187 T03188",
+    "n_cuadras": 8,
+    "cuadra_peor": "w161849275/2",
+    "centro": [
+     -90.3219,
+     -0.70935
+    ]
+   },
+   {
+    "calle": "Vía Playa El Garrapatero",
+    "barrio": "LOS TUNELES 1",
+    "valor": 1433,
+    "m": 640,
+    "evidencia": "sin evidencia de agua",
+    "corta": false,
+    "solo_agua": true,
+    "seco": 0,
+    "peor_caso": "plan_liviano",
+    "plan_pie": 0,
+    "obs_pie": 0,
+    "tramos": "T00239 T00240",
+    "n_cuadras": 6,
+    "cuadra_peor": "w45033561/3",
+    "centro": [
+     -90.32034,
+     -0.69442
+    ]
+   },
+   {
+    "calle": "Vía Playa El Garrapatero",
+    "barrio": null,
+    "valor": 1182,
+    "m": 3495,
+    "evidencia": "susceptibilidad",
+    "corta": false,
+    "solo_agua": true,
+    "seco": 4,
+    "peor_caso": "plan_liviano",
+    "plan_pie": 4,
+    "obs_pie": 4,
+    "tramos": "T01033 T01034 T01035",
+    "n_cuadras": 16,
+    "cuadra_peor": "w55412337/3",
+    "centro": [
+     -90.28455,
+     -0.676
+    ]
+   },
+   {
+    "calle": "(sin nombre)",
+    "barrio": "CENTRAL (Santa Rosa)",
+    "valor": 396,
+    "m": 1212,
+    "evidencia": "sin modelo",
+    "corta": false,
+    "solo_agua": false,
+    "seco": 67,
+    "peor_caso": "obs_21nov_liviano",
+    "plan_pie": 8,
+    "obs_pie": 8,
+    "tramos": "T01389 T01390 T01391 T01392 T01393 T01394 T01395 T01396 T01397",
+    "n_cuadras": 5,
+    "cuadra_peor": "w64311201/1",
+    "centro": [
+     -90.41292,
+     -0.64853
+    ]
+   },
+   {
+    "calle": "Vía El Cascajo",
+    "barrio": null,
+    "valor": 353,
+    "m": 2536,
+    "evidencia": "sin modelo",
+    "corta": false,
+    "solo_agua": true,
+    "seco": 13,
+    "peor_caso": "plan_liviano",
+    "plan_pie": 13,
+    "obs_pie": 13,
+    "tramos": "T03272 T03273 T03274 T03275 T03276 T03277 T03278 T03279 T03280 T03281 T03282",
+    "n_cuadras": 6,
+    "cuadra_peor": "w161849282/5",
+    "centro": [
+     -90.28017,
+     -0.66094
+    ]
+   }
+  ],
+  "desvio_seco_pie": [
+   {
+    "calle": "Vía Playa El Garrapatero",
+    "barrio": "LOS TUNELES 1",
+    "valor": 1192,
+    "m": 640,
+    "evidencia": "sin evidencia de agua",
+    "corta": false,
+    "solo_agua": true,
+    "seco": 0,
+    "peor_caso": "plan_liviano",
+    "plan_pie": 0,
+    "obs_pie": 0,
+    "tramos": "T00239 T00240",
+    "n_cuadras": 6,
+    "cuadra_peor": "w45033561/3",
+    "centro": [
+     -90.32034,
+     -0.69442
+    ]
+   },
+   {
+    "calle": "(sin nombre)",
+    "barrio": "TOMAS DE BERLANGA",
+    "valor": 964,
+    "m": 1438,
+    "evidencia": "sin evidencia de agua",
+    "corta": false,
+    "solo_agua": true,
+    "seco": 0,
+    "peor_caso": "plan_liviano",
+    "plan_pie": 0,
+    "obs_pie": 0,
+    "tramos": "T03184 T03185 T03186 T03187 T03188",
+    "n_cuadras": 10,
+    "cuadra_peor": "w161849275/2",
+    "centro": [
+     -90.32252,
+     -0.71046
+    ]
+   },
+   {
+    "calle": "Vía Playa El Garrapatero",
+    "barrio": null,
+    "valor": 819,
+    "m": 2431,
+    "evidencia": "susceptibilidad",
+    "corta": false,
+    "solo_agua": true,
+    "seco": 4,
+    "peor_caso": "plan_liviano",
+    "plan_pie": 4,
+    "obs_pie": 4,
+    "tramos": "T01033 T01034 T01035",
+    "n_cuadras": 14,
+    "cuadra_peor": "w55412337/3",
+    "centro": [
+     -90.28054,
+     -0.67383
+    ]
+   },
+   {
+    "calle": "(sin nombre)",
+    "barrio": "CENTRAL (Bellavista)",
+    "valor": 417,
+    "m": 1301,
+    "evidencia": "modelo 2/3",
+    "corta": true,
+    "solo_agua": false,
+    "seco": 38,
+    "peor_caso": "obs_21nov_liviano",
+    "plan_pie": 17,
+    "obs_pie": 0,
+    "tramos": "T07172 T07173",
+    "n_cuadras": 5,
+    "cuadra_peor": "w702335522/1",
+    "centro": [
+     -90.32398,
+     -0.68804
+    ]
+   },
+   {
+    "calle": "(sin nombre)",
+    "barrio": "CENTRAL (Santa Rosa)",
+    "valor": 396,
+    "m": 1212,
+    "evidencia": "sin modelo",
+    "corta": false,
+    "solo_agua": false,
+    "seco": 67,
+    "peor_caso": "obs_21nov_liviano",
+    "plan_pie": 8,
+    "obs_pie": 8,
+    "tramos": "T01389 T01390 T01391 T01392 T01393 T01394 T01395 T01396 T01397",
+    "n_cuadras": 5,
+    "cuadra_peor": "w64311201/1",
+    "centro": [
+     -90.41292,
+     -0.64853
+    ]
+   }
+  ]
+ },
+ "calles_libres": {
+  "km_unicos": 50.31,
+  "a": {
+   "km": 27.19,
+   "km_casco": 11.37,
+   "km_prioridad_1": 17.8,
+   "km_que_siguen_abiertos_en_estres": 25.76,
+   "calles_casco": {
+    "(sin nombre) [Tomas De Berlanga]": 943,
+    "Calle 13 [El Mirador]": 557,
+    "(sin nombre) [Miramar]": 451,
+    "(sin nombre) [Las Palmas]": 393,
+    "Calle C [El Mirador]": 357,
+    "Vía Playa El Garrapatero [Los Tuneles 1]": 355,
+    "Avenida Baltra [Pampas Coloradas]": 346,
+    "Isla Isabela [Pampas Coloradas]": 339,
+    "Avenida Padre Julio Herrera [El Mirador]": 331,
+    "(sin nombre) [13 De Junio]": 310,
+    "(sin nombre) [Gordon Wolf]": 304,
+    "Calle D [El Mirador]": 275,
+    "(sin nombre) [Central (Bellavista)]": 270,
+    "José de Villamil [Los Arrayanes]": 261,
+    "Roberto Schiess [Miraflores]": 257,
+    "Delfín [El Mirador]": 252,
+    "Troncal Insular [Central (Bellavista)]": 249,
+    "Calle 16 [El Mirador]": 244,
+    "José Joaquín de Olmedo [El Eden]": 206,
+    "(sin nombre) [El Mirador]": 199,
+    "Avenida Galápagos [La Union]": 194,
+    "Piquero [Escalesia]": 192,
+    "Petrel [Pampas Coloradas]": 191,
+    "Avenida Baltra [El Mirador]": 187,
+    "Calle G [El Mirador]": 166
+   },
+   "calles_casco_prioridad_1": {
+    "(sin nombre) [Tomas De Berlanga]": 625,
+    "(sin nombre) [Gordon Wolf]": 304,
+    "José de Villamil [Los Arrayanes]": 261,
+    "(sin nombre) [Miramar]": 250,
+    "Piquero [Escalesia]": 192,
+    "Troncal Insular [Central (Bellavista)]": 157,
+    "Juan León Mera [Miraflores]": 155,
+    "Roberto Schiess [Miraflores]": 153,
+    "Ignacio Hernández [La Union]": 143,
+    "Avenida Galápagos [La Union]": 124,
+    "José Joaquín de Olmedo [Miraflores]": 121,
+    "Vía Playa El Garrapatero [Los Tuneles 1]": 119,
+    "Avenida Baltra [Pampas Coloradas]": 111,
+    "José Joaquín de Olmedo [Pampas Coloradas]": 100,
+    "José Joaquín de Olmedo [El Eden]": 90,
+    "José de Villamil [El Eden]": 71,
+    "Karl Angermeyer [Los Arrayanes]": 47,
+    "(sin nombre) [Central (Santa Rosa)]": 45,
+    "(sin nombre) [Las Palmas]": 44,
+    "Troncal Insular [Gordon Wolf]": 41,
+    "Avenida Padre Julio Herrera [Tomas De Berlanga]": 39
+   }
+  },
+  "b": {
+   "km": 4.39,
+   "km_casco": 4.39,
+   "km_que_siguen_abiertos_en_estres": 3.98,
+   "calles_casco": {
+    "Avenida Baltra [Pampas Coloradas]": 406,
+    "Avenida Baltra [Central (Puerto Ayora)]": 377,
+    "Avenida Charles Darwin [Pelikan Bay]": 350,
+    "Isla Floreana [El Eden]": 349,
+    "Avenida Charles Darwin [Central (Puerto Ayora)]": 337,
+    "San Cristóbal [Miraflores]": 258,
+    "San Cristóbal [Las Acacias]": 251,
+    "Isla Santiago [Los Cactus]": 210,
+    "Avenida Baltra [Las Acacias]": 189,
+    "Avenida Baltra [La Alborada]": 172,
+    "Isla Floreana [Pelikan Bay]": 153,
+    "Isla Santiago [La Union]": 150,
+    "Ignacio Hernández [La Union]": 143,
+    "Avenida Galápagos [La Union]": 124,
+    "Roberto Schiess [Las Acacias]": 116,
+    "Isla Floreana [Matazarnos]": 109,
+    "San Cristóbal [Matazarnos]": 98,
+    "18 de Febrero [El Eden]": 84,
+    "San Cristóbal [La Alborada]": 79,
+    "San Cristóbal [Los Cactus]": 78,
+    "18 de Febrero [Las Acacias]": 78,
+    "(sin nombre) [Central (Puerto Ayora)]": 77,
+    "San Cristóbal [La Union]": 71,
+    "Española [La Union]": 66,
+    "Avenida Baltra [Consejo De Gobierno]": 30
+   }
+  },
+  "c": {
+   "km": 21.44,
+   "km_observado": 9.57,
+   "km_gad": 0.95,
+   "km_solo_modelo": 10.93,
+   "calles_observadas": {
+    "Calle D [La Cascada]": 451,
+    "Calle C [La Cascada]": 439,
+    "Calle B [La Cascada]": 429,
+    "Ignacio Hernández [Escalesia]": 402,
+    "Miconia [Las Orquideas]": 387,
+    "Fragata [El Eden]": 384,
+    "Seymour [El Eden]": 375,
+    "Pasaje 1 [Las Orquideas]": 353,
+    "Pasaje 2 [Las Orquideas]": 320,
+    "Seymour [Matazarnos]": 301,
+    "Calle E [Las Orquideas]": 284,
+    "Petrel [El Eden]": 221,
+    "Piquero [Escalesia]": 206,
+    "Calle E [Escalesia]": 204,
+    "Isla Santiago [Los Arrayanes]": 188,
+    "Isla Duncán [La Union]": 188,
+    "Marchena [Las Orquideas]": 174,
+    "Marchena [Los Arrayanes]": 172,
+    "Piquero [La Union]": 168,
+    "Cormorán [La Union]": 168,
+    "Seymour [Pelikan Bay]": 166,
+    "Avenida Galápagos [Las Orquideas]": 162,
+    "Arrayanes [Los Arrayanes]": 158,
+    "Cormorán [Los Arrayanes]": 153,
+    "Isla Duncán [Las Orquideas]": 151
+   },
+   "calles_solo_modelo": {
+    "(sin nombre) [Los Cactus]": 467,
+    "(sin nombre) [El Bosque]": 416,
+    "(sin nombre) [Miramar]": 402,
+    "Avenida Charles Darwin [Pelikan Bay]": 383,
+    "(sin nombre) [Consejo De Gobierno]": 268,
+    "(sin nombre) [Miconia]": 266,
+    "Avenida Galápagos [Pampas Coloradas]": 260,
+    "Calle N [El Mirador]": 255,
+    "Karl Angermeyer [Los Arrayanes]": 205,
+    "Marchena [Pelikan Bay]": 195,
+    "Española [Miraflores]": 189,
+    "Islas Plaza [Las Acacias]": 179,
+    "Marchena [El Eden]": 173,
+    "Delfín [El Mirador]": 171,
+    "Ignacio Hernández [La Union]": 163,
+    "(sin nombre) [Los Tuneles 2]": 160,
+    "(sin nombre) [Pampas Coloradas]": 152,
+    "Calle M [El Mirador]": 147,
+    "Petrel [Pampas Coloradas]": 146,
+    "Juan Montalvo [Las Ninfas]": 143,
+    "Calle 7 [El Mirador]": 143,
+    "(sin nombre) [Pelikan Bay]": 143,
+    "Pinzon [Los Cactus]": 142,
+    "Scalesia [Los Arrayanes]": 140,
+    "José Joaquín de Olmedo [El Eden]": 138
+   }
+  },
+  "km_con_ancho_supuesto": 25.85
+ },
+ "botes": {
+  "nodos_alcanzables_en_plan_desde_cada_base": {
+   "MUELLE": 1089,
+   "ARMADA": 1089,
+   "BOMBEROS": 1089,
+   "PNG": 56
+  },
+  "zonas": [
+   {
+    "zona": 1,
+    "personas": 5076,
+    "viviendas": 1211,
+    "barrios": "LA CASCADA (252); LAS ORQUIDEAS (242); ESCALESIA (196); EL EDEN (141); MATAZARNOS (111); LA UNION (100)",
+    "puntos_de_botadura": 3
+   }
+  ],
+  "puntos": [
+   {
+    "id": "BOT-1A",
+    "zona": 1,
+    "calle_seca": "Piquero",
+    "calle_con_agua": "San Cristóbal; Piquero",
+    "barrio": "LA UNION",
+    "personas_mas_cercanas": 2504,
+    "distancia_media_m": 258,
+    "dist_desde_muelle_m": 1552,
+    "dist_desde_armada_m": 1463,
+    "dist_desde_bomberos_m": 1479,
+    "dist_desde_png_m": null,
+    "velocidad_max_modelada_ms": 0.67,
+    "corriente_fuerte": false,
+    "calado_modelado_en_la_calle_con_agua_m": 1.41,
+    "agua_observada": true,
+    "remolque": "si",
+    "comprobar_en_campo": "ancho y giro de camión con remolque; pendiente de la botadura; tendido eléctrico; objetos hundidos; el borde se mueve con el nivel del agua",
+    "centro": [
+     -90.31365,
+     -0.73599
+    ]
+   },
+   {
+    "id": "BOT-1B",
+    "zona": 1,
+    "calle_seca": "Ignacio Hernández",
+    "calle_con_agua": "Ignacio Hernández",
+    "barrio": "LA UNION",
+    "personas_mas_cercanas": 2197,
+    "distancia_media_m": 162,
+    "dist_desde_muelle_m": 2132,
+    "dist_desde_armada_m": 2044,
+    "dist_desde_bomberos_m": 2059,
+    "dist_desde_png_m": null,
+    "velocidad_max_modelada_ms": 0.29,
+    "corriente_fuerte": false,
+    "calado_modelado_en_la_calle_con_agua_m": 0.9,
+    "agua_observada": false,
+    "remolque": "si",
+    "comprobar_en_campo": "ancho y giro de camión con remolque; pendiente de la botadura; tendido eléctrico; objetos hundidos; el borde se mueve con el nivel del agua",
+    "centro": [
+     -90.31533,
+     -0.73519
+    ]
+   },
+   {
+    "id": "BOT-1C",
+    "zona": 1,
+    "calle_seca": "18 de Febrero",
+    "calle_con_agua": "18 de Febrero",
+    "barrio": "EL EDEN",
+    "personas_mas_cercanas": 374,
+    "distancia_media_m": 169,
+    "dist_desde_muelle_m": 1019,
+    "dist_desde_armada_m": 908,
+    "dist_desde_bomberos_m": 1113,
+    "dist_desde_png_m": null,
+    "velocidad_max_modelada_ms": 0.84,
+    "corriente_fuerte": false,
+    "calado_modelado_en_la_calle_con_agua_m": 0.75,
+    "agua_observada": false,
+    "remolque": "si",
+    "comprobar_en_campo": "ancho y giro de camión con remolque; pendiente de la botadura; tendido eléctrico; objetos hundidos; el borde se mueve con el nivel del agua",
+    "centro": [
+     -90.31252,
+     -0.74135
+    ]
+   }
+  ],
+  "historico": "31-oct: un camión del Parque llevó un zodiac del muelle a una tienda junto a la escuela Loma Linda (llegó entre 01:15 y 01:20). Crónica de Bitácora Ambiental con testigos; sin coordenada"
+ },
+ "robustez_a_pie": {
+  "sin_refugio_ya_en_seco": 46,
+  "sin_refugio_en_todas_las_pruebas": 2132,
+  "con_refugio_en_todas_las_pruebas": 8453,
+  "depende_del_escenario": 6601,
+  "pruebas": 26
+ },
+ "pares_unidos": {
+  "El Edén ↔ RF-01 Colegio Cázares": {
+   "seco, pie": "unidos en 1 de 1",
+   "b_bajo, pie": "unidos en 0 de 5",
+   "b_central, pie": "unidos en 0 de 5",
+   "b_alto, pie": "unidos en 0 de 5",
+   "obs_21nov, pie": "unidos en 0 de 1",
+   "obs_21nov_posible, pie": "unidos en 0 de 1",
+   "obs_30oct_2nov, pie": "unidos en 1 de 1",
+   "plan, pie": "unidos en 0 de 5",
+   "estres, pie": "unidos en 0 de 5",
+   "seco, liviano": "unidos en 1 de 1",
+   "b_bajo, liviano": "unidos en 0 de 6",
+   "b_central, liviano": "unidos en 0 de 6",
+   "b_alto, liviano": "unidos en 0 de 6",
+   "obs_21nov, liviano": "unidos en 0 de 1",
+   "obs_21nov_posible, liviano": "unidos en 0 de 1",
+   "obs_30oct_2nov, liviano": "unidos en 1 de 1",
+   "plan, liviano": "unidos en 0 de 6",
+   "estres, liviano": "unidos en 0 de 6",
+   "seco, emergencia": "unidos en 1 de 1",
+   "b_bajo, emergencia": "unidos en 0 de 6",
+   "b_central, emergencia": "unidos en 0 de 6",
+   "b_alto, emergencia": "unidos en 0 de 6",
+   "obs_21nov, emergencia": "unidos en 0 de 1",
+   "obs_21nov_posible, emergencia": "unidos en 0 de 1",
+   "obs_30oct_2nov, emergencia": "unidos en 1 de 1",
+   "plan, emergencia": "unidos en 0 de 6",
+   "estres, emergencia": "unidos en 0 de 6"
+  },
+  "Pelican Bay ↔ RF-01 Colegio Cázares": {
+   "seco, pie": "unidos en 1 de 1",
+   "b_bajo, pie": "unidos en 3 de 5",
+   "b_central, pie": "unidos en 0 de 5",
+   "b_alto, pie": "unidos en 0 de 5",
+   "obs_21nov, pie": "unidos en 0 de 1",
+   "obs_21nov_posible, pie": "unidos en 0 de 1",
+   "obs_30oct_2nov, pie": "unidos en 1 de 1",
+   "plan, pie": "unidos en 0 de 5",
+   "estres, pie": "unidos en 0 de 5",
+   "seco, liviano": "unidos en 1 de 1",
+   "b_bajo, liviano": "unidos en 1 de 6",
+   "b_central, liviano": "unidos en 0 de 6",
+   "b_alto, liviano": "unidos en 0 de 6",
+   "obs_21nov, liviano": "unidos en 0 de 1",
+   "obs_21nov_posible, liviano": "unidos en 0 de 1",
+   "obs_30oct_2nov, liviano": "unidos en 1 de 1",
+   "plan, liviano": "unidos en 0 de 6",
+   "estres, liviano": "unidos en 0 de 6",
+   "seco, emergencia": "unidos en 1 de 1",
+   "b_bajo, emergencia": "unidos en 5 de 6",
+   "b_central, emergencia": "unidos en 0 de 6",
+   "b_alto, emergencia": "unidos en 0 de 6",
+   "obs_21nov, emergencia": "unidos en 0 de 1",
+   "obs_21nov_posible, emergencia": "unidos en 0 de 1",
+   "obs_30oct_2nov, emergencia": "unidos en 1 de 1",
+   "plan, emergencia": "unidos en 0 de 6",
+   "estres, emergencia": "unidos en 0 de 6"
+  },
+  "Centro ↔ RF-01 Colegio Cázares": {
+   "seco, pie": "unidos en 1 de 1",
+   "b_bajo, pie": "unidos en 5 de 5",
+   "b_central, pie": "unidos en 5 de 5",
+   "b_alto, pie": "unidos en 5 de 5",
+   "obs_21nov, pie": "unidos en 1 de 1",
+   "obs_21nov_posible, pie": "unidos en 1 de 1",
+   "obs_30oct_2nov, pie": "unidos en 1 de 1",
+   "plan, pie": "unidos en 5 de 5",
+   "estres, pie": "unidos en 5 de 5",
+   "seco, liviano": "unidos en 1 de 1",
+   "b_bajo, liviano": "unidos en 6 de 6",
+   "b_central, liviano": "unidos en 5 de 6",
+   "b_alto, liviano": "unidos en 5 de 6",
+   "obs_21nov, liviano": "unidos en 1 de 1",
+   "obs_21nov_posible, liviano": "unidos en 1 de 1",
+   "obs_30oct_2nov, liviano": "unidos en 1 de 1",
+   "plan, liviano": "unidos en 5 de 6",
+   "estres, liviano": "unidos en 5 de 6",
+   "seco, emergencia": "unidos en 1 de 1",
+   "b_bajo, emergencia": "unidos en 6 de 6",
+   "b_central, emergencia": "unidos en 6 de 6",
+   "b_alto, emergencia": "unidos en 6 de 6",
+   "obs_21nov, emergencia": "unidos en 1 de 1",
+   "obs_21nov_posible, emergencia": "unidos en 1 de 1",
+   "obs_30oct_2nov, emergencia": "unidos en 1 de 1",
+   "plan, emergencia": "unidos en 6 de 6",
+   "estres, emergencia": "unidos en 6 de 6"
+  },
+  "Centro ↔ Bellavista": {
+   "seco, pie": "unidos en 1 de 1",
+   "b_bajo, pie": "unidos en 2 de 5",
+   "b_central, pie": "unidos en 2 de 5",
+   "b_alto, pie": "unidos en 1 de 5",
+   "obs_21nov, pie": "unidos en 0 de 1",
+   "obs_21nov_posible, pie": "unidos en 0 de 1",
+   "obs_30oct_2nov, pie": "unidos en 1 de 1",
+   "plan, pie": "unidos en 0 de 5",
+   "estres, pie": "unidos en 0 de 5",
+   "seco, liviano": "unidos en 1 de 1",
+   "b_bajo, liviano": "unidos en 1 de 6",
+   "b_central, liviano": "unidos en 0 de 6",
+   "b_alto, liviano": "unidos en 0 de 6",
+   "obs_21nov, liviano": "unidos en 0 de 1",
+   "obs_21nov_posible, liviano": "unidos en 0 de 1",
+   "obs_30oct_2nov, liviano": "unidos en 1 de 1",
+   "plan, liviano": "unidos en 0 de 6",
+   "estres, liviano": "unidos en 0 de 6",
+   "seco, emergencia": "unidos en 1 de 1",
+   "b_bajo, emergencia": "unidos en 6 de 6",
+   "b_central, emergencia": "unidos en 4 de 6",
+   "b_alto, emergencia": "unidos en 1 de 6",
+   "obs_21nov, emergencia": "unidos en 0 de 1",
+   "obs_21nov_posible, emergencia": "unidos en 0 de 1",
+   "obs_30oct_2nov, emergencia": "unidos en 1 de 1",
+   "plan, emergencia": "unidos en 0 de 6",
+   "estres, emergencia": "unidos en 0 de 6"
+  },
+  "Bellavista ↔ Santa Rosa": {
+   "seco, pie": "unidos en 1 de 1",
+   "b_bajo, pie": "unidos en 4 de 5",
+   "b_central, pie": "unidos en 3 de 5",
+   "b_alto, pie": "unidos en 1 de 5",
+   "obs_21nov, pie": "unidos en 0 de 1",
+   "obs_21nov_posible, pie": "unidos en 0 de 1",
+   "obs_30oct_2nov, pie": "unidos en 1 de 1",
+   "plan, pie": "unidos en 0 de 5",
+   "estres, pie": "unidos en 0 de 5",
+   "seco, liviano": "unidos en 1 de 1",
+   "b_bajo, liviano": "unidos en 0 de 6",
+   "b_central, liviano": "unidos en 0 de 6",
+   "b_alto, liviano": "unidos en 0 de 6",
+   "obs_21nov, liviano": "unidos en 0 de 1",
+   "obs_21nov_posible, liviano": "unidos en 0 de 1",
+   "obs_30oct_2nov, liviano": "unidos en 1 de 1",
+   "plan, liviano": "unidos en 0 de 6",
+   "estres, liviano": "unidos en 0 de 6",
+   "seco, emergencia": "unidos en 1 de 1",
+   "b_bajo, emergencia": "unidos en 6 de 6",
+   "b_central, emergencia": "unidos en 6 de 6",
+   "b_alto, emergencia": "unidos en 1 de 6",
+   "obs_21nov, emergencia": "unidos en 0 de 1",
+   "obs_21nov_posible, emergencia": "unidos en 0 de 1",
+   "obs_30oct_2nov, emergencia": "unidos en 1 de 1",
+   "plan, emergencia": "unidos en 0 de 6",
+   "estres, emergencia": "unidos en 0 de 6"
+  },
+  "Bomberos ↔ Hospital": {
+   "seco, pie": "unidos en 1 de 1",
+   "b_bajo, pie": "unidos en 5 de 5",
+   "b_central, pie": "unidos en 5 de 5",
+   "b_alto, pie": "unidos en 5 de 5",
+   "obs_21nov, pie": "unidos en 1 de 1",
+   "obs_21nov_posible, pie": "unidos en 1 de 1",
+   "obs_30oct_2nov, pie": "unidos en 1 de 1",
+   "plan, pie": "unidos en 5 de 5",
+   "estres, pie": "unidos en 5 de 5",
+   "seco, liviano": "unidos en 1 de 1",
+   "b_bajo, liviano": "unidos en 6 de 6",
+   "b_central, liviano": "unidos en 6 de 6",
+   "b_alto, liviano": "unidos en 6 de 6",
+   "obs_21nov, liviano": "unidos en 1 de 1",
+   "obs_21nov_posible, liviano": "unidos en 1 de 1",
+   "obs_30oct_2nov, liviano": "unidos en 1 de 1",
+   "plan, liviano": "unidos en 6 de 6",
+   "estres, liviano": "unidos en 6 de 6",
+   "seco, emergencia": "unidos en 1 de 1",
+   "b_bajo, emergencia": "unidos en 6 de 6",
+   "b_central, emergencia": "unidos en 6 de 6",
+   "b_alto, emergencia": "unidos en 6 de 6",
+   "obs_21nov, emergencia": "unidos en 1 de 1",
+   "obs_21nov_posible, emergencia": "unidos en 1 de 1",
+   "obs_30oct_2nov, emergencia": "unidos en 1 de 1",
+   "plan, emergencia": "unidos en 6 de 6",
+   "estres, emergencia": "unidos en 6 de 6"
+  },
+  "Bomberos ↔ rampa del Parque": {
+   "seco, pie": "unidos en 1 de 1",
+   "b_bajo, pie": "unidos en 0 de 5",
+   "b_central, pie": "unidos en 0 de 5",
+   "b_alto, pie": "unidos en 0 de 5",
+   "obs_21nov, pie": "unidos en 0 de 1",
+   "obs_21nov_posible, pie": "unidos en 0 de 1",
+   "obs_30oct_2nov, pie": "unidos en 1 de 1",
+   "plan, pie": "unidos en 0 de 5",
+   "estres, pie": "unidos en 0 de 5",
+   "seco, liviano": "unidos en 1 de 1",
+   "b_bajo, liviano": "unidos en 0 de 6",
+   "b_central, liviano": "unidos en 0 de 6",
+   "b_alto, liviano": "unidos en 0 de 6",
+   "obs_21nov, liviano": "unidos en 0 de 1",
+   "obs_21nov_posible, liviano": "unidos en 0 de 1",
+   "obs_30oct_2nov, liviano": "unidos en 1 de 1",
+   "plan, liviano": "unidos en 0 de 6",
+   "estres, liviano": "unidos en 0 de 6",
+   "seco, emergencia": "unidos en 1 de 1",
+   "b_bajo, emergencia": "unidos en 1 de 6",
+   "b_central, emergencia": "unidos en 0 de 6",
+   "b_alto, emergencia": "unidos en 0 de 6",
+   "obs_21nov, emergencia": "unidos en 0 de 1",
+   "obs_21nov_posible, emergencia": "unidos en 0 de 1",
+   "obs_30oct_2nov, emergencia": "unidos en 1 de 1",
+   "plan, emergencia": "unidos en 0 de 6",
+   "estres, emergencia": "unidos en 0 de 6"
+  },
+  "Muelle ↔ Bomberos": {
+   "seco, pie": "unidos en 1 de 1",
+   "b_bajo, pie": "unidos en 5 de 5",
+   "b_central, pie": "unidos en 5 de 5",
+   "b_alto, pie": "unidos en 5 de 5",
+   "obs_21nov, pie": "unidos en 1 de 1",
+   "obs_21nov_posible, pie": "unidos en 1 de 1",
+   "obs_30oct_2nov, pie": "unidos en 1 de 1",
+   "plan, pie": "unidos en 5 de 5",
+   "estres, pie": "unidos en 5 de 5",
+   "seco, liviano": "unidos en 1 de 1",
+   "b_bajo, liviano": "unidos en 6 de 6",
+   "b_central, liviano": "unidos en 6 de 6",
+   "b_alto, liviano": "unidos en 6 de 6",
+   "obs_21nov, liviano": "unidos en 1 de 1",
+   "obs_21nov_posible, liviano": "unidos en 1 de 1",
+   "obs_30oct_2nov, liviano": "unidos en 1 de 1",
+   "plan, liviano": "unidos en 6 de 6",
+   "estres, liviano": "unidos en 6 de 6",
+   "seco, emergencia": "unidos en 1 de 1",
+   "b_bajo, emergencia": "unidos en 6 de 6",
+   "b_central, emergencia": "unidos en 6 de 6",
+   "b_alto, emergencia": "unidos en 6 de 6",
+   "obs_21nov, emergencia": "unidos en 1 de 1",
+   "obs_21nov_posible, emergencia": "unidos en 1 de 1",
+   "obs_30oct_2nov, emergencia": "unidos en 1 de 1",
+   "plan, emergencia": "unidos en 6 de 6",
+   "estres, emergencia": "unidos en 6 de 6"
+  },
+  "Centro ↔ El Mirador": {
+   "seco, pie": "unidos en 1 de 1",
+   "b_bajo, pie": "unidos en 5 de 5",
+   "b_central, pie": "unidos en 5 de 5",
+   "b_alto, pie": "unidos en 5 de 5",
+   "obs_21nov, pie": "unidos en 1 de 1",
+   "obs_21nov_posible, pie": "unidos en 1 de 1",
+   "obs_30oct_2nov, pie": "unidos en 1 de 1",
+   "plan, pie": "unidos en 5 de 5",
+   "estres, pie": "unidos en 5 de 5",
+   "seco, liviano": "unidos en 1 de 1",
+   "b_bajo, liviano": "unidos en 6 de 6",
+   "b_central, liviano": "unidos en 6 de 6",
+   "b_alto, liviano": "unidos en 5 de 6",
+   "obs_21nov, liviano": "unidos en 1 de 1",
+   "obs_21nov_posible, liviano": "unidos en 1 de 1",
+   "obs_30oct_2nov, liviano": "unidos en 1 de 1",
+   "plan, liviano": "unidos en 6 de 6",
+   "estres, liviano": "unidos en 5 de 6",
+   "seco, emergencia": "unidos en 1 de 1",
+   "b_bajo, emergencia": "unidos en 6 de 6",
+   "b_central, emergencia": "unidos en 6 de 6",
+   "b_alto, emergencia": "unidos en 6 de 6",
+   "obs_21nov, emergencia": "unidos en 1 de 1",
+   "obs_21nov_posible, emergencia": "unidos en 1 de 1",
+   "obs_30oct_2nov, emergencia": "unidos en 1 de 1",
+   "plan, emergencia": "unidos en 6 de 6",
+   "estres, emergencia": "unidos en 6 de 6"
+  }
+ },
+ "verificacion": {
+  "P1 refugio": 10,
+  "P2 refugio": 7,
+  "P1 ultima_salida": 25,
+  "P1 botadura": 3,
+  "P2 observado_vs_modelo": 11,
+  "P1 observado_vs_modelo": 1,
+  "P1 refugio_nuevo": 4,
+  "P2 refugio_nuevo": 6,
+  "P2 ancho_de_calle": 19
+ }
+}

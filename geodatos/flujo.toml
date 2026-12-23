@@ -452,6 +452,24 @@ salidas = ["estudios/santa-cruz-evacuacion/datos/red_vial.geojson", "estudios/sa
            "estudios/santa-cruz-evacuacion/datos/edificaciones.geojson", "estudios/santa-cruz-evacuacion/datos/topologia_revision.csv",
            "estudios/santa-cruz-evacuacion/datos/resumen.json"]
 
+[pasos.evacuacion_rutas]
+script = "47_evacuacion_rutas.py"
+nota = "Islas, rutas a refugio, refugios propuestos, tramos críticos y calles libres de Santa Cruz (~4 min; no se publica)"
+entradas = ["estudios/santa-cruz-evacuacion/datos/red_vial.geojson", "estudios/santa-cruz-evacuacion/datos/peligro_tramos.csv",
+            "estudios/santa-cruz-evacuacion/datos/refugios_candidatos.geojson", "estudios/santa-cruz-evacuacion/datos/demanda_viviendas.geojson",
+            "estudios/santa-cruz-evacuacion/datos/edificaciones.geojson", "estudios/santa-cruz-evacuacion/datos/resumen.json",
+            "estudios/santa-cruz-evacuacion/datos/insumos/modelo2d_30oct_maximos.npz", "estudios/santa-cruz/datos/modelo2d/b_central/cuadros_10min.npz",
+            "estudios/santa-cruz/datos/modelo2d/b_alto/cuadros_10min.npz", "capas/final/barrios.geojson",
+            "capas/operativas/areas_afectadas.geojson", "capas/final/tsunami_rutas_evacuacion.geojson",
+            "datos/usfq_geografia/drenaje_santa_cruz.geojson"]
+salidas = ["estudios/santa-cruz-evacuacion/datos/resumen_rutas.json", "estudios/santa-cruz-evacuacion/datos/rutas/islas.geojson",
+           "estudios/santa-cruz-evacuacion/datos/rutas/barreras.geojson", "estudios/santa-cruz-evacuacion/datos/rutas/viviendas_rutas.geojson",
+           "estudios/santa-cruz-evacuacion/datos/rutas/rutas_tramos.geojson", "estudios/santa-cruz-evacuacion/datos/rutas/refugios_evaluados.geojson",
+           "estudios/santa-cruz-evacuacion/datos/rutas/zonas_sin_refugio.geojson", "estudios/santa-cruz-evacuacion/datos/rutas/tramos_criticos.geojson",
+           "estudios/santa-cruz-evacuacion/datos/rutas/calles_libres.geojson", "estudios/santa-cruz-evacuacion/datos/rutas/botadura_botes.geojson",
+           "estudios/santa-cruz-evacuacion/datos/rutas/zonas_navegables.geojson", "estudios/santa-cruz-evacuacion/datos/rutas/sensibilidad.csv",
+           "estudios/santa-cruz-evacuacion/datos/rutas/verificacion_campo.geojson", "estudios/santa-cruz-evacuacion/datos/rutas/indicios_rescate.geojson"]
+
 [pasos.mapas]
 script = "10_publicar_web.py"
 nota = "Genera publicar/mapas con las capas de los estudios (no publica)"
