@@ -424,6 +424,34 @@ entradas = ["capas/operativas/areas_afectadas.geojson", "../reportes/eventos/202
             "estudios/santa-cruz/datos/modelo2d/b_central/calado_max_clases.geojson"]
 salidas = ["estudios/santa-cruz/datos/contraste_21nov.json"]
 
+# ------------------------------------------------------------------ refugios y rutas de evacuación (Santa Cruz)
+[pasos.evacuacion_empacar]
+script = "46_evacuacion_base.py"
+manual = true
+nota = "Junta en un npz los máximos del modelo 2D (los .tif no van a git): correr antes el script 24 en los cinco escenarios"
+cmd = ["{py} scripts/46_evacuacion_base.py empacar estudios/santa-cruz/datos/modelo2d"]
+entradas = ["estudios/santa-cruz/datos/modelo2d/b_bajo/resumen_b_bajo.json", "estudios/santa-cruz/datos/modelo2d/b_central/resumen_b_central.json",
+            "estudios/santa-cruz/datos/modelo2d/b_alto/resumen_b_alto.json"]
+salidas = ["estudios/santa-cruz-evacuacion/datos/insumos/modelo2d_30oct_maximos.npz"]
+
+[pasos.evacuacion_base]
+script = "46_evacuacion_base.py"
+nota = "Red vial, peligro por tramo, cruces, refugios candidatos y demanda de Santa Cruz (insumos del modelo de rutas; no se publica)"
+entradas = ["estudios/santa-cruz-evacuacion/datos/insumos/*", "@dem_sc", "datos/dtm_sgiar/dtm_sgiar_1m.vrt", "capas/igm/via.geojson",
+            "capas/final/manzanas_inec.geojson", "capas/final/sectores_inec.geojson", "capas/final/barrios.geojson",
+            "capas/final/edificios_exposicion.geojson", "capas/final/viviendas_sngr.geojson", "capas/final/tsunami_inundacion_inocar.geojson",
+            "capas/final/quebradas_franja20m_cgreg.geojson", "capas/final/riesgos_cgreg.geojson", "capas/dem/santa_cruz_susc_inundacion.geojson",
+            "capas/operativas/areas_afectadas.geojson", "../reportes/eventos/2026-11-21/reportes.geojson",
+            "../reportes/eventos/2026-11-21/flujo_observado.geojson", "datos/foto_aerea_21nov/*", "datos/gad_santa_cruz/*.geojson",
+            "datos/usfq_geografia/drenaje_santa_cruz.geojson", "datos/espol_cuencas/cuencas_interes_santa_cruz.geojson",
+            "estudios/santa-cruz/datos/ajuste_21nov/*.geojson", "estudios/santa-cruz/datos/cruces.geojson",
+            "estudios/santa-cruz/datos/flujo_experto_eden.geojson", "estudios/santa-cruz/datos/observaciones_campo_tomas_de_berlanga.geojson"]
+salidas = ["estudios/santa-cruz-evacuacion/datos/red_vial.geojson", "estudios/santa-cruz-evacuacion/datos/peligro_tramos.csv",
+           "estudios/santa-cruz-evacuacion/datos/cruces_via_quebrada.geojson", "estudios/santa-cruz-evacuacion/datos/refugios_candidatos.geojson",
+           "estudios/santa-cruz-evacuacion/datos/demanda_viviendas.geojson", "estudios/santa-cruz-evacuacion/datos/demanda_barrios.geojson",
+           "estudios/santa-cruz-evacuacion/datos/edificaciones.geojson", "estudios/santa-cruz-evacuacion/datos/topologia_revision.csv",
+           "estudios/santa-cruz-evacuacion/datos/resumen.json"]
+
 [pasos.mapas]
 script = "10_publicar_web.py"
 nota = "Genera publicar/mapas con las capas de los estudios (no publica)"

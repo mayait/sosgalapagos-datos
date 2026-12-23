@@ -308,7 +308,7 @@ if MOTOR == "lisflood":
                          [g for g, p in feats("capas/final/barrios.geojson", lambda p: p.get("nombre") == "LA CASCADA")])
     bx0, by0, bx1, by1 = barrio.bounds
     rs_ = int((gy1 - (by1 + 60)) // DX); cs0 = int((bx0 - 300 - gx0) // DX); cs1 = int((bx1 + 300 - gx0) // DX)
-    hmax = np.zeros((Hg, Wg)); vmax = np.zeros((Hg, Wg)); t_lleg = np.full((Hg, Wg), np.nan); t_hmax = np.full((Hg, Wg), np.nan)
+    hmax = np.zeros((Hg, Wg)); vmax = np.zeros((Hg, Wg)); hvmax = np.zeros((Hg, Wg)); t_lleg = np.full((Hg, Wg), np.nan); t_hmax = np.full((Hg, Wg), np.nan)
     series = {nm: [] for nm in pts_r}; secc = []; frames = []; tf = []
     t = 0.0; t_fin = HORAS * 3600; prox_y = 0.0; vol_mar = 0.0; vol_inf = 0.0; vol_lluvia = 0.0; nstep = 0
     while t < t_fin - 1e-6:
@@ -351,7 +351,7 @@ if MOTOR == "lisflood":
             hl = np.where(tierra_, h, 0.0)
             ux = 0.5 * (np.abs(qx[:, :-1]) + np.abs(qx[:, 1:])); uy = 0.5 * (np.abs(qy[:-1, :]) + np.abs(qy[1:, :]))
             vel = np.where(hl > 0.05, np.hypot(ux, uy) / np.maximum(hl, 0.05), 0.0)
-            nuevo = hl > hmax; t_hmax[nuevo] = t; hmax = np.maximum(hmax, hl); vmax = np.maximum(vmax, vel)
+            nuevo = hl > hmax; t_hmax[nuevo] = t; hmax = np.maximum(hmax, hl); vmax = np.maximum(vmax, vel); hvmax = np.maximum(hvmax, hl * vel)
             ll = np.isnan(t_lleg) & (hl >= H_LLEGADA); t_lleg[ll] = t
             for nm, (r_, c_) in pts_r.items(): series[nm].append((t, float(hl[r_, c_]), float(z[r_, c_] + hl[r_, c_]), float(vel[r_, c_])))
             q_ent = float(np.clip(qy[rs_ + 1, cs0:cs1], 0, None).sum() * DX)
@@ -364,7 +364,7 @@ if MOTOR == "lisflood":
     T_RUN = time.time() - T0_RELOJ
     reloj = lambda s_: (INICIO + dt.timedelta(seconds=float(s_))).strftime("%Y-%m-%dT%H:%M")
     prof = dict(driver="GTiff", height=Hg, width=Wg, count=1, dtype="float32", crs=f"EPSG:{EPSG}", transform=gtr, nodata=-9999.0, compress="deflate")
-    rasters = {"calado_max_m": np.where(act, np.where(mar, 0, hmax), -9999), "velocidad_max_ms": np.where(act, np.where(mar, 0, vmax), -9999),
+    rasters = {"calado_max_m": np.where(act, np.where(mar, 0, hmax), -9999), "velocidad_max_ms": np.where(act, np.where(mar, 0, vmax), -9999), "hv_max_m2s": np.where(act, np.where(mar, 0, hvmax), -9999),
                "hora_llegada_h_desde_inicio": np.where(tierra_ & ~np.isnan(t_lleg), t_lleg / 3600, -9999),
                "hora_calado_max_h_desde_inicio": np.where(tierra_ & (hmax >= H_LLEGADA), t_hmax / 3600, -9999)}
     for nm, v in rasters.items():

@@ -1,0 +1,683 @@
+{
+ "fecha_osm": "2026-12-23T06:01:57Z",
+ "red": {
+  "tramos": 12799,
+  "km": 555.5,
+  "tramos_vehiculares": 9309,
+  "km_vehiculares": 400.3,
+  "km_igm": 9.1,
+  "vias_osm": 1411,
+  "km_por_tipo": {
+   "cycleway": 20.3,
+   "footway": 20.8,
+   "living_street": 0.1,
+   "path": 112.4,
+   "primary": 47.2,
+   "residential": 108.2,
+   "secondary": 14.4,
+   "service": 19.4,
+   "steps": 0.3,
+   "tertiary": 21.6,
+   "track": 162.5,
+   "unclassified": 28.2
+  },
+  "revision": {
+   "cruce_sin_nodo: no se une": 4,
+   "extremo_suelto: sin cambio: revisar": 42,
+   "extremo_suelto: empalmado": 17,
+   "igm_paralela: descartada: misma vía desplazada": 12,
+   "igm_agregada: agregada con confianza baja": 19
+  },
+  "componentes": {
+   "pie": [
+    {
+     "n": 1,
+     "km": 421.6,
+     "centro": [
+      -90.3417,
+      -0.6728
+     ]
+    },
+    {
+     "n": 2,
+     "km": 110.1,
+     "centro": [
+      -90.2757,
+      -0.4556
+     ]
+    },
+    {
+     "n": 3,
+     "km": 2.9,
+     "centro": [
+      -90.4937,
+      -0.5411
+     ]
+    },
+    {
+     "n": 4,
+     "km": 2.9,
+     "centro": [
+      -90.3123,
+      -0.7537
+     ]
+    },
+    {
+     "n": 5,
+     "km": 2.6,
+     "centro": [
+      -90.38,
+      -0.6482
+     ]
+    },
+    {
+     "n": 6,
+     "km": 2.6,
+     "centro": [
+      -90.313,
+      -0.7612
+     ]
+    },
+    {
+     "n": 7,
+     "km": 2.0,
+     "centro": [
+      -90.4865,
+      -0.5297
+     ]
+    },
+    {
+     "n": 8,
+     "km": 1.6,
+     "centro": [
+      -90.318,
+      -0.7632
+     ]
+    }
+   ],
+   "veh": [
+    {
+     "n": 1,
+     "km": 321.0,
+     "centro": [
+      -90.3392,
+      -0.679
+     ]
+    },
+    {
+     "n": 2,
+     "km": 73.6,
+     "centro": [
+      -90.2765,
+      -0.4567
+     ]
+    },
+    {
+     "n": 3,
+     "km": 1.4,
+     "centro": [
+      -90.348,
+      -0.6345
+     ]
+    },
+    {
+     "n": 4,
+     "km": 1.3,
+     "centro": [
+      -90.3793,
+      -0.671
+     ]
+    },
+    {
+     "n": 5,
+     "km": 0.6,
+     "centro": [
+      -90.3127,
+      -0.7535
+     ]
+    },
+    {
+     "n": 6,
+     "km": 0.3,
+     "centro": [
+      -90.2881,
+      -0.4736
+     ]
+    },
+    {
+     "n": 7,
+     "km": 0.2,
+     "centro": [
+      -90.4104,
+      -0.6608
+     ]
+    },
+    {
+     "n": 8,
+     "km": 0.2,
+     "centro": [
+      -90.3109,
+      -0.754
+     ]
+    }
+   ]
+  },
+  "n_componentes": {
+   "pie": 41,
+   "veh": 25
+  },
+  "ancho_origen_vehiculares": {
+   "supuesto por tipo de vía": 7726,
+   "OSM (etiqueta)": 14,
+   "medido entre manzanas del INEC (incluye veredas)": 1569
+  },
+  "sentido_vehiculares": {
+   "doble (supuesto: sin etiqueta)": 8102,
+   "directo (OSM (etiqueta))": 698,
+   "doble (OSM (etiqueta))": 509
+  },
+  "unico_paso_vehicular_tramos": 4154
+ },
+ "peligro": {
+  "observado_si": {
+   "30oct": {
+    "tramos": 11,
+    "km": 0.5,
+    "km_vehiculares": 0.5
+   },
+   "2nov": {
+    "tramos": 8,
+    "km": 0.3,
+    "km_vehiculares": 0.3
+   },
+   "21nov": {
+    "tramos": 254,
+    "km": 9.8,
+    "km_vehiculares": 9.5
+   },
+   "ortofotos": {
+    "tramos": 0,
+    "km": 0.0,
+    "km_vehiculares": 0.0
+   }
+  },
+  "observado_posible": {
+   "30oct": {
+    "tramos": 61,
+    "km": 2.4
+   },
+   "2nov": {
+    "tramos": 0,
+    "km": 0.0
+   },
+   "21nov": {
+    "tramos": 173,
+    "km": 6.7
+   },
+   "ortofotos": {
+    "tramos": 103,
+    "km": 4.5
+   }
+  },
+  "dominio_2d": {
+   "dentro": {
+    "tramos": 4104,
+    "km": 166.2
+   },
+   "parcial": {
+    "tramos": 34,
+    "km": 1.5
+   },
+   "fuera": {
+    "tramos": 8661,
+    "km": 387.8
+   }
+  },
+  "km_vehiculares_en_dominio": 143.0,
+  "modelado": {
+   "b_bajo": {
+    "pie": {
+     "tramos": 357,
+     "km": 13.9,
+     "km_vehiculares": 13.3
+    },
+    "rescatista": {
+     "tramos": 168,
+     "km": 6.5,
+     "km_vehiculares": 6.4
+    },
+    "liviano": {
+     "tramos": 491,
+     "km": 19.3,
+     "km_vehiculares": 18.4
+    },
+    "4x4": {
+     "tramos": 332,
+     "km": 12.8,
+     "km_vehiculares": 12.4
+    },
+    "emergencia": {
+     "tramos": 298,
+     "km": 11.5,
+     "km_vehiculares": 11.1
+    }
+   },
+   "b_central": {
+    "pie": {
+     "tramos": 460,
+     "km": 18.0,
+     "km_vehiculares": 17.1
+    },
+    "rescatista": {
+     "tramos": 252,
+     "km": 9.6,
+     "km_vehiculares": 9.3
+    },
+    "liviano": {
+     "tramos": 634,
+     "km": 25.1,
+     "km_vehiculares": 23.7
+    },
+    "4x4": {
+     "tramos": 424,
+     "km": 16.5,
+     "km_vehiculares": 15.8
+    },
+    "emergencia": {
+     "tramos": 391,
+     "km": 15.3,
+     "km_vehiculares": 14.7
+    }
+   },
+   "b_alto": {
+    "pie": {
+     "tramos": 545,
+     "km": 21.5,
+     "km_vehiculares": 20.4
+    },
+    "rescatista": {
+     "tramos": 292,
+     "km": 11.2,
+     "km_vehiculares": 10.9
+    },
+    "liviano": {
+     "tramos": 716,
+     "km": 28.6,
+     "km_vehiculares": 26.6
+    },
+    "4x4": {
+     "tramos": 476,
+     "km": 18.5,
+     "km_vehiculares": 17.7
+    },
+    "emergencia": {
+     "tramos": 435,
+     "km": 16.9,
+     "km_vehiculares": 16.1
+    }
+   },
+   "central": {
+    "pie": {
+     "tramos": 633,
+     "km": 25.1,
+     "km_vehiculares": 23.6
+    },
+    "rescatista": {
+     "tramos": 365,
+     "km": 14.0,
+     "km_vehiculares": 13.5
+    },
+    "liviano": {
+     "tramos": 863,
+     "km": 34.5,
+     "km_vehiculares": 32.1
+    },
+    "4x4": {
+     "tramos": 554,
+     "km": 21.7,
+     "km_vehiculares": 20.7
+    },
+    "emergencia": {
+     "tramos": 516,
+     "km": 20.1,
+     "km_vehiculares": 19.2
+    }
+   },
+   "alto": {
+    "pie": {
+     "tramos": 741,
+     "km": 29.5,
+     "km_vehiculares": 27.5
+    },
+    "rescatista": {
+     "tramos": 410,
+     "km": 15.9,
+     "km_vehiculares": 15.2
+    },
+    "liviano": {
+     "tramos": 989,
+     "km": 39.4,
+     "km_vehiculares": 36.4
+    },
+    "4x4": {
+     "tramos": 639,
+     "km": 25.2,
+     "km_vehiculares": 23.9
+    },
+    "emergencia": {
+     "tramos": 581,
+     "km": 22.9,
+     "km_vehiculares": 21.8
+    }
+   }
+  },
+  "concordancia_b_liviano_vehiculares": {
+   "None": 5733,
+   "0": 2908,
+   "3": 466,
+   "2": 132,
+   "1": 70
+  },
+  "contraste_21nov_en_dominio": {
+   "tramos_obs_si": 254,
+   "de_ellos_b_central_corta_liviano": 196,
+   "de_ellos_b_central_seco_<0.1m": 40,
+   "tramos_obs_si_fuera_de_susc_hand": 52
+  },
+  "contraste_foto_21nov_por_tramo (eventos distintos)": {
+   "b_central ≥ 0,1 m": {
+    "mojado_y_modelo_si": 187,
+    "mojado_y_modelo_no": 4,
+    "seco_y_modelo_si": 306,
+    "seco_y_modelo_no": 365,
+    "POD": 0.98,
+    "FAR": 0.62
+   },
+   "b_central corta a un auto liviano": {
+    "mojado_y_modelo_si": 186,
+    "mojado_y_modelo_no": 5,
+    "seco_y_modelo_si": 189,
+    "seco_y_modelo_no": 482,
+    "POD": 0.97,
+    "FAR": 0.5
+   }
+  },
+  "susceptibilidad_hand_km": {
+   "0": 417.4,
+   "1": 44.7,
+   "2": 31.2,
+   "3": 62.2
+  },
+  "corre_canada_gad_km": 1.9,
+  "areas_clasificadas": {
+   "a01": "si",
+   "a02": "si",
+   "a03": "si",
+   "a04": "si",
+   "a05": "si",
+   "a06": "si",
+   "c01": "si",
+   "c02": "si",
+   "c03": "posible",
+   "c04": "posible",
+   "c05": "posible",
+   "c06": "posible",
+   "c07": "posible",
+   "a07": "posible",
+   "a08": "posible",
+   "c08": "posible",
+   "c09": "posible",
+   "a09": "posible"
+  }
+ },
+ "cruces": {
+  "total": 705,
+  "nuevos_drenaje_usfq": 29,
+  "criticidad": {
+   "alto": 119,
+   "critico": 20,
+   "medio": 97,
+   "bajo": 316,
+   "no_vehicular": 153
+  },
+  "observado": {
+   "si": 32,
+   "sin_reporte": 645,
+   "posible": 28
+  },
+  "sin_tramo_a_30m": 1
+ },
+ "refugios": {
+  "total": 44,
+  "semaforo": {
+   "agua_modelada_verificar": 7,
+   "revisar": 21,
+   "sin_modelo": 6,
+   "agua_observada": 8,
+   "sin_objecion_en_los_datos": 2
+  },
+  "expuesto_observado": {
+   "sin_reporte": 32,
+   "posible": 4,
+   "si": 8
+  },
+  "expuesto_modelado": {
+   "si": 15,
+   "entorno": 2,
+   "no": 17,
+   "sin_modelo": 8,
+   "solo_b_alto": 2
+  },
+  "aislados_de_sus_vecinos": {
+   "b_central": 27,
+   "b_alto": 28,
+   "obs_21nov": 9
+  },
+  "puerta_cortada": {
+   "b_central": 12,
+   "b_alto": 14,
+   "obs_21nov": 7
+  },
+  "con_capacidad": 1
+ },
+ "demanda": {
+  "viviendas_sngr": 5392,
+  "personas": 17233,
+  "edificaciones": 10350,
+  "por_fuente": {
+   "OSM": 4994,
+   "Google Open Buildings v3": 5356
+  },
+  "fuera_de_barrios": {
+   "(fuera de barrios) Santa Rosa": {
+    "viviendas": 150,
+    "personas": 226,
+    "edificaciones": 0,
+    "personas_agua_30cm_b_central": 0,
+    "personas_sin_refugio_b_central_pie": 19,
+    "personas_sin_refugio_b_central_liviano": 16,
+    "personas_sin_refugio_b_central_emergencia": 16,
+    "personas_sin_refugio_b_alto_pie": 19,
+    "personas_sin_refugio_b_alto_liviano": 16,
+    "personas_sin_refugio_b_alto_emergencia": 16,
+    "personas_sin_refugio_obs_21nov_pie": 19,
+    "personas_sin_refugio_obs_21nov_liviano": 16
+   },
+   "(fuera de barrios) Bella Vista": {
+    "viviendas": 762,
+    "personas": 1512,
+    "edificaciones": 0,
+    "personas_agua_30cm_b_central": 49,
+    "personas_sin_refugio_b_central_pie": 228,
+    "personas_sin_refugio_b_central_liviano": 382,
+    "personas_sin_refugio_b_central_emergencia": 230,
+    "personas_sin_refugio_b_alto_pie": 297,
+    "personas_sin_refugio_b_alto_liviano": 438,
+    "personas_sin_refugio_b_alto_emergencia": 263,
+    "personas_sin_refugio_obs_21nov_pie": 35,
+    "personas_sin_refugio_obs_21nov_liviano": 37
+   },
+   "(fuera de barrios) Puerto Ayora": {
+    "viviendas": 9,
+    "personas": 35,
+    "edificaciones": 0,
+    "personas_agua_30cm_b_central": 34,
+    "personas_sin_refugio_b_central_pie": 35,
+    "personas_sin_refugio_b_central_liviano": 35,
+    "personas_sin_refugio_b_central_emergencia": 35,
+    "personas_sin_refugio_b_alto_pie": 35,
+    "personas_sin_refugio_b_alto_liviano": 35,
+    "personas_sin_refugio_b_alto_emergencia": 35,
+    "personas_sin_refugio_obs_21nov_pie": 35,
+    "personas_sin_refugio_obs_21nov_liviano": 35
+   },
+   "(fuera de barrios) sin parroquia": {
+    "viviendas": 0,
+    "personas": 0,
+    "edificaciones": 3988,
+    "personas_agua_30cm_b_central": 0,
+    "personas_sin_refugio_b_central_pie": 0,
+    "personas_sin_refugio_b_central_liviano": 0,
+    "personas_sin_refugio_b_central_emergencia": 0,
+    "personas_sin_refugio_b_alto_pie": 0,
+    "personas_sin_refugio_b_alto_liviano": 0,
+    "personas_sin_refugio_b_alto_emergencia": 0,
+    "personas_sin_refugio_obs_21nov_pie": 0,
+    "personas_sin_refugio_obs_21nov_liviano": 0
+   }
+  },
+  "viviendas_a_mas_de_100m_de_la_red": 134
+ },
+ "personas_sin_refugio_alcanzable_preliminar": {
+  "b_central, pie": 5757,
+  "b_central, liviano": 6630,
+  "b_central, emergencia": 3594,
+  "b_alto, pie": 6253,
+  "b_alto, liviano": 7469,
+  "b_alto, emergencia": 5794,
+  "obs_21nov, pie": 4127,
+  "obs_21nov, liviano": 4126
+ },
+ "puerto_ayora_bellavista": {
+  "red completa": {
+   "unidos": true,
+   "km": 6.75,
+   "por": {
+    "Avenida Padre Julio Herrera · primary": 5.42,
+    "Avenida Baltra · primary": 1.01,
+    "Avenida Baltra · tertiary": 0.11,
+    "10 de Marzo · residential": 0.08,
+    "(sin nombre) · residential": 0.07,
+    "Vía Playa El Garrapatero · secondary": 0.04
+   }
+  },
+  "sin Curva Brava": {
+   "unidos": true,
+   "km": 6.92,
+   "por": {
+    "Avenida Padre Julio Herrera · primary": 5.26,
+    "Avenida Baltra · primary": 1.01,
+    "(sin nombre) · residential": 0.4,
+    "Avenida Baltra · tertiary": 0.11,
+    "10 de Marzo · residential": 0.08,
+    "Vía Playa El Garrapatero · secondary": 0.04
+   }
+  },
+  "sin camino viejo (alcantarilla, btb-pc1)": {
+   "unidos": true,
+   "km": 6.75,
+   "por": {
+    "Avenida Padre Julio Herrera · primary": 5.42,
+    "Avenida Baltra · primary": 1.01,
+    "Avenida Baltra · tertiary": 0.11,
+    "10 de Marzo · residential": 0.08,
+    "(sin nombre) · residential": 0.07,
+    "Vía Playa El Garrapatero · secondary": 0.04
+   }
+  },
+  "sin Curva Brava ni camino viejo": {
+   "unidos": true,
+   "km": 6.92,
+   "por": {
+    "Avenida Padre Julio Herrera · primary": 5.26,
+    "Avenida Baltra · primary": 1.01,
+    "(sin nombre) · residential": 0.4,
+    "Avenida Baltra · tertiary": 0.11,
+    "10 de Marzo · residential": 0.08,
+    "Vía Playa El Garrapatero · secondary": 0.04
+   }
+  },
+  "cortes observados el 21-nov (solo «si»)": {
+   "unidos": true,
+   "km": 6.92,
+   "por": {
+    "Avenida Padre Julio Herrera · primary": 5.26,
+    "Avenida Baltra · primary": 1.01,
+    "(sin nombre) · residential": 0.4,
+    "Avenida Baltra · tertiary": 0.11,
+    "10 de Marzo · residential": 0.08,
+    "Vía Playa El Garrapatero · secondary": 0.04
+   }
+  },
+  "cortes observados el 21-nov («si» y «posible»)": {
+   "unidos": true,
+   "km": 9.52,
+   "por": {
+    "(sin nombre) · residential": 3.99,
+    "Avenida Padre Julio Herrera · primary": 3.09,
+    "Avenida Baltra · primary": 1.01,
+    "(sin nombre) · unclassified": 0.43,
+    "Avenida 29 de Noviembre · residential": 0.27,
+    "Avenida de los Mecánicos · residential": 0.22
+   }
+  },
+  "modelo b_central, liviano": {
+   "unidos": false
+  },
+  "modelo b_central, emergencia": {
+   "unidos": true,
+   "km": 24.37,
+   "por": {
+    "(sin nombre) · track": 10.37,
+    "Vía Occidental · tertiary": 4.18,
+    "Avenida Padre Julio Herrera · primary": 2.78,
+    "Vía Bellavista - Cerro Mesa · tertiary": 2.58,
+    "(sin nombre) · residential": 1.23,
+    "Avenida Baltra · primary": 1.01
+   }
+  },
+  "modelo b_alto, liviano": {
+   "unidos": false
+  },
+  "modelo b_alto, emergencia": {
+   "unidos": false
+  }
+ },
+ "umbrales_h_hv_v": {
+  "pie": [
+   0.5,
+   0.4,
+   3.0
+  ],
+  "rescatista": [
+   1.2,
+   0.8,
+   3.0
+  ],
+  "liviano": [
+   0.3,
+   0.3,
+   3.0
+  ],
+  "4x4": [
+   0.5,
+   0.6,
+   3.0
+  ],
+  "emergencia": [
+   0.6,
+   0.6,
+   3.0
+  ]
+ }
+}

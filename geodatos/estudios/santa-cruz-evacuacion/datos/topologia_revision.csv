@@ -1,0 +1,95 @@
+caso,via,otra_via,distancia_m,detalle,accion,lon,lat
+cruce_sin_nodo,w111565375,w413797903,0,footway × cycleway; puente o nivel distinto en OSM,no se une,-90.31228,-0.743826
+cruce_sin_nodo,w162348011,w413797903,0,footway × cycleway; puente o nivel distinto en OSM,no se une,-90.312146,-0.743326
+cruce_sin_nodo,w1490250219,w1490250226,0,footway × path; puente o nivel distinto en OSM,no se une,-90.269803,-0.445192
+cruce_sin_nodo,w1490250222,w1490250227,0,footway × path; puente o nivel distinto en OSM,no se une,-90.268687,-0.445279
+extremo_suelto,w55410618,w984758344,5.8,footway → path,sin cambio: revisar,-90.327675,-0.65839
+extremo_suelto,w169138299,w1493507657,11.8,service → path,sin cambio: revisar,-90.425751,-0.618428
+extremo_suelto,w169188322,w169188328,8.7,footway → footway,sin cambio: revisar,-90.303499,-0.742661
+extremo_suelto,w169188328,w169188322,5.2,footway → footway,sin cambio: revisar,-90.303599,-0.742665
+extremo_suelto,w169188328,w169188322,11.8,footway → footway,sin cambio: revisar,-90.303492,-0.742546
+extremo_suelto,w233760977,w233760972,6.8,footway → footway,sin cambio: revisar,-90.393734,-0.650746
+extremo_suelto,w233760985,w233760984,2.4,residential → residential,empalmado,-90.392678,-0.648974
+extremo_suelto,w233760985,w233760984,2.4,residential → residential,empalmado,-90.392678,-0.648974
+extremo_suelto,w233760987,w233760982,9.0,footway → footway,sin cambio: revisar,-90.392245,-0.649659
+extremo_suelto,w239966417,w714513415,3.9,residential → residential,empalmado,-90.323908,-0.742472
+extremo_suelto,w240024102,w240024104,8.7,path → path,sin cambio: revisar,-90.307948,-0.741108
+extremo_suelto,w240024103,w240024104,2.6,path → path,empalmado,-90.307971,-0.741233
+extremo_suelto,w293101824,w524398256,12.0,path → primary,sin cambio: revisar,-90.388429,-0.671542
+extremo_suelto,w313323492,w621946778,5.0,residential → footway,empalmado,-90.391918,-0.649498
+extremo_suelto,w313323492,w621946778,5.0,residential → footway,empalmado,-90.391918,-0.649498
+extremo_suelto,w370830746,w1160524914,5.7,track → track,sin cambio: revisar,-90.278147,-0.463224
+extremo_suelto,w441840359,w189095511,8.1,steps → footway,sin cambio: revisar,-90.317574,-0.744061
+extremo_suelto,w537264424,w64311203,2.4,footway → residential,empalmado,-90.430269,-0.66951
+extremo_suelto,w537264424,w64311203,2.4,footway → residential,empalmado,-90.430269,-0.66951
+extremo_suelto,w558839416,w165464880,7.5,path → path,sin cambio: revisar,-90.30437,-0.742394
+extremo_suelto,w621946778,w621946779,6.9,footway → footway,sin cambio: revisar,-90.391903,-0.649756
+extremo_suelto,w693665922,w693852515,5.3,service → path,sin cambio: revisar,-90.311484,-0.752896
+extremo_suelto,w693667439,w693667440,3.8,footway → footway,empalmado,-90.311863,-0.752847
+extremo_suelto,w693667440,w693667439,8.9,footway → footway,sin cambio: revisar,-90.31176,-0.752863
+extremo_suelto,w693852036,w693667439,6.0,footway → footway,sin cambio: revisar,-90.311914,-0.752829
+extremo_suelto,w693852037,w693852038,5.1,footway → footway,sin cambio: revisar,-90.31197,-0.752791
+extremo_suelto,w693852039,w693852038,2.2,footway → footway,empalmado,-90.312116,-0.752804
+extremo_suelto,w713960899,w713960898,5.0,path → track,empalmado,-90.282754,-0.431617
+extremo_suelto,w714513461,w714513460,11.6,service → service,sin cambio: revisar,-90.31979,-0.744061
+extremo_suelto,w715004475,w413797903,0.0,service → cycleway,empalmado,-90.318901,-0.742266
+extremo_suelto,w744107187,w744107188,9.4,footway → footway,sin cambio: revisar,-90.272653,-0.668942
+extremo_suelto,w744107188,w744107189,11.8,footway → footway,sin cambio: revisar,-90.273066,-0.668859
+extremo_suelto,w744107189,w744107187,9.5,footway → footway,sin cambio: revisar,-90.272731,-0.668907
+extremo_suelto,w749665391,w68649803,4.5,residential → tertiary,empalmado,-90.355634,-0.700039
+extremo_suelto,w1224976549,w1490287428,10.9,service → track,sin cambio: revisar,-90.283565,-0.4834
+extremo_suelto,w1386978975,w1388786348,0.7,footway → path,empalmado,-90.318607,-0.760175
+extremo_suelto,w1429527785,w64312948,4.7,path → unclassified,empalmado,-90.398127,-0.656545
+extremo_suelto,w1490250210,w1490250230,6.8,track → path,sin cambio: revisar,-90.26789,-0.44658
+extremo_suelto,w1490250213,w1490282617,5.3,footway → service,sin cambio: revisar,-90.270778,-0.444939
+extremo_suelto,w1490250214,w678490174,10.8,footway → service,sin cambio: revisar,-90.270051,-0.446327
+extremo_suelto,w1490250224,w1490250225,11.7,footway → footway,sin cambio: revisar,-90.26916,-0.445125
+extremo_suelto,w1490250229,w1490250230,11.7,path → path,sin cambio: revisar,-90.268292,-0.446567
+extremo_suelto,w1490250230,w1490250210,6.8,path → track,sin cambio: revisar,-90.267905,-0.446521
+extremo_suelto,w1490250232,w124013705,9.3,service → primary,sin cambio: revisar,-90.26895,-0.444535
+extremo_suelto,w1490250233,w678490175,9.6,service → primary,sin cambio: revisar,-90.268345,-0.44463
+extremo_suelto,w1490250237,w1490250238,3.7,path → path,empalmado,-90.268056,-0.443227
+extremo_suelto,w1490250239,w1490250240,8.3,path → service,sin cambio: revisar,-90.26744,-0.443013
+extremo_suelto,w1490250240,w1490250237,11.4,service → path,sin cambio: revisar,-90.267954,-0.443235
+extremo_suelto,w1490282616,w1490282617,9.9,footway → service,sin cambio: revisar,-90.27055,-0.445022
+extremo_suelto,w1490287423,w370830988,1.3,track → track,empalmado,-90.291838,-0.461584
+extremo_suelto,w1490287424,w1490287423,11.5,track → track,sin cambio: revisar,-90.291797,-0.46168
+extremo_suelto,w1490287433,w1490287468,11.1,track → track,sin cambio: revisar,-90.285773,-0.475999
+extremo_suelto,w1490287435,w1490287466,8.2,track → track,sin cambio: revisar,-90.286344,-0.474641
+extremo_suelto,w1490287445,w1490287447,11.5,track → track,sin cambio: revisar,-90.288914,-0.468534
+extremo_suelto,w1490287447,w1490287445,11.5,track → track,sin cambio: revisar,-90.288954,-0.468439
+extremo_suelto,w1490287453,w1490287455,8.9,path → track,sin cambio: revisar,-90.290574,-0.464588
+extremo_suelto,w1490287455,w1490287453,8.9,track → path,sin cambio: revisar,-90.290543,-0.464662
+extremo_suelto,w1490287466,w1490287435,8.2,track → track,sin cambio: revisar,-90.286373,-0.474573
+extremo_suelto,w1490287468,w1490287433,11.2,track → track,sin cambio: revisar,-90.285734,-0.476092
+igm_paralela,via,,29.6,"TRÁNSITO RÁPIDO, 60 m",descartada: misma vía desplazada,-90.269719,-0.44434
+igm_agregada,igm1,,0,"TRÁNSITO RÁPIDO, 189 m",agregada con confianza baja,-90.43653,-0.631926
+igm_paralela,via,,40.6,"TRÁNSITO RÁPIDO, 73 m",descartada: misma vía desplazada,-90.409892,-0.654672
+igm_paralela,via,,43.2,"TRÁNSITO RÁPIDO, 114 m",descartada: misma vía desplazada,-90.291132,-0.646684
+igm_paralela,via,,41.0,"TRÁNSITO RÁPIDO, 206 m",descartada: misma vía desplazada,-90.366271,-0.6156
+igm_agregada,igm2,,0,"TRÁNSITO RÁPIDO, 249 m",agregada con confianza baja,-90.417761,-0.676978
+igm_agregada,igm3,,0,"TRÁNSITO RÁPIDO, 1618 m",agregada con confianza baja,-90.389842,-0.679362
+igm_paralela,via,,40.6,"TRÁNSITO RÁPIDO, 187 m",descartada: misma vía desplazada,-90.388585,-0.672585
+igm_agregada,igm4,,0,"TRÁNSITO RÁPIDO, 419 m",agregada con confianza baja,-90.281794,-0.671306
+igm_agregada,igm5,,0,"TRÁNSITO RÁPIDO, 220 m",agregada con confianza baja,-90.316025,-0.701413
+igm_agregada,igm6,,0,"TRÁNSITO RÁPIDO, 114 m",agregada con confianza baja,-90.3382,-0.7116
+igm_paralela,via,,29.1,"TRÁNSITO RÁPIDO, 65 m",descartada: misma vía desplazada,-90.326594,-0.711579
+igm_paralela,via,,36.6,"TRÁNSITO RÁPIDO, 232 m",descartada: misma vía desplazada,-90.435248,-0.657493
+igm_agregada,igm7,,0,"TRÁNSITO RÁPIDO, 1304 m",agregada con confianza baja,-90.402011,-0.665148
+igm_agregada,igm8,,0,"TRÁNSITO RÁPIDO, 117 m",agregada con confianza baja,-90.411283,-0.659221
+igm_agregada,igm9,,0,"TRÁNSITO RÁPIDO, 86 m",agregada con confianza baja,-90.41064,-0.65964
+igm_agregada,igm10,,0,"TRÁNSITO RÁPIDO, 207 m",agregada con confianza baja,-90.4104,-0.660834
+igm_agregada,igm11,,0,"TRÁNSITO RÁPIDO, 88 m",agregada con confianza baja,-90.411288,-0.661578
+igm_paralela,via,,42.5,"TRÁNSITO RÁPIDO, 88 m",descartada: misma vía desplazada,-90.406991,-0.65622
+igm_agregada,igm12,,0,"TRÁNSITO RÁPIDO, 1308 m",agregada con confianza baja,-90.3794,-0.670902
+igm_agregada,igm13,,0,"TRÁNSITO RÁPIDO, 89 m",agregada con confianza baja,-90.366033,-0.6179
+igm_agregada,igm14,,0,"TRÁNSITO RÁPIDO, 381 m",agregada con confianza baja,-90.338181,-0.710079
+igm_paralela,via,,32.4,"TRÁNSITO RÁPIDO, 156 m",descartada: misma vía desplazada,-90.24663,-0.672439
+igm_agregada,igm15,,0,"SENDA DE SERVICIO, 162 m",agregada con confianza baja,-90.292108,-0.415054
+igm_paralela,via,,34.8,"SENDA DE SERVICIO, 79 m",descartada: misma vía desplazada,-90.266,-0.447339
+igm_agregada,igm16,,0,"SENDA DE SERVICIO, 75 m",agregada con confianza baja,-90.280952,-0.431204
+igm_agregada,igm17,,0,"SENDA DE SERVICIO, 1509 m",agregada con confianza baja,-90.408156,-0.638309
+igm_agregada,igm18,,0,"SENDA DE SERVICIO, 235 m",agregada con confianza baja,-90.285721,-0.652019
+igm_paralela,via,,30.7,"SENDA DE SERVICIO, 94 m",descartada: misma vía desplazada,-90.355123,-0.583589
+igm_paralela,via,,32.8,"SENDA DE SERVICIO, 61 m",descartada: misma vía desplazada,-90.26,-0.462534
+igm_agregada,igm19,,0,"SENDA DE SERVICIO, 308 m",agregada con confianza baja,-90.290173,-0.4147

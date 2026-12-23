@@ -1,0 +1,821 @@
+{
+ "nota": "Fuente editable a mano. Refugios candidatos de Santa Cruz: oficiales, usados en oct-nov de 2026 y edificios públicos aptos. «techado» sale del tipo de edificio (inferido) salvo donde OSM lo dice. Sin nombres de responsables ni teléfonos. Ningún candidato implica que el sitio esté habilitado: lo decide el COE.",
+ "refugios": [
+  {
+   "id": "RF-01",
+   "nombre": "Colegio Miguel Ángel Cazares",
+   "tipo": "educacion",
+   "lon": -90.31824,
+   "lat": -0.73851,
+   "osm": "w126176328",
+   "fuentes": [
+    "OSM",
+    "MINEDUC",
+    "COE 21-nov"
+   ],
+   "estado": "usado_2026",
+   "techado": "si",
+   "uso_en_el_evento": "Refugio oficial abierto el 21-nov-2026 (r20, b01)",
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": null
+  },
+  {
+   "id": "RF-02",
+   "nombre": "Coliseo Cerrado de Deportes Santa Cruz",
+   "tipo": "deportivo",
+   "lon": -90.31429,
+   "lat": -0.73749,
+   "osm": "w61233032",
+   "fuentes": [
+    "OSM",
+    "SitRep 01 y 67 SNGR"
+   ],
+   "estado": "usado_2026",
+   "techado": "si",
+   "uso_en_el_evento": "Refugio el 30-oct y 1-nov-2026 (76 personas el 1-nov, SitRep 67)",
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": "La capa de zonas seguras por tsunami de la SNGR da 10 000 personas para «Coliseo», pero es aforo de punto de encuentro al aire libre: no se usa como capacidad."
+  },
+  {
+   "id": "RF-03",
+   "nombre": "Casa de los Mormones",
+   "tipo": "religioso",
+   "lon": -90.31091,
+   "lat": -0.73869,
+   "osm": "n3106268566",
+   "fuentes": [
+    "OSM",
+    "SitRep 01 SNGR"
+   ],
+   "estado": "usado_2026",
+   "techado": "si",
+   "uso_en_el_evento": "Refugio el 31-oct-2026 (SitRep 01)",
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "media",
+   "nota": "Ubicación de OSM; el SitRep no da dirección."
+  },
+  {
+   "id": "RF-04",
+   "nombre": "Estadio de Bellavista (Wordon Wolf)",
+   "tipo": "deportivo",
+   "lon": -90.32653,
+   "lat": -0.69498,
+   "osm": "w64356965",
+   "fuentes": [
+    "SNGR refugios activos 2025",
+    "OSM"
+   ],
+   "estado": "oficial",
+   "techado": "no",
+   "uso_en_el_evento": null,
+   "capacidad_personas": 250,
+   "capacidad_fuente": "SNGR refugios activos 2025",
+   "posicion": "buena",
+   "nota": "Único refugio oficial de la SNGR en Santa Cruz. Es una cancha abierta de 11 250 m²; el 21-nov se desbordó la encañada junto al estadio (r25)."
+  },
+  {
+   "id": "RF-05",
+   "nombre": "Cancha del barrio Las Palmas (Bellavista)",
+   "tipo": "deportivo",
+   "lon": -90.32419,
+   "lat": -0.69707,
+   "osm": null,
+   "fuentes": [
+    "COE 21-nov"
+   ],
+   "estado": "usado_2026",
+   "techado": "sin_dato",
+   "uso_en_el_evento": "Punto de evacuación oficial el 21-nov-2026 (r36)",
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "barrio",
+   "nota": null
+  },
+  {
+   "id": "RF-06",
+   "nombre": "Polideportivo de Santa Rosa (Segundo Chapi)",
+   "tipo": "deportivo",
+   "lon": -90.40728,
+   "lat": -0.65174,
+   "osm": "w115927391",
+   "fuentes": [
+    "OSM",
+    "COE 21-nov"
+   ],
+   "estado": "usado_2026",
+   "techado": "si",
+   "uso_en_el_evento": "Punto de evacuación oficial el 21-nov-2026 (r37)",
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "media",
+   "nota": "Se asume que es el Coliseo Cerrado de Santa Rosa de OSM; el reporte lo ubicó a nivel de barrio, 230 m al sur."
+  },
+  {
+   "id": "RF-07",
+   "nombre": "Unidad Educativa Nacional Galápagos",
+   "tipo": "educacion",
+   "lon": -90.31658,
+   "lat": -0.73844,
+   "osm": "w165416295",
+   "fuentes": [
+    "OSM",
+    "MINEDUC"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": null
+  },
+  {
+   "id": "RF-08",
+   "nombre": "Colegio Nacional Galápagos (sede junto al hospital)",
+   "tipo": "educacion",
+   "lon": -90.31407,
+   "lat": -0.74603,
+   "osm": "w413799553",
+   "fuentes": [
+    "OSM",
+    "IGM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": null
+  },
+  {
+   "id": "RF-09",
+   "nombre": "Escuela Galo Plaza Lasso",
+   "tipo": "educacion",
+   "lon": -90.31393,
+   "lat": -0.74497,
+   "osm": "w153195921",
+   "fuentes": [
+    "OSM",
+    "MINEDUC",
+    "IGM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": null
+  },
+  {
+   "id": "RF-10",
+   "nombre": "Escuela San Francisco",
+   "tipo": "educacion",
+   "lon": -90.31541,
+   "lat": -0.74573,
+   "osm": "w169194735",
+   "fuentes": [
+    "OSM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": null
+  },
+  {
+   "id": "RF-11",
+   "nombre": "Unidad Educativa San Francisco de Asís",
+   "tipo": "educacion",
+   "lon": -90.31348,
+   "lat": -0.73936,
+   "osm": "w164478067",
+   "fuentes": [
+    "OSM",
+    "MINEDUC"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": null
+  },
+  {
+   "id": "RF-12",
+   "nombre": "Centro educativo Runakunapak Yachay",
+   "tipo": "educacion",
+   "lon": -90.31742,
+   "lat": -0.73723,
+   "osm": "n1396589775",
+   "fuentes": [
+    "OSM",
+    "MINEDUC"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "media",
+   "nota": "La MINEDUC lo pone en la misma coordenada que la escuela Galo Plaza, a 900 m; se usa OSM."
+  },
+  {
+   "id": "RF-13",
+   "nombre": "Escuela Oswaldo Guayasamín",
+   "tipo": "educacion",
+   "lon": -90.3124,
+   "lat": -0.7346,
+   "osm": null,
+   "fuentes": [
+    "IGM",
+    "MINEDUC"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": "Personas atrapadas frente a la escuela el 21-nov (r11)",
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": "La MINEDUC la pone 75 m al suroeste."
+  },
+  {
+   "id": "RF-14",
+   "nombre": "Unidad Educativa Loma Linda",
+   "tipo": "educacion",
+   "lon": -90.31295,
+   "lat": -0.73395,
+   "osm": null,
+   "fuentes": [
+    "Reporte ciudadano r28",
+    "MINEDUC"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": "Personas encerradas el 21-nov (r28)",
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "dudosa",
+   "nota": "Posición en conflicto: el reporte la ubica en la calle D, junto a La Cascada; la MINEDUC, 1,3 km al sur (-90.31467, -0.74547). Confirmar."
+  },
+  {
+   "id": "RF-15",
+   "nombre": "Unidad de Educación Especializada Galápagos",
+   "tipo": "educacion",
+   "lon": -90.31942,
+   "lat": -0.74397,
+   "osm": null,
+   "fuentes": [
+    "MINEDUC"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "media",
+   "nota": null
+  },
+  {
+   "id": "RF-16",
+   "nombre": "Unidad Educativa Tomás de Berlanga",
+   "tipo": "educacion",
+   "lon": -90.31981,
+   "lat": -0.71087,
+   "osm": "n1738037904",
+   "fuentes": [
+    "OSM",
+    "MINEDUC",
+    "IGM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": null
+  },
+  {
+   "id": "RF-17",
+   "nombre": "Escuela Caupolicán Marín (Bellavista)",
+   "tipo": "educacion",
+   "lon": -90.32431,
+   "lat": -0.69425,
+   "osm": null,
+   "fuentes": [
+    "MINEDUC",
+    "IGM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": null
+  },
+  {
+   "id": "RF-18",
+   "nombre": "Escuela Julio Puebla Castellanos (El Cascajo)",
+   "tipo": "educacion",
+   "lon": -90.27176,
+   "lat": -0.66927,
+   "osm": null,
+   "fuentes": [
+    "MINEDUC",
+    "IGM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": null
+  },
+  {
+   "id": "RF-19",
+   "nombre": "Escuela Delia Ibarra de Velasco (Santa Rosa)",
+   "tipo": "educacion",
+   "lon": -90.40743,
+   "lat": -0.65249,
+   "osm": "w115927395",
+   "fuentes": [
+    "OSM",
+    "MINEDUC"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": null
+  },
+  {
+   "id": "RF-20",
+   "nombre": "Escuela El Carmen",
+   "tipo": "educacion",
+   "lon": -90.38042,
+   "lat": -0.67586,
+   "osm": "n792053965",
+   "fuentes": [
+    "OSM",
+    "IGM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "media",
+   "nota": "No está en la capa de la MINEDUC de 2021: puede estar cerrada."
+  },
+  {
+   "id": "RF-21",
+   "nombre": "Universidad Técnica Particular de Loja (sede Galápagos)",
+   "tipo": "educacion",
+   "lon": -90.31291,
+   "lat": -0.73867,
+   "osm": "w413797141",
+   "fuentes": [
+    "OSM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": null
+  },
+  {
+   "id": "RF-22",
+   "nombre": "Sede de la Universidad Central del Ecuador",
+   "tipo": "educacion",
+   "lon": -90.31506,
+   "lat": -0.74053,
+   "osm": "w723871234",
+   "fuentes": [
+    "OSM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": null
+  },
+  {
+   "id": "RF-23",
+   "nombre": "Jardín Los Pingüinitos",
+   "tipo": "educacion",
+   "lon": -90.31504,
+   "lat": -0.73862,
+   "osm": "w557992786",
+   "fuentes": [
+    "OSM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": null
+  },
+  {
+   "id": "RF-24",
+   "nombre": "Jardín del Mar",
+   "tipo": "educacion",
+   "lon": -90.31043,
+   "lat": -0.74266,
+   "osm": "n2279146421",
+   "fuentes": [
+    "OSM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "media",
+   "nota": null
+  },
+  {
+   "id": "RF-25",
+   "nombre": "Coliseo Bellavista 2013",
+   "tipo": "deportivo",
+   "lon": -90.32605,
+   "lat": -0.6941,
+   "osm": "w64356981",
+   "fuentes": [
+    "OSM"
+   ],
+   "estado": "candidato",
+   "techado": "sin_dato",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": "OSM lo dibuja como edificio con uso de estadio: confirmar si tiene techo."
+  },
+  {
+   "id": "RF-26",
+   "nombre": "Plaza de toros de Bellavista",
+   "tipo": "deportivo",
+   "lon": -90.33001,
+   "lat": -0.69478,
+   "osm": "w68649853",
+   "fuentes": [
+    "OSM",
+    "IGM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": "OSM lo etiqueta como techo (building=roof), sin paredes."
+  },
+  {
+   "id": "RF-27",
+   "nombre": "Estadio Pampas Coloradas",
+   "tipo": "deportivo",
+   "lon": -90.31995,
+   "lat": -0.74084,
+   "osm": "w70130059",
+   "fuentes": [
+    "OSM",
+    "SNGR zonas seguras por tsunami"
+   ],
+   "estado": "candidato",
+   "techado": "no",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": "Zona segura por tsunami. El aforo de 16 800 de la SNGR es de punto de encuentro, no de refugio."
+  },
+  {
+   "id": "RF-28",
+   "nombre": "Centro comunitario Mushuc Ñan",
+   "tipo": "comunitario",
+   "lon": -90.31734,
+   "lat": -0.73725,
+   "osm": "n1996650460",
+   "fuentes": [
+    "OSM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "media",
+   "nota": null
+  },
+  {
+   "id": "RF-29",
+   "nombre": "Casa comunal sin nombre (El Edén)",
+   "tipo": "comunitario",
+   "lon": -90.31239,
+   "lat": -0.73983,
+   "osm": "n1996650485",
+   "fuentes": [
+    "OSM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "media",
+   "nota": null
+  },
+  {
+   "id": "RF-30",
+   "nombre": "Junta Parroquial de Santa Rosa",
+   "tipo": "comunitario",
+   "lon": -90.4076,
+   "lat": -0.6516,
+   "osm": null,
+   "fuentes": [
+    "IGM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "media",
+   "nota": null
+  },
+  {
+   "id": "RF-31",
+   "nombre": "GAD Parroquial de Bellavista",
+   "tipo": "comunitario",
+   "lon": -90.3261,
+   "lat": -0.69362,
+   "osm": "n945907005",
+   "fuentes": [
+    "OSM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "media",
+   "nota": null
+  },
+  {
+   "id": "RF-32",
+   "nombre": "Iglesia San Francisco de Asís (parroquia Santa Marianita)",
+   "tipo": "religioso",
+   "lon": -90.31368,
+   "lat": -0.7476,
+   "osm": "n674537232",
+   "fuentes": [
+    "OSM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": null
+  },
+  {
+   "id": "RF-33",
+   "nombre": "Iglesia Santa Cruz, El Edén",
+   "tipo": "religioso",
+   "lon": -90.31273,
+   "lat": -0.73907,
+   "osm": "w531976299",
+   "fuentes": [
+    "OSM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": null
+  },
+  {
+   "id": "RF-34",
+   "nombre": "Iglesia Sagrada Familia, La Cascada",
+   "tipo": "religioso",
+   "lon": -90.31417,
+   "lat": -0.73387,
+   "osm": "w240285491",
+   "fuentes": [
+    "OSM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": "Bajo el agua el 21-nov (r06)",
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": null
+  },
+  {
+   "id": "RF-35",
+   "nombre": "Iglesia Adventista La Unión",
+   "tipo": "religioso",
+   "lon": -90.31236,
+   "lat": -0.73468,
+   "osm": "w239700070",
+   "fuentes": [
+    "OSM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": null
+  },
+  {
+   "id": "RF-36",
+   "nombre": "Iglesia San Antonio de Padua, Bellavista",
+   "tipo": "religioso",
+   "lon": -90.32472,
+   "lat": -0.69364,
+   "osm": "w702335518",
+   "fuentes": [
+    "OSM",
+    "IGM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": null
+  },
+  {
+   "id": "RF-37",
+   "nombre": "Iglesia Nuestra Señora del Cisne, El Cascajo",
+   "tipo": "religioso",
+   "lon": -90.27177,
+   "lat": -0.66888,
+   "osm": "n1738037933",
+   "fuentes": [
+    "OSM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": null
+  },
+  {
+   "id": "RF-38",
+   "nombre": "Iglesia Nuestra Señora del Carmen",
+   "tipo": "religioso",
+   "lon": -90.3811,
+   "lat": -0.67625,
+   "osm": "n792053967",
+   "fuentes": [
+    "OSM",
+    "IGM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": null
+  },
+  {
+   "id": "RF-39",
+   "nombre": "Iglesia Hosanna",
+   "tipo": "religioso",
+   "lon": -90.31762,
+   "lat": -0.74026,
+   "osm": "w139317206",
+   "fuentes": [
+    "OSM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": null
+  },
+  {
+   "id": "RF-40",
+   "nombre": "Salón del Reino",
+   "tipo": "religioso",
+   "lon": -90.31315,
+   "lat": -0.74351,
+   "osm": "w164488379",
+   "fuentes": [
+    "OSM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "buena",
+   "nota": null
+  },
+  {
+   "id": "RF-41",
+   "nombre": "Iglesia Palabra Miel",
+   "tipo": "religioso",
+   "lon": -90.31296,
+   "lat": -0.7409,
+   "osm": "n1996650464",
+   "fuentes": [
+    "OSM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "media",
+   "nota": null
+  },
+  {
+   "id": "RF-42",
+   "nombre": "Iglesia Universal",
+   "tipo": "religioso",
+   "lon": -90.31583,
+   "lat": -0.73975,
+   "osm": "n1779473271",
+   "fuentes": [
+    "OSM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "media",
+   "nota": null
+  },
+  {
+   "id": "RF-43",
+   "nombre": "Iglesia Evangélica Apostólica del Nombre de Jesús",
+   "tipo": "religioso",
+   "lon": -90.3161,
+   "lat": -0.74367,
+   "osm": "n1943836437",
+   "fuentes": [
+    "OSM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "media",
+   "nota": null
+  },
+  {
+   "id": "RF-44",
+   "nombre": "Iglesia Evangélica de Santa Rosa",
+   "tipo": "religioso",
+   "lon": -90.4077,
+   "lat": -0.6508,
+   "osm": null,
+   "fuentes": [
+    "IGM"
+   ],
+   "estado": "candidato",
+   "techado": "si",
+   "uso_en_el_evento": null,
+   "capacidad_personas": null,
+   "capacidad_fuente": null,
+   "posicion": "media",
+   "nota": null
+  }
+ ]
+}
